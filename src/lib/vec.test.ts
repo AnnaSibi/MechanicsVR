@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest'
+import {
+  add,
+  angleBetween,
+  cross,
+  dot,
+  formatVec,
+  frobenius,
+  length,
+  normalize,
+  scale,
+  sub,
+  tensor,
+  trace,
+} from './vec'
+
+describe('algebra wektorowa', () => {
+  it('dodaje i odejmuje składowe', () => {
+    const a: [number, number, number] = [2, 1, 1]
+    const b: [number, number, number] = [-1, 2, 1]
+    expect(add(a, b)).toEqual([1, 3, 2])
+    expect(sub(a, b)).toEqual([3, -1, 0])
+  })
+
+  it('liczy długość v=(1,2,2) jako 3', () => {
+    expect(length([1, 2, 2])).toBe(3)
+  })
+
+  it('normalizuje a=(1,2,2) do (1/3, 2/3, 2/3)', () => {
+    const u = normalize([1, 2, 2])
+    expect(u[0]).toBeCloseTo(1 / 3)
+    expect(u[1]).toBeCloseTo(2 / 3)
+    expect(u[2]).toBeCloseTo(2 / 3)
+    expect(length(u)).toBeCloseTo(1)
+  })
+
+  it('odrzuca normalizację zera', () => {
+    expect(() => normalize([0, 0, 0])).toThrow()
+  })
+
+  it('liczy iloczyn skalarny jako ślad a⊗b', () => {
+    const a: [number, number, number] = [3, 3, 0]
+    const b: [number, number, number] = [3, 0, 3]
+    const t = tensor(a, b)
+    expect(t[0][0]).toBe(9)
+    expect(trace(t)).toBe(9)
+    expect(dot(a, b)).toBe(9)
+    expect(frobenius(t)).toBeCloseTo(18)
+  })
+
+  it('daje cos α = 1/2 dla a=(3,3,0), b=(3,0,3)', () => {
+    const alpha = angleBetween([3, 3, 0], [3, 0, 3])
+    expect(Math.cos(alpha)).toBeCloseTo(0.5)
+  })
+
+  it('zachowuje układ prawoskrętny w iloczynie wektorowym', () => {
+    expect(cross([1, 0, 0], [0, 1, 0])).toEqual([0, 0, 1])
+  })
+
+  it('odwraca zwrot przy λ = −1', () => {
+    expect(scale([1, 2, 2], -1)).toEqual([-1, -2, -2])
+  })
+
+  it('formatuje wektor bez minus zera', () => {
+    expect(formatVec([-0, 2, 0])).toBe('(0, 2, 0)')
+  })
+})

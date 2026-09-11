@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --color-lab: #070b14;
+  --color-panel: #0c1422;
+  --color-cyan: #66f0ff;
+  --color-gold: #ffd166;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: #070b14;
+  color: #e8eef8;
+  font-family: var(--font-sans);
+}
+
+body {
+  overflow: hidden;
+}
+
+.point-label,
+.axis-label,
+.formula-chip {
+  font-family: var(--font-serif);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.point-label {
+  font-size: 12px;
+  color: #f4f7ff;
+  background: rgba(8, 12, 24, 0.78);
+  border: 1px solid rgba(102, 240, 255, 0.25);
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+.axis-label {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.hud-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(102, 240, 255, 0.25);
+  border-radius: 8px;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.touch-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px solid #66f0ff;
+  border-radius: 999px;
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), 110vh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}

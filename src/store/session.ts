@@ -1,0 +1,391 @@
+import { create } from 'zustand'
+import { getModule, type ModuleId, type PathId } from '../curriculum'
+import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
+import { angleBetween, dist, dot, length, sub, type Vec3 } from '../lib/vec'
+import { speakPolish, stopSpeech } from '../lib/speech'
+
+export type Pose = { from: Vec3; to: Vec3 }
+export type ScreenId = 'home' | 'lab'
+
+type SessionState = {
+  screen: ScreenId
+  path: PathId
+  moduleId: ModuleId
+  stepIndex: number
+  muted: boolean
+  vrReady: boolean
+  feedback: string | null
+  touched: string[]
+  poses: Record<string, Pose>
+  pointPos: Record<string, Vec3>
+  lambda: number
+  angleDeg: number
+  matrixNormalized: boolean
+  dragging: boolean
+  celebrate: boolean
+  speechEnded: boolean
+  hasInteracted: boolean
+
+  step: () => Step
+  scene: () => SceneSpec
+  progress: () => { current: number; total: number; section: string }
+
+  setPath: (path: PathId) => void
+  enterLab: (moduleId: ModuleId) => void
+  exitLab: () => void
+  setMuted: (muted: boolean) => void
+  setVrReady: (ready: boolean) => void
+  setDragging: (v: boolean) => void
+  setMatrixNormalized: (v: boolean) => void
+  setLambda: (v: number) => void
+  setAngle: (deg: number) => void
+  speakCurrent: () => void
+  next: () => void
+  prev: () => void
+  resetStepRuntime: () => void
+  touch: (id: string) => void
+  answerQuiz: (index: number) => void
+  updateVectorPose: (id: string, pose: Pose) => void
+  updatePoint: (id: string, position: Vec3) => void
+  checkSnap: (objectId: string, zoneId: string) => void
+}
+
+function posesFrom(scene: SceneSpec): Record<string, Pose> {
+  const poses: Record<string, Pose> = {}
+  for (const v of scene.vectors) poses[v.id] = { from: v.from, to: v.to }
+  return poses
+}
+
+function pointsFrom(scene: SceneSpec): Record<string, Vec3> {
+  const pts: Record<string, Vec3> = {}
+  for (const p of scene.points) pts[p.id] = p.position
+  return pts
+}
+
+function goalIds(goal: Goal): string[] {
+  if (goal.type === 'touch') return [goal.id]
+  if (goal.type === 'touch-any' || goal.type === 'touch-all') return goal.ids
+  return []
+}
+
+function vectorById(scene: SceneSpec, id: string): VectorSpec | undefined {
+  return scene.vectors.find((v) => v.id === id)
+}
+
+let liveLock = false
+
+function scheduleNext(get: () => SessionState) {
+  if (liveLock) return
+  liveLock = true
+  window.setTimeout(() => {
+    liveLock = false
+    get().next()
+  }, 280)
+}
+
+function maybeAdvanceFromLive(get: () => SessionState) {
+  if (liveLock || !get().hasInteracted) return
+  const goal = get().step().goal
+  const poses = get().poses
+
+  if (goal.type === 'lambda') {
+    if (Math.abs(get().lambda - goal.value) <= goal.tolerance) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'product-xx') {
+    const a = poses.ta
+    const b = poses.tb
+    if (!a || !b) return
+    const ax = a.to[0] - a.from[0]
+    const bx = b.to[0] - b.from[0]
+    if (Math.abs(ax * bx - goal.value) <= 0.25) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'dot-zero' || goal.type === 'orientation') {
+    const a = poses[goal.aId]
+    const b = poses[goal.bId]
+    if (!a || !b) return
+    const da = sub(a.to, a.from)
+    const db = sub(b.to, b.from)
+    const d = dot(da, db)
+    if (goal.type === 'dot-zero' && Math.abs(d) <= goal.tolerance) scheduleNext(get)
+    if (goal.type === 'orientation' && goal.mode === 'perpendicular' && Math.abs(d) <= 0.25) {
+      scheduleNext(get)
+    }
+    if (goal.type === 'orientation' && goal.mode === 'parallel') {
+      const la = length(da)
+      const lb = length(db)
+      if (la > 0.2 && lb > 0.2 && Math.abs(Math.abs(d) / (la * lb) - 1) < 0.08) scheduleNext(get)
+    }
+    return
+  }
+  if (goal.type === 'angle' && Math.abs(get().angleDeg - goal.value) <= goal.tolerance) {
+    scheduleNext(get)
+  }
+}
+
+export const useSession = create<SessionState>((set, get) => ({
+  screen: 'home',
+  path: 'B',
+  moduleId: 1,
+  stepIndex: 0,
+  muted: false,
+  vrReady: false,
+  feedback: null,
+  touched: [],
+  poses: {},
+  pointPos: {},
+  lambda: 1,
+  angleDeg: 45,
+  matrixNormalized: false,
+  dragging: false,
+  celebrate: false,
+  speechEnded: false,
+  hasInteracted: false,
+
+  step: () => getModule(get().moduleId).steps[get().stepIndex],
+  scene: () => get().step().scene,
+  progress: () => {
+    const steps = getModule(get().moduleId).steps
+    const step = steps[get().stepIndex]
+    return { current: get().stepIndex + 1, total: steps.length, section: step.section }
+  },
+
+  setPath: (path) => set({ path }),
+
+  enterLab: (moduleId) => {
+    const first = getModule(moduleId).steps[0]
+    stopSpeech()
+    liveLock = false
+    set({
+      screen: 'lab',
+      moduleId,
+      stepIndex: 0,
+      feedback: null,
+      touched: [],
+      poses: posesFrom(first.scene),
+      pointPos: pointsFrom(first.scene),
+      lambda: 1,
+      angleDeg: 45,
+      matrixNormalized: Boolean(first.scene.matrix?.normalized),
+      celebrate: false,
+      speechEnded: false,
+      hasInteracted: false,
+    })
+    queueMicrotask(() => get().speakCurrent())
+    if (first.goal.type === 'none') window.setTimeout(() => get().next(), 400)
+  },
+
+  exitLab: () => {
+    stopSpeech()
+    set({ screen: 'home', celebrate: false, feedback: null })
+  },
+
+  setMuted: (muted) => {
+    set({ muted })
+    if (muted) stopSpeech()
+  },
+
+  setVrReady: (vrReady) => set({ vrReady }),
+  setDragging: (dragging) => set({ dragging }),
+  setMatrixNormalized: (matrixNormalized) => {
+    set({ matrixNormalized, hasInteracted: true })
+    if (get().step().id === '3.3.02' && matrixNormalized) scheduleNext(get)
+  },
+
+  setLambda: (lambda) => {
+    const scene = get().scene()
+    const scaled = vectorById(scene, 'scaled-a')
+    if (scaled) {
+      const orig = scene.vectors.find((v) => v.id === 'original-a') ?? scaled
+      const dir = sub(orig.to, orig.from)
+      const to: Vec3 = [
+        orig.from[0] + dir[0] * lambda,
+        orig.from[1] + dir[1] * lambda,
+        orig.from[2] + dir[2] * lambda,
+      ]
+      set({
+        lambda,
+        hasInteracted: true,
+        poses: { ...get().poses, 'scaled-a': { from: orig.from, to } },
+      })
+    } else {
+      set({ lambda, hasInteracted: true })
+    }
+    maybeAdvanceFromLive(get)
+  },
+
+  setAngle: (deg) => {
+    const a = get().poses.ta
+    const b = get().poses.tb
+    if (a && b) {
+      const len = length(sub(b.to, b.from)) || 2.2
+      const rad = (deg * Math.PI) / 180
+      const to: Vec3 = [a.from[0] + Math.cos(rad) * len, a.from[1] + Math.sin(rad) * len, a.from[2]]
+      set({
+        angleDeg: deg,
+        hasInteracted: true,
+        poses: { ...get().poses, tb: { from: a.from, to } },
+      })
+    } else {
+      set({ angleDeg: deg, hasInteracted: true })
+    }
+    maybeAdvanceFromLive(get)
+  },
+
+  speakCurrent: () => {
+    const { path, muted } = get()
+    const step = get().step()
+    const text = step.narration[path]
+    set({ speechEnded: false })
+    if (muted || !text) {
+      set({ speechEnded: true })
+      return
+    }
+    speakPolish(text, () => set({ speechEnded: true }))
+  },
+
+  next: () => {
+    const { moduleId, stepIndex } = get()
+    const steps = getModule(moduleId).steps
+    if (stepIndex >= steps.length - 1) {
+      set({ celebrate: true })
+      return
+    }
+    const nextIndex = stepIndex + 1
+    const nextStep = steps[nextIndex]
+    stopSpeech()
+    liveLock = false
+    set({
+      stepIndex: nextIndex,
+      feedback: null,
+      touched: [],
+      poses: posesFrom(nextStep.scene),
+      pointPos: pointsFrom(nextStep.scene),
+      lambda: 1,
+      angleDeg: nextStep.id === '3.5.05' ? 90 : 45,
+      matrixNormalized: Boolean(nextStep.scene.matrix?.normalized),
+      celebrate: Boolean(nextStep.celebrate),
+      speechEnded: false,
+      hasInteracted: false,
+    })
+    queueMicrotask(() => {
+      get().speakCurrent()
+      if (nextStep.goal.type === 'none') window.setTimeout(() => get().next(), 350)
+    })
+  },
+
+  prev: () => {
+    const { stepIndex } = get()
+    if (stepIndex <= 0) return
+    const prevIndex = stepIndex - 1
+    const prevStep = getModule(get().moduleId).steps[prevIndex]
+    stopSpeech()
+    liveLock = false
+    set({
+      stepIndex: prevIndex,
+      feedback: null,
+      touched: [],
+      poses: posesFrom(prevStep.scene),
+      pointPos: pointsFrom(prevStep.scene),
+      lambda: 1,
+      matrixNormalized: Boolean(prevStep.scene.matrix?.normalized),
+      celebrate: false,
+      speechEnded: false,
+      hasInteracted: false,
+    })
+    queueMicrotask(() => get().speakCurrent())
+  },
+
+  resetStepRuntime: () => {
+    const step = get().step()
+    liveLock = false
+    set({
+      feedback: null,
+      touched: [],
+      poses: posesFrom(step.scene),
+      pointPos: pointsFrom(step.scene),
+      lambda: 1,
+      hasInteracted: false,
+    })
+  },
+
+  touch: (id) => {
+    const step = get().step()
+    const goal = step.goal
+    const ids = goalIds(goal)
+    const isCandidate =
+      ids.includes(id) ||
+      step.scene.points.some((p) => p.id === id) ||
+      step.scene.vectors.some((v) => v.id === id) ||
+      id.startsWith('cell-') ||
+      id.startsWith('axis-') ||
+      id === 'origin' ||
+      id.startsWith('bivector-') ||
+      id.startsWith('line-')
+
+    if (goal.type === 'touch') {
+      if (id === goal.id) get().next()
+      else if (isCandidate) set({ feedback: step.wrongText ?? 'To nie jest właściwy obiekt.' })
+      return
+    }
+    if (goal.type === 'touch-any') {
+      if (goal.ids.includes(id)) get().next()
+      else if (isCandidate) set({ feedback: step.wrongText ?? 'To nie jest poprawny punkt.' })
+      return
+    }
+    if (goal.type === 'touch-all') {
+      if (!goal.ids.includes(id)) {
+        if (isCandidate) set({ feedback: step.wrongText ?? 'Inna kolejność / inny obiekt.' })
+        return
+      }
+      const nextTouched = get().touched.includes(id) ? get().touched : [...get().touched, id]
+      set({ touched: nextTouched, feedback: null })
+      if (goal.ids.every((x) => nextTouched.includes(x))) scheduleNext(get)
+    }
+  },
+
+  answerQuiz: (index) => {
+    const goal = get().step().goal
+    if (goal.type !== 'quiz') return
+    if (index === goal.correct) get().next()
+    else set({ feedback: 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.' })
+  },
+
+  updateVectorPose: (id, pose) => {
+    const poses = { ...get().poses, [id]: pose }
+    const scene = get().scene()
+    const orig = scene.vectors.find((v) => v.id === 'original-a') ?? scene.vectors.find((v) => v.id === id)
+    let lambda = get().lambda
+    if (id === 'scaled-a' && orig) {
+      const base = length(sub(orig.to, orig.from)) || 1
+      const cur = sub(pose.to, pose.from)
+      const dir = sub(orig.to, orig.from)
+      lambda = dot(cur, dir) / (base * base)
+    }
+    let angleDeg = get().angleDeg
+    const a = poses.ta ?? poses.a
+    const b = poses.tb ?? poses.b
+    if (a && b && (id === 'tb' || id === 'b')) {
+      angleDeg = (angleBetween(sub(a.to, a.from), sub(b.to, b.from)) * 180) / Math.PI
+    }
+    set({ poses, lambda, angleDeg, feedback: null, hasInteracted: true })
+    maybeAdvanceFromLive(get)
+  },
+
+  updatePoint: (id, position) => {
+    set({ pointPos: { ...get().pointPos, [id]: position }, hasInteracted: true })
+    const goal = get().step().goal
+    if (goal.type === 'place' && id === goal.objectId && dist(position, goal.position) <= goal.tolerance) {
+      set({ pointPos: { ...get().pointPos, [id]: goal.position } })
+      scheduleNext(get)
+    }
+  },
+
+  checkSnap: (objectId, zoneId) => {
+    const goal = get().step().goal
+    if (goal.type === 'snap' && goal.objectId === objectId && goal.zoneId === zoneId) {
+      get().next()
+    }
+  },
+}))

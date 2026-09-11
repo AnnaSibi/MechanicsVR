@@ -1,0 +1,86 @@
+import { useLayoutEffect } from 'react'
+import { useThree } from '@react-three/fiber'
+import { useSession } from '../store/session'
+import { CoordinateSystem } from './CoordinateSystem'
+import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks } from './Interactives'
+import { VectorArrow } from './VectorArrow'
+import { AXIS } from './math3'
+
+function CameraRig({ dim }: { dim: 2 | 3 }) {
+  const camera = useThree((s) => s.camera)
+  useLayoutEffect(() => {
+    if (dim === 2) camera.position.set(6.6, 4.2, 11.2)
+    else camera.position.set(9.4, 6.6, 9.2)
+    camera.lookAt(0, 0.2, 0)
+  }, [camera, dim])
+  return null
+}
+
+export function World() {
+  const scene = useSession((s) => s.scene())
+  const poses = useSession((s) => s.poses)
+  const pointPos = useSession((s) => s.pointPos)
+  const step = useSession((s) => s.step())
+  const touched = useSession((s) => s.touched)
+  const matrixNormalized = useSession((s) => s.matrixNormalized)
+
+  const goalIds =
+    step.goal.type === 'touch'
+      ? [step.goal.id]
+      : step.goal.type === 'touch-any' || step.goal.type === 'touch-all'
+        ? step.goal.ids
+        : step.goal.type === 'snap'
+          ? [step.goal.objectId]
+          : []
+
+  return (
+    <>
+      <color attach="background" args={['#070b14']} />
+      <fog attach="fog" args={['#070b14', 22, 48]} />
+      <hemisphereLight args={['#c9ddff', '#1a1020', 0.55]} />
+      <directionalLight position={[8, 12, 6]} intensity={1.15} />
+      <pointLight position={[-6, 4, 4]} intensity={0.45} color={'#7aa2ff'} />
+      <pointLight position={[4, 2, -5]} intensity={0.25} color={AXIS.origin} />
+      <CameraRig dim={scene.dim} />
+      <CoordinateSystem
+        range={scene.axisRange}
+        showX={scene.showX}
+        showY={scene.showY}
+        showZ={scene.showZ}
+        ticksX={scene.ticksX}
+        ticksY={scene.ticksY}
+        ticksZ={scene.ticksZ}
+        origin={scene.origin}
+        originLabel={scene.originLabel}
+        xyPlane={scene.xyPlane}
+        dim={scene.dim}
+      />
+      {scene.points.map((p) => (
+        <PointSphere
+          key={p.id}
+          spec={p}
+          position={pointPos[p.id] ?? p.position}
+          active={goalIds.includes(p.id)}
+        />
+      ))}
+      {scene.vectors.map((v) => (
+        <VectorArrow
+          key={v.id}
+          spec={v}
+          pose={poses[v.id] ?? { from: v.from, to: v.to }}
+          dim={scene.dim}
+          active={goalIds.includes(v.id) || touched.includes(v.id)}
+        />
+      ))}
+      {scene.snaps.map((z) => (
+        <SnapRing key={z.id} spec={z} />
+      ))}
+      {scene.matrix?.visible && (
+        <TensorGrid spec={scene.matrix} poses={poses} normalized={matrixNormalized || Boolean(scene.matrix.normalized)} />
+      )}
+      {scene.bricks && <UnitBricks spec={scene.bricks} />}
+      {scene.rightHand && <RightHandHint />}
+      {step.id === '3.5.02' && <PerpCircle />}
+    </>
+  )
+}

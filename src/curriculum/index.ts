@@ -1,0 +1,57 @@
+import { module1Steps } from './module1'
+import { module2Steps } from './module2'
+import { module3Steps } from './module3'
+import type { ModuleDef, ModuleId, PathId } from './types'
+
+export const PATHS: { id: PathId; title: string; audience: string; description: string }[] = [
+  {
+    id: 'A',
+    title: 'Ścieżka A',
+    audience: 'Dzieci',
+    description: 'Wektory jak kroki po planszy. Krótsze zdania, metafory gry w statki i szachy.',
+  },
+  {
+    id: 'B',
+    title: 'Ścieżka B',
+    audience: 'Studenci',
+    description: 'Wersja podstawowa kursu: definicje, składowe, moduł i operacje w R² oraz R³.',
+  },
+  {
+    id: 'C',
+    title: 'Ścieżka C',
+    audience: 'Studenci+',
+    description: 'Pełny język akademicki: więzy, biwektor, tensor, ślad i kolinearność.',
+  },
+]
+
+export const MODULES: ModuleDef[] = [
+  {
+    id: 1,
+    title: 'Moduł 1',
+    subtitle: 'Wektory w R²',
+    color: '#66f0ff',
+    steps: module1Steps,
+  },
+  {
+    id: 2,
+    title: 'Moduł 2',
+    subtitle: 'Wektory w R³ i wersory',
+    color: '#ffd166',
+    steps: module2Steps,
+  },
+  {
+    id: 3,
+    title: 'Moduł 3',
+    subtitle: 'Iloczyn skalarny',
+    color: '#ff8ad4',
+    steps: module3Steps,
+  },
+]
+
+export function getModule(id: ModuleId): ModuleDef {
+  const found = MODULES.find((m) => m.id === id)
+  if (!found) throw new Error(`Brak modułu ${id}`)
+  return found
+}
+
+export type { ModuleDef, ModuleId, PathId, Step } from './types'

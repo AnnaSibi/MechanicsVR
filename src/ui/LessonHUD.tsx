@@ -1,0 +1,223 @@
+import {
+  ChevronLeft,
+  ChevronRight,
+  Headphones,
+  RotateCcw,
+  VolumeX,
+  X,
+} from 'lucide-react'
+import { getModule } from '../curriculum'
+import { xrStore } from '../lab/xr'
+import { fmt } from '../lib/vec'
+import { useSession } from '../store/session'
+import { Button } from './Button'
+
+export function LessonHUD() {
+  const path = useSession((s) => s.path)
+  const moduleId = useSession((s) => s.moduleId)
+  const step = useSession((s) => s.step())
+  const progress = useSession((s) => s.progress())
+  const next = useSession((s) => s.next)
+  const prev = useSession((s) => s.prev)
+  const exitLab = useSession((s) => s.exitLab)
+  const muted = useSession((s) => s.muted)
+  const setMuted = useSession((s) => s.setMuted)
+  const feedback = useSession((s) => s.feedback)
+  const lambda = useSession((s) => s.lambda)
+  const angleDeg = useSession((s) => s.angleDeg)
+  const setLambda = useSession((s) => s.setLambda)
+  const setAngle = useSession((s) => s.setAngle)
+  const matrixNormalized = useSession((s) => s.matrixNormalized)
+  const setMatrixNormalized = useSession((s) => s.setMatrixNormalized)
+  const answerQuiz = useSession((s) => s.answerQuiz)
+  const celebrate = useSession((s) => s.celebrate)
+  const reset = useSession((s) => s.resetStepRuntime)
+  const touched = useSession((s) => s.touched)
+  const poses = useSession((s) => s.poses)
+  const mod = getModule(moduleId)
+  const text = step.narration[path]
+  const canContinue = step.goal.type === 'continue' || step.goal.type === 'none'
+  const last = progress.current === progress.total
+  const a = poses.ta
+  const b = poses.tb
+  const liveDot =
+    a && b
+      ? (a.to[0] - a.from[0]) * (b.to[0] - b.from[0]) +
+        (a.to[1] - a.from[1]) * (b.to[1] - b.from[1]) +
+        (a.to[2] - a.from[2]) * (b.to[2] - b.from[2])
+      : null
+
+  return (
+    <>
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-3 sm:p-4">
+        <header className="pointer-events-auto flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 bg-[#0c1422]/80 px-3 py-2 backdrop-blur">
+            <button type="button" onClick={exitLab} className="rounded-lg p-1 text-slate-300 hover:bg-white/10" aria-label="Wyjście">
+              <X size={16} />
+            </button>
+            <div className="min-w-0">
+              <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
+                {mod.title} · ścieżka {path}
+              </div>
+              <div className="truncate text-sm text-white">{progress.section}</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" onClick={() => xrStore.enterVR().catch(() => undefined)}>
+              Wejdź do VR
+            </Button>
+            <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)}>
+              {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
+            </Button>
+          </div>
+        </header>
+
+        <div className="pointer-events-auto grid gap-3 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <article className="rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
+            <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
+              <span>
+                Krok {progress.current} / {progress.total} · {step.id}
+              </span>
+              <span>{step.title}</span>
+            </div>
+            <div className="mb-3 h-1 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-cyan-300"
+                style={{ width: `${(progress.current / progress.total) * 100}%` }}
+              />
+            </div>
+            {step.goal.type === 'touch-all' && (
+              <p className="mb-2 text-xs text-cyan-200">
+                Zaznaczono {touched.length} / {step.goal.ids.length}
+              </p>
+            )}
+            <p className="max-h-36 overflow-y-auto font-serif text-[15px] leading-relaxed text-slate-100 hud-scroll sm:max-h-44 sm:text-base">
+              {text || '—'}
+            </p>
+            {step.hint && <p className="mt-2 text-xs text-cyan-200/90">{step.hint}</p>}
+            {step.scene.formula && (
+              <p className="mt-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 font-serif text-sm text-cyan-100">
+                {step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}
+                {step.scene.formula}
+              </p>
+            )}
+            {feedback && (
+              <p className="mt-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">
+                {feedback}
+              </p>
+            )}
+            {step.goal.type === 'quiz' && (
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                {step.goal.options.map((opt, i) => (
+                  <Button key={opt} variant="outline" onClick={() => answerQuiz(i)}>
+                    {opt}
+                  </Button>
+                ))}
+              </div>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Button variant="ghost" size="sm" onClick={prev}>
+                <ChevronLeft size={14} /> Wstecz
+              </Button>
+              <Button variant="ghost" size="sm" onClick={reset}>
+                <RotateCcw size={14} /> Reset
+              </Button>
+              <Button
+                className="ml-auto"
+                size="sm"
+                onClick={next}
+                disabled={!canContinue && !last ? false : false}
+              >
+                {last && canContinue ? 'Zakończ' : 'Dalej'}
+                <ChevronRight size={14} />
+              </Button>
+            </div>
+          </article>
+
+          <aside className="hidden rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur lg:block">
+            {step.scene.lambdaControl && (
+              <label className="block text-sm">
+                <span className="text-slate-400">λ = {fmt(lambda, 2)}</span>
+                <input
+                  type="range"
+                  min={-2}
+                  max={2.5}
+                  step={0.05}
+                  value={lambda}
+                  onChange={(e) => setLambda(Number(e.target.value))}
+                  className="mt-2 w-full accent-cyan-300"
+                />
+              </label>
+            )}
+            {step.scene.angleControl && (
+              <label className="mt-3 block text-sm">
+                <span className="text-slate-400">kąt α = {fmt(angleDeg, 0)}°</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={180}
+                  step={1}
+                  value={angleDeg}
+                  onChange={(e) => setAngle(Number(e.target.value))}
+                  className="mt-2 w-full accent-amber-300"
+                />
+              </label>
+            )}
+            {step.scene.matrix && (
+              <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={matrixNormalized}
+                  onChange={(e) => setMatrixNormalized(e.target.checked)}
+                  className="accent-cyan-300"
+                />
+                Normalizacja Frobeniusa
+              </label>
+            )}
+            {liveDot != null && (
+              <p className="mt-3 font-serif text-sm text-cyan-100">a · b = {fmt(liveDot, 2)}</p>
+            )}
+            <p className="mt-4 text-xs leading-relaxed text-slate-500">
+              Cel kroku:{' '}
+              {step.goal.type === 'touch' && 'dotknij wskazany obiekt'}
+              {step.goal.type === 'touch-any' && 'wybierz właściwy punkt'}
+              {step.goal.type === 'touch-all' && 'dotknij wszystkie wskazane obiekty'}
+              {step.goal.type === 'snap' && 'przeciągnij do świecącego pierścienia'}
+              {step.goal.type === 'lambda' && `ustaw λ ≈ ${fmt(step.goal.value, 2)}`}
+              {step.goal.type === 'place' && 'przenieś punkt do celu'}
+              {step.goal.type === 'quiz' && 'wybierz wartość śladu'}
+              {step.goal.type === 'dot-zero' && 'obróć b aż a·b ≈ 0'}
+              {step.goal.type === 'angle' && `ustaw kąt ≈ ${step.goal.value}°`}
+              {step.goal.type === 'product-xx' && 'uzyskaj aₓbₓ = 6'}
+              {step.goal.type === 'orientation' && 'ustaw wektory prostopadle'}
+              {step.goal.type === 'continue' && 'przeczytaj i idź dalej'}
+              {step.goal.type === 'none' && 'automatycznie'}
+            </p>
+          </aside>
+        </div>
+      </div>
+      {celebrate && <Confetti />}
+    </>
+  )
+}
+
+function Confetti() {
+  const bits = Array.from({ length: 28 }, (_, i) => i)
+  const colors = ['#66f0ff', '#ffd166', '#5dff8a', '#ff8ad4', '#5aa7ff']
+  return (
+    <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+      {bits.map((i) => (
+        <span
+          key={i}
+          className="absolute top-0 h-2 w-2 rounded-sm"
+          style={{
+            left: `${(i * 17) % 100}%`,
+            background: colors[i % colors.length],
+            animation: `confetti-fall ${1.8 + (i % 5) * 0.2}s ease-in ${i * 0.04}s forwards`,
+            ['--dx' as string]: `${(i % 7) * 12 - 36}px`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,184 @@
+import type { Vec3 } from '../lib/vec'
+
+export type PathId = 'A' | 'B' | 'C'
+export type ModuleId = 1 | 2 | 3
+
+export type Narration = {
+  A: string
+  B: string
+  C: string
+}
+
+export type PointSpec = {
+  id: string
+  position: Vec3
+  label?: string
+  color?: string
+  ghost?: boolean
+}
+
+export type VectorConstraint = 'none' | 'line' | 'free' | 'scale' | 'full' | 'orbit' | 'place'
+
+export type VectorSpec = {
+  id: string
+  from: Vec3
+  to: Vec3
+  color: string
+  label?: string
+  constraint?: VectorConstraint
+  grabAnchor?: 'body' | 'tip' | 'tail'
+  lineOfAction?: boolean
+  bivector?: boolean
+  opacity?: number
+  dashed?: boolean
+  hiddenShaft?: boolean
+}
+
+export type SnapSpec = {
+  id: string
+  position: Vec3
+  forObject: string
+  anchor?: 'tail' | 'tip'
+  radius?: number
+}
+
+export type MatrixSpec = {
+  visible: boolean
+  aId: string
+  bId: string
+  normalized?: boolean
+  highlight?: 'diag' | 'aybz' | 'axbx' | 'off'
+}
+
+export type BrickSpec = {
+  i: number
+  j: number
+  k: number
+  merge?: boolean
+}
+
+export type SceneSpec = {
+  dim: 2 | 3
+  axisRange: number
+  showX: boolean
+  showY: boolean
+  showZ: boolean
+  ticksX: boolean
+  ticksY: boolean
+  ticksZ: boolean
+  origin: boolean
+  originId?: string
+  originLabel?: string
+  xyPlane?: boolean
+  points: PointSpec[]
+  vectors: VectorSpec[]
+  snaps: SnapSpec[]
+  matrix?: MatrixSpec
+  formula?: string
+  formulaTitle?: string
+  lambdaControl?: boolean
+  angleControl?: boolean
+  bricks?: BrickSpec
+  rightHand?: boolean
+}
+
+export type Goal =
+  | { type: 'none' }
+  | { type: 'continue' }
+  | { type: 'touch'; id: string }
+  | { type: 'touch-any'; ids: string[] }
+  | { type: 'touch-all'; ids: string[] }
+  | { type: 'snap'; objectId: string; zoneId: string }
+  | { type: 'lambda'; value: number; tolerance: number }
+  | { type: 'place'; objectId: string; position: Vec3; tolerance: number }
+  | { type: 'quiz'; options: string[]; correct: number }
+  | { type: 'dot-zero'; aId: string; bId: string; tolerance: number }
+  | { type: 'angle'; value: number; tolerance: number }
+  | { type: 'product-xx'; value: number }
+  | { type: 'orientation'; mode: 'parallel' | 'perpendicular'; aId: string; bId: string }
+
+export type Step = {
+  id: string
+  section: string
+  title: string
+  mode: 'auto' | 'explore' | 'goal'
+  narration: Narration
+  hint?: string
+  scene: SceneSpec
+  goal: Goal
+  wrongText?: string
+  celebrate?: boolean
+}
+
+export type ModuleDef = {
+  id: ModuleId
+  title: string
+  subtitle: string
+  color: string
+  steps: Step[]
+}
+
+export function say(A: string, B?: string, C?: string): Narration {
+  const base = B ?? A
+  const advanced = !C || C === '__' ? base : C
+  return { A, B: base, C: advanced }
+}
+
+export function emptyScene(dim: 2 | 3, range = dim === 2 ? 3 : 4): SceneSpec {
+  return {
+    dim,
+    axisRange: range,
+    showX: false,
+    showY: false,
+    showZ: false,
+    ticksX: false,
+    ticksY: false,
+    ticksZ: false,
+    origin: false,
+    points: [],
+    vectors: [],
+    snaps: [],
+  }
+}
+
+export function scene2d(partial: Partial<SceneSpec> = {}): SceneSpec {
+  return {
+    dim: 2,
+    axisRange: 3,
+    showX: true,
+    showY: true,
+    showZ: false,
+    ticksX: true,
+    ticksY: true,
+    ticksZ: false,
+    origin: true,
+    originId: 'origin',
+    originLabel: 'O',
+    xyPlane: true,
+    points: [],
+    vectors: [],
+    snaps: [],
+    ...partial,
+  }
+}
+
+export function scene3d(partial: Partial<SceneSpec> = {}): SceneSpec {
+  return {
+    dim: 3,
+    axisRange: 4,
+    showX: true,
+    showY: true,
+    showZ: true,
+    ticksX: true,
+    ticksY: true,
+    ticksZ: true,
+    origin: true,
+    originId: 'origin',
+    originLabel: 'O',
+    xyPlane: false,
+    points: [],
+    vectors: [],
+    snaps: [],
+    ...partial,
+  }
+}
