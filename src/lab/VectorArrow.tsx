@@ -3,6 +3,7 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useMemo, useRef, useState, useEffect } from 'react'
 import { DoubleSide, Matrix4, Plane, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
 import type { VectorSpec } from '../curriculum/types'
+import { getModule } from '../curriculum'
 import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { AXIS, lookAlong, toVec3, v3 } from './math3'
@@ -63,7 +64,10 @@ export function VectorArrow({
   const updateVectorPose = useSession((s) => s.updateVectorPose)
   const checkSnap = useSession((s) => s.checkSnap)
   const setDragging = useSession((s) => s.setDragging)
-  const snaps = useSession((s) => s.scene().snaps)
+  const snaps = useSession((s) => {
+    const step = getModule(s.moduleId).steps[s.stepIndex]
+    return step.scene.snaps
+  })
   const { camera, gl } = useThree()
   const shaft = useRef<Mesh>(null)
   const [grabbing, setGrabbing] = useState<'body' | 'tip' | null>(null)

@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { useThree } from '@react-three/fiber'
+import { getModule } from '../curriculum'
 import { useSession } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
 import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks } from './Interactives'
@@ -17,12 +18,14 @@ function CameraRig({ dim }: { dim: 2 | 3 }) {
 }
 
 export function World() {
-  const scene = useSession((s) => s.scene())
+  const moduleId = useSession((s) => s.moduleId)
+  const stepIndex = useSession((s) => s.stepIndex)
   const poses = useSession((s) => s.poses)
   const pointPos = useSession((s) => s.pointPos)
-  const step = useSession((s) => s.step())
   const touched = useSession((s) => s.touched)
   const matrixNormalized = useSession((s) => s.matrixNormalized)
+  const step = getModule(moduleId).steps[stepIndex]
+  const scene = step.scene
 
   const goalIds =
     step.goal.type === 'touch'

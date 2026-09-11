@@ -2,6 +2,7 @@ import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { DoubleSide, type Mesh } from 'three'
+import { getModule } from '../curriculum'
 import { useSession } from '../store/session'
 import { AXIS, lookAlong } from './math3'
 import { Vector3 } from 'three'
@@ -104,7 +105,9 @@ export function CoordinateSystem({
   dim: 2 | 3
 }) {
   const touch = useSession((s) => s.touch)
-  const step = useSession((s) => s.step())
+  const moduleId = useSession((s) => s.moduleId)
+  const stepIndex = useSession((s) => s.stepIndex)
+  const step = getModule(moduleId).steps[stepIndex]
   const len = range + 0.6
   const ticks = Array.from({ length: range * 2 + 1 }, (_, k) => k - range)
   const originActive = step.goal.type === 'touch' && step.goal.id === 'origin'

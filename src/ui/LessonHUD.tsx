@@ -15,8 +15,7 @@ import { Button } from './Button'
 export function LessonHUD() {
   const path = useSession((s) => s.path)
   const moduleId = useSession((s) => s.moduleId)
-  const step = useSession((s) => s.step())
-  const progress = useSession((s) => s.progress())
+  const stepIndex = useSession((s) => s.stepIndex)
   const next = useSession((s) => s.next)
   const prev = useSession((s) => s.prev)
   const exitLab = useSession((s) => s.exitLab)
@@ -35,9 +34,12 @@ export function LessonHUD() {
   const touched = useSession((s) => s.touched)
   const poses = useSession((s) => s.poses)
   const mod = getModule(moduleId)
+  const step = mod.steps[stepIndex]
   const text = step.narration[path]
   const canContinue = step.goal.type === 'continue' || step.goal.type === 'none'
-  const last = progress.current === progress.total
+  const current = stepIndex + 1
+  const total = mod.steps.length
+  const last = current === total
   const a = poses.ta
   const b = poses.tb
   const liveDot =
@@ -59,7 +61,7 @@ export function LessonHUD() {
               <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
                 {mod.title} · ścieżka {path}
               </div>
-              <div className="truncate text-sm text-white">{progress.section}</div>
+              <div className="truncate text-sm text-white">{step.section}</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -76,14 +78,14 @@ export function LessonHUD() {
           <article className="rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
             <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
               <span>
-                Krok {progress.current} / {progress.total} · {step.id}
+                Krok {current} / {total} · {step.id}
               </span>
               <span>{step.title}</span>
             </div>
             <div className="mb-3 h-1 overflow-hidden rounded-full bg-white/10">
               <div
                 className="h-full rounded-full bg-cyan-300"
-                style={{ width: `${(progress.current / progress.total) * 100}%` }}
+                style={{ width: `${(current / total) * 100}%` }}
               />
             </div>
             {step.goal.type === 'touch-all' && (
