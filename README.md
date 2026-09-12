@@ -1,6 +1,6 @@
 # algebraVR
 
-Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu uTopiVR: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany.
+Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany.
 
 **Autorka:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
 
@@ -23,21 +23,25 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest, Vision Pro i inne z WebXR) użyj przycisku **Wejdź do VR**.
 
-## Uruchomienie
+## Uruchomienie na swoim komputerze
 
-Wymagane: Node.js 22+.
+Wymagane: [Node.js](https://nodejs.org/) w wersji 22 lub nowszej (razem z `npm`).
+
+W katalogu projektu:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Aplikacja startuje na [http://127.0.0.1:43141](http://127.0.0.1:43141).
+W przeglądarce otwórz [http://127.0.0.1:43141](http://127.0.0.1:43141).
 
 ```bash
 npm test      # testy algebry wektorowej
 npm run build # produkcja
 ```
+
+Gogle VR (Quest i inne z WebXR) wymagają HTTPS albo `localhost` — po `npm run dev` wejdź z tego samego komputera / sieci i użyj przycisku **Wejdź do VR**.
 
 ## Sterowanie
 

@@ -22,7 +22,7 @@ export function Home() {
       <div className="relative z-10 flex h-full flex-col overflow-y-auto px-5 py-6 sm:px-10">
         <header className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-cyan-300/80">uTopiVR · laboratorium</p>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-cyan-300/80">laboratorium</p>
             <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">algebraVR</h1>
           </div>
           <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
