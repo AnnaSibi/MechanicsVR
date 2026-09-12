@@ -4,6 +4,7 @@ import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
 import { buildPractice } from '../exercises'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { speakPolish, stopSpeech } from '../lib/speech'
+import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
 
 export type Pose = { from: Vec3; to: Vec3 }
 export type ScreenId = 'home' | 'lab'
@@ -29,6 +30,8 @@ type SessionState = {
   matrixNormalized: boolean
   dragging: boolean
   grabHover: boolean
+  vrEnv: VrEnv
+  hudPos: Vec3
   celebrate: boolean
   speechEnded: boolean
   hasInteracted: boolean
@@ -52,6 +55,9 @@ type SessionState = {
   setVrReady: (ready: boolean) => void
   setDragging: (v: boolean) => void
   setGrabHover: (v: boolean) => void
+  setVrEnv: (env: VrEnv) => void
+  setHudPos: (pos: Vec3) => void
+  resetHudPos: () => void
   setMatrixNormalized: (v: boolean) => void
   setLambda: (v: number) => void
   setAngle: (deg: number) => void
@@ -273,6 +279,8 @@ export const useSession = create<SessionState>((set, get) => ({
   matrixNormalized: false,
   dragging: false,
   grabHover: false,
+  vrEnv: 'black',
+  hudPos: DEFAULT_HUD_POS,
   celebrate: false,
   speechEnded: false,
   hasInteracted: false,
@@ -379,6 +387,9 @@ export const useSession = create<SessionState>((set, get) => ({
   setVrReady: (vrReady) => set({ vrReady }),
   setDragging: (dragging) => set({ dragging }),
   setGrabHover: (grabHover) => set({ grabHover }),
+  setVrEnv: (vrEnv) => set({ vrEnv }),
+  setHudPos: (hudPos) => set({ hudPos }),
+  resetHudPos: () => set({ hudPos: DEFAULT_HUD_POS }),
   setMatrixNormalized: (matrixNormalized) => {
     set({ matrixNormalized, hasInteracted: true })
     if (get().step().id === '3.3.02' && matrixNormalized) scheduleNext(get)

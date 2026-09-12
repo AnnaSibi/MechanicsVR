@@ -20,7 +20,7 @@ import {
   SarrusBoard,
 } from './Solids'
 import { VectorArrow } from './VectorArrow'
-import { AXIS } from './math3'
+import { Atmosphere, envGridTone } from './Atmosphere'
 
 function poseVec(pose: Pose): Vec3 {
   return sub(pose.to, pose.from)
@@ -47,6 +47,7 @@ export function World() {
   const matrixNormalized = useSession((s) => s.matrixNormalized)
   const swapCross = useSession((s) => s.swapCross)
   const permutation = useSession((s) => s.permutation)
+  const vrEnv = useSession((s) => s.vrEnv)
   const step = steps[stepIndex]
   const scene = step.scene
 
@@ -83,12 +84,7 @@ export function World() {
 
   return (
     <>
-      <color attach="background" args={['#070b14']} />
-      <fog attach="fog" args={['#070b14', 22, 48]} />
-      <hemisphereLight args={['#c9ddff', '#1a1020', 0.55]} />
-      <directionalLight position={[8, 12, 6]} intensity={1.15} />
-      <pointLight position={[-6, 4, 4]} intensity={0.45} color={'#7aa2ff'} />
-      <pointLight position={[4, 2, -5]} intensity={0.25} color={AXIS.origin} />
+      <Atmosphere />
       <CameraRig dim={scene.dim} />
       <CoordinateSystem
         range={scene.axisRange}
@@ -102,6 +98,7 @@ export function World() {
         originLabel={scene.originLabel}
         xyPlane={scene.xyPlane}
         dim={scene.dim}
+        gridTone={envGridTone(vrEnv)}
       />
       {scene.points.map((p) => (
         <PointSphere

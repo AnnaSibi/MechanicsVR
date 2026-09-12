@@ -30,7 +30,7 @@ export function LabCanvas() {
   return (
     <Canvas
       dpr={[1, 1.75]}
-      gl={{ antialias: true, alpha: false, localClippingEnabled: true }}
+      gl={{ antialias: true, alpha: true, localClippingEnabled: true }}
       camera={{ position: [6.6, 4.2, 11.2], fov: 46, near: 0.1, far: 80 }}
       onCreated={({ gl }) => {
         gl.setClearColor('#070b14')
@@ -44,7 +44,7 @@ export function LabCanvas() {
     >
       <XR store={xrStore}>
         <XrOrbitRig>
-          <IfInSessionMode allow="immersive-vr">
+          <IfInSessionMode allow={['immersive-vr', 'immersive-ar']}>
             <XrHud />
           </IfInSessionMode>
         </XrOrbitRig>

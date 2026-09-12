@@ -103,6 +103,7 @@ export function CoordinateSystem({
   originLabel,
   xyPlane,
   dim,
+  gridTone = 'dark',
 }: {
   range: number
   showX: boolean
@@ -115,6 +116,7 @@ export function CoordinateSystem({
   originLabel?: string
   xyPlane?: boolean
   dim: 2 | 3
+  gridTone?: 'dark' | 'story' | 'none'
 }) {
   const touch = useSession((s) => s.touch)
   const steps = useSession((s) => s.steps)
@@ -138,13 +140,19 @@ export function CoordinateSystem({
         <>
           <mesh position={[0, 0, -0.03]}>
             <planeGeometry args={[extent, extent]} />
-            <meshStandardMaterial color="#0b1524" transparent opacity={0.38} side={DoubleSide} />
+            <meshStandardMaterial color={gridTone === 'story' ? '#cdecdc' : '#0b1524'} transparent opacity={0.38} side={DoubleSide} />
           </mesh>
-          <gridHelper args={[extent, (range + 1) * 2, '#24486e', '#152338']} rotation={[Math.PI / 2, 0, 0]} />
+          <gridHelper
+            args={[extent, (range + 1) * 2, gridTone === 'story' ? '#86b089' : '#24486e', gridTone === 'story' ? '#b7d7bc' : '#152338']}
+            rotation={[Math.PI / 2, 0, 0]}
+          />
         </>
       )}
-      {dim === 3 && (
-        <gridHelper args={[extent, (range + 1) * 2, '#1e3a5f', '#132033']} position={[0, -0.02, 0]} />
+      {dim === 3 && gridTone !== 'none' && (
+        <gridHelper
+          args={[extent, (range + 1) * 2, gridTone === 'story' ? '#7fbf8f' : '#1e3a5f', gridTone === 'story' ? '#cfe8d4' : '#132033']}
+          position={[0, -0.02, 0]}
+        />
       )}
       {showX && (
         <AxisArrow id="axis-x" color={AXIS.x} dir={[1, 0, 0]} length={len} label="X" active={xActive} pickable={pickAxes} />

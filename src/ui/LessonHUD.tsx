@@ -10,6 +10,7 @@ import { useState } from 'react'
 import { getModule } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { xrStore } from '../lab/xr'
+import { VR_ENVS, enterWithEnv } from '../lab/vrEnv'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
@@ -48,6 +49,8 @@ export function LessonHUD() {
   const triedPerms = useSession((s) => s.triedPerms)
   const areaPhase = useSession((s) => s.areaPhase)
   const touch = useSession((s) => s.touch)
+  const vrEnv = useSession((s) => s.vrEnv)
+  const setVrEnv = useSession((s) => s.setVrEnv)
   const [vrError, setVrError] = useState<string | null>(null)
   const step = steps[stepIndex]
   if (!step) return null
@@ -100,26 +103,47 @@ export function LessonHUD() {
               <div className="truncate text-sm text-white">{step.section}</div>
             </div>
           </div>
-          <div className="flex flex-col items-end gap-1">
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setVrError(null)
-                  void xrStore.enterVR().catch(() => {
-                    setVrError('WebXR niedostępne na tym urządzeniu. Otwórz HTTPS na goglach Quest.')
-                  })
-                }}
-              >
-                Wejdź do VR
-              </Button>
-              <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)}>
-                {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
-              </Button>
+            <div className="flex flex-col items-end gap-1">
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setVrError(null)
+                    void enterWithEnv(vrEnv).catch(() => {
+                      setVrError(
+                        vrEnv === 'passthrough'
+                          ? 'Passthrough wymaga immersive-ar na Quescie. Otwórz HTTPS w Meta Browser.'
+                          : 'WebXR niedostępne na tym urządzeniu. Otwórz HTTPS na goglach Quest.',
+                      )
+                    })
+                  }}
+                >
+                  Wejdź do VR
+                </Button>
+                <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)}>
+                  {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
+                </Button>
+              </div>
+              <div className="flex gap-1">
+                {VR_ENVS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setVrEnv(item.id)
+                      if (xrStore.getState().session) void enterWithEnv(item.id).catch(() => undefined)
+                    }}
+                    className={`rounded-lg px-2 py-1 text-[11px] ${
+                      vrEnv === item.id ? 'bg-cyan-400/20 text-cyan-100' : 'text-slate-400 hover:bg-white/10'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              {vrError && <p className="max-w-[16rem] text-right text-[11px] leading-snug text-amber-200">{vrError}</p>}
             </div>
-            {vrError && <p className="max-w-[16rem] text-right text-[11px] leading-snug text-amber-200">{vrError}</p>}
-          </div>
         </header>
 
         <div className="flex max-w-full flex-col items-stretch gap-3 lg:flex-row lg:items-end">

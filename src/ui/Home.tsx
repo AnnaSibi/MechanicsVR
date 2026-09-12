@@ -130,7 +130,8 @@ export function Home() {
               Na pulpicie: kliknięcie = dotknięcie, przeciąganie = chwyt. Na goglach Quest (Wi-Fi, bez kabla):
               otwórz ten adres w Meta Browser, zaakceptuj certyfikat HTTPS, wejdź do lekcji i naciśnij{' '}
               <strong className="text-slate-300">Wejdź do VR</strong>. Lasery kontrolerów, chwyt wektorów i panel
-              lekcji A/B/C są w scenie 3D. Passthrough i natywna aplikacja Quest — później.
+              panel lekcji A/B/C są w scenie 3D. Panel chwytasz za górną krawędź. Otoczenie: Czarne, Pokój
+              (passthrough) albo Bajka.
             </p>
             {questUrls.length > 0 && (
               <p className="text-cyan-200/90">

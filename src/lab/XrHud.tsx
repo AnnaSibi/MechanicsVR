@@ -1,18 +1,95 @@
 import { Text } from '@react-three/drei'
-import { useState } from 'react'
+import { type ThreeEvent } from '@react-three/fiber'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { DoubleSide, Group, Vector3 } from 'three'
 import { getModule, PATHS } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
+import { DragPlane } from './dragPlane'
 import { FONT } from './font'
+import { toVec3 } from './math3'
+import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
 import { goalCaption } from '../ui/goalCopy'
 
 const PANEL_W = 1.24
-const PANEL_H = 1.82
+const PANEL_H = 1.96
 const INNER = 1.1
 
+function useHudDrag() {
+  const hudPos = useSession((s) => s.hudPos)
+  const setHudPos = useSession((s) => s.setHudPos)
+  const setDragging = useSession((s) => s.setDragging)
+  const group = useRef<Group>(null)
+  const plane = useMemo(() => new DragPlane(), [])
+  const offset = useRef(new Vector3())
+  const drag = useRef(false)
+  const [held, setHeld] = useState(false)
+
+  useEffect(() => {
+    if (!group.current || drag.current) return
+    group.current.position.set(hudPos[0], hudPos[1], hudPos[2])
+  }, [hudPos])
+
+  function applyHit(world: [number, number, number]) {
+    const g = group.current
+    if (!g?.parent) return
+    const local = g.parent.worldToLocal(new Vector3(world[0], world[1], world[2]))
+    local.add(offset.current)
+    local.x = Math.max(-1.85, Math.min(1.85, local.x))
+    local.y = Math.max(0.5, Math.min(2.25, local.y))
+    local.z = Math.max(-2.9, Math.min(-0.65, local.z))
+    g.position.copy(local)
+  }
+
+  function stop(e?: ThreeEvent<PointerEvent>) {
+    if (!drag.current) return
+    if (e) {
+      try {
+        e.object.releasePointerCapture(e.pointerId)
+      } catch {
+        /* already released */
+      }
+    }
+    drag.current = false
+    setHeld(false)
+    setDragging(false)
+    if (group.current) setHudPos(toVec3(group.current.position))
+  }
+
+  const handlers = {
+    onPointerDown: (e: ThreeEvent<PointerEvent>) => {
+      e.stopPropagation()
+      e.object.setPointerCapture(e.pointerId)
+      const g = group.current
+      if (!g?.parent) return
+      if (e.ray) plane.capture(e.ray, 3, [e.point.x, e.point.y, e.point.z])
+      const hit = g.parent.worldToLocal(e.point.clone())
+      offset.current.copy(g.position).sub(hit)
+      drag.current = true
+      setHeld(true)
+      setDragging(true)
+    },
+    onPointerMove: (e: ThreeEvent<PointerEvent>) => {
+      if (!drag.current) return
+      e.stopPropagation()
+      const w = e.ray ? plane.intersect(e.ray) : null
+      if (w) applyHit(w)
+    },
+    onPointerUp: (e: ThreeEvent<PointerEvent>) => stop(e),
+    onPointerCancel: (e: ThreeEvent<PointerEvent>) => stop(e),
+    onLostPointerCapture: () => stop(),
+  }
+
+  return { group, held, handlers }
+}
+
 export function XrHud() {
+  const { group, held, handlers } = useHudDrag()
+  const hudReset = useSession((s) => s.resetHudPos)
+  const vrEnv = useSession((s) => s.vrEnv)
+  const setVrEnv = useSession((s) => s.setVrEnv)
   const path = useSession((s) => s.path)
   const setPath = useSession((s) => s.setPath)
   const moduleId = useSession((s) => s.moduleId)
@@ -108,11 +185,29 @@ export function XrHud() {
   const permY = step.scene.permutationBoard ? place(0.28) : null
   const goalY = place(0.08)
   const navY = place(0.13)
+  const envY = place(0.12)
   const exitY = place(0.12)
 
   return (
-    <group position={[-1.48, 1.28, -2.05]}>
-      <mesh position={[0, 0, -0.035]} renderOrder={-1}>
+    <group ref={group} position={DEFAULT_HUD_POS}>
+      {held && (
+        <mesh renderOrder={-10} {...handlers}>
+          <sphereGeometry args={[80, 12, 12]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} side={DoubleSide} />
+        </mesh>
+      )}
+      <mesh position={[0, PANEL_H / 2 + 0.07, 0.03]} {...handlers}>
+        <boxGeometry args={[0.62, 0.1, 0.07]} />
+        <meshStandardMaterial
+          color={held ? '#67e8f9' : '#155e75'}
+          emissive="#22d3ee"
+          emissiveIntensity={held ? 0.55 : 0.28}
+        />
+      </mesh>
+      <HudText position={[0, PANEL_H / 2 + 0.07, 0.08]} fontSize={0.03} color="#ecfeff">
+        przesuń panel
+      </HudText>
+      <mesh position={[0, 0, -0.035]} renderOrder={-1} {...handlers}>
         <boxGeometry args={[PANEL_W, PANEL_H, 0.05]} />
         <meshStandardMaterial color="#0b1220" metalness={0.12} roughness={0.55} />
       </mesh>
@@ -346,13 +441,33 @@ export function XrHud() {
         )}
       </group>
 
+      <group position={[0, envY, 0.02]}>
+        {VR_ENVS.map((item, i) => (
+          <XrBtn
+            key={item.id}
+            position={[(i - 1) * 0.38, 0, 0]}
+            w={0.34}
+            h={0.1}
+            label={item.label}
+            active={vrEnv === item.id}
+            onClick={() => {
+              setVrEnv(item.id)
+              void enterWithEnv(item.id).catch(() => undefined)
+            }}
+          />
+        ))}
+      </group>
+
       <group position={[0, exitY, 0.02]}>
         <XrBtn position={[-0.28, 0, 0]} w={0.48} h={0.11} label={muted ? 'Włącz głos' : 'Wycisz'} onClick={() => setMuted(!muted)} />
         <XrBtn position={[0.32, 0, 0]} w={0.48} h={0.11} label="Wyjdź z VR" onClick={() => exitVR()} />
       </group>
-      <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={0.026} color="#64748b" maxWidth={INNER}>
-        Prawy drążek: lewo/prawo i bliżej/dalej · Lewy: góra/dół · środek = początek układu
+      <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={0.024} color="#64748b" maxWidth={INNER}>
+        Górna krawędź: przesuń panel · drążki: orbit wokół O
       </HudText>
+      <group position={[0.52, PANEL_H / 2 + 0.07, 0.04]}>
+        <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="reset" onClick={() => hudReset()} />
+      </group>
     </group>
   )
 }
@@ -418,6 +533,7 @@ function XrBtn({
           onClick()
         }}
         onPointerDown={(e) => e.stopPropagation()}
+        pointerEventsType={{ deny: 'grab' }}
         onPointerOver={() => setHov(true)}
         onPointerOut={() => setHov(false)}
       >

@@ -1,7 +1,9 @@
 import { useFrame } from '@react-three/fiber'
 import { XROrigin, useXR, useXRInputSourceState, type XRControllerState } from '@react-three/xr'
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
-import { Group, Object3D, Vector3 } from 'three'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { Group } from 'three'
+import { useSession } from '../store/session'
+import { xrOriginPose } from './math3'
 import {
   ORBIT_EYE_HEIGHT,
   ORBIT_TARGET,
@@ -22,19 +24,16 @@ function stick(controller: XRControllerState | undefined): { x: number; y: numbe
   return { x: axes[0] ?? 0, y: axes[1] ?? 0 }
 }
 
-const target = new Vector3(...ORBIT_TARGET)
-const down = new Vector3()
-
 export function XrOrbitRig({ children }: { children?: ReactNode }) {
   const originRef = useRef<Group>(null)
   const orbit = useRef<OrbitState>(initialOrbit())
-  const dummy = useMemo(() => new Object3D(), [])
   const inXR = useXR((s) => s.session != null)
   const right = useXRInputSourceState('controller', 'right')
   const left = useXRInputSourceState('controller', 'left')
 
   useEffect(() => {
     orbit.current = initialOrbit()
+    if (inXR) useSession.getState().resetHudPos()
     const origin = originRef.current
     if (!inXR && origin) {
       origin.position.set(0, 0, 9)
@@ -49,12 +48,9 @@ export function XrOrbitRig({ children }: { children?: ReactNode }) {
     const l = stick(left)
     orbit.current = stepOrbit(orbit.current, dt, r.x, r.y, l.y)
     const eye = eyeFromOrbit(orbit.current)
-    dummy.position.set(eye[0], eye[1], eye[2])
-    dummy.up.set(0, 1, 0)
-    dummy.lookAt(target)
-    origin.quaternion.copy(dummy.quaternion)
-    down.set(0, -ORBIT_EYE_HEIGHT, 0).applyQuaternion(dummy.quaternion)
-    origin.position.set(eye[0] + down.x, eye[1] + down.y, eye[2] + down.z)
+    const pose = xrOriginPose(eye, ORBIT_TARGET, ORBIT_EYE_HEIGHT)
+    origin.quaternion.copy(pose.quaternion)
+    origin.position.set(pose.position[0], pose.position[1], pose.position[2])
   })
 
   return (

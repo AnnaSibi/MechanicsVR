@@ -76,8 +76,9 @@ W Meta Browser: `https://127.0.0.1:43141` (zaakceptuj certyfikat).
 | Chwyt wektora | przeciągnij trzon lub grot | laser albo grab pointer — przeciąganie w płaszczyźnie promienia |
 | Snap | upuść w świecącym pierścieniu | to samo |
 | Skalowanie λ | grot albo suwak | grot albo przyciski ± na panelu 3D |
-| Lekcja A/B/C, Dalej, quiz | HUD HTML | panel 3D po lewej od sceny |
-| Orbit wokół początku układu | mysz (OrbitControls) | **prawy drążek:** lewo/prawo (azymut) i bliżej/dalej (odległość); **lewy drążek:** góra/dół. Początek układu zostaje na środku widoku. |
+| Lekcja A/B/C, Dalej, quiz | HUD HTML | panel 3D — **chwyt za górną krawędź** (przesuń), przycisk reset wraca panel przed Ciebie |
+| Orbit wokół początku układu | mysz (OrbitControls) | **prawy drążek:** lewo/prawo (azymut) i bliżej/dalej; **lewy drążek:** góra/dół. Początek układu jest **przed Tobą**, na środku widoku. |
+| Otoczenie | Czarne / Bajka na pasku lekcji | **Czarne** · **Pokój** (passthrough Quest) · **Bajka** (pastelowy ogród). Pokój wymaga sesji AR — wejdź do VR z wybranym Pokojem albo przełącz na panelu. |
 | Wyjście z VR | — | przycisk **Wyjdź z VR** na panelu (albo systemowy Quest) |
 | Narracja | Web Speech API (pl-PL), można wyciszyć | to samo |
 
@@ -85,4 +86,4 @@ Układ współrzędnych jest **prawoskrętny** (X, Y, Z jak w matematyce), nieza
 
 Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, −2, 1). Iloczyn mieszany prosty: 12; nachylony: 15.
 
-Później: passthrough (immersive-ar) i ewentualna natywna aplikacja na Quest.
+Później: ewentualna natywna aplikacja na Quest.

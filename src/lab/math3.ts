@@ -1,4 +1,4 @@
-import { Quaternion, Vector3 } from 'three'
+import { PerspectiveCamera, Quaternion, Vector3 } from 'three'
 import type { Vec3 } from '../lib/vec'
 
 export const AXIS = {
@@ -24,4 +24,20 @@ export function lookAlong(dir: Vector3): Quaternion {
   if (n.lengthSq() < 1e-10) return new Quaternion()
   n.normalize()
   return new Quaternion().setFromUnitVectors(yUp, n)
+}
+
+/**
+ * Poza XROrigin: oczy w `eye`, −Z kamery na `target`.
+ * Object3D.lookAt odwraca przód ( +Z na cel ) — headset patrzyłby tyłem do układu.
+ */
+export function xrOriginPose(eye: Vec3, target: Vec3, eyeHeight: number): { position: Vec3; quaternion: Quaternion } {
+  const cam = new PerspectiveCamera()
+  cam.position.set(eye[0], eye[1], eye[2])
+  cam.up.copy(yUp)
+  cam.lookAt(target[0], target[1], target[2])
+  const down = new Vector3(0, -eyeHeight, 0).applyQuaternion(cam.quaternion)
+  return {
+    position: [eye[0] + down.x, eye[1] + down.y, eye[2] + down.z],
+    quaternion: cam.quaternion.clone(),
+  }
 }
