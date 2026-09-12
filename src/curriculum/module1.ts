@@ -45,7 +45,9 @@ export const module1Steps: Step[] = [
     title: 'Dotknij początku układu',
     mode: 'goal',
     narration: say(
-      'Witaj w wirtualnym laboratorium matematyki. Dotknij punkt, aby wyruszyć w podróż ku poznaniu tajemnic dwuwymiarowego układu współrzędnych, oznaczanego jako R².',
+      'Zacznij od tego punktu. To O — miejsce, od którego liczymy wszystko na planszy. Dotknij go.',
+      'To jest początek układu, punkt O. Stąd liczymy wszystkie współrzędne. Dotknij go.',
+      'Witaj w wirtualnym laboratorium. Ten punkt to początek układu współrzędnych, oznaczany literą O (origin). Dotknij go, aby wyruszyć ku R².',
     ),
     hint: 'Dotknij złotej sfery w środku — to początek układu.',
     scene: s({ showX: false, showY: false, ticksX: false, ticksY: false, origin: true }),
@@ -57,7 +59,8 @@ export const module1Steps: Step[] = [
     title: 'Początek O',
     mode: 'explore',
     narration: say(
-      'Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów.',
+      'To O — miejsce, od którego liczymy wszystko na planszy.',
+      'To jest początek układu, punkt O. Stąd liczymy wszystkie współrzędne.',
       'Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów w tej przestrzeni.',
     ),
     scene: s({ showX: false, showY: false, ticksX: false, ticksY: false }),
@@ -69,9 +72,9 @@ export const module1Steps: Step[] = [
     title: 'Oś X',
     mode: 'explore',
     narration: say(
-      'Przez punkt O przechodzi oś iks. Wyznacza ona poziomą podziałkę układu.',
-      'Przez punkt O przechodzi oś X. Jest to pozioma oś układu współrzędnych.',
-      'Przez punkt O przechodzą wszystkie osie układu. Wyznaczają one bazowe kierunki przestrzeni.',
+      'Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.',
+      'Oś X jest pozioma i biegnie w obie strony — leżą na niej liczby rzeczywiste.',
+      'Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.',
     ),
     scene: s({ showX: true, showY: false, ticksX: false, ticksY: false }),
     goal: { type: 'continue' },
@@ -81,7 +84,7 @@ export const module1Steps: Step[] = [
     section: '1.1 Układ R²',
     title: 'Dotknij osi X',
     mode: 'goal',
-    narration: say('Dotknij osi X.', 'Dotknij osi X.', 'Dotknij kolejno osi X oraz Y.'),
+    narration: say('Dotknij osi X.', 'Dotknij osi X.', 'Dotknij osi X — poziomej osi układu kartezjańskiego.'),
     hint: 'Czerwona pozioma oś — kliknij lub dotknij laserem.',
     scene: s({ showX: true, showY: false, ticksX: false, ticksY: false }),
     goal: { type: 'touch', id: 'axis-x' },
@@ -92,7 +95,8 @@ export const module1Steps: Step[] = [
     title: 'Podziałka osi X',
     mode: 'explore',
     narration: say(
-      'Punkty tej osi odpowiadają kolejnym liczbom rzeczywistym. Ich wartości bezwzględne równe są odległościom od początku układu. Oś obejmuje też liczby ujemne i rozciąga się do nieskończoności w obu kierunkach.',
+      'Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.',
+      'Oś X jest pozioma i biegnie w obie strony — leżą na niej liczby rzeczywiste.',
       'Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.',
     ),
     scene: s({ showX: true, showY: false, ticksX: true, ticksY: false }),
@@ -104,7 +108,8 @@ export const module1Steps: Step[] = [
     title: 'Oś Y',
     mode: 'explore',
     narration: say(
-      'Oś igrek jest prostopadła do osi iks i stanowi pionową podziałkę.',
+      'Oś Y stoi pionowo, prosto do osi X. Razem robią kratkę planszy.',
+      'Oś Y stoi prostopadle do osi X. Razem tworzą płaszczyznę R².',
       'Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.',
     ),
     scene: s({ showX: true, showY: true, ticksX: true, ticksY: false }),
@@ -115,7 +120,7 @@ export const module1Steps: Step[] = [
     section: '1.1 Układ R²',
     title: 'Dotknij osi Y',
     mode: 'goal',
-    narration: say('Dotknij osi Y.', 'Dotknij osi Y.', 'Dotknij kolejno osi X oraz Y.'),
+    narration: say('Dotknij osi Y.', 'Dotknij osi Y.', 'Dotknij osi Y — pionowej osi układu kartezjańskiego.'),
     scene: s({ showX: true, showY: true, ticksX: true, ticksY: false }),
     goal: { type: 'touch', id: 'axis-y' },
   },
@@ -125,9 +130,9 @@ export const module1Steps: Step[] = [
     title: 'Współrzędne punktu',
     mode: 'explore',
     narration: say(
-      'Osie iks i igrek tworzą dwuwymiarowy układ współrzędnych nazywany też układem kartezjańskim. Jest on naszą planszą lub mapą, w której działamy — jak szachownica w szachach albo kartka w grze w statki. Punkty w układzie odpowiadają polom na planszy. Żeby je opisać używamy dwóch liczb — współrzędnej poziomej i pionowej.',
-      'Położenie dowolnego punktu w układzie zdefiniowane jest przez dwie liczby, współrzędną poziomą iks i pionową igrek.',
-      'Układ współrzędnych, który tworzą, jest systemem odniesienia, który umożliwia precyzyjny opis obiektów geometrycznych za pomocą współrzędnych liczbowych. W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych iks i igrek.',
+      'Każde pole planszy ma dwie liczby: najpierw w bok, potem w górę albo w dół.',
+      'Każdy punkt na płaszczyźnie zapisujemy parą liczb (x, y).',
+      'W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych x i y.',
     ),
     scene: s(),
     goal: { type: 'continue' },
@@ -138,7 +143,9 @@ export const module1Steps: Step[] = [
     title: 'Wybierz punkt x = 2',
     mode: 'goal',
     narration: say(
-      'Pierwsza liczba to współrzędna na osi X, np. x równe dwa. Wybierz odpowiadający temu punkt.',
+      'Najpierw idź w bok. Wybierz pole, które ma pierwszą liczbę równą 2.',
+      'Pierwsza liczba pary to x. Wybierz punkt o współrzędnej x = 2.',
+      'Pierwsza współrzędna to x. Wybierz punkt leżący na prostej x = 2.',
     ),
     hint: 'Szukamy punktu leżącego na pionowej prostej x = 2.',
     wrongText: 'To nie jest punkt o współrzędnej x = 2. Spróbuj ponownie.',
@@ -151,9 +158,9 @@ export const module1Steps: Step[] = [
     title: 'Wskaż punkt (−2, −1)',
     mode: 'goal',
     narration: say(
-      'Druga liczba to współrzędna na osi Y. Dotknij punkt o współrzędnych minus dwa i minus jeden.',
-      'Druga liczba to współrzędna na osi Y. Dotknij punkt o współrzędnych minus dwa i minus jeden.',
-      'Np. iks minus dwa i igrek minus jeden. Dotknij odpowiadający temu punkt.',
+      'Wskaż pole (−2, −1). Ujemne liczby leżą na lewo i w dół od O.',
+      'Każdy punkt na płaszczyźnie zapisujemy parą liczb (x, y). Dotknij punktu (−2, −1).',
+      'W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych x i y. Np. x minus dwa i y minus jeden. Dotknij odpowiadający temu punkt.',
     ),
     hint: 'Trzeci oktant płaszczyzny: x ujemne, y ujemne.',
     wrongText: 'To nie jest poprawny punkt.',
@@ -188,7 +195,11 @@ export const module1Steps: Step[] = [
     section: '1.2 Definicja wektora',
     title: 'Zlokalizuj punkt (2, 3)',
     mode: 'goal',
-    narration: say('Zlokalizuj punkt o współrzędnych dwa i trzy.'),
+    narration: say(
+      'Zlokalizuj pole o liczbach dwa i trzy.',
+      'Zlokalizuj punkt o współrzędnych dwa i trzy.',
+      'Zlokalizuj punkt o współrzędnych dwa i trzy.',
+    ),
     wrongText: 'To nie jest poprawny punkt.',
     scene: s({ points: pointsStart }),
     goal: { type: 'touch', id: 'p1' },
@@ -199,7 +210,8 @@ export const module1Steps: Step[] = [
     title: 'Wektor zaczepiony',
     mode: 'goal',
     narration: say(
-      'Jeżeli ten punkt połączymy z początkiem układu współrzędnych to otrzymamy wektor zaczepiony, czyli taki, który zaczyna się w konkretnym punkcie. Dotknij ten wektor.',
+      'Połącz O z tym polem. Ta strzałka jest przyklejona do startu — to wektor zaczepiony. Dotknij go.',
+      'Strzałka z O do (2, 3) to wektor zaczepiony: ma ustalony początek. Zapisujemy go a = (2, 3). Dotknij go.',
       'Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.',
     ),
     scene: s({
@@ -235,7 +247,11 @@ export const module1Steps: Step[] = [
     section: '1.2 Definicja wektora',
     title: 'Składowa X',
     mode: 'goal',
-    narration: say('Dotknij poziomej składowej o długości |x|.'),
+    narration: say(
+      'Dotknij poziomej części kroku — tej w bok.',
+      'Dotknij poziomej składowej o długości |x|.',
+      'Dotknij poziomej składowej wektora o długości |x|.',
+    ),
     scene: s({
       vectors: [
         vec('hooked', [2, 3, 0], { color: '#ffd166', label: 'a', opacity: 0.45 }),
@@ -251,7 +267,8 @@ export const module1Steps: Step[] = [
     title: 'Moduł wektora',
     mode: 'explore',
     narration: say(
-      'Długość takiego kroku wyznaczamy na podstawie długości jego składowych oraz twierdzenia Pitagorasa.',
+      'Długość kroku liczymy z dwóch przyprostokątnych. Dla a = (3, 4) trójkąt 3–4–5 daje długość 5. Tu a = (2, 3).',
+      'Długość wektora liczymy ze wzoru |a| = √(ax² + ay²).',
       'Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa.',
     ),
     scene: s({
@@ -297,9 +314,9 @@ export const module1Steps: Step[] = [
     title: 'Wektor swobodny',
     mode: 'goal',
     narration: say(
-      'Wektor swobodny traktujemy jak pomysł na krok. Nie jest on wykonany z konkretnego pola, ale możemy go zrobić z dowolnego miejsca. Złap wektor i przesuń go w przestrzeni.',
-      'Wektor swobodny można dowolnie przemieszczać w przestrzeni przy stałej długości, kierunku i zwrocie. Przykład: prędkość kątowa. Złap wektor i przesuń go.',
-      'Wektor swobodny to taki który możemy swobodnie przemieszczać w przestrzeni, ale jego długość, kierunek i zwrot pozostają niezmienne. Wektorem swobodnym jest na przykład wektor prędkości kątowej. Złap wektor i przesuń go w przestrzeni.',
+      'Tę samą strzałkę wolno przesunąć na inne pole. Długość i kierunek zostają — to wektor swobodny. Przesuń go.',
+      'Wektor swobodny wolno przesunąć w inne miejsce. Długość, kierunek i zwrot zostają bez zmian. Przesuń go.',
+      'Wektor swobodny to taki, który możemy swobodnie przemieszczać w przestrzeni, ale jego długość, kierunek i zwrot pozostają niezmienne. Złap wektor i przesuń go w przestrzeni.',
     ),
     hint: 'Chwyć i przenieś strzałkę równolegle — kierunek zostaje zamrożony.',
     scene: s({
@@ -353,7 +370,11 @@ export const module1Steps: Step[] = [
     section: '1.3 Skalowanie',
     title: 'Wprowadzenie do skalowania',
     mode: 'explore',
-    narration: say('W tej części nauczymy się skalowania wektorów.'),
+    narration: say(
+      'Teraz suwak będzie wydłużał i skracał krok.',
+      'W tej części nauczymy się skalowania wektorów.',
+      'W tej części nauczymy się skalowania wektorów — mnożenia przez skalar λ.',
+    ),
     scene: s({
       vectors: [
         vec('original-a', [1.5, 1, 0], { color: '#9aa7c2', label: 'a', dashed: true }),
@@ -370,9 +391,9 @@ export const module1Steps: Step[] = [
     title: 'Skalowanie λ > 0',
     mode: 'goal',
     narration: say(
-      'Nasze kroki mogą mieć różne długości — gdy przyspieszamy, to krok w tę samą stronę zrobimy dalej, a gdy zwalniamy, to wylądujemy bliżej. W matematyce nazywamy to skalowaniem. Dokonujemy go, mnożąc współrzędne kroku-wektora przez tę samą liczbę. Chwyć grot i rozciągnij wektor.',
-      'Skalowanie wektora to zmiana jego długości, ale przy zachowaniu jego kierunku i zwrotu. Dokonujemy go, mnożąc jego współrzędne przez tę samą liczbę. Chwyć grot i rozciągnij wektor.',
-      'Skalowaniem nazywamy mnożenie wektora przez skalar. Zmienia ono normę wektora, ale zachowuje jego kierunek. Chwyć grot i rozciągnij wektor.',
+      'Suwak w plus wydłuża krok, nie zmieniając strony. Ustaw λ = 2.',
+      'Mnożenie przez liczbę λ zmienia długość wektora, a zwrot zostaje. Ustaw λ = 2.',
+      'Skalowaniem nazywamy mnożenie wektora przez skalar. Zmienia ono normę wektora, ale zachowuje jego kierunek. Ustaw λ = 2.',
     ),
     hint: 'Chwyć grot cyjanowej strzałki i wyciągnij ją do świecącego pierścienia (λ ≈ 2).',
     scene: s({
@@ -392,8 +413,8 @@ export const module1Steps: Step[] = [
     title: 'Liczba ujemna',
     mode: 'goal',
     narration: say(
-      'Przemnożenie wektora przez liczbę ujemną odwraca jego zwrot. Nie tylko zmienia się długość kroku, ale równocześnie odwracamy się na planszy i robimy go w przeciwną stronę.',
-      'Pomnożenie przez liczbę ujemną zmienia zwrot, ale nie kierunek.',
+      'Suwak na minus odwraca krok: ta sama linia, druga strona. Ustaw wartość ujemną.',
+      'Gdy λ jest ujemna, zwrot odwraca się, ale prosta zostaje ta sama. Ustaw wartość ujemną na suwaku.',
       'Pomnożenie wektora przez liczbę ujemną powoduje odwrócenie jego zwrotu, ale zachowanie kierunku.',
     ),
     hint: 'Przeciągnij grot przez początek układu, na ujemną półprostą.',
@@ -414,8 +435,8 @@ export const module1Steps: Step[] = [
     title: 'Wektor przeciwny',
     mode: 'goal',
     narration: say(
-      'Możemy też zrobić krok wstecz, ale nie zmieniając jego długości. Osiągniemy to mnożąc wektor przez minus jeden. Otrzymujemy wtedy wektor przeciwny do wektora początkowego.',
-      'Wektor przeciwny to wektor przeskalowany o wartość minus jeden.',
+      'Krok wstecz o tej samej długości to wektor przeciwny. Ustaw λ = −1.',
+      'Wektor przeciwny to (−1)·a, czyli −a. Ma tę samą długość i kierunek, a zwrot przeciwny.',
       'Wektor przeskalowany przez wartość minus jeden nazywamy wektorem przeciwnym do wektora początkowego.',
     ),
     scene: s({
@@ -435,6 +456,8 @@ export const module1Steps: Step[] = [
     title: 'Koniec 1.3',
     mode: 'explore',
     narration: say(
+      'Suwak umie wydłużyć, skrócić albo odwrócić krok. Dalej: dokładanie kroków.',
+      'W tym rozdziale nauczyliśmy się skalowania wektora. Dalej: dodawanie i odejmowanie.',
       'W tym rozdziale nauczyliśmy się skalowania dwuwymiarowego wektora. Dalej: dodawanie i odejmowanie.',
     ),
     scene: s({
@@ -451,7 +474,11 @@ export const module1Steps: Step[] = [
     section: '1.4 Dodawanie',
     title: 'Wprowadzenie',
     mode: 'explore',
-    narration: say('W tej części nauczymy się dodawania i odejmowania wektorów.'),
+    narration: say(
+      'Teraz dołożymy drugi krok na koniec pierwszego.',
+      'W tej części nauczymy się dodawania i odejmowania wektorów.',
+      'W tej części nauczymy się dodawania i odejmowania wektorów — metoda trójkąta i wektor przeciwny.',
+    ),
     scene: s({
       vectors: [vec('a', A, { color: '#ffd166', label: 'a' })],
       formula: 'a = (2, 1)',
@@ -464,9 +491,9 @@ export const module1Steps: Step[] = [
     title: 'Metoda trójkąta',
     mode: 'goal',
     narration: say(
-      'Dodawanie wektorów to jak zrobienie kilku kroków jeden po drugim. Tu najpierw idziemy o 2 w prawo i 1 w górę, a potem o 1 w prawo i 2 w górę. Możemy zastąpić je jednym dużym krokiem z miejsca początkowego do końcowego — dodajemy współrzędne. Chwyć białą kulkę na wektorze b i przeciągnij jego początek na grot wektora a.',
-      'Dodając wektory, sumujemy osobno poziome i pionowe składowe. Wynikowy wektor to przekątna równoległoboku zbudowanego na wektorach. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem.',
-      'Dodawanie wektorów odpowiada superpozycji przemieszczeń lub sił, które złożone razem dają wektor wypadkowy. Rachunkowo polega na dodaniu do siebie odpowiednich składowych wektorów, a graficznie możemy skorzystać z metody równoległoboku lub trójkąta. Chwyć wektor b i przeciągnij go w wyznaczone miejsce.',
+      'Dołóż drugi krok na koniec pierwszego. Razem dają jeden duży krok — sumę. Przeciągnij b na koniec a.',
+      'Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi. Graficznie widać to w metodzie trójkąta: początek b kładziemy na końcu a.',
+      'Rachunkowo dodawanie polega na dodaniu odpowiednich składowych, a graficznie korzystamy z metody trójkąta. Chwyć wektor b i przeciągnij go na koniec wektora a.',
     ),
     hint: 'Chwyć jasną kulkę na wektorze b i dociągnij ogon do grotu a (świecący pierścień). Zielona strzałka pokazuje sumę.',
     scene: s({
@@ -485,7 +512,9 @@ export const module1Steps: Step[] = [
     title: 'Wynik a + b',
     mode: 'explore',
     narration: say(
-      'Wektor wynikowy prowadzi od początku a do końca przesuniętego b. Dla a = (2, 1) i b = (1, 2) otrzymujemy a + b = (3, 3).',
+      'Z dwóch kroków złóż ramkę. Przekątna ramki to ta sama suma.',
+      'Ta sama suma jest przekątną równoległoboku zbudowanego na wektorach a i b.',
+      'Ta sama suma jest przekątną równoległoboku zbudowanego na wektorach a i b — druga metoda graficzna obok trójkąta. Dla a = (2, 1) i b = (1, 2) otrzymujemy a + b = (3, 3).',
     ),
     scene: s({
       vectors: [
@@ -504,8 +533,8 @@ export const module1Steps: Step[] = [
     title: 'a + (−a) → zero',
     mode: 'goal',
     narration: say(
-      'Gdy wykonamy krok do przodu, a potem taki sam krok wstecz, to wrócimy do tego samego miejsca — mówimy wtedy o wektorze zerowym. Odpowiada to dodaniu do siebie wektora i wektora do niego przeciwnego.',
-      'Dodanie wektora i wektora do niego przeciwnego daje wektor zerowy.',
+      'Krok w przód i taki sam wstecz — wracasz na start. To wektor zerowy: początek i koniec w jednym punkcie.',
+      'Suma wektora i wektora do niego przeciwnego jest wektorem zerowym: a + (−a) = 0.',
       'Gdy dodamy do siebie wektory przeciwne, otrzymamy wektor zerowy.',
     ),
     scene: s({
@@ -524,6 +553,8 @@ export const module1Steps: Step[] = [
     title: 'Wektor zerowy',
     mode: 'goal',
     narration: say(
+      'Wektor zerowy ma pokrywające się początek i koniec. Dotknij O.',
+      'Wektor zerowy ma pokrywający się początek i koniec. Jego długość wynosi zero i nie wyznacza żadnego kierunku. Dotknij O.',
       'Wektor zerowy ma pokrywające się początek i koniec. Dotknij początek układu reprezentujący wektor zerowy.',
     ),
     scene: s({
@@ -539,8 +570,8 @@ export const module1Steps: Step[] = [
     title: 'Odejmowanie = dodaj przeciwny',
     mode: 'goal',
     narration: say(
-      'Odejmowanie wektora jest z kolei jak cofnięcie się o określony krok. Zamiast dodawać odpowiednie współrzędne, odejmujemy je, co odpowiada dodaniu wektora przeciwnego.',
-      'Odejmowanie wektorów jest równoważne dodaniu wektora przeciwnego.',
+      'Żeby odjąć b, odwróć ten krok i dołóż go na koniec a.',
+      'Różnica wektorów to suma z wektorem przeciwnym: a − b = a + (−b).',
       'Odjęcie wektora jest równoważne dodaniu wektora przeciwnego.',
     ),
     scene: s({
@@ -558,7 +589,11 @@ export const module1Steps: Step[] = [
     section: '1.4 Dodawanie',
     title: 'Wskaż a − b',
     mode: 'goal',
-    narration: say('Zlokalizuj i dotknij wektora będącego różnicą wektorów a i b.'),
+    narration: say(
+      'Wskaż a − b — duży krok po odwróceniu b.',
+      'Wskaż wektor a − b.',
+      'Zlokalizuj i dotknij wektora będącego różnicą a i b.',
+    ),
     wrongText: 'To nie jest wektor różnicy. Szukamy przekątnej od O do końca −b.',
     scene: s({
       vectors: [
@@ -577,6 +612,8 @@ export const module1Steps: Step[] = [
     title: 'Koniec Modułu 1',
     mode: 'explore',
     narration: say(
+      'Koniec planszy. Dalej: pokój z trzecią osią. Brawo!',
+      'Na tym kończymy R². W kolejnym module — przestrzeń R³ i wersory. Gratulacje!',
       'Na tym kończymy wprowadzenie do R² i podstaw wektorów. W kolejnym module — układ trójwymiarowy i wersory. Gratulacje!',
     ),
     scene: s({

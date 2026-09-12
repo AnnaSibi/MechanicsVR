@@ -14,12 +14,12 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 ## Co jest w laboratorium
 
-- **Ścieżka A / B / C** — narracja dla dzieci, studentów i studentów+.
+- **Ścieżka A / B / C** — te same gesty i scena, inne słowa. A: dzieci (plansza, strzałka, klocek, ramka, pudełko; bez wzorów). B: student, TTS v4.0 słowo w słowo (w module 3 tabela dziewięciu iloczynów, bez słowa „tensor”). C: student+, język tomu (wersory, a⊗b i ślad, biwektor, Sarrus, iloczyn mieszany).
 - **Moduł 1** — układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, dodawanie metodą trójkąta.
 - **Moduł 2** — R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja.
-- **Moduł 3** — intensywność, a⊗b, norma Frobeniusa, a·b = tr(a⊗b), kąt i rzut.
-- **Moduł 4** — antysymetria a∧b, biwektor i a×b, trzy cienie / trzy det, reguła Sarrusa, własności iloczynu wektorowego.
-- **Moduł 5** — iloczyn mieszany (a×b)·c, objętość równoległościanu, czworościan 1/6, det 3×3 i permutacje.
+- **Moduł 3** — intensywność, tabela 3×3 / a⊗b, mapa kolorów, a·b jako ślad, kąt i rzut.
+- **Moduł 4** — strzałka wystająca z ramki / a×b, trzy cienie, własności; Sarrus na ścieżce C.
+- **Moduł 5** — pudełko / iloczyn mieszany (a×b)·c, objętość, czworościan 1/6, det bez Sarrusa jako toku B.
 
 - **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
 

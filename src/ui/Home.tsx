@@ -32,8 +32,9 @@ export function Home() {
         </header>
 
         <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Wejdź do wirtualnego laboratorium algebry wektorowej. Chwytaj osie, ślizgaj wektory po linii działania,
-          składaj wersory, odczytuj a·b ze śladu a⊗b, buduj a×b z biwektora i licz objętość iloczynem mieszanym.
+          Wejdź do wirtualnego laboratorium algebry wektorowej. Ścieżka A, B albo C zmienia tylko słowa
+          narracji — te same gesty i ta sama scena. Chwytaj osie, ślizgaj wektory, składaj wersory i licz
+          iloczyny.
         </p>
 
         <section className="mt-8">
@@ -78,9 +79,9 @@ export function Home() {
                 <p className="mt-2 flex-1 text-sm text-slate-400">
                   {m.id === 1 && 'Układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, metoda trójkąta.'}
                   {m.id === 2 && 'R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja â = a/|a|.'}
-                  {m.id === 3 && 'Intensywność, iloczyn tensorowy, norma Frobeniusa, ślad i kąt między wektorami.'}
-                  {m.id === 4 && 'Antysymetria a∧b, pole równoległoboku, trzy cienie i a×b z reguły Sarrusa.'}
-                  {m.id === 5 && 'Iloczyn mieszany (a×b)·c, objętość równoległościanu, czworościan 1/6 i det 3×3.'}
+                  {m.id === 3 && 'Intensywność, tabela dziewięciu iloczynów, mapa kolorów, iloczyn skalarny i kąt.'}
+                  {m.id === 4 && 'Strzałka wystająca z ramki, trzy cienie, a×b, prawa dłoń i pole.'}
+                  {m.id === 5 && 'Pudełko na trzech strzałkach, objętość, czworościan 1/6 i znak trójki.'}
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <Button className="w-full" onClick={() => enterLab(m.id)}>

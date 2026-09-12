@@ -75,8 +75,12 @@ export function LessonHUD() {
   const liveLen = !hideReadouts && step.goal.type === 'length' && poses[step.goal.objectId]
     ? length(sub(poses[step.goal.objectId].to, poses[step.goal.objectId].from))
     : null
-  const practiceLabel = track === 'practice' ? 'Ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'studenci' : 'studenci+'
+  const practiceLabel = track === 'practice' ? 'Ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
   const mod = getModule(moduleId)
+  const showFormulas = path !== 'A'
+  const antisymLabel =
+    path === 'A' ? 'Włącz lustrzane odbicie kratki' : path === 'B' ? 'Włącz różnicę tabel (kolejność a, b)' : 'Włącz antysymetrię a⊗b − b⊗a'
+  const normalizeLabel = path === 'A' ? 'Wyrównaj kolory kratki' : path === 'B' ? 'Normalizacja tabeli' : 'Normalizacja Frobeniusa'
 
   return (
     <>
@@ -134,7 +138,7 @@ export function LessonHUD() {
                   onChange={(e) => setAntisymOn(e.target.checked)}
                   className="accent-cyan-300"
                 />
-                Włącz antysymetrię a⊗b − b⊗a
+                {antisymLabel}
               </label>
             )}
             {step.scene.swapCrossToggle && (
@@ -166,7 +170,7 @@ export function LessonHUD() {
                 ))}
               </div>
             )}
-            {step.scene.formula && (
+            {step.scene.formula && showFormulas && (
               <p className="mt-3 whitespace-pre-line rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 font-serif text-sm text-cyan-100">
                 {step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}
                 {step.scene.formula}
@@ -272,16 +276,16 @@ export function LessonHUD() {
                   onChange={(e) => setMatrixNormalized(e.target.checked)}
                   className="accent-cyan-300"
                 />
-                Normalizacja Frobeniusa
+                {normalizeLabel}
               </label>
             )}
-            {liveLen != null && (
+            {liveLen != null && showFormulas && (
               <p className="mt-3 font-serif text-sm text-cyan-100">|v| = {fmt(liveLen, 2)}</p>
             )}
-            {liveDot != null && (
+            {liveDot != null && showFormulas && (
               <p className="mt-3 font-serif text-sm text-cyan-100">a · b = {fmt(liveDot, 2)}</p>
             )}
-            {liveCross && (moduleId === 4 || moduleId === 5) && (
+            {liveCross && showFormulas && (moduleId === 4 || moduleId === 5) && (
               <p className="mt-3 font-serif text-sm text-amber-100">
                 {swapCross ? 'b×a' : 'a×b'} = ({fmt(swapCross ? -liveCross[0] : liveCross[0], 1)},{' '}
                 {fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, {fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})
@@ -289,7 +293,7 @@ export function LessonHUD() {
                 |a×b| = {fmt(length(liveCross), 2)}
               </p>
             )}
-            {liveTriple != null && moduleId === 5 && (
+            {liveTriple != null && showFormulas && moduleId === 5 && (
               <p className="mt-2 font-serif text-sm text-pink-100">
                 S = (a×b)·c = {fmt(liveTriple, 2)}
                 <br />
@@ -304,7 +308,7 @@ export function LessonHUD() {
                   onChange={(e) => setAntisymOn(e.target.checked)}
                   className="accent-cyan-300"
                 />
-                Włącz antysymetrię a⊗b − b⊗a
+                {antisymLabel}
               </label>
             )}
             {step.scene.swapCrossToggle && (

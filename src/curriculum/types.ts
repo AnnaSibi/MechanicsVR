@@ -158,10 +158,11 @@ export type ModuleDef = {
   steps: Step[]
 }
 
+/** A — dzieci; B — student (TTS v4.0); C — student+ (tom). Jeden argument = te same słowa na trzech poziomach. */
 export function say(A: string, B?: string, C?: string): Narration {
-  const base = B ?? A
-  const advanced = !C || C === '__' ? base : C
-  return { A, B: base, C: advanced }
+  const student = B ?? A
+  const plus = C === undefined || C === '__' ? student : C
+  return { A, B: student, C: plus }
 }
 
 export function emptyScene(dim: 2 | 3, range = dim === 2 ? 3 : 4): SceneSpec {
