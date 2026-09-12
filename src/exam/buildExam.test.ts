@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest'
+import { buildExam } from './buildExam'
+import { EXAM_LENGTH } from './difficulty'
+
+describe('egzamin', () => {
+  it('zawsze ma 10 pytań', () => {
+    for (const path of ['A', 'B', 'C'] as const) {
+      const steps = buildExam(path, 7)
+      expect(steps).toHaveLength(EXAM_LENGTH)
+      expect(new Set(steps.map((s) => s.id)).size).toBe(EXAM_LENGTH)
+      expect(steps.every((s) => s.expectedText)).toBe(true)
+    }
+  })
+
+  it('ścieżka A jest łagodniejsza niż C', () => {
+    const a = buildExam('A', 11)
+    const c = buildExam('C', 11)
+    const a2d = a.filter((s) => s.scene.dim === 2).length
+    const c3d = c.filter((s) => s.scene.dim === 3).length
+    expect(a2d).toBeGreaterThanOrEqual(5)
+    expect(c3d).toBeGreaterThanOrEqual(5)
+    expect(c.some((s) => /iloczyn mieszany|\[a, b, c\]|a⊗b|Sarrus|wersor/i.test(s.narration.C + s.narration.B + s.title + s.section))).toBe(true)
+    expect(a.every((s) => !s.narration.A.includes('tensor'))).toBe(true)
+    expect(a.every((s) => !s.narration.A.includes('iloczyn mieszany'))).toBe(true)
+  })
+
+  it('inne ziarno daje inne liczby', () => {
+    const x = buildExam('B', 1)
+    const y = buildExam('B', 99)
+    expect(x[0].narration.B).not.toEqual(y[0].narration.B)
+  })
+})

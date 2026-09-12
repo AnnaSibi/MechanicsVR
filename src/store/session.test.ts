@@ -26,6 +26,7 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
       verdict: null,
       feedback: null,
       celebrate: false,
+      examLog: [],
     })
   })
 
@@ -89,5 +90,20 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
     const before = useSession.getState().stepIndex
     vi.advanceTimersByTime(SUCCEED_MS + 20)
     expect(useSession.getState().stepIndex).toBeGreaterThan(before)
+  })
+
+  it('egzamin: pomyłka idzie dalej, na końcu raport błędów', () => {
+    useSession.setState({ path: 'A' })
+    useSession.getState().enterExam()
+    expect(useSession.getState().track).toBe('exam')
+    expect(useSession.getState().steps).toHaveLength(10)
+    for (let i = 0; i < 10; i++) {
+      useSession.getState().skipExamQuestion()
+      vi.advanceTimersByTime(SUCCEED_MS + 5)
+    }
+    vi.advanceTimersByTime(SUCCEED_MS + 5)
+    expect(useSession.getState().screen).toBe('report')
+    expect(useSession.getState().examLog).toHaveLength(10)
+    expect(useSession.getState().examLog.every((e) => !e.ok)).toBe(true)
   })
 })

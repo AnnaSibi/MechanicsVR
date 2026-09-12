@@ -22,6 +22,7 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 - **Moduł 5** — pudełko / iloczyn mieszany (a×b)·c, objętość, czworościan 1/6, det bez Sarrusa jako toku B.
 
 - **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
+- **Egzamin** — 10 pytań z całego kursu. Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
 
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; prawy drążek krąży wokół początku układu (lewo/prawo, bliżej/dalej), lewy unosi i opuszcza widok, tak żeby osie zostawały na środku.
 
@@ -78,7 +79,7 @@ W Meta Browser: `https://127.0.0.1:43141` (zaakceptuj certyfikat).
 | Skalowanie λ | grot albo suwak | grot albo przyciski ± na panelu 3D |
 | Lekcja A/B/C, Dalej, quiz | HUD HTML | panel 3D — **chwyt za górną krawędź** (przesuń), przycisk reset wraca panel przed Ciebie |
 | Skok do kroku / ćwiczenia | lista w nagłówku lekcji | przycisk **lista** na panelu (rozdziały albo ćwiczenia) |
-| Wynik ćwiczenia | zielony tik / czerwony błąd w prawym górnym rogu | to samo na panelu |
+| Egzamin | 10 pytań, **Pomiń** zalicza błąd | to samo na panelu; raport HTML po ostatnim pytaniu |
 | Orbit wokół początku układu | mysz (OrbitControls) | **prawy drążek:** lewo/prawo (azymut) i bliżej/dalej; **lewy drążek:** góra/dół. Początek układu jest **przed Tobą**, na środku widoku. |
 | Otoczenie | Czarne / Bajka na pasku lekcji | **Czarne** · **Pokój** (passthrough Quest) · **Bajka** (pastelowy ogród). Pokój wymaga sesji AR — wejdź do VR z wybranym Pokojem albo przełącz na panelu. |
 | Wyjście z VR | — | przycisk **Wyjdź z VR** na panelu (albo systemowy Quest) |

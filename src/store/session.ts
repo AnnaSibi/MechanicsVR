@@ -2,6 +2,8 @@ import { create } from 'zustand'
 import { getModule, type ModuleId, type PathId } from '../curriculum'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
 import { buildPractice } from '../exercises'
+import { buildExam } from '../exam/buildExam'
+import type { ExamAnswer } from '../exam/types'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { speakPolish, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
@@ -11,8 +13,8 @@ export const SUCCEED_MS = 720
 export const FINISH_MS = 900
 
 export type Pose = { from: Vec3; to: Vec3 }
-export type ScreenId = 'home' | 'lab'
-export type TrackId = 'lesson' | 'practice'
+export type ScreenId = 'home' | 'lab' | 'report'
+export type TrackId = 'lesson' | 'practice' | 'exam'
 
 type SessionState = {
   screen: ScreenId
@@ -23,6 +25,7 @@ type SessionState = {
   stepIndex: number
   practiceSeed: number
   exerciseStarts: number[]
+  examLog: ExamAnswer[]
   muted: boolean
   vrReady: boolean
   feedback: string | null
@@ -54,6 +57,8 @@ type SessionState = {
   setPath: (path: PathId) => void
   enterLab: (moduleId: ModuleId) => void
   enterPractice: (moduleId: ModuleId) => void
+  enterExam: () => void
+  skipExamQuestion: () => void
   chooseMenu: (action: 'retry' | 'next' | 'sala') => void
   gotoStep: (index: number) => void
   exitLab: () => void
@@ -134,15 +139,49 @@ function scheduleNext(get: () => SessionState, ms = SUCCEED_MS) {
 
 function succeed(get: () => SessionState, set: SetState) {
   if (liveLock) return
+  noteExam(get, set, true)
   set({ verdict: 'ok', feedback: null })
   scheduleNext(get, SUCCEED_MS)
 }
 
-function fail(get: () => SessionState, set: SetState, text: string) {
+function fail(get: () => SessionState, set: SetState, text: string, extra?: { chosen?: string }) {
+  noteExam(get, set, false, { note: text, chosen: extra?.chosen })
   set({ verdict: 'err', feedback: text })
+  if (get().track === 'exam') {
+    scheduleNext(get)
+    return
+  }
   later(() => {
     if (get().verdict === 'err') set({ verdict: null })
   }, 1600)
+}
+
+function noteExam(
+  get: () => SessionState,
+  set: SetState,
+  ok: boolean,
+  extra?: { chosen?: string; note?: string },
+) {
+  if (get().track !== 'exam') return
+  const index = get().stepIndex
+  if (get().examLog.some((e) => e.index === index)) return
+  const step = get().step()
+  const path = get().path
+  set({
+    examLog: [
+      ...get().examLog,
+      {
+        index,
+        id: step.id,
+        title: step.title,
+        prompt: step.narration[path],
+        ok,
+        expected: step.expectedText,
+        chosen: extra?.chosen,
+        note: extra?.note ?? (ok ? undefined : step.wrongText),
+      },
+    ],
+  })
 }
 
 function runtimeFrom(step: Step, index: number, extra: Partial<SessionState> = {}): Partial<SessionState> {
@@ -305,6 +344,7 @@ export const useSession = create<SessionState>((set, get) => ({
   stepIndex: 0,
   practiceSeed: 1,
   exerciseStarts: [],
+  examLog: [],
   muted: false,
   vrReady: false,
   feedback: null,
@@ -377,6 +417,31 @@ export const useSession = create<SessionState>((set, get) => ({
     queueMicrotask(() => get().speakCurrent())
   },
 
+  enterExam: () => {
+    const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
+    const steps = buildExam(get().path, seed)
+    const first = steps[0]
+    cancelPending()
+    stopSpeech()
+    set({
+      screen: 'lab',
+      track: 'exam',
+      moduleId: 1,
+      steps,
+      practiceSeed: seed,
+      exerciseStarts: steps.map((_, i) => i),
+      examLog: [],
+      ...runtimeFrom(first, 0),
+    })
+    queueMicrotask(() => get().speakCurrent())
+  },
+
+  skipExamQuestion: () => {
+    if (get().track !== 'exam') return
+    if (get().examLog.some((e) => e.index === get().stepIndex)) return
+    fail(get, set, 'Pytanie pominięte.', { chosen: 'pominięte' })
+  },
+
   chooseMenu: (action) => {
     if (action === 'sala') {
       get().exitLab()
@@ -413,6 +478,7 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   gotoStep: (index) => {
+    if (get().track === 'exam') return
     const { steps, screen } = get()
     if (index < 0 || index >= steps.length) return
     const step = steps[index]
@@ -519,8 +585,16 @@ export const useSession = create<SessionState>((set, get) => ({
 
   next: () => {
     if (get().screen !== 'lab') return
-    const { stepIndex, steps } = get()
+    const { stepIndex, steps, track } = get()
     if (stepIndex >= steps.length - 1) {
+      if (track === 'exam') {
+        cancelPending()
+        later(() => {
+          exitVR()
+          set({ screen: 'report', verdict: null, feedback: null, celebrate: false, dragging: false, grabHover: false })
+        }, SUCCEED_MS)
+        return
+      }
       cancelPending()
       set({ celebrate: true, verdict: 'ok' })
       later(() => get().exitLab(), FINISH_MS)
@@ -538,6 +612,7 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   prev: () => {
+    if (get().track === 'exam') return
     const { stepIndex, steps } = get()
     if (stepIndex <= 0) return
     const prevIndex = stepIndex - 1
@@ -620,8 +695,13 @@ export const useSession = create<SessionState>((set, get) => ({
     const step = get().step()
     const goal = step.goal
     if (goal.type !== 'quiz') return
-    if (index === goal.correct) succeed(get, set)
-    else fail(get, set, step.wrongText ?? 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.')
+    const chosen = goal.options[index]
+    if (index === goal.correct) {
+      noteExam(get, set, true, { chosen })
+      succeed(get, set)
+    } else {
+      fail(get, set, step.wrongText ?? 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.', { chosen })
+    }
   },
 
   updateVectorPose: (id, pose) => {

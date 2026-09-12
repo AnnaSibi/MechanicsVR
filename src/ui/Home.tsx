@@ -2,6 +2,7 @@ import { Headphones, VolumeX } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ANNOTATION, ATTRIBUTION } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
+import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
 import { PreviewCanvas } from '../lab/LabCanvas'
 import { primeVoices } from '../lib/speech'
 import { useSession } from '../store/session'
@@ -12,6 +13,7 @@ export function Home() {
   const setPath = useSession((s) => s.setPath)
   const enterLab = useSession((s) => s.enterLab)
   const enterPractice = useSession((s) => s.enterPractice)
+  const enterExam = useSession((s) => s.enterExam)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
   const [questUrls, setQuestUrls] = useState<string[]>([])
@@ -56,8 +58,8 @@ export function Home() {
         </header>
 
         <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Wejdź do wirtualnego laboratorium algebry wektorowej. Ścieżka A, B albo C zmienia tylko słowa
-          narracji — te same gesty i ta sama scena. Chwytaj osie, ślizgaj wektory, składaj wersory i licz
+          Wejdź do wirtualnego laboratorium algebry wektorowej. Ścieżka A, B albo C zmienia słowa
+          narracji w lekcji — i trudność egzaminu. Chwytaj osie, ślizgaj wektory, składaj wersory i licz
           iloczyny.
         </p>
 
@@ -97,6 +99,20 @@ export function Home() {
               )
             })}
           </div>
+        </section>
+
+        <section className="mt-8 max-w-xl">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Egzamin</h2>
+          <article className="mt-3 rounded-2xl border border-amber-300/30 bg-amber-300/8 p-5">
+            <h3 className="font-serif text-2xl text-white">{EXAM_LENGTH} pytań z całego kursu</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Wynik i raport błędów dopiero na końcu. Trudność zależy od ścieżki:{' '}
+              <strong className="text-amber-100">{EXAM_DIFFICULTY[path].label}</strong> — {EXAM_DIFFICULTY[path].blurb}
+            </p>
+            <Button className="mt-4" onClick={() => enterExam()}>
+              Rozpocznij egzamin
+            </Button>
+          </article>
         </section>
 
         <section className="mt-8 pb-10">

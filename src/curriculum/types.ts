@@ -149,6 +149,7 @@ export type Step = {
   scene: SceneSpec
   goal: Goal
   wrongText?: string
+  expectedText?: string
   celebrate?: boolean
   exerciseIndex?: number
 }

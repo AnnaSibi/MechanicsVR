@@ -52,6 +52,7 @@ export function LessonHUD() {
   const touch = useSession((s) => s.touch)
   const vrEnv = useSession((s) => s.vrEnv)
   const setVrEnv = useSession((s) => s.setVrEnv)
+  const skipExamQuestion = useSession((s) => s.skipExamQuestion)
   const [vrError, setVrError] = useState<string | null>(null)
   const step = steps[stepIndex]
   if (!step) return null
@@ -81,8 +82,9 @@ export function LessonHUD() {
   const liveLen = !hideReadouts && step.goal.type === 'length' && poses[step.goal.objectId]
     ? length(sub(poses[step.goal.objectId].to, poses[step.goal.objectId].from))
     : null
-  const practiceLabel = track === 'practice' ? 'Ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
-  const mod = getModule(moduleId)
+  const practiceLabel =
+    track === 'exam' ? 'Egzamin' : track === 'practice' ? 'Ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
+  const modTitle = track === 'exam' ? 'Egzamin' : getModule(moduleId).title
   const showFormulas = path !== 'A'
   const antisymLabel =
     path === 'A' ? 'Włącz lustrzane odbicie kratki' : path === 'B' ? 'Włącz różnicę tabel (kolejność a, b)' : 'Włącz antysymetrię a⊗b − b⊗a'
@@ -98,9 +100,15 @@ export function LessonHUD() {
             </button>
             <div className="min-w-0">
               <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
-                {mod.title} · {practiceLabel}
+                {modTitle} · {practiceLabel}
               </div>
-              <JumpList />
+              {track === 'exam' ? (
+                <div className="truncate px-2 py-1 text-sm text-white">
+                  Pytanie {current} / {total}
+                </div>
+              ) : (
+                <JumpList />
+              )}
             </div>
           </div>
             <div className="flex flex-col items-end gap-1">
@@ -263,17 +271,25 @@ export function LessonHUD() {
               </div>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={prev}>
-                <ChevronLeft size={14} /> Wstecz
-              </Button>
+              {track !== 'exam' && (
+                <Button variant="ghost" size="sm" onClick={prev}>
+                  <ChevronLeft size={14} /> Wstecz
+                </Button>
+              )}
               <Button variant="ghost" size="sm" onClick={reset}>
                 <RotateCcw size={14} /> Reset
               </Button>
-              {!isMenu && (
-                <Button className="ml-auto" size="sm" onClick={next}>
-                  {last ? 'Zakończ' : 'Dalej'}
-                  <ChevronRight size={14} />
+              {track === 'exam' ? (
+                <Button className="ml-auto" variant="outline" size="sm" onClick={skipExamQuestion}>
+                  Pomiń
                 </Button>
+              ) : (
+                !isMenu && (
+                  <Button className="ml-auto" size="sm" onClick={next}>
+                    {last ? 'Zakończ' : 'Dalej'}
+                    <ChevronRight size={14} />
+                  </Button>
+                )
               )}
             </div>
           </article>

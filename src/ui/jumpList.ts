@@ -5,9 +5,10 @@ export type JumpGroup = { title: string; items: JumpItem[] }
 
 export function buildJumpGroups(
   steps: Step[],
-  track: 'lesson' | 'practice',
+  track: 'lesson' | 'practice' | 'exam',
   exerciseStarts: number[],
 ): JumpGroup[] {
+  if (track === 'exam') return []
   if (track === 'practice') {
     const items: JumpItem[] = []
     for (const start of exerciseStarts) {

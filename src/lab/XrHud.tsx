@@ -125,6 +125,7 @@ export function XrHud() {
   const tryPermutation = useSession((s) => s.tryPermutation)
   const areaPhase = useSession((s) => s.areaPhase)
   const touch = useSession((s) => s.touch)
+  const skipExamQuestion = useSession((s) => s.skipExamQuestion)
   const step = steps[stepIndex]
   if (!step) return null
 
@@ -164,7 +165,8 @@ export function XrHud() {
     !hideReadouts && step.goal.type === 'length' && poses[step.goal.objectId]
       ? length(sub(poses[step.goal.objectId].to, poses[step.goal.objectId].from))
       : null
-  const practiceLabel = track === 'practice' ? 'ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
+  const practiceLabel =
+    track === 'exam' ? 'egzamin' : track === 'practice' ? 'ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
   const mod = getModule(moduleId)
   const showFormulas = path !== 'A'
   const antisymLabel = path === 'A' ? 'Lustro kratki' : path === 'B' ? 'Różnica tabel' : 'Antysymetria'
@@ -180,7 +182,7 @@ export function XrHud() {
   }
 
   const headerY = place(0.14)
-  const pathY = place(0.11)
+  const pathY = track === 'exam' ? null : place(0.11)
   const narrH = Math.min(0.52, 0.12 + Math.ceil(text.length / 48) * 0.042)
   const narrY = place(narrH)
   const hintY = step.hint ? place(0.1) : null
@@ -230,12 +232,13 @@ export function XrHud() {
       </mesh>
 
       <HudText position={[0, headerY + 0.028, 0.01]} fontSize={0.032} color="#67e8f9">
-        {`${mod.title} · ${practiceLabel} · ${current}/${total}`}
+        {`${track === 'exam' ? 'Egzamin' : mod.title} · ${practiceLabel} · ${current}/${total}`}
       </HudText>
       <HudText position={[0, headerY - 0.028, 0.01]} fontSize={0.04} color="#f8fafc">
         {step.title}
       </HudText>
 
+      {pathY != null && (
       <group position={[0, pathY, 0.02]}>
         {PATHS.map((p, i) => (
           <XrBtn
@@ -249,6 +252,7 @@ export function XrHud() {
           />
         ))}
       </group>
+      )}
 
       <HudText
         position={[-INNER / 2, narrY + narrH / 2 - 0.02, 0.01]}
@@ -440,17 +444,26 @@ export function XrHud() {
       </HudText>
 
       <group position={[0, navY, 0.02]}>
-        <XrBtn position={[-0.4, 0, 0]} w={0.28} h={0.11} label="Wstecz" onClick={prev} />
-        <XrBtn position={[-0.08, 0, 0]} w={0.28} h={0.11} label="Reset" onClick={reset} />
-        {!isMenu && (
-          <XrBtn
-            position={[0.32, 0, 0]}
-            w={0.36}
-            h={0.11}
-            label={last ? 'Zakończ' : 'Dalej'}
-            active
-            onClick={next}
-          />
+        {track === 'exam' ? (
+          <>
+            <XrBtn position={[-0.22, 0, 0]} w={0.36} h={0.11} label="Reset" onClick={reset} />
+            <XrBtn position={[0.28, 0, 0]} w={0.42} h={0.11} label="Pomiń" onClick={skipExamQuestion} />
+          </>
+        ) : (
+          <>
+            <XrBtn position={[-0.4, 0, 0]} w={0.28} h={0.11} label="Wstecz" onClick={prev} />
+            <XrBtn position={[-0.08, 0, 0]} w={0.28} h={0.11} label="Reset" onClick={reset} />
+            {!isMenu && (
+              <XrBtn
+                position={[0.32, 0, 0]}
+                w={0.36}
+                h={0.11}
+                label={last ? 'Zakończ' : 'Dalej'}
+                active
+                onClick={next}
+              />
+            )}
+          </>
         )}
       </group>
 
@@ -489,13 +502,15 @@ export function XrHud() {
           </HudText>
         </group>
       )}
+      {track !== 'exam' && (
       <group position={[-0.52, PANEL_H / 2 + 0.07, 0.04]}>
         <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="lista" active={listOpen} onClick={() => setListOpen((v) => !v)} />
       </group>
+      )}
       <group position={[0.52, PANEL_H / 2 + 0.07, 0.04]}>
         <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="reset" onClick={() => hudReset()} />
       </group>
-      {listOpen && (
+      {listOpen && track !== 'exam' && (
         <group position={[PANEL_W / 2 + 0.58, 0, 0.06]}>
           <mesh position={[0, 0, -0.03]}>
             <boxGeometry args={[1.02, PANEL_H, 0.04]} />
