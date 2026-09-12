@@ -1,0 +1,214 @@
+import { cross, scale, type Vec3 } from '../lib/vec'
+import { assemble, arrow, C_A, C_B, C_K, C_R, r2, r3, st } from './helpers'
+import { decoys, fmtV, ivec, notCollinear, pick, quiz, type Rng, shuffle } from './rng'
+
+export function buildModule4(rng: Rng) {
+  return assemble('m4', [ex41(rng), ex42(rng), ex43(rng), ex44(rng), ex45(rng)])
+}
+
+function ex41(rng: Rng) {
+  const [a, b] = notCollinear(rng, -2, 2, 3)
+  const r = cross(a, b)
+  const neg = scale(r, -1)
+  const extras = decoys(rng, 4, -4, 4, 3, [r, neg, a, b])
+  const pool = shuffle(rng, [r, neg, ...extras])
+  const hit = pool.findIndex((p) => p[0] === r[0] && p[1] === r[1] && p[2] === r[2])
+  return [
+    st(
+      '4.1',
+      'Ćwiczenie 4.1 — wskaż a × b',
+      'Iloczyn wektorowy',
+      'Wskaż wektor a × b. Zielony to a, niebieski to b. Pamiętaj o regule prawej dłoni — wektor przeciwny nie jest poprawny.',
+      r3({
+        vectors: [
+          arrow('a', a, C_A, { label: 'a' }),
+          arrow('b', b, C_B, { label: 'b' }),
+          ...pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `k${i + 1}` })),
+        ],
+        parallelogram: { aId: 'a', bId: 'b' },
+        rightHand: true,
+      }),
+      { type: 'touch', id: `c${hit}` },
+      { wrongText: 'To nie a×b. Sprawdź zwrot (prawa dłoń) i prostopadłość.' },
+    ),
+  ]
+}
+
+function ex42(rng: Rng) {
+  const [a, b] = notCollinear(rng, -2, 2, 3)
+  const r = cross(a, b)
+  const missing = pick(rng, ['a', 'b'] as const)
+  const known = missing === 'a' ? b : a
+  const target = missing === 'a' ? a : b
+  const extras = decoys(rng, 4, -3, 3, 3, [a, b, r, scale(r, -1)])
+  const pool = shuffle(rng, [target, ...extras])
+  const hit = pool.findIndex((p) => p[0] === target[0] && p[1] === target[1] && p[2] === target[2])
+  return [
+    st(
+      '4.2',
+      'Ćwiczenie 4.2 — odtwórz czynnik',
+      `Znajdź ${missing}`,
+      `Dany jest wynik r = a × b (złoty) oraz ${missing === 'a' ? 'b' : 'a'} (niebieski). Wskaż brakujący wektor ${missing}.`,
+      r3({
+        vectors: [
+          arrow('r', r, C_R, { label: 'r = a×b' }),
+          arrow('known', known, C_B, { label: missing === 'a' ? 'b' : 'a' }),
+          ...pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `k${i + 1}` })),
+        ],
+        rightHand: true,
+      }),
+      { type: 'touch', id: `c${hit}` },
+      { wrongText: 'To nie ten czynnik. Pamiętaj: r jest prostopadłe do obu.' },
+    ),
+  ]
+}
+
+function ex43(rng: Rng) {
+  const [a, b] = notCollinear(rng, -2, 2, 3)
+  const r = cross(a, b)
+  const chips = shuffle(rng, [
+    { id: 'ax', label: `aₓ = ${a[0]}` },
+    { id: 'ay', label: `aᵧ = ${a[1]}` },
+    { id: 'az', label: `a_z = ${a[2]}` },
+    { id: 'bx', label: `bₓ = ${b[0]}` },
+    { id: 'by', label: `bᵧ = ${b[1]}` },
+    { id: 'bz', label: `b_z = ${b[2]}` },
+  ])
+  const q = quiz(rng, fmtV(r), [fmtV(scale(r, -1)), fmtV(a), fmtV(b)])
+  return [
+    st(
+      '4.3a',
+      'Ćwiczenie 4.3 — wyznacznik i Sarrus',
+      'Wypełnij macierz',
+      `Wpisz składowe do macierzy iloczynu wektorowego. Dotykaj etykiet w kolejności: aₓ, aᵧ, a_z, potem bₓ, bᵧ, b_z. a = ${fmtV(a)}, b = ${fmtV(b)}.`,
+      r3({
+        vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' })],
+        sarrus: 'cross-frame',
+        chips,
+        formula: '| i   j   k  |\n| aₓ  aᵧ  a_z |\n| bₓ  bᵧ  b_z |',
+        formulaTitle: 'det',
+      }),
+      { type: 'touch-all', ids: ['ax', 'ay', 'az', 'bx', 'by', 'bz'], ordered: true },
+      { wrongText: 'Inna kolejność. Najpierw wiersz a, potem wiersz b.' },
+    ),
+    st(
+      '4.3b',
+      'Ćwiczenie 4.3 — wynik Sarrusa',
+      'Odczytaj a × b',
+      'Schemat Sarrusa jest gotowy. Który wektor to a × b?',
+      r3({
+        vectors: [
+          arrow('a', a, C_A, { label: 'a' }),
+          arrow('b', b, C_B, { label: 'b' }),
+          arrow('r', r, C_R, { label: 'a×b' }),
+        ],
+        sarrus: 'cross-result',
+        parallelogram: { aId: 'a', bId: 'b' },
+      }),
+      { type: 'quiz', options: q.options, correct: q.correct },
+      { wrongText: `a × b = ${fmtV(r)}.` },
+    ),
+  ]
+}
+
+function ex44(rng: Rng) {
+  const a = ivec(rng, -2, 2, 3)
+  let b = ivec(rng, -2, 2, 3)
+  for (let i = 0; i < 20 && (a[0] * b[1] - a[1] * b[0] === 0 && a[0] * b[2] - a[2] * b[0] === 0 && a[1] * b[2] - a[2] * b[1] === 0); i++) {
+    b = ivec(rng, -2, 2, 3)
+  }
+  const r = cross(a, b)
+  return [
+    st(
+      '4.4a',
+      'Ćwiczenie 4.4 — siatka całkowita',
+      'Ustaw a',
+      `Ustaw wektor a w punkcie ${fmtV(a)}. Przeciągnij koniec do całkowitych współrzędnych.`,
+      r3({
+        vectors: [arrow('a', [1, 0, 0], C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
+        integerSnap: true,
+      }),
+      { type: 'place', objectId: 'a', position: a, tolerance: 0.35 },
+    ),
+    st(
+      '4.4b',
+      'Ćwiczenie 4.4 — siatka całkowita',
+      'Ustaw b',
+      `Ustaw wektor b w punkcie ${fmtV(b)}.`,
+      r3({
+        vectors: [
+          arrow('a', a, C_A, { label: 'a' }),
+          arrow('b', [0, 1, 0], C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
+        ],
+        integerSnap: true,
+      }),
+      { type: 'place', objectId: 'b', position: b, tolerance: 0.35 },
+    ),
+    st(
+      '4.4c',
+      'Ćwiczenie 4.4 — siatka całkowita',
+      'Ustaw a × b',
+      `Ustaw złoty wektor w a × b = ${fmtV(r)}.`,
+      r3({
+        vectors: [
+          arrow('a', a, C_A, { label: 'a' }),
+          arrow('b', b, C_B, { label: 'b' }),
+          arrow('r', [0, 0, 1], C_R, { label: 'a×b', constraint: 'tip', grabAnchor: 'tip' }),
+        ],
+        integerSnap: true,
+        parallelogram: { aId: 'a', bId: 'b' },
+      }),
+      { type: 'place', objectId: 'r', position: r, tolerance: 0.4 },
+    ),
+  ]
+}
+
+function ex45(rng: Rng) {
+  const la = 3
+  const lb = 2
+  const Pstar = pick(rng, [2, 3])
+  const Pmax = la * lb
+  const scene = (tip: Vec3) =>
+    r2({
+      vectors: [
+        arrow('a', [la, 0, 0], C_A, { label: 'a' }),
+        arrow('b', tip, C_B, { label: 'b', constraint: 'orbit', grabAnchor: 'tip' }),
+      ],
+      parallelogram: { aId: 'a', bId: 'b' },
+      angleControl: true,
+    })
+  return [
+    st(
+      '4.5a',
+      'Ćwiczenie 4.5 — pole równoległoboku',
+      `P = ${Pstar}`,
+      `Długości zablokowane: |a| = ${la}, |b| = ${lb}. Ustaw kąt tak, aby pole |a × b| wynosiło ${Pstar}.`,
+      scene([0, lb, 0]),
+      { type: 'area-value', aId: 'a', bId: 'b', value: Pstar, tolerance: 0.35 },
+    ),
+    st(
+      '4.5b',
+      'Ćwiczenie 4.5 — pole trójkąta',
+      `½P = ${Pstar}`,
+      `Ustaw kąt tak, aby pole trójkąta ½ |a × b| wynosiło ${Pstar}. Równoległobok ma wtedy pole ${2 * Pstar}.`,
+      scene([0, lb, 0]),
+      { type: 'area-value', aId: 'a', bId: 'b', value: 2 * Pstar, tolerance: 0.35 },
+    ),
+    st(
+      '4.5c',
+      'Ćwiczenie 4.5 — pole maksymalne',
+      `P_max = ${Pmax}`,
+      `Ustaw wektory prostopadle — pole maksymalne wynosi ${Pmax}.`,
+      scene([lb, 0, 0]),
+      { type: 'area-value', aId: 'a', bId: 'b', value: Pmax, tolerance: 0.3 },
+    ),
+    st(
+      '4.5d',
+      'Ćwiczenie 4.5 — pole zero',
+      'P = 0',
+      'Ustaw wektory równolegle, aby pole wynosiło 0.',
+      scene([0, lb, 0]),
+      { type: 'area-value', aId: 'a', bId: 'b', value: 0, tolerance: 0.28 },
+    ),
+  ]
+}

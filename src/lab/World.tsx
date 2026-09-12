@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { useThree } from '@react-three/fiber'
-import { getModule } from '../curriculum'
+import { DoubleSide, BufferAttribute, BufferGeometry, Vector3 } from 'three'
 import { permuteTriple } from '../curriculum/permutations'
 import { add, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
@@ -36,15 +36,15 @@ function CameraRig({ dim }: { dim: 2 | 3 }) {
 }
 
 export function World() {
-  const moduleId = useSession((s) => s.moduleId)
   const stepIndex = useSession((s) => s.stepIndex)
+  const steps = useSession((s) => s.steps)
   const poses = useSession((s) => s.poses)
   const pointPos = useSession((s) => s.pointPos)
   const touched = useSession((s) => s.touched)
   const matrixNormalized = useSession((s) => s.matrixNormalized)
   const swapCross = useSession((s) => s.swapCross)
   const permutation = useSession((s) => s.permutation)
-  const step = getModule(moduleId).steps[stepIndex]
+  const step = steps[stepIndex]
   const scene = step.scene
 
   const goalIds =
@@ -115,6 +115,7 @@ export function World() {
           pose={poses[v.id] ?? { from: v.from, to: v.to }}
           dim={scene.dim}
           active={goalIds.includes(v.id) || touched.includes(v.id)}
+          integerSnap={Boolean(scene.integerSnap)}
         />
       ))}
       {scene.snaps.map((z) => (
@@ -147,7 +148,57 @@ export function World() {
       {scene.rightHand && <RightHandHint />}
       {step.id === '3.5.02' && <PerpCircle />}
       {scene.demoOrbit && <DemoOrbitB poses={poses} />}
+      {scene.guideRadius != null && <GuideRing radius={scene.guideRadius} />}
+      {scene.plane && <GuidePlane u={scene.plane.u} w={scene.plane.w} color={scene.plane.color} />}
     </>
+  )
+}
+
+function GuideRing({ radius }: { radius: number }) {
+  return (
+    <mesh>
+      <ringGeometry args={[Math.max(0.05, radius - 0.045), radius + 0.045, 72]} />
+      <meshBasicMaterial color="#66f0ff" transparent opacity={0.55} side={DoubleSide} />
+    </mesh>
+  )
+}
+
+function GuidePlane({ u, w, color = '#5aa7ff' }: { u: Vec3; w: Vec3; color?: string }) {
+  const origin = new Vector3()
+  const uu = new Vector3(...u)
+  const ww = new Vector3(...w)
+  const p0 = origin.clone().sub(uu).sub(ww)
+  const p1 = origin.clone().add(uu).sub(ww)
+  const p2 = origin.clone().add(uu).add(ww)
+  const p3 = origin.clone().sub(uu).add(ww)
+  const geometry = new BufferGeometry()
+  geometry.setAttribute(
+    'position',
+    new BufferAttribute(
+      new Float32Array([
+        ...p0.toArray(),
+        ...p1.toArray(),
+        ...p2.toArray(),
+        ...p0.toArray(),
+        ...p2.toArray(),
+        ...p3.toArray(),
+      ]),
+      3,
+    ),
+  )
+  geometry.computeVertexNormals()
+  return (
+    <mesh geometry={geometry}>
+      <meshStandardMaterial
+        color={color}
+        emissive={color}
+        emissiveIntensity={0.18}
+        transparent
+        opacity={0.28}
+        side={DoubleSide}
+        depthWrite={false}
+      />
+    </mesh>
   )
 }
 

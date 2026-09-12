@@ -2,7 +2,6 @@ import { Html, Line } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Matrix4, Plane, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
-import { getModule } from '../curriculum'
 import type { SnapSpec, VectorSpec } from '../curriculum/types'
 import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
@@ -90,17 +89,19 @@ export function VectorArrow({
   pose,
   dim,
   active,
+  integerSnap = false,
 }: {
   spec: VectorSpec
   pose: Pose
   dim: 2 | 3
   active: boolean
+  integerSnap?: boolean
 }) {
   const touch = useSession((s) => s.touch)
   const updateVectorPose = useSession((s) => s.updateVectorPose)
   const checkSnap = useSession((s) => s.checkSnap)
   const setDragging = useSession((s) => s.setDragging)
-  const snaps = useSession((s) => getModule(s.moduleId).steps[s.stepIndex].scene.snaps)
+  const snaps = useSession((s) => s.steps[s.stepIndex]?.scene.snaps ?? [])
   const { camera, gl } = useThree()
   const shaft = useRef<Mesh>(null)
   const [grabbing, setGrabbing] = useState<'body' | 'tip' | null>(null)
@@ -154,6 +155,18 @@ export function VectorArrow({
     const kind = grabbingRef.current
     if (!kind) return
     let next = applyConstraint(spec, poseRef.current, kind, world, dim, offsetRef.current)
+    if (integerSnap) {
+      if (kind === 'tip') {
+        next = {
+          from: next.from,
+          to: [Math.round(next.to[0]), Math.round(next.to[1]), dim === 2 ? 0 : Math.round(next.to[2])],
+        }
+      } else {
+        const from: Vec3 = [Math.round(next.from[0]), Math.round(next.from[1]), dim === 2 ? 0 : Math.round(next.from[2])]
+        const d = sub(next.to, next.from)
+        next = { from, to: add(from, d) }
+      }
+    }
     const mag = magnetize(next, spec, snaps)
     next = mag.pose
     magnetRef.current = mag.zoneId
@@ -206,7 +219,7 @@ export function VectorArrow({
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
     }
-  }, [grabbing, spec, dim, snaps])
+  }, [grabbing, spec, dim, snaps, integerSnap])
 
   useFrame(({ clock }) => {
     if (!shaft.current) return

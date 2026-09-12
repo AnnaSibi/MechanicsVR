@@ -21,6 +21,8 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 - **Moduł 4** — antysymetria a∧b, biwektor i a×b, trzy cienie / trzy det, reguła Sarrusa, własności iloczynu wektorowego.
 - **Moduł 5** — iloczyn mieszany (a×b)·c, objętość równoległościanu, czworościan 1/6, det 3×3 i permutacje.
 
+- **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
+
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest, Vision Pro i inne z WebXR) użyj przycisku **Wejdź do VR**.
 
 ## Uruchomienie na swoim komputerze

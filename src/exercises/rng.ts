@@ -1,0 +1,122 @@
+import type { Vec3 } from '../lib/vec'
+import { cross, length, scalarTriple } from '../lib/vec'
+
+export type Rng = () => number
+
+export function mulberry32(seed: number): Rng {
+  let s = seed | 0
+  return () => {
+    s = (s + 0x6d2b79f5) | 0
+    let t = Math.imul(s ^ (s >>> 15), 1 | s)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+export function irand(rng: Rng, lo: number, hi: number): number {
+  return lo + Math.floor(rng() * (hi - lo + 1))
+}
+
+export function pick<T>(rng: Rng, items: T[]): T {
+  return items[Math.floor(rng() * items.length)]
+}
+
+export function shuffle<T>(rng: Rng, items: T[]): T[] {
+  const out = items.slice()
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
+export function ivec(rng: Rng, lo: number, hi: number, dim: 2 | 3): Vec3 {
+  for (let k = 0; k < 40; k++) {
+    const v: Vec3 = [irand(rng, lo, hi), irand(rng, lo, hi), dim === 2 ? 0 : irand(rng, lo, hi)]
+    if (v[0] !== 0 || v[1] !== 0 || v[2] !== 0) return v
+  }
+  return dim === 2 ? [1, 0, 0] : [1, 0, 0]
+}
+
+export function key(v: Vec3): string {
+  return `${v[0]},${v[1]},${v[2]}`
+}
+
+export function uniqueVecs(rng: Rng, n: number, lo: number, hi: number, dim: 2 | 3, required: Vec3[] = []): Vec3[] {
+  const seen = new Set(required.map(key))
+  const out = required.slice()
+  let guard = 0
+  while (out.length < n && guard++ < 200) {
+    const v = ivec(rng, lo, hi, dim)
+    if (seen.has(key(v))) continue
+    seen.add(key(v))
+    out.push(v)
+  }
+  return shuffle(rng, out)
+}
+
+export function decoys(rng: Rng, n: number, lo: number, hi: number, dim: 2 | 3, forbidden: Vec3[] = []): Vec3[] {
+  const seen = new Set(forbidden.map(key))
+  const out: Vec3[] = []
+  let guard = 0
+  while (out.length < n && guard++ < 240) {
+    const v = ivec(rng, lo, hi, dim)
+    if (seen.has(key(v))) continue
+    seen.add(key(v))
+    out.push(v)
+  }
+  return out
+}
+
+export function notCollinear(rng: Rng, lo: number, hi: number, dim: 2 | 3 = 3): [Vec3, Vec3] {
+  for (let i = 0; i < 50; i++) {
+    const a = ivec(rng, lo, hi, dim)
+    const b = ivec(rng, lo, hi, dim)
+    if (length(cross(a, b)) >= 1) return [a, b]
+  }
+  return dim === 2
+    ? [
+        [2, 1, 0],
+        [1, 2, 0],
+      ]
+    : [
+        [1, 0, 0],
+        [0, 1, 0],
+      ]
+}
+
+export function thirdIndependent(rng: Rng, a: Vec3, b: Vec3, lo: number, hi: number): Vec3 {
+  for (let i = 0; i < 60; i++) {
+    const c = ivec(rng, lo, hi, 3)
+    if (Math.abs(scalarTriple(a, b, c)) >= 1) return c
+  }
+  return [0, 0, 1]
+}
+
+export function quiz(rng: Rng, correct: string, wrongs: string[]): { options: string[]; correct: number } {
+  const unique = [correct, ...wrongs.filter((w) => w !== correct)]
+  const options = shuffle(rng, unique)
+  return { options, correct: options.indexOf(correct) }
+}
+
+export function fmtI(n: number): string {
+  return Object.is(n, -0) ? '0' : String(n)
+}
+
+export function fmtV(v: Vec3, dim: 2 | 3 = 3): string {
+  if (dim === 2) return `(${fmtI(v[0])}, ${fmtI(v[1])})`
+  return `(${fmtI(v[0])}, ${fmtI(v[1])}, ${fmtI(v[2])})`
+}
+
+export function combo(v: Vec3): string {
+  const part = (n: number, sym: string) => {
+    if (n === 0) return ''
+    const sign = n < 0 ? ' − ' : ' + '
+    const mag = Math.abs(n)
+    const coef = mag === 1 ? '' : String(mag)
+    return `${sign}${coef}${sym}`
+  }
+  let s = `${v[0] === 0 ? '' : v[0] === 1 ? 'i' : v[0] === -1 ? '−i' : `${fmtI(v[0])}i`}${part(v[1], 'j')}${part(v[2], 'k')}`
+  s = s.replace(/^\s\+\s/, '')
+  return s || '0'
+}

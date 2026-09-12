@@ -3,7 +3,6 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
 import { Color, DoubleSide, Plane, Raycaster, Vector2, Vector3, type Group } from 'three'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec } from '../curriculum/types'
-import { getModule } from '../curriculum'
 import { fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { toVec3, v3 } from './math3'
@@ -12,7 +11,7 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
   const touch = useSession((s) => s.touch)
   const updatePoint = useSession((s) => s.updatePoint)
   const setDragging = useSession((s) => s.setDragging)
-  const dim = useSession((s) => getModule(s.moduleId).steps[s.stepIndex].scene.dim)
+  const dim = useSession((s) => s.steps[s.stepIndex]?.scene.dim ?? 3)
   const { camera, gl } = useThree()
   const [drag, setDrag] = useState(false)
   const plane = useMemo(() => new Plane(), [])
@@ -78,8 +77,17 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
         opacity={spec.ghost ? 0.35 : 1}
       />
       {spec.label && (
-        <Html position={[0, 0.28, 0]} center className="point-label">
-          {spec.label}
+        <Html position={[0, 0.28, 0]} center className="point-label point-label-hit" zIndexRange={[20, 0]}>
+          <button
+            type="button"
+            className="bg-transparent p-0 text-inherit"
+            onClick={(e) => {
+              e.stopPropagation()
+              touch(spec.id)
+            }}
+          >
+            {spec.label}
+          </button>
         </Html>
       )}
     </mesh>

@@ -10,6 +10,7 @@ export function Home() {
   const path = useSession((s) => s.path)
   const setPath = useSession((s) => s.setPath)
   const enterLab = useSession((s) => s.enterLab)
+  const enterPractice = useSession((s) => s.enterPractice)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
 
@@ -81,9 +82,14 @@ export function Home() {
                   {m.id === 4 && 'Antysymetria a∧b, pole równoległoboku, trzy cienie i a×b z reguły Sarrusa.'}
                   {m.id === 5 && 'Iloczyn mieszany (a×b)·c, objętość równoległościanu, czworościan 1/6 i det 3×3.'}
                 </p>
-                <Button className="mt-4 w-full" onClick={() => enterLab(m.id)}>
-                  Start lekcji
-                </Button>
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  <Button className="w-full" onClick={() => enterLab(m.id)}>
+                    Start lekcji
+                  </Button>
+                  <Button variant="outline" className="w-full" onClick={() => enterPractice(m.id)}>
+                    Ćwiczenia
+                  </Button>
+                </div>
               </article>
             ))}
           </div>
@@ -91,8 +97,8 @@ export function Home() {
             <p className="text-slate-400">{ATTRIBUTION}</p>
             <p className="whitespace-pre-line">{ANNOTATION}</p>
             <p>
-              Na podstawie dokumentacji dydaktycznej (moduły 1–5). Pulpit: kliknięcie = dotknięcie, przeciąganie =
-              chwyt. Na goglach: przycisk „Wejdź do VR” (WebXR).
+              Na podstawie dokumentacji dydaktycznej (moduły 1–5) oraz banku ćwiczeń. Pulpit: kliknięcie =
+              dotknięcie, przeciąganie = chwyt. Na goglach: przycisk „Wejdź do VR” (WebXR).
             </p>
           </footer>
         </section>

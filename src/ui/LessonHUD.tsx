@@ -16,10 +16,13 @@ import { Button } from './Button'
 export function LessonHUD() {
   const path = useSession((s) => s.path)
   const moduleId = useSession((s) => s.moduleId)
+  const track = useSession((s) => s.track)
   const stepIndex = useSession((s) => s.stepIndex)
+  const steps = useSession((s) => s.steps)
   const next = useSession((s) => s.next)
   const prev = useSession((s) => s.prev)
   const exitLab = useSession((s) => s.exitLab)
+  const chooseMenu = useSession((s) => s.chooseMenu)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
   const feedback = useSession((s) => s.feedback)
@@ -42,17 +45,20 @@ export function LessonHUD() {
   const tryPermutation = useSession((s) => s.tryPermutation)
   const triedPerms = useSession((s) => s.triedPerms)
   const areaPhase = useSession((s) => s.areaPhase)
-  const mod = getModule(moduleId)
-  const step = mod.steps[stepIndex]
+  const touch = useSession((s) => s.touch)
+  const step = steps[stepIndex]
+  if (!step) return null
   const text = step.narration[path]
+  const isMenu = step.goal.type === 'menu'
   const canContinue = step.goal.type === 'continue' || step.goal.type === 'none'
   const current = stepIndex + 1
-  const total = mod.steps.length
+  const total = steps.length
   const last = current === total
-  const a = poses.ta
-  const b = poses.tb
+  const a = poses.ta ?? poses.a
+  const b = poses.tb ?? poses.b
+  const hideReadouts = Boolean(step.scene.hideReadouts)
   const liveDot =
-    a && b
+    a && b && !hideReadouts
       ? (a.to[0] - a.from[0]) * (b.to[0] - b.from[0]) +
         (a.to[1] - a.from[1]) * (b.to[1] - b.from[1]) +
         (a.to[2] - a.from[2]) * (b.to[2] - b.from[2])
@@ -61,11 +67,16 @@ export function LessonHUD() {
   const vb = poses.b
   const vc = poses.c
   const liveCross =
-    va && vb
+    va && vb && !hideReadouts
       ? cross(sub(va.to, va.from), sub(vb.to, vb.from))
       : null
   const liveTriple =
-    va && vb && vc ? scalarTriple(sub(va.to, va.from), sub(vb.to, vb.from), sub(vc.to, vc.from)) : null
+    va && vb && vc && !hideReadouts ? scalarTriple(sub(va.to, va.from), sub(vb.to, vb.from), sub(vc.to, vc.from)) : null
+  const liveLen = !hideReadouts && step.goal.type === 'length' && poses[step.goal.objectId]
+    ? length(sub(poses[step.goal.objectId].to, poses[step.goal.objectId].from))
+    : null
+  const practiceLabel = track === 'practice' ? 'Ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'studenci' : 'studenci+'
+  const mod = getModule(moduleId)
 
   return (
     <>
@@ -77,7 +88,7 @@ export function LessonHUD() {
             </button>
             <div className="min-w-0">
               <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
-                {mod.title} · {path === 'A' ? 'dzieci' : path === 'B' ? 'studenci' : 'studenci+'}
+                {mod.title} · {practiceLabel}
               </div>
               <div className="truncate text-sm text-white">{step.section}</div>
             </div>
@@ -161,6 +172,26 @@ export function LessonHUD() {
                 {step.scene.formula}
               </p>
             )}
+            {step.scene.board && (
+              <div className="mt-3 whitespace-pre-line rounded-xl border border-amber-300/25 bg-amber-300/8 px-3 py-2 text-sm text-amber-50">
+                <div className="text-[11px] uppercase tracking-[0.16em] text-amber-200/80">{step.scene.board.title}</div>
+                {step.scene.board.text}
+              </div>
+            )}
+            {step.scene.chips && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {step.scene.chips.map((chip) => (
+                  <Button
+                    key={chip.id}
+                    size="sm"
+                    variant={touched.includes(chip.id) ? 'default' : 'outline'}
+                    onClick={() => touch(chip.id)}
+                  >
+                    {chip.label}
+                  </Button>
+                ))}
+              </div>
+            )}
             {feedback && (
               <p className="mt-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">
                 {feedback}
@@ -175,6 +206,19 @@ export function LessonHUD() {
                 ))}
               </div>
             )}
+            {step.goal.type === 'menu' && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {step.goal.actions.map((item) => (
+                  <Button
+                    key={item.action}
+                    variant={item.action === 'sala' ? 'ghost' : item.action === 'next' ? 'default' : 'outline'}
+                    onClick={() => chooseMenu(item.action)}
+                  >
+                    {item.label}
+                  </Button>
+                ))}
+              </div>
+            )}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Button variant="ghost" size="sm" onClick={prev}>
                 <ChevronLeft size={14} /> Wstecz
@@ -182,15 +226,12 @@ export function LessonHUD() {
               <Button variant="ghost" size="sm" onClick={reset}>
                 <RotateCcw size={14} /> Reset
               </Button>
-              <Button
-                className="ml-auto"
-                size="sm"
-                onClick={next}
-                disabled={!canContinue && !last ? false : false}
-              >
-                {last && canContinue ? 'Zakończ' : 'Dalej'}
-                <ChevronRight size={14} />
-              </Button>
+              {!isMenu && (
+                <Button className="ml-auto" size="sm" onClick={next}>
+                  {last && canContinue ? 'Zakończ' : 'Dalej'}
+                  <ChevronRight size={14} />
+                </Button>
+              )}
             </div>
           </article>
 
@@ -233,6 +274,9 @@ export function LessonHUD() {
                 />
                 Normalizacja Frobeniusa
               </label>
+            )}
+            {liveLen != null && (
+              <p className="mt-3 font-serif text-sm text-cyan-100">|v| = {fmt(liveLen, 2)}</p>
             )}
             {liveDot != null && (
               <p className="mt-3 font-serif text-sm text-cyan-100">a · b = {fmt(liveDot, 2)}</p>
@@ -303,7 +347,7 @@ export function LessonHUD() {
               {step.goal.type === 'snap' && 'przeciągnij do świecącego pierścienia'}
               {step.goal.type === 'lambda' && `ustaw λ ≈ ${fmt(step.goal.value, 2)}`}
               {step.goal.type === 'place' && 'przenieś punkt do celu'}
-              {step.goal.type === 'quiz' && 'wybierz wartość śladu'}
+              {step.goal.type === 'quiz' && 'wybierz odpowiedź'}
               {step.goal.type === 'dot-zero' && 'obróć b aż a·b ≈ 0'}
               {step.goal.type === 'angle' && `ustaw kąt ≈ ${step.goal.value}°`}
               {step.goal.type === 'product-xx' && 'uzyskaj aₓbₓ = 6'}
@@ -322,8 +366,15 @@ export function LessonHUD() {
                     ? 'obróć c aż V ≈ Vmax/2'
                     : step.goal.mode === 'zero'
                       ? 'ustaw S ≈ 0 (koplanarność)'
-                      : 'obróć c aż S < 0')}
+                      : step.goal.mode === 'abs'
+                        ? `ustaw |[a, b, c]| ≈ ${step.goal.value ?? 0}`
+                        : 'obróć c aż S < 0')}
               {step.goal.type === 'permutation' && `wypróbuj ${step.goal.count} kolejności`}
+              {step.goal.type === 'length' && `ustaw |v| ≈ ${step.goal.value}`}
+              {step.goal.type === 'components' && 'ustaw składowe wektora'}
+              {step.goal.type === 'dot-value' && `ustaw a · b ≈ ${step.goal.value}`}
+              {step.goal.type === 'area-value' && `ustaw |a × b| ≈ ${step.goal.value}`}
+              {step.goal.type === 'menu' && 'wybierz: jeszcze raz, następne lub sala'}
             </p>
           </aside>
         </div>

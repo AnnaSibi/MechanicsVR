@@ -1,17 +1,23 @@
 import { create } from 'zustand'
 import { getModule, type ModuleId, type PathId } from '../curriculum'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
+import { buildPractice } from '../exercises'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { speakPolish, stopSpeech } from '../lib/speech'
 
 export type Pose = { from: Vec3; to: Vec3 }
 export type ScreenId = 'home' | 'lab'
+export type TrackId = 'lesson' | 'practice'
 
 type SessionState = {
   screen: ScreenId
+  track: TrackId
   path: PathId
   moduleId: ModuleId
+  steps: Step[]
   stepIndex: number
+  practiceSeed: number
+  exerciseStarts: number[]
   muted: boolean
   vrReady: boolean
   feedback: string | null
@@ -38,6 +44,8 @@ type SessionState = {
 
   setPath: (path: PathId) => void
   enterLab: (moduleId: ModuleId) => void
+  enterPractice: (moduleId: ModuleId) => void
+  chooseMenu: (action: 'retry' | 'next' | 'sala') => void
   exitLab: () => void
   setMuted: (muted: boolean) => void
   setVrReady: (ready: boolean) => void
@@ -91,6 +99,29 @@ function scheduleNext(get: () => SessionState) {
     liveLock = false
     get().next()
   }, 280)
+}
+
+function runtimeFrom(step: Step, index: number, extra: Partial<SessionState> = {}): Partial<SessionState> {
+  return {
+    stepIndex: index,
+    feedback: null,
+    touched: [],
+    poses: posesFrom(step.scene),
+    pointPos: pointsFrom(step.scene),
+    lambda: 1,
+    angleDeg: step.id === '3.5.05' ? 90 : 45,
+    matrixNormalized: Boolean(step.scene.matrix?.normalized),
+    celebrate: Boolean(step.celebrate),
+    speechEnded: false,
+    hasInteracted: false,
+    antisymOn: step.scene.matrix?.mode === 'antisym',
+    swapCross: false,
+    areaPhase: 0,
+    permutation: 'abc',
+    triedPerms: [],
+    movedIds: [],
+    ...extra,
+  }
 }
 
 function maybeAdvanceFromLive(
@@ -169,6 +200,10 @@ function maybeAdvanceFromLive(
     const db = sub(b.to, b.from)
     const dc = sub(c.to, c.from)
     const S = scalarTriple(da, db, dc)
+    if (goal.mode === 'abs' && goal.value !== undefined) {
+      if (Math.abs(Math.abs(S) - goal.value) <= 0.4) scheduleNext(get)
+      return
+    }
     const vmax = length(cross(da, db)) * length(dc)
     if (vmax < 0.4) return
     const ratio = Math.abs(S) / vmax
@@ -176,14 +211,53 @@ function maybeAdvanceFromLive(
     if (goal.mode === 'half' && Math.abs(ratio - 0.5) <= 0.12) scheduleNext(get)
     if (goal.mode === 'zero' && ratio <= 0.08) scheduleNext(get)
     if (goal.mode === 'negative' && S < -0.12 * vmax) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'length') {
+    const p = poses[goal.objectId]
+    if (!p) return
+    if (Math.abs(length(sub(p.to, p.from)) - goal.value) <= goal.tolerance) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'components') {
+    const p = poses[goal.objectId]
+    if (!p) return
+    if (goal.from && dist(p.from, goal.from) > goal.tolerance) return
+    if (dist(p.to, goal.to) > goal.tolerance) return
+    scheduleNext(get)
+    return
+  }
+  if (goal.type === 'dot-value') {
+    const a = poses[goal.aId]
+    const b = poses[goal.bId]
+    if (!a || !b) return
+    const d = dot(sub(a.to, a.from), sub(b.to, b.from))
+    if (Math.abs(d - goal.value) <= goal.tolerance) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'area-value') {
+    const a = poses[goal.aId]
+    const b = poses[goal.bId]
+    if (!a || !b) return
+    const area = length(cross(sub(a.to, a.from), sub(b.to, b.from)))
+    if (Math.abs(area - goal.value) <= goal.tolerance) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'place') {
+    const p = poses[goal.objectId]
+    if (p && dist(p.to, goal.position) <= goal.tolerance) scheduleNext(get)
   }
 }
 
 export const useSession = create<SessionState>((set, get) => ({
   screen: 'home',
+  track: 'lesson',
   path: 'B',
   moduleId: 1,
+  steps: getModule(1).steps,
   stepIndex: 0,
+  practiceSeed: 1,
+  exerciseStarts: [],
   muted: false,
   vrReady: false,
   feedback: null,
@@ -204,43 +278,87 @@ export const useSession = create<SessionState>((set, get) => ({
   triedPerms: [],
   movedIds: [],
 
-  step: () => getModule(get().moduleId).steps[get().stepIndex],
+  step: () => {
+    const steps = get().steps
+    return steps[get().stepIndex] ?? getModule(get().moduleId).steps[0]
+  },
   scene: () => get().step().scene,
   progress: () => {
-    const steps = getModule(get().moduleId).steps
-    const step = steps[get().stepIndex]
-    return { current: get().stepIndex + 1, total: steps.length, section: step.section }
+    const steps = get().steps
+    const step = steps[get().stepIndex] ?? steps[0]
+    return { current: get().stepIndex + 1, total: steps.length, section: step?.section ?? '' }
   },
 
   setPath: (path) => set({ path }),
 
   enterLab: (moduleId) => {
-    const first = getModule(moduleId).steps[0]
+    const steps = getModule(moduleId).steps
+    const first = steps[0]
     stopSpeech()
     liveLock = false
     set({
       screen: 'lab',
+      track: 'lesson',
       moduleId,
-      stepIndex: 0,
-      feedback: null,
-      touched: [],
-      poses: posesFrom(first.scene),
-      pointPos: pointsFrom(first.scene),
-      lambda: 1,
-      angleDeg: 45,
-      matrixNormalized: Boolean(first.scene.matrix?.normalized),
-      celebrate: false,
-      speechEnded: false,
-      hasInteracted: false,
-      antisymOn: first.scene.matrix?.mode === 'antisym',
-      swapCross: false,
-      areaPhase: 0,
-      permutation: 'abc',
-      triedPerms: [],
-      movedIds: [],
+      steps,
+      exerciseStarts: [],
+      ...runtimeFrom(first, 0),
     })
     queueMicrotask(() => get().speakCurrent())
     if (first.goal.type === 'none') window.setTimeout(() => get().next(), 400)
+  },
+
+  enterPractice: (moduleId) => {
+    const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
+    const bank = buildPractice(moduleId, seed)
+    const first = bank.steps[0]
+    stopSpeech()
+    liveLock = false
+    set({
+      screen: 'lab',
+      track: 'practice',
+      moduleId,
+      steps: bank.steps,
+      practiceSeed: seed,
+      exerciseStarts: bank.starts,
+      ...runtimeFrom(first, 0),
+    })
+    queueMicrotask(() => get().speakCurrent())
+  },
+
+  chooseMenu: (action) => {
+    if (action === 'sala') {
+      get().exitLab()
+      return
+    }
+    const { moduleId, stepIndex, steps, exerciseStarts, practiceSeed } = get()
+    const current = steps[stepIndex]?.exerciseIndex ?? 0
+    if (action === 'next') {
+      const nextStart = exerciseStarts.find((s) => s > stepIndex)
+      if (nextStart == null) {
+        get().exitLab()
+        return
+      }
+      const nextStep = steps[nextStart]
+      stopSpeech()
+      liveLock = false
+      set(runtimeFrom(nextStep, nextStart))
+      queueMicrotask(() => get().speakCurrent())
+      return
+    }
+    const seed = practiceSeed + 17 + current * 997
+    const bank = buildPractice(moduleId, seed)
+    const start = bank.starts[current] ?? 0
+    const first = bank.steps[start]
+    stopSpeech()
+    liveLock = false
+    set({
+      steps: bank.steps,
+      practiceSeed: seed,
+      exerciseStarts: bank.starts,
+      ...runtimeFrom(first, start),
+    })
+    queueMicrotask(() => get().speakCurrent())
   },
 
   exitLab: () => {
@@ -283,16 +401,18 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   setAngle: (deg) => {
-    const a = get().poses.ta
-    const b = get().poses.tb
-    if (a && b) {
+    const poses = get().poses
+    const a = poses.ta ?? poses.a
+    const b = poses.tb ?? poses.b
+    const bId = poses.tb ? 'tb' : poses.b ? 'b' : null
+    if (a && b && bId) {
       const len = length(sub(b.to, b.from)) || 2.2
       const rad = (deg * Math.PI) / 180
       const to: Vec3 = [a.from[0] + Math.cos(rad) * len, a.from[1] + Math.sin(rad) * len, a.from[2]]
       set({
         angleDeg: deg,
         hasInteracted: true,
-        poses: { ...get().poses, tb: { from: a.from, to } },
+        poses: { ...poses, [bId]: { from: a.from, to } },
       })
     } else {
       set({ angleDeg: deg, hasInteracted: true })
@@ -313,9 +433,9 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   next: () => {
-    const { moduleId, stepIndex } = get()
-    const steps = getModule(moduleId).steps
+    const { stepIndex, steps, track } = get()
     if (stepIndex >= steps.length - 1) {
+      if (track === 'practice') return
       set({ celebrate: true })
       return
     }
@@ -323,25 +443,7 @@ export const useSession = create<SessionState>((set, get) => ({
     const nextStep = steps[nextIndex]
     stopSpeech()
     liveLock = false
-    set({
-      stepIndex: nextIndex,
-      feedback: null,
-      touched: [],
-      poses: posesFrom(nextStep.scene),
-      pointPos: pointsFrom(nextStep.scene),
-      lambda: 1,
-      angleDeg: nextStep.id === '3.5.05' ? 90 : 45,
-      matrixNormalized: Boolean(nextStep.scene.matrix?.normalized),
-      celebrate: Boolean(nextStep.celebrate),
-      speechEnded: false,
-      hasInteracted: false,
-      antisymOn: nextStep.scene.matrix?.mode === 'antisym',
-      swapCross: false,
-      areaPhase: 0,
-      permutation: 'abc',
-      triedPerms: [],
-      movedIds: [],
-    })
+    set(runtimeFrom(nextStep, nextIndex))
     queueMicrotask(() => {
       get().speakCurrent()
       if (nextStep.goal.type === 'none') window.setTimeout(() => get().next(), 350)
@@ -349,30 +451,13 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   prev: () => {
-    const { stepIndex } = get()
+    const { stepIndex, steps } = get()
     if (stepIndex <= 0) return
     const prevIndex = stepIndex - 1
-    const prevStep = getModule(get().moduleId).steps[prevIndex]
+    const prevStep = steps[prevIndex]
     stopSpeech()
     liveLock = false
-    set({
-      stepIndex: prevIndex,
-      feedback: null,
-      touched: [],
-      poses: posesFrom(prevStep.scene),
-      pointPos: pointsFrom(prevStep.scene),
-      lambda: 1,
-      matrixNormalized: Boolean(prevStep.scene.matrix?.normalized),
-      celebrate: false,
-      speechEnded: false,
-      hasInteracted: false,
-      antisymOn: prevStep.scene.matrix?.mode === 'antisym',
-      swapCross: false,
-      areaPhase: 0,
-      permutation: 'abc',
-      triedPerms: [],
-      movedIds: [],
-    })
+    set(runtimeFrom(prevStep, prevIndex, { celebrate: false }))
     queueMicrotask(() => get().speakCurrent())
   },
 
@@ -399,8 +484,10 @@ export const useSession = create<SessionState>((set, get) => ({
     const step = get().step()
     const goal = step.goal
     const ids = goalIds(goal)
+    const chipIds = step.scene.chips?.map((c) => c.id) ?? []
     const isCandidate =
       ids.includes(id) ||
+      chipIds.includes(id) ||
       step.scene.points.some((p) => p.id === id) ||
       step.scene.vectors.some((v) => v.id === id) ||
       id.startsWith('cell-') ||
@@ -410,7 +497,8 @@ export const useSession = create<SessionState>((set, get) => ({
       id.startsWith('line-') ||
       id.startsWith('comp-') ||
       id.startsWith('solid-') ||
-      id.startsWith('shadow-')
+      id.startsWith('shadow-') ||
+      id.startsWith('board-')
 
     if (goal.type === 'touch') {
       if (id === goal.id) get().next()
@@ -441,10 +529,11 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   answerQuiz: (index) => {
-    const goal = get().step().goal
+    const step = get().step()
+    const goal = step.goal
     if (goal.type !== 'quiz') return
     if (index === goal.correct) get().next()
-    else set({ feedback: 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.' })
+    else set({ feedback: step.wrongText ?? 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.' })
   },
 
   updateVectorPose: (id, pose) => {

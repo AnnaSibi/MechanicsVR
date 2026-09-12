@@ -102,6 +102,12 @@ export type SceneSpec = {
   swapCrossToggle?: boolean
   demoOrbit?: boolean
   sumGhost?: boolean
+  integerSnap?: boolean
+  hideReadouts?: boolean
+  guideRadius?: number
+  board?: { id: string; title: string; text: string }
+  plane?: { u: Vec3; w: Vec3; color?: string }
+  chips?: { id: string; label: string }[]
 }
 
 export type Goal =
@@ -122,8 +128,13 @@ export type Goal =
   | { type: 'moved-both'; ids: string[] }
   | { type: 'area-extrema' }
   | { type: 'swap-cross' }
-  | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' }
+  | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' | 'abs'; value?: number }
   | { type: 'permutation'; count: number }
+  | { type: 'length'; objectId: string; value: number; tolerance: number }
+  | { type: 'components'; objectId: string; to: Vec3; from?: Vec3; tolerance: number }
+  | { type: 'dot-value'; aId: string; bId: string; value: number; tolerance: number }
+  | { type: 'area-value'; aId: string; bId: string; value: number; tolerance: number }
+  | { type: 'menu'; actions: { label: string; action: 'retry' | 'next' | 'sala' }[] }
 
 export type Step = {
   id: string
@@ -136,6 +147,7 @@ export type Step = {
   goal: Goal
   wrongText?: string
   celebrate?: boolean
+  exerciseIndex?: number
 }
 
 export type ModuleDef = {
