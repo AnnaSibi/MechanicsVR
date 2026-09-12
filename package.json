@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview --host 0.0.0.0 --port 43141",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs": "npx --yes tsx scripts/export-docs.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

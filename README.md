@@ -90,4 +90,17 @@ Układ współrzędnych jest **prawoskrętny** (X, Y, Z jak w matematyce), nieza
 
 Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, −2, 1). Iloczyn mieszany prosty: 12; nachylony: 15.
 
+## Dokumentacja
+
+Pełny opis techniczny, trzy ścieżki narracji (do korekty ze studentami), bank ćwiczeń i egzamin:
+
+- [docs/README.md](docs/README.md) — spis
+- [docs/lekcje-sciezki-i-interakcje.md](docs/lekcje-sciezki-i-interakcje.md) — A / B / C i gest przy każdym kroku lekcji
+- [docs/korekta-narracji.csv](docs/korekta-narracji.csv) — ten sam materiał do arkusza
+- [docs/cwiczenia.md](docs/cwiczenia.md) · [docs/egzamin.md](docs/egzamin.md)
+
+```bash
+npm run docs   # regeneruje tabele ze źródła src/curriculum, src/exercises, src/exam
+```
+
 Później: ewentualna natywna aplikacja na Quest.

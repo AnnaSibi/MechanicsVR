@@ -1,0 +1,36 @@
+# Dokumentacja algebraVR
+
+Wirtualne laboratorium algebry wektorowej (WebXR). Autorka: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
+
+Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorce.
+
+Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
+
+Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi oznaczenia z art. 50 rozporządzenia (UE) 2024/1689.
+
+## Spis dokumentów
+
+| Plik | Dla kogo | Treść |
+|---|---|---|
+| [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
+| [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | **korekta ze studentami** | wszystkie kroki lekcji, A/B/C i gest |
+| [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
+| [cwiczenia.md](cwiczenia.md) | dydaktyka | szablony 1.1–5.6 + przykładowy zestaw |
+| [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
+
+## Liczby (stan eksportu)
+
+- Kroków lekcji: **157**
+- Z różnym tekstem A i B: **152**
+- Z różnym tekstem B i C: **150**
+- Moduły: 5 (R², R³, skalarny, wektorowy, mieszany)
+- Ćwiczenia: 5 na moduł 1–4, 6 na moduł 5
+- Egzamin: 10 pytań, trudność A łagodny / B standard / C wymagający
+
+## Regeneracja
+
+```bash
+npx --yes tsx scripts/export-docs.ts
+```
+
+Eksport czyta wyłącznie `src/curriculum`, `src/exercises` i `src/exam` — nie przepisuj ręcznie tabel A/B/C, zmień źródło i odpal skrypt.
