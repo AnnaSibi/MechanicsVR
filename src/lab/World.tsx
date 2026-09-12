@@ -1,7 +1,8 @@
 import { useLayoutEffect } from 'react'
 import { useThree } from '@react-three/fiber'
 import { getModule } from '../curriculum'
-import { useSession } from '../store/session'
+import { add, sub, type Vec3 } from '../lib/vec'
+import { useSession, type Pose } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
 import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks } from './Interactives'
 import { VectorArrow } from './VectorArrow'
@@ -76,8 +77,9 @@ export function World() {
         />
       ))}
       {scene.snaps.map((z) => (
-        <SnapRing key={z.id} spec={z} />
+        <SnapRing key={z.id} spec={z} dim={scene.dim} />
       ))}
+      <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
       {scene.matrix?.visible && (
         <TensorGrid spec={scene.matrix} poses={poses} normalized={matrixNormalized || Boolean(scene.matrix.normalized)} />
       )}
@@ -85,5 +87,37 @@ export function World() {
       {scene.rightHand && <RightHandHint />}
       {step.id === '3.5.02' && <PerpCircle />}
     </>
+  )
+}
+
+function SumGhost({
+  poses,
+  sceneHasSum,
+  dim,
+}: {
+  poses: Record<string, Pose>
+  sceneHasSum: boolean
+  dim: 2 | 3
+}) {
+  const a = poses.a
+  const b = poses.b ?? poses['neg-b'] ?? poses['neg-a']
+  if (!a || !b || sceneHasSum) return null
+  const to: Vec3 = add(a.to, sub(b.to, b.from))
+  const label = poses['neg-b'] || poses['neg-a'] ? 'a+(−b)' : 'a+b'
+  return (
+    <VectorArrow
+      spec={{
+        id: 'ghost-sum',
+        from: a.from,
+        to,
+        color: '#5dff8a',
+        label,
+        dashed: true,
+        opacity: 0.55,
+      }}
+      pose={{ from: a.from, to }}
+      dim={dim}
+      active={false}
+    />
   )
 }

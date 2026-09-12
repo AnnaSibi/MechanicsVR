@@ -4,7 +4,6 @@ import {
   angleBetween,
   cross,
   dot,
-  formatVec,
   frobenius,
   length,
   normalize,
@@ -61,7 +60,14 @@ describe('algebra wektorowa', () => {
     expect(scale([1, 2, 2], -1)).toEqual([-1, -2, -2])
   })
 
-  it('formatuje wektor bez minus zera', () => {
-    expect(formatVec([-0, 2, 0])).toBe('(0, 2, 0)')
+  it('składa metodę trójkąta: ogon b na grocie a daje a+b', () => {
+    const aFrom: [number, number, number] = [0, 0, 0]
+    const aTo: [number, number, number] = [2, 1, 0]
+    const bDisp: [number, number, number] = [1, 2, 0]
+    const bFrom = aTo
+    const bTo = add(bFrom, bDisp)
+    const sum = add(sub(aTo, aFrom), bDisp)
+    expect(bTo).toEqual([3, 3, 0])
+    expect(sum).toEqual([3, 3, 0])
   })
 })

@@ -86,12 +86,19 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
   )
 }
 
-export function SnapRing({ spec }: { spec: SnapSpec }) {
+export function SnapRing({ spec, dim }: { spec: SnapSpec; dim: 2 | 3 }) {
+  const r = spec.radius ?? 0.7
   return (
-    <mesh position={spec.position} rotation={[Math.PI / 2, 0, 0]}>
-      <torusGeometry args={[spec.radius ?? 0.38, 0.025, 10, 40]} />
-      <meshStandardMaterial color="#66f0ff" emissive="#66f0ff" emissiveIntensity={0.7} transparent opacity={0.85} />
-    </mesh>
+    <group position={spec.position}>
+      <mesh>
+        <sphereGeometry args={[r * 0.55, 18, 18]} />
+        <meshStandardMaterial color="#66f0ff" emissive="#66f0ff" emissiveIntensity={0.55} transparent opacity={0.22} />
+      </mesh>
+      <mesh rotation={dim === 2 ? [0, 0, 0] : [Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[r * 0.72, 0.035, 10, 48]} />
+        <meshStandardMaterial color="#66f0ff" emissive="#66f0ff" emissiveIntensity={0.9} transparent opacity={0.95} />
+      </mesh>
+    </group>
   )
 }
 

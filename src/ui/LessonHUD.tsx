@@ -59,7 +59,7 @@ export function LessonHUD() {
             </button>
             <div className="min-w-0">
               <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
-                {mod.title} · ścieżka {path}
+                {mod.title} · {path === 'A' ? 'dzieci' : path === 'B' ? 'studenci' : 'studenci+'}
               </div>
               <div className="truncate text-sm text-white">{step.section}</div>
             </div>

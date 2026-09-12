@@ -16,6 +16,7 @@ export function LabCanvas() {
       camera={{ position: [6.6, 4.2, 11.2], fov: 46, near: 0.1, far: 80 }}
       onCreated={({ gl }) => {
         gl.setClearColor('#070b14')
+        gl.domElement.style.touchAction = 'none'
       }}
     >
       <XR store={xrStore}>
@@ -58,14 +59,16 @@ function PreviewArrow({ dir, color }: { dir: [number, number, number]; color: st
   const d = new Vector3(...dir)
   const len = d.length()
   const q: Quaternion = lookAlong(d)
+  const coneH = 0.24
+  const shaftLen = len * 2 - coneH
   return (
     <group quaternion={q}>
-      <mesh position={[0, len / 2, 0]}>
-        <cylinderGeometry args={[0.04, 0.04, len, 12]} />
+      <mesh position={[0, -coneH / 2, 0]}>
+        <cylinderGeometry args={[0.04, 0.04, shaftLen, 12]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.3} />
       </mesh>
-      <mesh position={[0, len + 0.12, 0]}>
-        <coneGeometry args={[0.1, 0.24, 14]} />
+      <mesh position={[0, len - coneH / 2, 0]}>
+        <coneGeometry args={[0.1, coneH, 14]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.4} />
       </mesh>
     </group>

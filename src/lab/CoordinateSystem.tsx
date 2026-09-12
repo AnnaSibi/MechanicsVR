@@ -1,11 +1,10 @@
 import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
-import { DoubleSide, type Mesh } from 'three'
+import { DoubleSide, Vector3, type Mesh } from 'three'
 import { getModule } from '../curriculum'
 import { useSession } from '../store/session'
 import { AXIS, lookAlong } from './math3'
-import { Vector3 } from 'three'
 
 function Tick({ axis, i, range }: { axis: 'x' | 'y' | 'z'; i: number; range: number }) {
   if (i === 0 || Math.abs(i) > range) return null
@@ -13,12 +12,12 @@ function Tick({ axis, i, range }: { axis: 'x' | 'y' | 'z'; i: number; range: num
     axis === 'x' ? [i, 0, 0] : axis === 'y' ? [0, i, 0] : [0, 0, i]
   const color = AXIS[axis]
   const size: [number, number, number] =
-    axis === 'x' ? [0.04, 0.16, 0.04] : [0.16, 0.04, 0.04]
+    axis === 'x' ? [0.045, 0.18, 0.045] : axis === 'y' ? [0.18, 0.045, 0.045] : [0.18, 0.045, 0.045]
   return (
     <group position={pos}>
       <mesh>
         <boxGeometry args={size} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.25} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} />
       </mesh>
       <Html center distanceFactor={14} className="point-label" style={{ color }}>
         {i}
@@ -43,13 +42,18 @@ function AxisArrow({
   active: boolean
 }) {
   const touch = useSession((s) => s.touch)
-  const ref = useRef<Mesh>(null)
+  const plus = useRef<Mesh>(null)
   useFrame(({ clock }) => {
-    if (!ref.current) return
-    const mat = ref.current.material as unknown as { emissiveIntensity: number }
+    if (!plus.current) return
+    const mat = plus.current.material as unknown as { emissiveIntensity: number }
     mat.emissiveIntensity = active ? 0.55 + Math.sin(clock.elapsedTime * 4) * 0.25 : 0.22
   })
   const quat = lookAlong(new Vector3(...dir))
+  const coneH = 0.34
+  const r = active ? 0.055 : 0.042
+  const shaftLen = length * 2 - coneH
+  const shaftCenter = -coneH / 2
+
   return (
     <group
       quaternion={quat}
@@ -64,15 +68,19 @@ function AxisArrow({
         document.body.style.cursor = 'default'
       }}
     >
-      <mesh ref={ref} position={[0, length / 2, 0]}>
-        <cylinderGeometry args={[active ? 0.055 : 0.038, active ? 0.055 : 0.038, length, 16]} />
+      <mesh position={[0, 0, 0]}>
+        <cylinderGeometry args={[0.18, 0.18, length * 2, 8]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <mesh ref={plus} position={[0, shaftCenter, 0]}>
+        <cylinderGeometry args={[r, r, shaftLen, 18]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.25} />
       </mesh>
-      <mesh position={[0, length + 0.16, 0]}>
-        <coneGeometry args={[0.12, 0.32, 20]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.4} />
+      <mesh position={[0, length - coneH / 2, 0]}>
+        <coneGeometry args={[0.13, coneH, 20]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.45} />
       </mesh>
-      <Html position={[0, length + 0.55, 0]} center className="axis-label" style={{ color }}>
+      <Html position={[0, length + 0.42, 0]} center className="axis-label" style={{ color }}>
         {label}
       </Html>
     </group>
@@ -108,26 +116,27 @@ export function CoordinateSystem({
   const moduleId = useSession((s) => s.moduleId)
   const stepIndex = useSession((s) => s.stepIndex)
   const step = getModule(moduleId).steps[stepIndex]
-  const len = range + 0.6
+  const len = range + 0.85
   const ticks = Array.from({ length: range * 2 + 1 }, (_, k) => k - range)
   const originActive = step.goal.type === 'touch' && step.goal.id === 'origin'
   const xActive = step.goal.type === 'touch' && step.goal.id === 'axis-x'
   const yActive = step.goal.type === 'touch' && step.goal.id === 'axis-y'
   const zActive = step.goal.type === 'touch' && step.goal.id === 'axis-z'
+  const extent = range * 2 + 2
 
   return (
     <group>
       {xyPlane && (
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[range * 2 + 2, range * 2 + 2]} />
-          <meshStandardMaterial color="#0b1524" transparent opacity={0.42} side={DoubleSide} />
-        </mesh>
+        <>
+          <mesh position={[0, 0, -0.03]}>
+            <planeGeometry args={[extent, extent]} />
+            <meshStandardMaterial color="#0b1524" transparent opacity={0.38} side={DoubleSide} />
+          </mesh>
+          <gridHelper args={[extent, (range + 1) * 2, '#24486e', '#152338']} rotation={[Math.PI / 2, 0, 0]} />
+        </>
       )}
       {dim === 3 && (
-        <gridHelper
-          args={[range * 2 + 2, (range + 1) * 2, '#1e3a5f', '#132033']}
-          position={[0, -0.02, 0]}
-        />
+        <gridHelper args={[extent, (range + 1) * 2, '#1e3a5f', '#132033']} position={[0, -0.02, 0]} />
       )}
       {showX && (
         <AxisArrow id="axis-x" color={AXIS.x} dir={[1, 0, 0]} length={len} label="X" active={xActive} />
@@ -154,7 +163,7 @@ export function CoordinateSystem({
             document.body.style.cursor = 'default'
           }}
         >
-          <sphereGeometry args={[originActive ? 0.16 : 0.12, 24, 24]} />
+          <sphereGeometry args={[originActive ? 0.18 : 0.13, 24, 24]} />
           <meshStandardMaterial
             color={AXIS.origin}
             emissive={AXIS.origin}
@@ -163,7 +172,7 @@ export function CoordinateSystem({
         </mesh>
       )}
       {origin && originLabel && (
-        <Html position={[0.25, 0.3, 0.12]} center className="axis-label" style={{ color: AXIS.origin }}>
+        <Html position={[0.28, 0.32, 0.12]} center className="axis-label" style={{ color: AXIS.origin }}>
           {originLabel}
         </Html>
       )}

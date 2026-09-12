@@ -144,7 +144,7 @@ export function emptyScene(dim: 2 | 3, range = dim === 2 ? 3 : 4): SceneSpec {
 export function scene2d(partial: Partial<SceneSpec> = {}): SceneSpec {
   return {
     dim: 2,
-    axisRange: 3,
+    axisRange: 4,
     showX: true,
     showY: true,
     showZ: false,
