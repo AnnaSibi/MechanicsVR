@@ -101,7 +101,7 @@ export function LessonHUD() {
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-3 sm:p-4">
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col p-3 sm:p-4">
         <header className="pointer-events-auto flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 bg-[#0c1422]/80 px-3 py-2 backdrop-blur">
             <button type="button" onClick={exitLab} className="rounded-lg p-1 text-slate-300 hover:bg-white/10" aria-label="Wyjście">
@@ -163,8 +163,8 @@ export function LessonHUD() {
             </div>
         </header>
 
-        <div className="flex max-w-full flex-col items-stretch gap-3 lg:flex-row lg:items-end">
-          <article className="pointer-events-auto w-full max-w-xl rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
+        <div className="mt-3 flex min-h-0 flex-col items-stretch gap-3 lg:flex-row lg:items-start lg:justify-between">
+          <article className="pointer-events-auto max-h-[min(48vh,28rem)] w-full max-w-md self-start overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur lg:max-w-lg">
             <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
               <span>
                 {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total} · ${step.id}`}
@@ -303,7 +303,7 @@ export function LessonHUD() {
             </div>
           </article>
 
-          <aside className="pointer-events-auto hidden w-[280px] shrink-0 rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur lg:block">
+          <aside className="pointer-events-auto hidden max-h-[min(48vh,28rem)] w-[260px] shrink-0 self-start overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur lg:block">
             {step.scene.lambdaControl && (
               <label className="block text-sm">
                 <span className="text-slate-400">λ = {fmt(lambda, 2)}</span>

@@ -4,15 +4,17 @@ import { useLayoutEffect } from 'react'
 import { useSession } from '../store/session'
 import type { VrEnv } from './vrEnv'
 
+const FLOOR_Y = -8.5
+
 const TREES: { pos: [number, number, number]; color: string; scale: number }[] = [
-  { pos: [14, 0, -11], color: '#7dce9a', scale: 1.15 },
-  { pos: [-16, 0, -9], color: '#f6a4c8', scale: 1.35 },
-  { pos: [18, 0, 6], color: '#9ad7ff', scale: 1 },
-  { pos: [-13, 0, 14], color: '#ffe08a', scale: 1.2 },
-  { pos: [8, 0, 18], color: '#c4b5fd', scale: 0.95 },
-  { pos: [-20, 0, 2], color: '#86efac', scale: 1.4 },
-  { pos: [22, 0, -4], color: '#fda4af', scale: 1.1 },
-  { pos: [-6, 0, -19], color: '#fde68a', scale: 1.25 },
+  { pos: [14, FLOOR_Y, -11], color: '#7dce9a', scale: 1.15 },
+  { pos: [-16, FLOOR_Y, -9], color: '#f6a4c8', scale: 1.35 },
+  { pos: [18, FLOOR_Y, 6], color: '#9ad7ff', scale: 1 },
+  { pos: [-13, FLOOR_Y, 14], color: '#ffe08a', scale: 1.2 },
+  { pos: [8, FLOOR_Y, 18], color: '#c4b5fd', scale: 0.95 },
+  { pos: [-20, FLOOR_Y, 2], color: '#86efac', scale: 1.4 },
+  { pos: [22, FLOOR_Y, -4], color: '#fda4af', scale: 1.1 },
+  { pos: [-6, FLOOR_Y, -19], color: '#fde68a', scale: 1.25 },
 ]
 
 function Tree({ pos, color, scale }: { pos: [number, number, number]; color: string; scale: number }) {
@@ -41,7 +43,7 @@ function StoryWorld() {
       <Stars radius={80} depth={40} count={1200} factor={3.2} saturation={0.6} fade speed={0.4} />
       <Sparkles count={70} scale={[12, 6, 12]} size={3.5} speed={0.35} color="#ffe7a3" opacity={0.85} />
       <Sparkles count={40} scale={[10, 5, 10]} size={2.2} speed={0.55} color="#ffc6e4" opacity={0.7} position={[0, 1.4, 0]} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, FLOOR_Y, 0]}>
         <circleGeometry args={[42, 48]} />
         <meshStandardMaterial color="#d8f3dc" roughness={0.95} />
       </mesh>

@@ -1,7 +1,7 @@
 import { Text } from '@react-three/drei'
-import { type ThreeEvent } from '@react-three/fiber'
+import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { DoubleSide, Group, Vector3 } from 'three'
+import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
 import { getModule, PATHS } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
@@ -17,6 +17,10 @@ import { goalCaption } from '../ui/goalCopy'
 const PANEL_W = 1.24
 const PANEL_H = 1.96
 const INNER = 1.1
+const _camWorld = new Vector3()
+const _hudWorld = new Vector3()
+const _fromQ = new Quaternion()
+const _toQ = new Quaternion()
 
 function useHudDrag() {
   const hudPos = useSession((s) => s.hudPos)
@@ -32,6 +36,18 @@ function useHudDrag() {
     if (!group.current || drag.current) return
     group.current.position.set(hudPos[0], hudPos[1], hudPos[2])
   }, [hudPos])
+
+  useFrame(({ camera }) => {
+    const g = group.current
+    if (!g) return
+    camera.getWorldPosition(_camWorld)
+    g.getWorldPosition(_hudWorld)
+    // Tylko yaw: panel zostaje pionowo, +Z (przód z tekstem) patrzy na headset.
+    _fromQ.copy(g.quaternion)
+    g.lookAt(_camWorld.x, _hudWorld.y, _camWorld.z)
+    _toQ.copy(g.quaternion)
+    g.quaternion.copy(_fromQ).slerp(_toQ, drag.current ? 0.06 : 0.1)
+  })
 
   function applyHit(world: [number, number, number]) {
     const g = group.current
