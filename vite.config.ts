@@ -6,6 +6,16 @@ import { defineConfig, type Plugin } from 'vite'
 
 const PORT = 43141
 
+function lanIps(): string[] {
+  const ips: string[] = []
+  for (const addrs of Object.values(networkInterfaces())) {
+    for (const a of addrs ?? []) {
+      if (a.family === 'IPv4' && !a.internal) ips.push(a.address)
+    }
+  }
+  return ips
+}
+
 function lanHostsPlugin(): Plugin {
   return {
     name: 'lan-hosts',
@@ -30,8 +40,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     basicSsl({
-      name: 'algebravr',
-      domains: ['localhost', '127.0.0.1'],
+      name: 'algebravr-lan',
+      domains: ['localhost', '127.0.0.1', '::1', ...lanIps()],
     }),
     lanHostsPlugin(),
   ],
@@ -40,6 +50,12 @@ export default defineConfig({
     port: PORT,
     strictPort: true,
     allowedHosts: true,
+    headers: {
+      'Cache-Control': 'no-store',
+    },
+    hmr: {
+      overlay: true,
+    },
   },
   preview: {
     host: '0.0.0.0',

@@ -26,6 +26,14 @@ export function lookAlong(dir: Vector3): Quaternion {
   return new Quaternion().setFromUnitVectors(yUp, n)
 }
 
+/** Yaw (rad) tak żeby +Z patrzyło na (toX, toZ). `null` gdy cel jest w tej samej kolumnie XZ. */
+export function yawTowardXZ(fromX: number, fromZ: number, toX: number, toZ: number): number | null {
+  const dx = toX - fromX
+  const dz = toZ - fromZ
+  if (!Number.isFinite(dx) || !Number.isFinite(dz) || dx * dx + dz * dz < 1e-8) return null
+  return Math.atan2(dx, dz)
+}
+
 /**
  * Poza XROrigin: oczy w `eye`, −Z kamery na `target`.
  * Object3D.lookAt odwraca przód ( +Z na cel ) — headset patrzyłby tyłem do układu.

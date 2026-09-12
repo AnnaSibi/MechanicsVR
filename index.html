@@ -4,20 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Cache-Control" content="no-store" />
     <title>algebraVR — laboratorium algebry wektorowej</title>
     <meta
       name="description"
       content="Wirtualne laboratorium algebry wektorowej: R², R³, wersory i iloczyn skalarny. WebXR."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.addEventListener('error', function (e) {
+        if (!e.message) return
+        var root = document.getElementById('root')
+        if (!root || root.dataset.booterr || root.childNodes.length) return
+        root.dataset.booterr = '1'
+        root.innerHTML =
+          '<pre style="color:#fecaca;padding:24px;white-space:pre-wrap;font:14px/1.45 ui-monospace,monospace">Błąd: ' +
+          String(e.message) +
+          (e.filename ? '\n' + e.filename + ':' + e.lineno : '') +
+          '</pre>'
+      })
+    </script>
+    <script type="module" src="/src/main.tsx?v=quest-boot"></script>
   </body>
 </html>

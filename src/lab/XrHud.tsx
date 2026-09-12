@@ -8,7 +8,7 @@ import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { DragPlane } from './dragPlane'
 import { FONT } from './font'
-import { toVec3 } from './math3'
+import { toVec3, yawTowardXZ } from './math3'
 import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpList'
@@ -18,9 +18,9 @@ const PANEL_W = 1.24
 const PANEL_H = 1.96
 const INNER = 1.1
 const _camWorld = new Vector3()
-const _hudWorld = new Vector3()
-const _fromQ = new Quaternion()
+const _camLocal = new Vector3()
 const _toQ = new Quaternion()
+const _yAxis = new Vector3(0, 1, 0)
 
 function useHudDrag() {
   const hudPos = useSession((s) => s.hudPos)
@@ -39,14 +39,16 @@ function useHudDrag() {
 
   useFrame(({ camera }) => {
     const g = group.current
-    if (!g) return
+    const parent = g?.parent
+    if (!g || !parent) return
     camera.getWorldPosition(_camWorld)
-    g.getWorldPosition(_hudWorld)
-    // Tylko yaw: panel zostaje pionowo, +Z (przód z tekstem) patrzy na headset.
-    _fromQ.copy(g.quaternion)
-    g.lookAt(_camWorld.x, _hudWorld.y, _camWorld.z)
-    _toQ.copy(g.quaternion)
-    g.quaternion.copy(_fromQ).slerp(_toQ, drag.current ? 0.06 : 0.1)
+    if (!Number.isFinite(_camWorld.x) || !Number.isFinite(_camWorld.z)) return
+    _camLocal.copy(_camWorld)
+    parent.worldToLocal(_camLocal)
+    const yaw = yawTowardXZ(g.position.x, g.position.z, _camLocal.x, _camLocal.z)
+    if (yaw == null) return
+    _toQ.setFromAxisAngle(_yAxis, yaw)
+    g.quaternion.slerp(_toQ, drag.current ? 0.06 : 0.1)
   })
 
   function applyHit(world: [number, number, number]) {
