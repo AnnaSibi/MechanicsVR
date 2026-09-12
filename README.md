@@ -23,7 +23,7 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 - **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
 
-Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; kamerę trzyma headset.
+Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; prawy drążek krąży wokół początku układu (lewo/prawo, bliżej/dalej), lewy unosi i opuszcza widok, tak żeby osie zostawały na środku.
 
 ## Uruchomienie na swoim komputerze
 
@@ -77,6 +77,7 @@ W Meta Browser: `https://127.0.0.1:43141` (zaakceptuj certyfikat).
 | Snap | upuść w świecącym pierścieniu | to samo |
 | Skalowanie λ | grot albo suwak | grot albo przyciski ± na panelu 3D |
 | Lekcja A/B/C, Dalej, quiz | HUD HTML | panel 3D po lewej od sceny |
+| Orbit wokół początku układu | mysz (OrbitControls) | **prawy drążek:** lewo/prawo (azymut) i bliżej/dalej (odległość); **lewy drążek:** góra/dół. Początek układu zostaje na środku widoku. |
 | Wyjście z VR | — | przycisk **Wyjdź z VR** na panelu (albo systemowy Quest) |
 | Narracja | Web Speech API (pl-PL), można wyciszyć | to samo |
 

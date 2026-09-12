@@ -350,6 +350,9 @@ export function XrHud() {
         <XrBtn position={[-0.28, 0, 0]} w={0.48} h={0.11} label={muted ? 'Włącz głos' : 'Wycisz'} onClick={() => setMuted(!muted)} />
         <XrBtn position={[0.32, 0, 0]} w={0.48} h={0.11} label="Wyjdź z VR" onClick={() => exitVR()} />
       </group>
+      <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={0.026} color="#64748b" maxWidth={INNER}>
+        Prawy drążek: lewo/prawo i bliżej/dalej · Lewy: góra/dół · środek = początek układu
+      </HudText>
     </group>
   )
 }

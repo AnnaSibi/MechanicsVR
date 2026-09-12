@@ -1,11 +1,12 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
-import { IfInSessionMode, XR, XROrigin, useXR } from '@react-three/xr'
+import { IfInSessionMode, XR, useXR } from '@react-three/xr'
 import { Quaternion, Vector3 } from 'three'
 import { useSession } from '../store/session'
 import { lookAlong } from './math3'
 import { World } from './World'
 import { XrHud } from './XrHud'
+import { XrOrbitRig } from './XrOrbit'
 import { xrStore } from './xr'
 
 function LabOrbit() {
@@ -41,11 +42,11 @@ export function LabCanvas() {
       }}
     >
       <XR store={xrStore}>
-        <XROrigin position={[0, 0, 9]}>
+        <XrOrbitRig>
           <IfInSessionMode allow="immersive-vr">
             <XrHud />
           </IfInSessionMode>
-        </XROrigin>
+        </XrOrbitRig>
         <World />
         <LabOrbit />
       </XR>
