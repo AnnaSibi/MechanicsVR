@@ -146,7 +146,7 @@ export function DragSpaceCatcher({
   }
 }) {
   return (
-    <mesh renderOrder={-10} {...handlers}>
+    <mesh renderOrder={-10} pointerEventsType={{ deny: 'grab' }} {...handlers}>
       <sphereGeometry args={[80, 12, 12]} />
       <meshBasicMaterial transparent opacity={0} depthWrite={false} side={DoubleSide} />
     </mesh>
@@ -176,6 +176,7 @@ export function AxisGrab({
       <mesh
         position={mid}
         quaternion={quat}
+        pointerEventsType={{ deny: 'grab' }}
         {...handlers}
         onPointerOver={() => {
           document.body.style.cursor = 'grab'
@@ -219,6 +220,7 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
       {drag && <DragSpaceCatcher handlers={handlers} />}
       <mesh
         position={position}
+        pointerEventsType={{ deny: 'grab' }}
         onClick={(e) => {
           e.stopPropagation()
           if (!drag) touch(spec.id)

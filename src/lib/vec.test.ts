@@ -119,6 +119,24 @@ describe('algebra wektorowa', () => {
     expect(sarrusDetPlus(a, b, c) - sarrusDetMinus(a, b, c)).toBe(scalarTriple(a, b, c))
   })
 
+  it('zgadza stałe lekcji modułów 1–4 z wzorami', () => {
+    expect(length([2, 3, 0])).toBeCloseTo(Math.sqrt(13))
+    expect(add([2, 1, 0], [1, 2, 0])).toEqual([3, 3, 0])
+    expect(sub([2, 1, 0], [1, 2, 0])).toEqual([1, -1, 0])
+    expect(add([2, 1, 1], [-1, 2, 1])).toEqual([1, 3, 2])
+    expect(sub([2, 1, 1], [-1, 2, 1])).toEqual([3, -1, 0])
+    expect(dot([2, 1, 3], [3, 2, 1])).toBe(11)
+    expect(dot([3, 3, 3], [3, -3, 0])).toBe(0)
+    expect(dot([3, 3, 3], [3, 0, -3])).toBe(0)
+    const n = cross([1, 2, 0], [0, 1, 2])
+    expect(n).toEqual([4, -2, 1])
+    expect(sarrusCrossPlus([1, 2, 0], [0, 1, 2])).toEqual([4, 0, 1])
+    expect(sarrusCrossMinus([1, 2, 0], [0, 1, 2])).toEqual([0, 2, 0])
+    const aa = length([1, 2, 0])
+    const bb = length([0, 1, 2])
+    expect(aa * bb * Math.sin(angleBetween([1, 2, 0], [0, 1, 2]))).toBeCloseTo(Math.sqrt(21))
+  })
+
   it('rzutuje promień na oś bez skoku', () => {
     const onAxis = closestOnLineToRay([0, 0, 0], [0, 4, 0], [5, 2, 0], [-1, 0, 0])
     expect(onAxis[0]).toBeCloseTo(0)

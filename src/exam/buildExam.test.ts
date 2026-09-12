@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { cross, length, sub } from '../lib/vec'
 import { buildExam } from './buildExam'
 import { EXAM_LENGTH } from './difficulty'
 
@@ -37,6 +38,22 @@ describe('egzamin', () => {
       expect(q.goal.type).toBe('touch')
       for (const p of q.scene.points) {
         expect(p.label ?? '').not.toMatch(/\d/)
+      }
+    }
+  })
+
+  it('pytanie o |a×b| ma dokładne całkowite pole', () => {
+    for (const path of ['B', 'C'] as const) {
+      for (const seed of [1, 2, 7, 13, 42, 99, 128, 255]) {
+        const step = buildExam(path, seed).find((s) => s.id === 'e9')!
+        const a = step.scene.vectors.find((v) => v.id === 'a')!
+        const b = step.scene.vectors.find((v) => v.id === 'b')!
+        const area = length(cross(sub(a.to, a.from), sub(b.to, b.from)))
+        expect(Math.abs(area - Math.round(area)), `${path} seed ${seed}`).toBeLessThan(1e-9)
+        expect(step.goal.type).toBe('quiz')
+        if (step.goal.type === 'quiz') {
+          expect(step.goal.options[step.goal.correct]).toBe(String(Math.round(area)))
+        }
       }
     }
   })

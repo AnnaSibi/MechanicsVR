@@ -1,7 +1,7 @@
 import type { PathId, Step } from '../curriculum/types'
 import { cross, dot, length, scalarTriple, type Vec3 } from '../lib/vec'
 import { arrow, C_A, C_B, C_C, C_K, r2, r3, st } from '../exercises/helpers'
-import { combo, decoys, fmtV, ivec, mulberry32, notCollinear, pick, quiz, shuffle, thirdIndependent, uniqueVecs, type Rng } from '../exercises/rng'
+import { combo, decoys, fmtV, integerCrossArea, ivec, mulberry32, notCollinear, pick, quiz, shuffle, thirdIndependent, uniqueVecs, type Rng } from '../exercises/rng'
 import { EXAM_LENGTH } from './difficulty'
 
 function span(path: PathId): { dim: 2 | 3; lo: number; hi: number } {
@@ -343,9 +343,19 @@ function qArea(path: PathId, rng: Rng): Step {
       { expectedText: 'gdy tworzą kąt prosty', wrongText: 'Pole jest największe przy kącie prostym.', exerciseIndex: 8 },
     )
   }
-  const a: Vec3 = path === 'C' ? ivec(rng, -3, 3, 3) : [3, 0, 0]
-  const b: Vec3 = path === 'C' ? pick(rng, [[0, 2, 0], [1, 2, 0], [0, 0, 2]]) : [0, pick(rng, [2, 3]), 0]
-  const area = Math.round(length(cross(a, b)))
+  let a: Vec3
+  let b: Vec3
+  let area: number
+  if (path === 'C') {
+    const pair = integerCrossArea(rng, -3, 3)
+    a = pair.a
+    b = pair.b
+    area = pair.area
+  } else {
+    a = [3, 0, 0]
+    b = [0, pick(rng, [2, 3]), 0]
+    area = length(cross(a, b))
+  }
   const q = quiz(rng, String(area), [])
   return st(
     'e9',

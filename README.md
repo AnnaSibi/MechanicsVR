@@ -74,7 +74,8 @@ W Meta Browser: `https://127.0.0.1:43141` (zaakceptuj certyfikat).
 | Gest | Pulpit | VR |
 | --- | --- | --- |
 | Dotknięcie | klik | laser z kontrolera + trigger albo poke dłonią |
-| Chwyt wektora | przeciągnij trzon lub grot | laser albo grab pointer — przeciąganie w płaszczyźnie promienia |
+| Chwyt wektora | przeciągnij trzon lub grot | **laser + trigger** (chwyt palcami jest wyłączony — gryzł się z przeciąganiem i gubił strzałkę) |
+| Panel zadania (web) | wąska karta po prawej, **zwiń** odsłania scenę | lekcja jest panelem 3D, nie nakładką HTML |
 | Snap | upuść w świecącym pierścieniu | to samo |
 | Skalowanie λ | grot albo suwak | grot albo przyciski ± na panelu 3D |
 | Lekcja A/B/C, Dalej, quiz | HUD HTML | panel 3D — **chwyt za górną krawędź** (przesuń), przycisk reset wraca panel przed Ciebie |

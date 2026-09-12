@@ -123,11 +123,7 @@ function ex43(rng: Rng) {
 }
 
 function ex44(rng: Rng) {
-  const a = ivec(rng, -2, 2, 3)
-  let b = ivec(rng, -2, 2, 3)
-  for (let i = 0; i < 20 && (a[0] * b[1] - a[1] * b[0] === 0 && a[0] * b[2] - a[2] * b[0] === 0 && a[1] * b[2] - a[2] * b[1] === 0); i++) {
-    b = ivec(rng, -2, 2, 3)
-  }
+  const [a, b] = notCollinear(rng, -2, 2, 3)
   const r = cross(a, b)
   return [
     st(

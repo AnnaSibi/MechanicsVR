@@ -149,6 +149,33 @@ describe('poprawność merytoryczna ćwiczeń', () => {
       }
     }
   })
+
+  it('w 4.4c a×b nie jest zerem — da się ustawić złoty wektor', () => {
+    for (const seed of seeds) {
+      const step = buildPractice(4, seed).steps.find((s) => s.id === '4.4c')!
+      const expected = cross(disp(step, 'a'), disp(step, 'b'))
+      expect(length(expected), `seed ${seed}`).toBeGreaterThanOrEqual(1)
+      if (step.goal.type === 'place') {
+        expect(almostEqual(step.goal.position, expected), `seed ${seed}`).toBe(true)
+        expect(length(step.goal.position)).toBeGreaterThanOrEqual(1)
+      }
+    }
+  })
+})
+
+describe('lekcja modułu 4', () => {
+  it('narysowane a×b zgadza się z iloczynem wektorów a i b', () => {
+    for (const step of getModule(4).steps) {
+      const a = step.scene.vectors.find((v) => v.id === 'a')
+      const b = step.scene.vectors.find((v) => v.id === 'b')
+      const drawn = step.scene.vectors.find((v) => v.id === 'cross-fixed' || v.id === 'axb')
+      if (!a || !b || !drawn) continue
+      expect(
+        almostEqual(sub(drawn.to, drawn.from), cross(sub(a.to, a.from), sub(b.to, b.from))),
+        step.id,
+      ).toBe(true)
+    }
+  })
 })
 
 describe('lekcja modułu 5', () => {

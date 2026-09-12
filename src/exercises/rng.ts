@@ -85,6 +85,17 @@ export function notCollinear(rng: Rng, lo: number, hi: number, dim: 2 | 3 = 3): 
       ]
 }
 
+/** Para o całkowitym |a×b|, żeby quiz o polu nie zaokrąglał √n. */
+export function integerCrossArea(rng: Rng, lo: number, hi: number): { a: Vec3; b: Vec3; area: number } {
+  for (let i = 0; i < 80; i++) {
+    const [a, b] = notCollinear(rng, lo, hi, 3)
+    const area = length(cross(a, b))
+    const rounded = Math.round(area)
+    if (rounded > 0 && Math.abs(area - rounded) < 1e-9) return { a, b, area: rounded }
+  }
+  return { a: [3, 0, 0], b: [0, 2, 0], area: 6 }
+}
+
 export function thirdIndependent(rng: Rng, a: Vec3, b: Vec3, lo: number, hi: number): Vec3 {
   for (let i = 0; i < 60; i++) {
     const c = ivec(rng, lo, hi, 3)

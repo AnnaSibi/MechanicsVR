@@ -3,11 +3,15 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Matrix4, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
 import type { SnapSpec, VectorSpec } from '../curriculum/types'
+import { acceptDragHit, keepMinLength, snapIntegerTip } from '../lib/dragPose'
 import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
+import { DragSpaceCatcher } from './Interactives'
 import { AXIS, lookAlong, v3 } from './math3'
 import { WorldLabel } from './WorldLabel'
 import { DragPlane } from './dragPlane'
+
+const denyGrab = { deny: 'grab' as const }
 
 const CONE_H = 0.34
 
@@ -37,7 +41,8 @@ function applyConstraint(
       const radius = Math.max(length(disp), 0.4)
       return { from: origin, to: add(origin, scale(rel, radius / n)) }
     }
-    return { from: origin, to: flatten(add(origin, rel), dim, z) }
+    const nextTo = flatten(add(origin, rel), dim, z)
+    return { from: origin, to: keepMinLength(origin, nextTo, disp) }
   }
 
   if (spec.constraint === 'scale' || (grab === 'tip' && spec.constraint !== 'free' && spec.constraint !== 'full' && spec.constraint !== 'place' && spec.constraint !== 'line')) {
@@ -145,13 +150,13 @@ export function VectorArrow({
   function applyWorld(world: Vec3) {
     const kind = grabbingRef.current
     if (!kind) return
-    let next = applyConstraint(spec, poseRef.current, kind, world, dim, offsetRef.current)
+    const prevAnchor = kind === 'tip' ? poseRef.current.to : poseRef.current.from
+    const hit = acceptDragHit(world, prevAnchor)
+    if (!hit) return
+    let next = applyConstraint(spec, poseRef.current, kind, hit, dim, offsetRef.current)
     if (integerSnap) {
       if (kind === 'tip') {
-        next = {
-          from: next.from,
-          to: [Math.round(next.to[0]), Math.round(next.to[1]), dim === 2 ? 0 : Math.round(next.to[2])],
-        }
+        next = { from: next.from, to: snapIntegerTip(next.from, next.to, dim) }
       } else {
         const from: Vec3 = [Math.round(next.from[0]), Math.round(next.from[1]), dim === 2 ? 0 : Math.round(next.from[2])]
         const d = sub(next.to, next.from)
@@ -238,6 +243,13 @@ export function VectorArrow({
   const grabbable = Boolean(spec.constraint && spec.constraint !== 'none')
   const zero = len < 0.08
   const magnetHot = nearSnap && grabbing != null
+  const dragHandlers = {
+    onPointerDown: (e: ThreeEvent<PointerEvent>) => start(spec.grabAnchor === 'tip' ? 'tip' : 'body', e),
+    onPointerMove: onMove,
+    onPointerUp: (e: ThreeEvent<PointerEvent>) => finish(e),
+    onPointerCancel: (e: ThreeEvent<PointerEvent>) => finish(e),
+    onLostPointerCapture: () => finish(),
+  }
 
   const linePts = useMemo(() => {
     if (!spec.lineOfAction) return null
@@ -272,24 +284,32 @@ export function VectorArrow({
         </>
       )}
       {bivector && <Bivector from={from} dir={dir} color={spec.color} id={`bivector-${spec.id}`} />}
+      {grabbing && <DragSpaceCatcher handlers={dragHandlers} />}
       {zero ? (
         <mesh
           position={from.toArray()}
+          pointerEventsType={denyGrab}
+          {...(grabbable ? dragHandlers : {})}
           onClick={(e) => {
             e.stopPropagation()
             touch(spec.id)
           }}
+          onPointerOver={() => {
+            document.body.style.cursor = grabbable ? 'grab' : 'pointer'
+            if (grabbable) setGrabHover(true)
+          }}
+          onPointerOut={() => {
+            if (!grabbing) document.body.style.cursor = 'default'
+            setGrabHover(false)
+          }}
         >
-          <sphereGeometry args={[0.12, 16, 16]} />
+          <sphereGeometry args={[grabbable ? 0.28 : 0.12, 16, 16]} />
           <meshStandardMaterial color={spec.color} emissive={spec.color} emissiveIntensity={0.5} />
         </mesh>
       ) : (
         <group
-          onPointerDown={(e) => start(spec.grabAnchor === 'tip' ? 'tip' : 'body', e)}
-          onPointerMove={onMove}
-          onPointerUp={(e) => finish(e)}
-          onPointerCancel={(e) => finish(e)}
-          onLostPointerCapture={() => finish()}
+          pointerEventsType={denyGrab}
+          {...dragHandlers}
           onClick={(e) => {
             if (grabbing) return
             e.stopPropagation()
@@ -322,6 +342,7 @@ export function VectorArrow({
           <mesh
             position={coneCenter.toArray()}
             quaternion={quat}
+            pointerEventsType={denyGrab}
             onPointerDown={(e) => start(spec.constraint === 'scale' || spec.constraint === 'orbit' || spec.constraint === 'tip' ? 'tip' : 'body', e)}
           >
             <coneGeometry args={[0.14, CONE_H, 18]} />

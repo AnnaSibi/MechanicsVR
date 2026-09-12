@@ -205,7 +205,19 @@ export function LiveCross({
   const from = poseOrigin(a)
   const to = add(from, n)
   const label = swapped ? 'b×a' : 'a×b'
-  if (length(n) < 0.08) return null
+  if (length(n) < 0.12) {
+    return (
+      <group>
+        <mesh position={from} pointerEventsType={{ deny: 'grab' }}>
+          <sphereGeometry args={[0.16, 16, 16]} />
+          <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.55} />
+        </mesh>
+        <WorldLabel position={[from[0], from[1] + 0.38, from[2]]} color="#ffd166">
+          {`${label} ≈ 0`}
+        </WorldLabel>
+      </group>
+    )
+  }
   return (
     <VectorArrow
       spec={{

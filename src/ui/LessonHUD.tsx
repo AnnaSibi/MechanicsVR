@@ -1,4 +1,5 @@
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Headphones,
@@ -55,6 +56,9 @@ export function LessonHUD() {
   const setVrEnv = useSession((s) => s.setVrEnv)
   const skipExamQuestion = useSession((s) => s.skipExamQuestion)
   const [vrError, setVrError] = useState<string | null>(null)
+  const [taskOpen, setTaskOpen] = useState(() =>
+    typeof window === 'undefined' ? true : window.matchMedia('(min-width: 768px)').matches,
+  )
   const step = steps[stepIndex]
   if (!step) return null
   const text = step.narration[path]
@@ -163,254 +167,222 @@ export function LessonHUD() {
             </div>
         </header>
 
-        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(26rem,calc(100%-1.5rem))] flex-col gap-3 sm:right-4 md:w-[min(26rem,38vw)]">
-          <article className="pointer-events-auto max-h-[min(42vh,26rem)] overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
-            <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
-              <span>
-                {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total} · ${step.id}`}
-              </span>
-              <span>{step.title}</span>
-            </div>
-            <div className="mb-3 h-1 overflow-hidden rounded-full bg-white/10">
-              <div
-                className="h-full rounded-full bg-cyan-300"
-                style={{ width: `${(current / total) * 100}%` }}
-              />
-            </div>
-            {step.goal.type === 'touch-all' && (
-              <p className="mb-2 text-xs text-cyan-200">
-                Zaznaczono {touched.length} / {step.goal.ids.length}
-              </p>
-            )}
-            <p className="max-h-36 overflow-y-auto font-serif text-[15px] leading-relaxed text-slate-100 hud-scroll sm:max-h-44 sm:text-base">
-              {text || '—'}
-            </p>
-            {step.hint && <p className="mt-2 text-xs text-cyan-200/90">{step.hint}</p>}
-            {step.scene.antisymToggle && (
-              <label className="mt-3 flex items-center gap-2 text-sm text-slate-200 lg:hidden">
-                <input
-                  type="checkbox"
-                  checked={antisymOn}
-                  onChange={(e) => setAntisymOn(e.target.checked)}
-                  className="accent-cyan-300"
-                />
-                {antisymLabel}
-              </label>
-            )}
-            {step.scene.swapCrossToggle && (
-              <label className="mt-3 flex items-center gap-2 text-sm text-slate-200 lg:hidden">
-                <input
-                  type="checkbox"
-                  checked={swapCross}
-                  onChange={(e) => setSwapCross(e.target.checked)}
-                  className="accent-amber-300"
-                />
-                a×b ↔ b×a
-              </label>
-            )}
-            {step.scene.permutationBoard && (
-              <div className="mt-3 grid grid-cols-2 gap-1.5 lg:hidden">
-                {PERMUTATIONS.map((p) => (
-                  <button
-                    key={`m-${p.id}`}
-                    type="button"
-                    onClick={() => tryPermutation(p.id)}
-                    className={`rounded-lg border px-2 py-1.5 text-left text-[11px] ${
-                      permutation === p.id
-                        ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
-                        : 'border-white/10 bg-white/5 text-slate-300'
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                ))}
+        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(18.25rem,calc(100vw-5.5rem))] flex-col items-end gap-2 sm:right-4">
+          {!taskOpen ? (
+            <button
+              type="button"
+              onClick={() => setTaskOpen(true)}
+              className="pointer-events-auto max-w-full truncate rounded-2xl border border-white/15 bg-[#0c1422]/90 px-3 py-2 text-left text-xs text-slate-100 shadow-lg backdrop-blur"
+            >
+              Zadanie · {step.title}
+            </button>
+          ) : (
+            <article className="pointer-events-auto max-h-[min(32vh,19rem)] w-full overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/90 p-3 backdrop-blur">
+              <div className="mb-1.5 flex items-start justify-between gap-2 text-[11px] text-slate-400">
+                <span className="min-w-0 leading-snug">
+                  {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total}`}
+                  <span className="ml-1 text-slate-200">· {step.title}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTaskOpen(false)}
+                  className="shrink-0 rounded-lg p-1 text-slate-300 hover:bg-white/10"
+                  aria-label="Zwiń panel zadania"
+                >
+                  <ChevronDown size={14} className="rotate-180" />
+                </button>
               </div>
-            )}
-            {step.scene.formula && showFormulas && (
-              <p className="mt-3 whitespace-pre-line rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 font-serif text-sm text-cyan-100">
-                {step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}
-                {step.scene.formula}
-              </p>
-            )}
-            {step.scene.board && (
-              <div className="mt-3 whitespace-pre-line rounded-xl border border-amber-300/25 bg-amber-300/8 px-3 py-2 text-sm text-amber-50">
-                <div className="text-[11px] uppercase tracking-[0.16em] text-amber-200/80">{step.scene.board.title}</div>
-                {step.scene.board.text}
+              <div className="mb-2 h-1 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-cyan-300" style={{ width: `${(current / total) * 100}%` }} />
               </div>
-            )}
-            {step.scene.chips && (
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {step.scene.chips.map((chip) => (
-                  <Button
-                    key={chip.id}
-                    size="sm"
-                    variant={touched.includes(chip.id) ? 'default' : 'outline'}
-                    onClick={() => touch(chip.id)}
-                  >
-                    {chip.label}
-                  </Button>
-                ))}
-              </div>
-            )}
-            {feedback && (
-              <p className="mt-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">
-                {feedback}
-              </p>
-            )}
-            {step.goal.type === 'quiz' && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {step.goal.options.map((opt, i) => (
-                  <Button key={opt} variant="outline" onClick={() => answerQuiz(i)}>
-                    {opt}
-                  </Button>
-                ))}
-              </div>
-            )}
-            {step.goal.type === 'menu' && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {step.goal.actions.map((item) => (
-                  <Button
-                    key={item.action}
-                    variant={item.action === 'sala' ? 'ghost' : item.action === 'next' ? 'default' : 'outline'}
-                    onClick={() => chooseMenu(item.action)}
-                  >
-                    {item.label}
-                  </Button>
-                ))}
-              </div>
-            )}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              {track !== 'exam' && (
-                <Button variant="ghost" size="sm" onClick={prev}>
-                  <ChevronLeft size={14} /> Wstecz
-                </Button>
+              {step.goal.type === 'touch-all' && (
+                <p className="mb-2 text-xs text-cyan-200">
+                  Zaznaczono {touched.length} / {step.goal.ids.length}
+                </p>
               )}
-              <Button variant="ghost" size="sm" onClick={reset}>
-                <RotateCcw size={14} /> Reset
-              </Button>
-              {track === 'exam' ? (
-                <Button className="ml-auto" variant="outline" size="sm" onClick={skipExamQuestion}>
-                  Pomiń
-                </Button>
-              ) : (
-                !isMenu && (
-                  <Button className="ml-auto" size="sm" onClick={next}>
-                    {last ? 'Zakończ' : 'Dalej'}
-                    <ChevronRight size={14} />
-                  </Button>
-                )
+              <p className="max-h-[7.5rem] overflow-y-auto font-serif text-[14px] leading-relaxed text-slate-100 hud-scroll">
+                {text || '—'}
+              </p>
+              {step.hint && <p className="mt-2 text-xs text-cyan-200/90">{step.hint}</p>}
+              {step.scene.lambdaControl && (
+                <label className="mt-2 block text-sm">
+                  <span className="text-slate-400">λ = {fmt(lambda, 2)}</span>
+                  <input
+                    type="range"
+                    min={-2}
+                    max={2.5}
+                    step={0.05}
+                    value={lambda}
+                    onChange={(e) => setLambda(Number(e.target.value))}
+                    className="mt-1 w-full accent-cyan-300"
+                  />
+                </label>
               )}
-            </div>
-          </article>
-
-          <aside className="pointer-events-auto hidden max-h-[min(36vh,22rem)] w-full shrink-0 overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur lg:block">
-            {step.scene.lambdaControl && (
-              <label className="block text-sm">
-                <span className="text-slate-400">λ = {fmt(lambda, 2)}</span>
-                <input
-                  type="range"
-                  min={-2}
-                  max={2.5}
-                  step={0.05}
-                  value={lambda}
-                  onChange={(e) => setLambda(Number(e.target.value))}
-                  className="mt-2 w-full accent-cyan-300"
-                />
-              </label>
-            )}
-            {step.scene.angleControl && (
-              <label className="mt-3 block text-sm">
-                <span className="text-slate-400">kąt α = {fmt(angleDeg, 0)}°</span>
-                <input
-                  type="range"
-                  min={0}
-                  max={180}
-                  step={1}
-                  value={angleDeg}
-                  onChange={(e) => setAngle(Number(e.target.value))}
-                  className="mt-2 w-full accent-amber-300"
-                />
-              </label>
-            )}
-            {step.scene.matrix && (
-              <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={matrixNormalized}
-                  onChange={(e) => setMatrixNormalized(e.target.checked)}
-                  className="accent-cyan-300"
-                />
-                {normalizeLabel}
-              </label>
-            )}
-            {liveLen != null && showFormulas && (
-              <p className="mt-3 font-serif text-sm text-cyan-100">|v| = {fmt(liveLen, 2)}</p>
-            )}
-            {liveDot != null && showFormulas && (
-              <p className="mt-3 font-serif text-sm text-cyan-100">a · b = {fmt(liveDot, 2)}</p>
-            )}
-            {liveCross && showFormulas && (moduleId === 4 || moduleId === 5) && (
-              <p className="mt-3 font-serif text-sm text-amber-100">
-                {swapCross ? 'b×a' : 'a×b'} = ({fmt(swapCross ? -liveCross[0] : liveCross[0], 1)},{' '}
-                {fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, {fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})
-                <br />
-                |a×b| = {fmt(length(liveCross), 2)}
-              </p>
-            )}
-            {liveTriple != null && showFormulas && moduleId === 5 && (
-              <p className="mt-2 font-serif text-sm text-pink-100">
-                S = (a×b)·c = {fmt(liveTriple, 2)}
-                <br />
-                V = |S| = {fmt(Math.abs(liveTriple), 2)}
-              </p>
-            )}
-            {step.scene.antisymToggle && (
-              <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={antisymOn}
-                  onChange={(e) => setAntisymOn(e.target.checked)}
-                  className="accent-cyan-300"
-                />
-                {antisymLabel}
-              </label>
-            )}
-            {step.scene.swapCrossToggle && (
-              <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={swapCross}
-                  onChange={(e) => setSwapCross(e.target.checked)}
-                  className="accent-amber-300"
-                />
-                a×b ↔ b×a
-              </label>
-            )}
-            {step.scene.permutationBoard && (
-              <div className="mt-3 grid grid-cols-2 gap-1.5">
-                {PERMUTATIONS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => tryPermutation(p.id)}
-                    className={`rounded-lg border px-2 py-1.5 text-left text-[11px] ${
-                      permutation === p.id
-                        ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
-                        : triedPerms.includes(p.id)
-                          ? 'border-white/20 bg-white/10 text-slate-200'
-                          : 'border-white/10 bg-white/5 text-slate-300'
-                    }`}
-                  >
-                    <span className={p.even ? 'text-emerald-300' : 'text-rose-300'}>{p.even ? '+' : '−'}</span>{' '}
-                    {p.label}
-                  </button>
-                ))}
+              {step.scene.angleControl && (
+                <label className="mt-2 block text-sm">
+                  <span className="text-slate-400">kąt α = {fmt(angleDeg, 0)}°</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={180}
+                    step={1}
+                    value={angleDeg}
+                    onChange={(e) => setAngle(Number(e.target.value))}
+                    className="mt-1 w-full accent-amber-300"
+                  />
+                </label>
+              )}
+              {step.scene.matrix && (
+                <label className="mt-2 flex items-center gap-2 text-sm text-slate-200">
+                  <input
+                    type="checkbox"
+                    checked={matrixNormalized}
+                    onChange={(e) => setMatrixNormalized(e.target.checked)}
+                    className="accent-cyan-300"
+                  />
+                  {normalizeLabel}
+                </label>
+              )}
+              {step.scene.antisymToggle && (
+                <label className="mt-2 flex items-center gap-2 text-sm text-slate-200">
+                  <input
+                    type="checkbox"
+                    checked={antisymOn}
+                    onChange={(e) => setAntisymOn(e.target.checked)}
+                    className="accent-cyan-300"
+                  />
+                  {antisymLabel}
+                </label>
+              )}
+              {step.scene.swapCrossToggle && (
+                <label className="mt-2 flex items-center gap-2 text-sm text-slate-200">
+                  <input
+                    type="checkbox"
+                    checked={swapCross}
+                    onChange={(e) => setSwapCross(e.target.checked)}
+                    className="accent-amber-300"
+                  />
+                  a×b ↔ b×a
+                </label>
+              )}
+              {step.scene.permutationBoard && (
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  {PERMUTATIONS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => tryPermutation(p.id)}
+                      className={`rounded-lg border px-2 py-1.5 text-left text-[11px] ${
+                        permutation === p.id
+                          ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
+                          : triedPerms.includes(p.id)
+                            ? 'border-white/20 bg-white/10 text-slate-200'
+                            : 'border-white/10 bg-white/5 text-slate-300'
+                      }`}
+                    >
+                      <span className={p.even ? 'text-emerald-300' : 'text-rose-300'}>{p.even ? '+' : '−'}</span>{' '}
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {step.scene.formula && showFormulas && (
+                <p className="mt-2 whitespace-pre-line rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-2.5 py-1.5 font-serif text-sm text-cyan-100">
+                  {step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}
+                  {step.scene.formula}
+                </p>
+              )}
+              {step.scene.board && (
+                <div className="mt-2 whitespace-pre-line rounded-xl border border-amber-300/25 bg-amber-300/8 px-2.5 py-1.5 text-sm text-amber-50">
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-amber-200/80">{step.scene.board.title}</div>
+                  {step.scene.board.text}
+                </div>
+              )}
+              {showFormulas && (liveLen != null || liveDot != null || liveCross || liveTriple != null) && (
+                <div className="mt-2 space-y-0.5 font-serif text-xs text-cyan-100">
+                  {liveLen != null && <p>|v| = {fmt(liveLen, 2)}</p>}
+                  {liveDot != null && <p>a · b = {fmt(liveDot, 2)}</p>}
+                  {liveCross && (moduleId === 4 || moduleId === 5) && (
+                    <p className="text-amber-100">
+                      {swapCross ? 'b×a' : 'a×b'} = (
+                      {fmt(swapCross ? -liveCross[0] : liveCross[0], 1)},{' '}
+                      {fmt(swapCross ? -liveCross[1] : liveCross[1], 1)},{' '}
+                      {fmt(swapCross ? -liveCross[2] : liveCross[2], 1)}) · |a×b| = {fmt(length(liveCross), 2)}
+                    </p>
+                  )}
+                  {liveTriple != null && moduleId === 5 && (
+                    <p className="text-pink-100">
+                      S = {fmt(liveTriple, 2)} · V = {fmt(Math.abs(liveTriple), 2)}
+                    </p>
+                  )}
+                </div>
+              )}
+              {step.scene.chips && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {step.scene.chips.map((chip) => (
+                    <Button
+                      key={chip.id}
+                      size="sm"
+                      variant={touched.includes(chip.id) ? 'default' : 'outline'}
+                      onClick={() => touch(chip.id)}
+                    >
+                      {chip.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
+              {feedback && (
+                <p className="mt-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-2.5 py-1.5 text-sm text-rose-100">
+                  {feedback}
+                </p>
+              )}
+              {step.goal.type === 'quiz' && (
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {step.goal.options.map((opt, i) => (
+                    <Button key={opt} variant="outline" onClick={() => answerQuiz(i)}>
+                      {opt}
+                    </Button>
+                  ))}
+                </div>
+              )}
+              {step.goal.type === 'menu' && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {step.goal.actions.map((item) => (
+                    <Button
+                      key={item.action}
+                      variant={item.action === 'sala' ? 'ghost' : item.action === 'next' ? 'default' : 'outline'}
+                      onClick={() => chooseMenu(item.action)}
+                    >
+                      {item.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Cel: {goalCaption(step.goal, areaPhase)}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                {track !== 'exam' && (
+                  <Button variant="ghost" size="sm" onClick={prev}>
+                    <ChevronLeft size={14} /> Wstecz
+                  </Button>
+                )}
+                <Button variant="ghost" size="sm" onClick={reset}>
+                  <RotateCcw size={14} /> Reset
+                </Button>
+                {track === 'exam' ? (
+                  <Button className="ml-auto" variant="outline" size="sm" onClick={skipExamQuestion}>
+                    Pomiń
+                  </Button>
+                ) : (
+                  !isMenu && (
+                    <Button className="ml-auto" size="sm" onClick={next}>
+                      {last ? 'Zakończ' : 'Dalej'}
+                      <ChevronRight size={14} />
+                    </Button>
+                  )
+                )}
               </div>
-            )}
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              Cel kroku: {goalCaption(step.goal, areaPhase)}
-            </p>
-          </aside>
+            </article>
+          )}
         </div>
       </div>
       {celebrate && <Confetti />}
