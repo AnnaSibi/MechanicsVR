@@ -14,7 +14,7 @@ function qPoint(path: PathId, rng: Rng): Step {
   const { dim, lo, hi } = span(path)
   const P = ivec(rng, lo, hi, dim)
   const all = uniqueVecs(rng, path === 'A' ? 6 : 8, lo, hi, dim, [P])
-  const points = all.map((p, i) => ({ id: `p${i}`, position: p, label: fmtV(p, dim) }))
+  const points = all.map((p, i) => ({ id: `p${i}`, position: p }))
   const tid = points.find((p) => p.position[0] === P[0] && p.position[1] === P[1] && p.position[2] === P[2])!.id
   const text =
     path === 'A'

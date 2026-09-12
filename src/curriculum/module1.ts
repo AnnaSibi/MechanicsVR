@@ -3,12 +3,12 @@ import type { PointSpec, SceneSpec, VectorSpec } from './types'
 import type { Vec3 } from '../lib/vec'
 
 const pointsStart: PointSpec[] = [
-  { id: 'p1', position: [2, 3, 0], label: '(2, 3)' },
-  { id: 'p2', position: [2, 0, 0], label: '(2, 0)' },
-  { id: 'p3', position: [0, 2, 0], label: '(0, 2)' },
-  { id: 'p4', position: [1, -2, 0], label: '(1, −2)' },
-  { id: 'p5', position: [-2, -1, 0], label: '(−2, −1)' },
-  { id: 'p6', position: [-1, 2, 0], label: '(−1, 2)' },
+  { id: 'p1', position: [2, 3, 0] },
+  { id: 'p2', position: [2, 0, 0] },
+  { id: 'p3', position: [0, 2, 0] },
+  { id: 'p4', position: [1, -2, 0] },
+  { id: 'p5', position: [-2, -1, 0] },
+  { id: 'p6', position: [-1, 2, 0] },
 ]
 
 const A: Vec3 = [2, 1, 0]

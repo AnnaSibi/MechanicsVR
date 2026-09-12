@@ -12,7 +12,6 @@ function ex11(rng: Rng) {
   const points = all.map((p, i) => ({
     id: `p${i}`,
     position: p,
-    label: fmtV(p, 2),
   }))
   const tid = points.find((p) => p.position[0] === target[0] && p.position[1] === target[1])!.id
   return [
@@ -34,8 +33,8 @@ function ex12(rng: Rng) {
   for (let i = 0; i < 24 && Q[0] === P[0] && Q[1] === P[1]; i++) Q = ivec(rng, -3, 3, 2)
   if (Q[0] === P[0] && Q[1] === P[1]) Q = [P[0] === 0 ? 1 : 0, P[1] === 0 ? 1 : P[1], 0]
   const points = [
-    { id: 'P', position: P, label: `P ${fmtV(P, 2)}` },
-    { id: 'Q', position: Q, label: `Q ${fmtV(Q, 2)}` },
+    { id: 'P', position: P, label: 'P' },
+    { id: 'Q', position: Q, label: 'Q' },
   ]
   const start: Vec3 = P[0] === 0 && P[1] === 0 ? [1, 1, 0] : [0, 0, 0]
   let tip: Vec3 = add(P, [2, 1, 0])

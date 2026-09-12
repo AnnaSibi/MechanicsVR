@@ -12,7 +12,6 @@ function ex21(rng: Rng) {
   const points = all.map((p, i) => ({
     id: `p${i}`,
     position: p,
-    label: fmtV(p),
   }))
   const tid = points.find((p) => p.position[0] === P[0] && p.position[1] === P[1] && p.position[2] === P[2])!.id
   return [
@@ -31,7 +30,7 @@ function ex21(rng: Rng) {
       'Wektor wodzący',
       'Patrz: z O wychodzi wektor wodzący do P. Cienie na ścianach pokazują składowe.',
       r3({
-        points: [{ id: 'P', position: P, label: `P ${fmtV(P)}` }],
+        points: [{ id: 'P', position: P, label: 'P' }],
         vectors: [arrow('a', P, C_A, { label: 'OP' })],
       }),
       { type: 'continue' },

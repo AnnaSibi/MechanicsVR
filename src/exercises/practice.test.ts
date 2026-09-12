@@ -35,4 +35,23 @@ describe('bank ćwiczeń', () => {
     const spoken = bank.steps.map((s) => s.narration.B).join(' ')
     expect(spoken).toMatch(/Ustaw|Dotknij|Wskaż|Obejrzyj|Sklasyfikuj|Wybierz|Odgadnij/)
   })
+
+  it('nie pisze współrzędnych na punktach do wskazania', () => {
+    for (const id of modules) {
+      const bank = buildPractice(id, 3)
+      for (const step of bank.steps) {
+        const goal = step.goal
+        const ids =
+          goal.type === 'touch'
+            ? [goal.id]
+            : goal.type === 'touch-any' || goal.type === 'touch-all'
+              ? goal.ids
+              : []
+        if (!step.scene.points.some((p) => ids.includes(p.id))) continue
+        for (const p of step.scene.points) {
+          expect(p.label ?? '', `${step.id} ${p.id}`).not.toMatch(/\d/)
+        }
+      }
+    }
+  })
 })

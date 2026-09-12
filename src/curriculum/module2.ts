@@ -27,21 +27,21 @@ function v(
 }
 
 const findP: PointSpec[] = [
-  { id: 'P', position: P, label: 'P (2,1,3)', color: '#ffd166' },
-  { id: 'S', position: [3, -1, 2], label: 'S (3,−1,2)' },
-  { id: 'n1', position: [-2, 1, 3], label: '(−2,1,3)' },
-  { id: 'n2', position: [2, -1, 3], label: '(2,−1,3)' },
-  { id: 'n3', position: [2, 1, -3], label: '(2,1,−3)' },
-  { id: 'n4', position: [1, 2, 2], label: '(1,2,2)' },
+  { id: 'P', position: P },
+  { id: 'S', position: [3, -1, 2] },
+  { id: 'n1', position: [-2, 1, 3] },
+  { id: 'n2', position: [2, -1, 3] },
+  { id: 'n3', position: [2, 1, -3] },
+  { id: 'n4', position: [1, 2, 2] },
 ]
 
 const findQ: PointSpec[] = [
-  { id: 'Q', position: Q, label: 'Q (−1,2,−2)', color: '#ffd166' },
-  { id: 'T', position: [-2, -3, -1], label: 'T (−2,−3,−1)' },
-  { id: 'q1', position: [-1, -2, -2], label: '(−1,−2,−2)' },
-  { id: 'q2', position: [1, 2, -2], label: '(1,2,−2)' },
-  { id: 'q3', position: [-1, 2, 2], label: '(−1,2,2)' },
-  { id: 'q4', position: [-1, -2, 2], label: '(−1,−2,2)' },
+  { id: 'Q', position: Q },
+  { id: 'T', position: [-2, -3, -1] },
+  { id: 'q1', position: [-1, -2, -2] },
+  { id: 'q2', position: [1, 2, -2] },
+  { id: 'q3', position: [-1, 2, 2] },
+  { id: 'q4', position: [-1, -2, 2] },
 ]
 
 export const module2Steps: Step[] = [
@@ -163,7 +163,7 @@ export const module2Steps: Step[] = [
     hint: 'Chwyć ruchomy punkt i dociągnij go do półprzezroczystego celu.',
     scene: s({
       points: [
-        { id: 'R-target', position: R, label: 'R (1,−2,2)', ghost: true, color: '#5dff8a' },
+        { id: 'R-target', position: R, ghost: true, color: '#5dff8a' },
         { id: 'R-handle', position: [0, 1, 1], label: 'punkt', color: '#ffd166' },
       ],
       formula: 'R = (1, −2, 2)',

@@ -29,4 +29,15 @@ describe('egzamin', () => {
     const y = buildExam('B', 99)
     expect(x[0].narration.B).not.toEqual(y[0].narration.B)
   })
+
+  it('nie pisze współrzędnych na punktach do wskazania', () => {
+    for (const path of ['A', 'B', 'C'] as const) {
+      const steps = buildExam(path, 7)
+      const q = steps[0]
+      expect(q.goal.type).toBe('touch')
+      for (const p of q.scene.points) {
+        expect(p.label ?? '').not.toMatch(/\d/)
+      }
+    }
+  })
 })
