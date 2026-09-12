@@ -106,7 +106,7 @@ export function World() {
           key={p.id}
           spec={p}
           position={pointPos[p.id] ?? p.position}
-          active={goalIds.includes(p.id)}
+          active={p.id.endsWith('-handle') || touched.includes(p.id)}
         />
       ))}
       {scene.vectors.map((v) => (
