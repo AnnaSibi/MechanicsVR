@@ -41,6 +41,11 @@ body {
   border-radius: 8px;
 }
 
+.point-label.point-label-hit {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 .axis-label {
   font-size: 16px;
   font-weight: 650;

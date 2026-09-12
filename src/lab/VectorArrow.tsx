@@ -277,9 +277,9 @@ export function VectorArrow({
             if (!grabbing) document.body.style.cursor = 'default'
           }}
         >
-          <mesh position={shaftCenter.toArray()} quaternion={quat}>
-            <cylinderGeometry args={[HIT_R, HIT_R, shaftLen + 0.2, 10]} />
-            <meshBasicMaterial transparent opacity={grabbable ? 0.06 : 0} color={spec.color} depthWrite={false} />
+          <mesh position={shaftCenter.toArray()} quaternion={quat} renderOrder={2}>
+            <cylinderGeometry args={[active ? 0.36 : HIT_R, active ? 0.36 : HIT_R, shaftLen + 0.2, 10]} />
+            <meshBasicMaterial transparent opacity={grabbable || active ? 0.08 : 0} color={spec.color} depthWrite={false} />
           </mesh>
           <mesh ref={shaft} position={shaftCenter.toArray()} quaternion={quat}>
             <cylinderGeometry args={[0.055, 0.055, shaftLen, 14]} />
@@ -325,8 +325,22 @@ export function VectorArrow({
         </group>
       )}
       {spec.label && (
-        <Html position={to.clone().add(unit.clone().multiplyScalar(0.22)).add(new Vector3(0, 0.16, 0)).toArray()} center className="point-label">
-          {spec.label}
+        <Html
+          position={to.clone().add(unit.clone().multiplyScalar(0.22)).add(new Vector3(0, 0.16, 0)).toArray()}
+          center
+          className="point-label point-label-hit"
+          zIndexRange={[20, 0]}
+        >
+          <button
+            type="button"
+            className="bg-transparent p-0 text-inherit"
+            onClick={(e) => {
+              e.stopPropagation()
+              touch(spec.id)
+            }}
+          >
+            {spec.label}
+          </button>
         </Html>
       )}
     </group>

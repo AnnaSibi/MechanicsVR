@@ -92,8 +92,8 @@ export function LessonHUD() {
           </div>
         </header>
 
-        <div className="pointer-events-auto grid gap-3 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <article className="rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
+        <div className="flex max-w-full flex-col items-stretch gap-3 lg:flex-row lg:items-end">
+          <article className="pointer-events-auto w-full max-w-xl rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
             <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
               <span>
                 Krok {current} / {total} · {step.id}
@@ -194,7 +194,7 @@ export function LessonHUD() {
             </div>
           </article>
 
-          <aside className="hidden rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur lg:block">
+          <aside className="pointer-events-auto hidden w-[280px] shrink-0 rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur lg:block">
             {step.scene.lambdaControl && (
               <label className="block text-sm">
                 <span className="text-slate-400">λ = {fmt(lambda, 2)}</span>

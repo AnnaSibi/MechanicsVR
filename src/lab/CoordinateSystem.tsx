@@ -33,6 +33,7 @@ function AxisArrow({
   length,
   label,
   active,
+  pickable,
 }: {
   id: string
   color: string
@@ -40,6 +41,7 @@ function AxisArrow({
   length: number
   label: string
   active: boolean
+  pickable: boolean
 }) {
   const touch = useSession((s) => s.touch)
   const plus = useRef<Mesh>(null)
@@ -58,20 +60,23 @@ function AxisArrow({
     <group
       quaternion={quat}
       onClick={(e) => {
+        if (!pickable) return
         e.stopPropagation()
         touch(id)
       }}
       onPointerOver={() => {
-        document.body.style.cursor = 'pointer'
+        if (pickable) document.body.style.cursor = 'pointer'
       }}
       onPointerOut={() => {
         document.body.style.cursor = 'default'
       }}
     >
-      <mesh position={[0, 0, 0]}>
-        <cylinderGeometry args={[0.18, 0.18, length * 2, 8]} />
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
+      {pickable && (
+        <mesh position={[0, 0, 0]}>
+          <cylinderGeometry args={[0.18, 0.18, length * 2, 8]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
       <mesh ref={plus} position={[0, shaftCenter, 0]}>
         <cylinderGeometry args={[r, r, shaftLen, 18]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.25} />
@@ -118,6 +123,10 @@ export function CoordinateSystem({
   const step = getModule(moduleId).steps[stepIndex]
   const len = range + 0.85
   const ticks = Array.from({ length: range * 2 + 1 }, (_, k) => k - range)
+  const pickAxes =
+    (step.goal.type === 'touch' && step.goal.id.startsWith('axis-')) ||
+    (step.goal.type === 'touch-any' && step.goal.ids.some((id) => id.startsWith('axis-'))) ||
+    (step.goal.type === 'touch-all' && step.goal.ids.some((id) => id.startsWith('axis-')))
   const originActive = step.goal.type === 'touch' && step.goal.id === 'origin'
   const xActive = step.goal.type === 'touch' && step.goal.id === 'axis-x'
   const yActive = step.goal.type === 'touch' && step.goal.id === 'axis-y'
@@ -139,13 +148,13 @@ export function CoordinateSystem({
         <gridHelper args={[extent, (range + 1) * 2, '#1e3a5f', '#132033']} position={[0, -0.02, 0]} />
       )}
       {showX && (
-        <AxisArrow id="axis-x" color={AXIS.x} dir={[1, 0, 0]} length={len} label="X" active={xActive} />
+        <AxisArrow id="axis-x" color={AXIS.x} dir={[1, 0, 0]} length={len} label="X" active={xActive} pickable={pickAxes} />
       )}
       {showY && (
-        <AxisArrow id="axis-y" color={AXIS.y} dir={[0, 1, 0]} length={len} label="Y" active={yActive} />
+        <AxisArrow id="axis-y" color={AXIS.y} dir={[0, 1, 0]} length={len} label="Y" active={yActive} pickable={pickAxes} />
       )}
       {showZ && (
-        <AxisArrow id="axis-z" color={AXIS.z} dir={[0, 0, 1]} length={len} label="Z" active={zActive} />
+        <AxisArrow id="axis-z" color={AXIS.z} dir={[0, 0, 1]} length={len} label="Z" active={zActive} pickable={pickAxes} />
       )}
       {ticksX && ticks.map((i) => <Tick key={`x${i}`} axis="x" i={i} range={range} />)}
       {ticksY && ticks.map((i) => <Tick key={`y${i}`} axis="y" i={i} range={range} />)}
