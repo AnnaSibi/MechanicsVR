@@ -102,6 +102,7 @@ export function VectorArrow({
   const updateVectorPose = useSession((s) => s.updateVectorPose)
   const checkSnap = useSession((s) => s.checkSnap)
   const setDragging = useSession((s) => s.setDragging)
+  const setGrabHover = useSession((s) => s.setGrabHover)
   const snaps = useSession((s) => s.steps[s.stepIndex]?.scene.snaps ?? [])
   const { camera, gl } = useThree()
   const shaft = useRef<Mesh>(null)
@@ -296,9 +297,11 @@ export function VectorArrow({
           }}
           onPointerOver={() => {
             document.body.style.cursor = grabbable ? 'grab' : 'pointer'
+            if (grabbable) setGrabHover(true)
           }}
           onPointerOut={() => {
             if (!grabbing) document.body.style.cursor = 'default'
+            setGrabHover(false)
           }}
         >
           <mesh position={shaftCenter.toArray()} quaternion={quat} renderOrder={2}>

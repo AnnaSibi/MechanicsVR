@@ -11,10 +11,11 @@ import { xrStore } from './xr'
 
 function LabOrbit() {
   const dragging = useSession((s) => s.dragging)
+  const grabHover = useSession((s) => s.grabHover)
   const inXR = useXR((s) => s.session != null)
   return (
     <OrbitControls
-      enabled={!dragging && !inXR}
+      enabled={!dragging && !grabHover && !inXR}
       enableDamping
       makeDefault
       dampingFactor={0.08}

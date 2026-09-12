@@ -298,6 +298,7 @@ export function LidCopy({
   const a = poses[spec.aId]
   const b = poses[spec.bId]
   const handle = useSession((s) => s.steps[s.stepIndex]?.scene.points.find((p) => p.id === 'lid-handle'))
+  const setGrabHover = useSession((s) => s.setGrabHover)
   const { handlers, drag } = usePointDrag('lid-handle', handle ?? {})
   if (!a || !b) return null
   const ua = poseVec(a)
@@ -319,9 +320,11 @@ export function LidCopy({
         {...handlers}
         onPointerOver={() => {
           document.body.style.cursor = 'grab'
+          setGrabHover(true)
         }}
         onPointerOut={() => {
           if (!drag) document.body.style.cursor = 'default'
+          setGrabHover(false)
         }}
       >
         <meshStandardMaterial

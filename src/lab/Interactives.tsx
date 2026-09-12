@@ -166,6 +166,7 @@ export function AxisGrab({
   handlers: ReturnType<typeof usePointDrag>['handlers']
   drag: boolean
 }) {
+  const setGrabHover = useSession((s) => s.setGrabHover)
   const len = Math.hypot(axis[0], axis[1], axis[2])
   if (len < 0.05) return null
   const mid = [origin[0] + axis[0] * 0.5, origin[1] + axis[1] * 0.5, origin[2] + axis[2] * 0.5] as Vec3
@@ -178,9 +179,11 @@ export function AxisGrab({
         {...handlers}
         onPointerOver={() => {
           document.body.style.cursor = 'grab'
+          setGrabHover(true)
         }}
         onPointerOut={() => {
           if (!drag) document.body.style.cursor = 'default'
+          setGrabHover(false)
         }}
       >
         <cylinderGeometry args={[0.32, 0.32, len + 0.5, 14]} />
@@ -199,6 +202,7 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
   const movable = spec.id.endsWith('-handle')
   const color = spec.color ?? (active ? '#66f0ff' : '#d7e6ff')
   const { drag, handlers } = usePointDrag(spec.id, spec)
+  const setGrabHover = useSession((s) => s.setGrabHover)
   const radius = spec.ghost ? 0.22 : movable ? 0.38 : active ? 0.18 : 0.14
 
   return (
@@ -222,9 +226,11 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
         {...(movable ? handlers : {})}
         onPointerOver={() => {
           document.body.style.cursor = movable ? 'grab' : 'pointer'
+          if (movable) setGrabHover(true)
         }}
         onPointerOut={() => {
           if (!drag) document.body.style.cursor = 'default'
+          setGrabHover(false)
         }}
       >
         <sphereGeometry args={[radius, 22, 22]} />

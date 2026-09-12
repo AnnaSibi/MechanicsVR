@@ -28,6 +28,7 @@ type SessionState = {
   angleDeg: number
   matrixNormalized: boolean
   dragging: boolean
+  grabHover: boolean
   celebrate: boolean
   speechEnded: boolean
   hasInteracted: boolean
@@ -50,6 +51,7 @@ type SessionState = {
   setMuted: (muted: boolean) => void
   setVrReady: (ready: boolean) => void
   setDragging: (v: boolean) => void
+  setGrabHover: (v: boolean) => void
   setMatrixNormalized: (v: boolean) => void
   setLambda: (v: number) => void
   setAngle: (deg: number) => void
@@ -120,6 +122,8 @@ function runtimeFrom(step: Step, index: number, extra: Partial<SessionState> = {
     permutation: 'abc',
     triedPerms: [],
     movedIds: [],
+    grabHover: false,
+    dragging: false,
     ...extra,
   }
 }
@@ -268,6 +272,7 @@ export const useSession = create<SessionState>((set, get) => ({
   angleDeg: 45,
   matrixNormalized: false,
   dragging: false,
+  grabHover: false,
   celebrate: false,
   speechEnded: false,
   hasInteracted: false,
@@ -373,6 +378,7 @@ export const useSession = create<SessionState>((set, get) => ({
 
   setVrReady: (vrReady) => set({ vrReady }),
   setDragging: (dragging) => set({ dragging }),
+  setGrabHover: (grabHover) => set({ grabHover }),
   setMatrixNormalized: (matrixNormalized) => {
     set({ matrixNormalized, hasInteracted: true })
     if (get().step().id === '3.3.02' && matrixNormalized) scheduleNext(get)
