@@ -14,6 +14,7 @@ import { VR_ENVS, enterWithEnv } from '../lab/vrEnv'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
+import { EXAM_DIFFICULTY } from '../exam/difficulty'
 import { JumpList } from './JumpList'
 import { goalCaption } from './goalCopy'
 
@@ -83,7 +84,15 @@ export function LessonHUD() {
     ? length(sub(poses[step.goal.objectId].to, poses[step.goal.objectId].from))
     : null
   const practiceLabel =
-    track === 'exam' ? 'Egzamin' : track === 'practice' ? 'Ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
+    track === 'exam'
+      ? EXAM_DIFFICULTY[path].label
+      : track === 'practice'
+        ? 'Ćwiczenia'
+        : path === 'A'
+          ? 'dzieci'
+          : path === 'B'
+            ? 'student'
+            : 'student+'
   const modTitle = track === 'exam' ? 'Egzamin' : getModule(moduleId).title
   const showFormulas = path !== 'A'
   const antisymLabel =
@@ -158,7 +167,7 @@ export function LessonHUD() {
           <article className="pointer-events-auto w-full max-w-xl rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
             <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
               <span>
-                Krok {current} / {total} · {step.id}
+                {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total} · ${step.id}`}
               </span>
               <span>{step.title}</span>
             </div>

@@ -166,7 +166,19 @@ export function XrHud() {
       ? length(sub(poses[step.goal.objectId].to, poses[step.goal.objectId].from))
       : null
   const practiceLabel =
-    track === 'exam' ? 'egzamin' : track === 'practice' ? 'ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
+    track === 'exam'
+      ? path === 'A'
+        ? 'łagodny'
+        : path === 'B'
+          ? 'standard'
+          : 'wymagający'
+      : track === 'practice'
+        ? 'ćwiczenia'
+        : path === 'A'
+          ? 'dzieci'
+          : path === 'B'
+            ? 'student'
+            : 'student+'
   const mod = getModule(moduleId)
   const showFormulas = path !== 'A'
   const antisymLabel = path === 'A' ? 'Lustro kratki' : path === 'B' ? 'Różnica tabel' : 'Antysymetria'
