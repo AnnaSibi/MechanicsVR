@@ -14,6 +14,7 @@ import { VR_ENVS, enterWithEnv } from '../lab/vrEnv'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
+import { JumpList } from './JumpList'
 import { goalCaption } from './goalCopy'
 
 export function LessonHUD() {
@@ -56,7 +57,6 @@ export function LessonHUD() {
   if (!step) return null
   const text = step.narration[path]
   const isMenu = step.goal.type === 'menu'
-  const canContinue = step.goal.type === 'continue' || step.goal.type === 'none'
   const current = stepIndex + 1
   const total = steps.length
   const last = current === total
@@ -100,7 +100,7 @@ export function LessonHUD() {
               <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
                 {mod.title} · {practiceLabel}
               </div>
-              <div className="truncate text-sm text-white">{step.section}</div>
+              <JumpList />
             </div>
           </div>
             <div className="flex flex-col items-end gap-1">
@@ -271,7 +271,7 @@ export function LessonHUD() {
               </Button>
               {!isMenu && (
                 <Button className="ml-auto" size="sm" onClick={next}>
-                  {last && canContinue ? 'Zakończ' : 'Dalej'}
+                  {last ? 'Zakończ' : 'Dalej'}
                   <ChevronRight size={14} />
                 </Button>
               )}

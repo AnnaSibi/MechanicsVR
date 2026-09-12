@@ -49,6 +49,7 @@ export function World() {
   const permutation = useSession((s) => s.permutation)
   const vrEnv = useSession((s) => s.vrEnv)
   const step = steps[stepIndex]
+  if (!step) return null
   const scene = step.scene
 
   const goalIds =

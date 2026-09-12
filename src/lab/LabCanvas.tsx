@@ -57,7 +57,7 @@ export function LabCanvas() {
 
 export function PreviewCanvas() {
   return (
-    <Canvas camera={{ position: [7, 4.5, 9], fov: 42 }} gl={{ antialias: true }}>
+    <Canvas camera={{ position: [7, 4.5, 9], fov: 42 }} gl={{ antialias: true, powerPreference: 'low-power' }}>
       <color attach="background" args={['#070b14']} />
       <hemisphereLight args={['#c9ddff', '#1a1020', 0.7]} />
       <directionalLight position={[6, 8, 4]} intensity={1.1} />

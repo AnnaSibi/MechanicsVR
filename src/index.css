@@ -84,7 +84,24 @@ body {
   animation: pulse-ring 1.6s ease-out infinite;
 }
 
-@keyframes confetti-fall {
+@keyframes verdict-pop {
+  0% {
+    transform: scale(0.35) rotate(-18deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.14) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.verdict-toast {
+  animation: verdict-pop 0.48s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
   0% {
     transform: translate3d(0, -10px, 0) rotate(0deg);
     opacity: 1;

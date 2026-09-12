@@ -11,6 +11,7 @@ import { FONT } from './font'
 import { toVec3 } from './math3'
 import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
+import { buildJumpGroups } from '../ui/jumpList'
 import { goalCaption } from '../ui/goalCopy'
 
 const PANEL_W = 1.24
@@ -88,6 +89,10 @@ function useHudDrag() {
 export function XrHud() {
   const { group, held, handlers } = useHudDrag()
   const hudReset = useSession((s) => s.resetHudPos)
+  const gotoStep = useSession((s) => s.gotoStep)
+  const exerciseStarts = useSession((s) => s.exerciseStarts)
+  const verdict = useSession((s) => s.verdict)
+  const [listOpen, setListOpen] = useState(false)
   const vrEnv = useSession((s) => s.vrEnv)
   const setVrEnv = useSession((s) => s.setVrEnv)
   const path = useSession((s) => s.path)
@@ -125,10 +130,18 @@ export function XrHud() {
 
   const text = step.narration[path]
   const isMenu = step.goal.type === 'menu'
-  const canContinue = step.goal.type === 'continue' || step.goal.type === 'none'
   const current = stepIndex + 1
   const total = steps.length
   const last = current === total
+  const jumpGroups = buildJumpGroups(steps, track, exerciseStarts)
+  const jumpRows =
+    track === 'practice'
+      ? (jumpGroups[0]?.items ?? [])
+      : jumpGroups.map((g) => ({
+          index: g.items[0].index,
+          id: g.items[0].id,
+          label: g.title,
+        }))
   const a = poses.ta ?? poses.a
   const b = poses.tb ?? poses.b
   const hideReadouts = Boolean(step.scene.hideReadouts)
@@ -434,7 +447,7 @@ export function XrHud() {
             position={[0.32, 0, 0]}
             w={0.36}
             h={0.11}
-            label={last && canContinue ? 'Zakończ' : 'Dalej'}
+            label={last ? 'Zakończ' : 'Dalej'}
             active
             onClick={next}
           />
@@ -465,9 +478,48 @@ export function XrHud() {
       <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={0.024} color="#64748b" maxWidth={INNER}>
         Górna krawędź: przesuń panel · drążki: orbit wokół O
       </HudText>
+      {verdict && (
+        <group position={[0.78, PANEL_H / 2 + 0.22, 0.06]}>
+          <mesh>
+            <circleGeometry args={[0.1, 28]} />
+            <meshBasicMaterial color={verdict === 'ok' ? '#4ade80' : '#f43f5e'} />
+          </mesh>
+          <HudText position={[0, 0, 0.01]} fontSize={0.09} color={verdict === 'ok' ? '#052e16' : '#fff1f2'}>
+            {verdict === 'ok' ? '✓' : '✕'}
+          </HudText>
+        </group>
+      )}
+      <group position={[-0.52, PANEL_H / 2 + 0.07, 0.04]}>
+        <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="lista" active={listOpen} onClick={() => setListOpen((v) => !v)} />
+      </group>
       <group position={[0.52, PANEL_H / 2 + 0.07, 0.04]}>
         <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="reset" onClick={() => hudReset()} />
       </group>
+      {listOpen && (
+        <group position={[PANEL_W / 2 + 0.58, 0, 0.06]}>
+          <mesh position={[0, 0, -0.03]}>
+            <boxGeometry args={[1.02, PANEL_H, 0.04]} />
+            <meshStandardMaterial color="#0b1220" />
+          </mesh>
+          <HudText position={[0, PANEL_H / 2 - 0.08, 0.01]} fontSize={0.032} color="#67e8f9">
+            {track === 'practice' ? 'Ćwiczenia' : 'Rozdziały'}
+          </HudText>
+          {jumpRows.map((item, i) => (
+            <XrBtn
+              key={`${item.id}-${item.index}`}
+              position={[0, PANEL_H / 2 - 0.22 - i * 0.13, 0]}
+              w={0.92}
+              h={0.11}
+              label={item.label}
+              active={item.index === stepIndex}
+              onClick={() => {
+                gotoStep(item.index)
+                setListOpen(false)
+              }}
+            />
+          ))}
+        </group>
+      )}
     </group>
   )
 }

@@ -15,6 +15,12 @@ export function Home() {
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
   const [questUrls, setQuestUrls] = useState<string[]>([])
+  const [previewReady, setPreviewReady] = useState(false)
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setPreviewReady(true), 160)
+    return () => window.clearTimeout(id)
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -35,7 +41,7 @@ export function Home() {
   return (
     <div className="relative h-dvh overflow-hidden bg-[#070b14] text-slate-100">
       <div className="pointer-events-none absolute inset-0 opacity-80">
-        <PreviewCanvas />
+        {previewReady ? <PreviewCanvas /> : <div className="h-full w-full bg-[#070b14]" />}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/88 to-[#070b14]/35" />
       <div className="relative z-10 flex h-full flex-col overflow-y-auto px-5 py-6 sm:px-10">

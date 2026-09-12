@@ -5,6 +5,10 @@ import { buildPractice } from '../exercises'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { speakPolish, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
+import { exitVR } from '../lab/xr'
+
+export const SUCCEED_MS = 720
+export const FINISH_MS = 900
 
 export type Pose = { from: Vec3; to: Vec3 }
 export type ScreenId = 'home' | 'lab'
@@ -22,6 +26,7 @@ type SessionState = {
   muted: boolean
   vrReady: boolean
   feedback: string | null
+  verdict: 'ok' | 'err' | null
   touched: string[]
   poses: Record<string, Pose>
   pointPos: Record<string, Vec3>
@@ -50,6 +55,7 @@ type SessionState = {
   enterLab: (moduleId: ModuleId) => void
   enterPractice: (moduleId: ModuleId) => void
   chooseMenu: (action: 'retry' | 'next' | 'sala') => void
+  gotoStep: (index: number) => void
   exitLab: () => void
   setMuted: (muted: boolean) => void
   setVrReady: (ready: boolean) => void
@@ -98,21 +104,52 @@ function vectorById(scene: SceneSpec, id: string): VectorSpec | undefined {
   return scene.vectors.find((v) => v.id === id)
 }
 
-let liveLock = false
+type SetState = (partial: Partial<SessionState> | ((s: SessionState) => Partial<SessionState>)) => void
 
-function scheduleNext(get: () => SessionState) {
+let liveLock = false
+let epoch = 0
+
+function cancelPending() {
+  epoch += 1
+  liveLock = false
+}
+
+function later(fn: () => void, ms: number) {
+  const my = epoch
+  setTimeout(() => {
+    if (my !== epoch) return
+    fn()
+  }, ms)
+}
+
+function scheduleNext(get: () => SessionState, ms = SUCCEED_MS) {
   if (liveLock) return
   liveLock = true
-  window.setTimeout(() => {
+  later(() => {
     liveLock = false
+    if (get().screen !== 'lab') return
     get().next()
-  }, 280)
+  }, ms)
+}
+
+function succeed(get: () => SessionState, set: SetState) {
+  if (liveLock) return
+  set({ verdict: 'ok', feedback: null })
+  scheduleNext(get, SUCCEED_MS)
+}
+
+function fail(get: () => SessionState, set: SetState, text: string) {
+  set({ verdict: 'err', feedback: text })
+  later(() => {
+    if (get().verdict === 'err') set({ verdict: null })
+  }, 1600)
 }
 
 function runtimeFrom(step: Step, index: number, extra: Partial<SessionState> = {}): Partial<SessionState> {
   return {
     stepIndex: index,
     feedback: null,
+    verdict: null,
     touched: [],
     poses: posesFrom(step.scene),
     pointPos: pointsFrom(step.scene),
@@ -143,7 +180,7 @@ function maybeAdvanceFromLive(
   const poses = get().poses
 
   if (goal.type === 'lambda') {
-    if (Math.abs(get().lambda - goal.value) <= goal.tolerance) scheduleNext(get)
+    if (Math.abs(get().lambda - goal.value) <= goal.tolerance) succeed(get, set)
     return
   }
   if (goal.type === 'product-xx') {
@@ -152,7 +189,7 @@ function maybeAdvanceFromLive(
     if (!a || !b) return
     const ax = a.to[0] - a.from[0]
     const bx = b.to[0] - b.from[0]
-    if (Math.abs(ax * bx - goal.value) <= 0.25) scheduleNext(get)
+    if (Math.abs(ax * bx - goal.value) <= 0.25) succeed(get, set)
     return
   }
   if (goal.type === 'dot-zero' || goal.type === 'orientation') {
@@ -162,25 +199,25 @@ function maybeAdvanceFromLive(
     const da = sub(a.to, a.from)
     const db = sub(b.to, b.from)
     const d = dot(da, db)
-    if (goal.type === 'dot-zero' && Math.abs(d) <= goal.tolerance) scheduleNext(get)
+    if (goal.type === 'dot-zero' && Math.abs(d) <= goal.tolerance) succeed(get, set)
     if (goal.type === 'orientation' && goal.mode === 'perpendicular' && Math.abs(d) <= 0.25) {
-      scheduleNext(get)
+      succeed(get, set)
     }
     if (goal.type === 'orientation' && goal.mode === 'parallel') {
       const la = length(da)
       const lb = length(db)
       if (la > 0.2 && lb > 0.2 && Math.abs(Math.abs(d) / (la * lb) - 1) < 0.08) {
-        scheduleNext(get)
+        succeed(get, set)
       }
     }
     return
   }
   if (goal.type === 'angle' && Math.abs(get().angleDeg - goal.value) <= goal.tolerance) {
-    scheduleNext(get)
+    succeed(get, set)
     return
   }
   if (goal.type === 'moved-both') {
-    if (goal.ids.every((id) => get().movedIds.includes(id))) scheduleNext(get)
+    if (goal.ids.every((id) => get().movedIds.includes(id))) succeed(get, set)
     return
   }
   if (goal.type === 'area-extrema') {
@@ -198,7 +235,7 @@ function maybeAdvanceFromLive(
       set({ areaPhase: 1, feedback: 'Duże pole jest. Teraz zbliż wektory, aż równoległobok zgaśnie.' })
       return
     }
-    if (phase === 1 && sin <= 0.18) scheduleNext(get)
+    if (phase === 1 && sin <= 0.18) succeed(get, set)
     return
   }
   if (goal.type === 'triple-volume') {
@@ -211,22 +248,22 @@ function maybeAdvanceFromLive(
     const dc = sub(c.to, c.from)
     const S = scalarTriple(da, db, dc)
     if (goal.mode === 'abs' && goal.value !== undefined) {
-      if (Math.abs(Math.abs(S) - goal.value) <= 0.4) scheduleNext(get)
+      if (Math.abs(Math.abs(S) - goal.value) <= 0.4) succeed(get, set)
       return
     }
     const vmax = length(cross(da, db)) * length(dc)
     if (vmax < 0.4) return
     const ratio = Math.abs(S) / vmax
-    if (goal.mode === 'max' && ratio >= 0.9) scheduleNext(get)
-    if (goal.mode === 'half' && Math.abs(ratio - 0.5) <= 0.12) scheduleNext(get)
-    if (goal.mode === 'zero' && ratio <= 0.08) scheduleNext(get)
-    if (goal.mode === 'negative' && S < -0.12 * vmax) scheduleNext(get)
+    if (goal.mode === 'max' && ratio >= 0.9) succeed(get, set)
+    if (goal.mode === 'half' && Math.abs(ratio - 0.5) <= 0.12) succeed(get, set)
+    if (goal.mode === 'zero' && ratio <= 0.08) succeed(get, set)
+    if (goal.mode === 'negative' && S < -0.12 * vmax) succeed(get, set)
     return
   }
   if (goal.type === 'length') {
     const p = poses[goal.objectId]
     if (!p) return
-    if (Math.abs(length(sub(p.to, p.from)) - goal.value) <= goal.tolerance) scheduleNext(get)
+    if (Math.abs(length(sub(p.to, p.from)) - goal.value) <= goal.tolerance) succeed(get, set)
     return
   }
   if (goal.type === 'components') {
@@ -234,7 +271,7 @@ function maybeAdvanceFromLive(
     if (!p) return
     if (goal.from && dist(p.from, goal.from) > goal.tolerance) return
     if (dist(p.to, goal.to) > goal.tolerance) return
-    scheduleNext(get)
+    succeed(get, set)
     return
   }
   if (goal.type === 'dot-value') {
@@ -242,7 +279,7 @@ function maybeAdvanceFromLive(
     const b = poses[goal.bId]
     if (!a || !b) return
     const d = dot(sub(a.to, a.from), sub(b.to, b.from))
-    if (Math.abs(d - goal.value) <= goal.tolerance) scheduleNext(get)
+    if (Math.abs(d - goal.value) <= goal.tolerance) succeed(get, set)
     return
   }
   if (goal.type === 'area-value') {
@@ -250,12 +287,12 @@ function maybeAdvanceFromLive(
     const b = poses[goal.bId]
     if (!a || !b) return
     const area = length(cross(sub(a.to, a.from), sub(b.to, b.from)))
-    if (Math.abs(area - goal.value) <= goal.tolerance) scheduleNext(get)
+    if (Math.abs(area - goal.value) <= goal.tolerance) succeed(get, set)
     return
   }
   if (goal.type === 'place') {
     const p = poses[goal.objectId]
-    if (p && dist(p.to, goal.position) <= goal.tolerance) scheduleNext(get)
+    if (p && dist(p.to, goal.position) <= goal.tolerance) succeed(get, set)
   }
 }
 
@@ -271,6 +308,7 @@ export const useSession = create<SessionState>((set, get) => ({
   muted: false,
   vrReady: false,
   feedback: null,
+  verdict: null,
   touched: [],
   poses: {},
   pointPos: {},
@@ -307,8 +345,8 @@ export const useSession = create<SessionState>((set, get) => ({
   enterLab: (moduleId) => {
     const steps = getModule(moduleId).steps
     const first = steps[0]
+    cancelPending()
     stopSpeech()
-    liveLock = false
     set({
       screen: 'lab',
       track: 'lesson',
@@ -318,15 +356,15 @@ export const useSession = create<SessionState>((set, get) => ({
       ...runtimeFrom(first, 0),
     })
     queueMicrotask(() => get().speakCurrent())
-    if (first.goal.type === 'none') window.setTimeout(() => get().next(), 400)
+    if (first.goal.type === 'none') later(() => get().next(), 400)
   },
 
   enterPractice: (moduleId) => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
     const bank = buildPractice(moduleId, seed)
     const first = bank.steps[0]
+    cancelPending()
     stopSpeech()
-    liveLock = false
     set({
       screen: 'lab',
       track: 'practice',
@@ -353,8 +391,8 @@ export const useSession = create<SessionState>((set, get) => ({
         return
       }
       const nextStep = steps[nextStart]
+      cancelPending()
       stopSpeech()
-      liveLock = false
       set(runtimeFrom(nextStep, nextStart))
       queueMicrotask(() => get().speakCurrent())
       return
@@ -363,8 +401,8 @@ export const useSession = create<SessionState>((set, get) => ({
     const bank = buildPractice(moduleId, seed)
     const start = bank.starts[current] ?? 0
     const first = bank.steps[start]
+    cancelPending()
     stopSpeech()
-    liveLock = false
     set({
       steps: bank.steps,
       practiceSeed: seed,
@@ -374,9 +412,36 @@ export const useSession = create<SessionState>((set, get) => ({
     queueMicrotask(() => get().speakCurrent())
   },
 
-  exitLab: () => {
+  gotoStep: (index) => {
+    const { steps, screen } = get()
+    if (index < 0 || index >= steps.length) return
+    const step = steps[index]
+    if (!step) return
+    cancelPending()
     stopSpeech()
-    set({ screen: 'home', celebrate: false, feedback: null })
+    set({
+      screen: screen === 'home' ? 'lab' : screen,
+      ...runtimeFrom(step, index, { celebrate: false }),
+    })
+    queueMicrotask(() => get().speakCurrent())
+  },
+
+  exitLab: () => {
+    cancelPending()
+    stopSpeech()
+    exitVR()
+    later(() => {
+      set({
+        screen: 'home',
+        celebrate: false,
+        feedback: null,
+        verdict: null,
+        dragging: false,
+        grabHover: false,
+        speechEnded: true,
+        hasInteracted: false,
+      })
+    }, 80)
   },
 
   setMuted: (muted) => {
@@ -392,7 +457,7 @@ export const useSession = create<SessionState>((set, get) => ({
   resetHudPos: () => set({ hudPos: DEFAULT_HUD_POS }),
   setMatrixNormalized: (matrixNormalized) => {
     set({ matrixNormalized, hasInteracted: true })
-    if (get().step().id === '3.3.02' && matrixNormalized) scheduleNext(get)
+    if (get().step().id === '3.3.02' && matrixNormalized) succeed(get, set)
   },
 
   setLambda: (lambda) => {
@@ -446,24 +511,29 @@ export const useSession = create<SessionState>((set, get) => ({
       set({ speechEnded: true })
       return
     }
-    speakPolish(text, () => set({ speechEnded: true }))
+    speakPolish(text, () => {
+      if (get().screen !== 'lab') return
+      set({ speechEnded: true })
+    })
   },
 
   next: () => {
-    const { stepIndex, steps, track } = get()
+    if (get().screen !== 'lab') return
+    const { stepIndex, steps } = get()
     if (stepIndex >= steps.length - 1) {
-      if (track === 'practice') return
-      set({ celebrate: true })
+      cancelPending()
+      set({ celebrate: true, verdict: 'ok' })
+      later(() => get().exitLab(), FINISH_MS)
       return
     }
     const nextIndex = stepIndex + 1
     const nextStep = steps[nextIndex]
+    cancelPending()
     stopSpeech()
-    liveLock = false
     set(runtimeFrom(nextStep, nextIndex))
     queueMicrotask(() => {
       get().speakCurrent()
-      if (nextStep.goal.type === 'none') window.setTimeout(() => get().next(), 350)
+      if (nextStep.goal.type === 'none') later(() => get().next(), 350)
     })
   },
 
@@ -472,17 +542,18 @@ export const useSession = create<SessionState>((set, get) => ({
     if (stepIndex <= 0) return
     const prevIndex = stepIndex - 1
     const prevStep = steps[prevIndex]
+    cancelPending()
     stopSpeech()
-    liveLock = false
     set(runtimeFrom(prevStep, prevIndex, { celebrate: false }))
     queueMicrotask(() => get().speakCurrent())
   },
 
   resetStepRuntime: () => {
     const step = get().step()
-    liveLock = false
+    cancelPending()
     set({
       feedback: null,
+      verdict: null,
       touched: [],
       poses: posesFrom(step.scene),
       pointPos: pointsFrom(step.scene),
@@ -518,30 +589,30 @@ export const useSession = create<SessionState>((set, get) => ({
       id.startsWith('board-')
 
     if (goal.type === 'touch') {
-      if (id === goal.id) get().next()
-      else if (isCandidate) set({ feedback: step.wrongText ?? 'To nie jest właściwy obiekt.' })
+      if (id === goal.id) succeed(get, set)
+      else if (isCandidate) fail(get, set, step.wrongText ?? 'To nie jest właściwy obiekt.')
       return
     }
     if (goal.type === 'touch-any') {
-      if (goal.ids.includes(id)) get().next()
-      else if (isCandidate) set({ feedback: step.wrongText ?? 'To nie jest poprawny punkt.' })
+      if (goal.ids.includes(id)) succeed(get, set)
+      else if (isCandidate) fail(get, set, step.wrongText ?? 'To nie jest poprawny punkt.')
       return
     }
     if (goal.type === 'touch-all') {
       if (!goal.ids.includes(id)) {
-        if (isCandidate) set({ feedback: step.wrongText ?? 'Inna kolejność / inny obiekt.' })
+        if (isCandidate) fail(get, set, step.wrongText ?? 'Inna kolejność / inny obiekt.')
         return
       }
       if (goal.ordered) {
         const expected = goal.ids[get().touched.length]
         if (id !== expected) {
-          set({ feedback: step.wrongText ?? 'Inna kolejność / inny obiekt.' })
+          fail(get, set, step.wrongText ?? 'Inna kolejność / inny obiekt.')
           return
         }
       }
       const nextTouched = get().touched.includes(id) ? get().touched : [...get().touched, id]
       set({ touched: nextTouched, feedback: null })
-      if (goal.ids.every((x) => nextTouched.includes(x))) scheduleNext(get)
+      if (goal.ids.every((x) => nextTouched.includes(x))) succeed(get, set)
     }
   },
 
@@ -549,8 +620,8 @@ export const useSession = create<SessionState>((set, get) => ({
     const step = get().step()
     const goal = step.goal
     if (goal.type !== 'quiz') return
-    if (index === goal.correct) get().next()
-    else set({ feedback: step.wrongText ?? 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.' })
+    if (index === goal.correct) succeed(get, set)
+    else fail(get, set, step.wrongText ?? 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.')
   },
 
   updateVectorPose: (id, pose) => {
@@ -580,32 +651,32 @@ export const useSession = create<SessionState>((set, get) => ({
     const goal = get().step().goal
     if (goal.type === 'place' && id === goal.objectId && dist(position, goal.position) <= goal.tolerance) {
       set({ pointPos: { ...get().pointPos, [id]: goal.position } })
-      scheduleNext(get)
+      succeed(get, set)
     }
   },
 
   checkSnap: (objectId, zoneId) => {
     const goal = get().step().goal
     if (goal.type === 'snap' && goal.objectId === objectId && goal.zoneId === zoneId) {
-      get().next()
+      succeed(get, set)
     }
   },
 
   setAntisymOn: (antisymOn) => {
     set({ antisymOn, hasInteracted: true })
-    if (antisymOn && get().step().goal.type === 'toggle-antisym') scheduleNext(get)
+    if (antisymOn && get().step().goal.type === 'toggle-antisym') succeed(get, set)
   },
 
   setSwapCross: (swapCross) => {
     set({ swapCross, hasInteracted: true })
-    if (swapCross && get().step().goal.type === 'swap-cross') scheduleNext(get)
+    if (swapCross && get().step().goal.type === 'swap-cross') succeed(get, set)
   },
 
   tryPermutation: (id) => {
     const tried = get().triedPerms.includes(id) ? get().triedPerms : [...get().triedPerms, id]
     set({ permutation: id, triedPerms: tried, hasInteracted: true })
     const goal = get().step().goal
-    if (goal.type === 'permutation' && tried.length >= goal.count) scheduleNext(get)
+    if (goal.type === 'permutation' && tried.length >= goal.count) succeed(get, set)
   },
 
   setPoseSilent: (id, pose) => {
