@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { useThree } from '@react-three/fiber'
+import { useXR } from '@react-three/xr'
 import { DoubleSide, BufferAttribute, BufferGeometry, Vector3 } from 'three'
 import { permuteTriple } from '../curriculum/permutations'
 import { add, scalarTriple, sub, type Vec3 } from '../lib/vec'
@@ -27,11 +28,13 @@ function poseVec(pose: Pose): Vec3 {
 
 function CameraRig({ dim }: { dim: 2 | 3 }) {
   const camera = useThree((s) => s.camera)
+  const inXR = useXR((s) => s.session != null)
   useLayoutEffect(() => {
+    if (inXR) return
     if (dim === 2) camera.position.set(6.6, 4.2, 11.2)
     else camera.position.set(9.4, 6.6, 9.2)
     camera.lookAt(0, 0.2, 0)
-  }, [camera, dim])
+  }, [camera, dim, inXR])
   return null
 }
 

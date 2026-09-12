@@ -1,4 +1,3 @@
-import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo } from 'react'
 import { BufferAttribute, BufferGeometry, DoubleSide, Vector3 } from 'three'
@@ -14,6 +13,7 @@ import {
 import { useSession, type Pose } from '../store/session'
 import { AXIS, lookAlong, v3 } from './math3'
 import { VectorArrow } from './VectorArrow'
+import { WorldLabel } from './WorldLabel'
 
 function poseVec(pose?: Pose): Vec3 {
   if (!pose) return [0, 0, 0]
@@ -275,9 +275,9 @@ export function HeightLine({ spec, poses }: { spec: TripleRef; poses: Record<str
         <cylinderGeometry args={[0.025, 0.025, h, 8]} />
         <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.4} wireframe />
       </mesh>
-      <Html position={v3(foot).toArray()} center className="point-label">
+      <WorldLabel position={v3(foot).toArray()} fontSize={0.16} color="#f8fafc">
         h
-      </Html>
+      </WorldLabel>
     </group>
   )
 }
@@ -412,25 +412,25 @@ export function FractionSolids({
           }}
         >
           <ParallelepipedFill spec={spec} poses={poses} color="#ffd166" />
-          <Html position={[1.2, 2.4, 0]} center className="point-label">
+          <WorldLabel position={[1.2, 2.4, 0]} fontSize={0.22} color="#ffd166">
             1
-          </Html>
+          </WorldLabel>
         </group>
       )}
       {kinds.includes('1/2') && (
         <group position={kinds.length > 1 ? [5.4, 0, 0] : [0, 0, 0]}>
           <PrismHalf o={o} a={a} b={b} c={c} color="#66f0ff" id="solid-half" />
-          <Html position={[1.1, 2.2, 0]} center className="point-label">
+          <WorldLabel position={[1.1, 2.2, 0]} fontSize={0.22} color="#66f0ff">
             1/2
-          </Html>
+          </WorldLabel>
         </group>
       )}
       {kinds.includes('1/6') && (
         <group position={kinds.length > 1 ? [10.2, 0, 0] : [0, 0, 0]}>
           <TetraMesh o={o} a={a} b={b} c={c} color="#ff8ad4" id="solid-sixth" />
-          <Html position={[0.6, 2, 0]} center className="point-label">
+          <WorldLabel position={[0.6, 2, 0]} fontSize={0.22} color="#ff8ad4">
             1/6
-          </Html>
+          </WorldLabel>
         </group>
       )}
     </group>
@@ -470,30 +470,44 @@ export function SarrusBoard({ kind }: { kind: SarrusKind }) {
   const title = cross ? 'det [ î ĵ k̂ ; a ; b ]' : 'det [ a ; b ; c ]'
   const result = cross ? 'S₊ − S₋ = 4î − 2ĵ + k̂' : 'S₊ − S₋ = 15'
   return (
-    <Html position={[5.4, 2.6, 0]} transform occlude={false}>
-      <div className="sarrus-board">
-        <div className="sarrus-title">{title}</div>
-        <table>
-          <tbody>
-            {rows.map((row, i) => (
-              <tr key={i}>
-                {row.map((cell, j) => (
-                  <td key={`${i}${j}`}>{cell}</td>
-                ))}
-                {copy &&
-                  extra[i].map((cell, j) => (
-                    <td key={`e${i}${j}`} className="sarrus-copy">
-                      {cell}
-                    </td>
-                  ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {plus && <p className="sarrus-plus">S₊ = {cross ? '4î + 0ĵ + 1k̂' : '2·0·0 + 0·(−1)·(−1) + 1·3·3 = 9'}</p>}
-        {minus && <p className="sarrus-minus">S₋ = {cross ? '0î + 2ĵ + 0k̂' : '1·0·(−1) + 2·(−1)·3 + 0·3·0 = −6'}</p>}
-        {(kind === 'cross-result' || kind === 'triple') && <p className="sarrus-result">{result}</p>}
-      </div>
-    </Html>
+    <group position={[5.4, 2.6, 0]}>
+      <mesh position={[1.1, -0.15, -0.04]}>
+        <boxGeometry args={[3.4, 2.4, 0.06]} />
+        <meshStandardMaterial color="#0b1220" transparent opacity={0.92} />
+      </mesh>
+      <WorldLabel position={[1.1, 0.95, 0.04]} fontSize={0.13} color="#67e8f9">
+        {title}
+      </WorldLabel>
+      {rows.map((row, i) =>
+        row.map((cell, j) => (
+          <WorldLabel key={`${i}${j}`} position={[j * 0.42, 0.45 - i * 0.32, 0.04]} fontSize={0.14} color="#e8eef8">
+            {cell}
+          </WorldLabel>
+        )),
+      )}
+      {copy &&
+        extra.map((row, i) =>
+          row.map((cell, j) => (
+            <WorldLabel key={`e${i}${j}`} position={[1.4 + j * 0.42, 0.45 - i * 0.32, 0.04]} fontSize={0.14} color="#9aa7c2">
+              {cell}
+            </WorldLabel>
+          )),
+        )}
+      {plus && (
+        <WorldLabel position={[1.1, -0.6, 0.04]} fontSize={0.11} color="#5dff8a">
+          {cross ? 'S₊ = 4î + 0ĵ + 1k̂' : 'S₊ = 2·0·0 + 0·(−1)·(−1) + 1·3·3 = 9'}
+        </WorldLabel>
+      )}
+      {minus && (
+        <WorldLabel position={[1.1, -0.82, 0.04]} fontSize={0.11} color="#ff6b6b">
+          {cross ? 'S₋ = 0î + 2ĵ + 0k̂' : 'S₋ = 1·0·(−1) + 2·(−1)·3 + 0·3·0 = −6'}
+        </WorldLabel>
+      )}
+      {(kind === 'cross-result' || kind === 'triple') && (
+        <WorldLabel position={[1.1, -1.08, 0.04]} fontSize={0.12} color="#ffd166">
+          {result}
+        </WorldLabel>
+      )}
+    </group>
   )
 }

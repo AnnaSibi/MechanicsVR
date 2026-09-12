@@ -1,4 +1,5 @@
 import { Headphones, VolumeX } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { ANNOTATION, ATTRIBUTION } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
 import { PreviewCanvas } from '../lab/LabCanvas'
@@ -13,6 +14,23 @@ export function Home() {
   const enterPractice = useSession((s) => s.enterPractice)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
+  const [questUrls, setQuestUrls] = useState<string[]>([])
+
+  useEffect(() => {
+    let cancelled = false
+    void fetch('/__dev-hosts')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { protocol?: string; port?: number; ips?: string[] } | null) => {
+        if (cancelled || !data?.ips?.length) return
+        const protocol = data.protocol ?? 'https'
+        const port = data.port ?? 43141
+        setQuestUrls(data.ips.map((ip) => `${protocol}://${ip}:${port}`))
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   return (
     <div className="relative h-dvh overflow-hidden bg-[#070b14] text-slate-100">
@@ -98,9 +116,22 @@ export function Home() {
             <p className="text-slate-400">{ATTRIBUTION}</p>
             <p className="whitespace-pre-line">{ANNOTATION}</p>
             <p>
-              Na podstawie dokumentacji dydaktycznej (moduły 1–5) oraz banku ćwiczeń. Pulpit: kliknięcie =
-              dotknięcie, przeciąganie = chwyt. Na goglach: przycisk „Wejdź do VR” (WebXR).
+              Na pulpicie: kliknięcie = dotknięcie, przeciąganie = chwyt. Na goglach Quest (Wi-Fi, bez kabla):
+              otwórz ten adres w Meta Browser, zaakceptuj certyfikat HTTPS, wejdź do lekcji i naciśnij{' '}
+              <strong className="text-slate-300">Wejdź do VR</strong>. Lasery kontrolerów, chwyt wektorów i panel
+              lekcji A/B/C są w scenie 3D. Passthrough i natywna aplikacja Quest — później.
             </p>
+            {questUrls.length > 0 && (
+              <p className="text-cyan-200/90">
+                Quest w tej sieci:{' '}
+                {questUrls.map((url, i) => (
+                  <span key={url}>
+                    {i > 0 ? ' · ' : ''}
+                    <span className="font-mono text-cyan-100">{url}</span>
+                  </span>
+                ))}
+              </p>
+            )}
           </footer>
         </section>
       </div>

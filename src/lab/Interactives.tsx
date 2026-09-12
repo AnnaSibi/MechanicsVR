@@ -1,11 +1,11 @@
-import { Html } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Color, DoubleSide, Plane, Raycaster, Vector2, Vector3, type Group } from 'three'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec } from '../curriculum/types'
 import { fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { toVec3, v3 } from './math3'
+import { WorldLabel } from './WorldLabel'
 
 export function PointSphere({ spec, position, active }: { spec: PointSpec; position: Vec3; active: boolean }) {
   const touch = useSession((s) => s.touch)
@@ -21,54 +21,101 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
   const movable = spec.id.endsWith('-handle')
   const color = spec.color ?? (active ? '#66f0ff' : '#d7e6ff')
 
+  const posRef = useRef(position)
+  const dragRef = useRef(false)
+  useEffect(() => {
+    posRef.current = position
+  }, [position])
+
   function worldFrom(e: ThreeEvent<PointerEvent>): Vec3 | null {
     if (e.ray) {
-      plane.setFromNormalAndCoplanarPoint(
-        dim === 2 ? new Vector3(0, 0, 1) : camera.getWorldDirection(new Vector3()).negate(),
-        v3(position),
-      )
+      if (dim === 2) plane.set(new Vector3(0, 0, 1), -posRef.current[2])
+      else plane.setFromNormalAndCoplanarPoint(e.ray.direction, v3(posRef.current))
       if (e.ray.intersectPlane(plane, hit)) return toVec3(hit)
     }
     const r = gl.domElement.getBoundingClientRect()
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
     raycaster.setFromCamera(ndc, camera)
-    if (dim === 2) plane.set(new Vector3(0, 0, 1), 0)
-    else plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()), v3(position))
+    if (dim === 2) plane.set(new Vector3(0, 0, 1), -posRef.current[2])
+    else plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()), v3(posRef.current))
     if (!raycaster.ray.intersectPlane(plane, hit)) return null
     return toVec3(hit)
   }
+
+  function apply(e: ThreeEvent<PointerEvent>) {
+    const w = worldFrom(e)
+    if (w) updatePoint(spec.id, dim === 2 ? [w[0], w[1], 0] : w)
+  }
+
+  function stopDrag(e?: ThreeEvent<PointerEvent>) {
+    if (!dragRef.current) return
+    if (e) {
+      try {
+        e.object.releasePointerCapture(e.pointerId)
+      } catch {
+        /* already released */
+      }
+    }
+    dragRef.current = false
+    setDrag(false)
+    setDragging(false)
+  }
+
+  useEffect(() => {
+    if (!drag) return
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerType !== 'mouse' && ev.pointerType !== 'touch' && ev.pointerType !== 'pen') return
+      const r = gl.domElement.getBoundingClientRect()
+      ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1)
+      raycaster.setFromCamera(ndc, camera)
+      if (dim === 2) plane.set(new Vector3(0, 0, 1), -posRef.current[2])
+      else plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()), v3(posRef.current))
+      if (!raycaster.ray.intersectPlane(plane, hit)) return
+      const w = toVec3(hit)
+      updatePoint(spec.id, dim === 2 ? [w[0], w[1], 0] : w)
+    }
+    const up = () => stopDrag()
+    window.addEventListener('pointermove', move, { passive: false })
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', up)
+    }
+  }, [drag, camera, dim, gl, spec.id, updatePoint])
 
   return (
     <mesh
       position={position}
       onClick={(e) => {
         e.stopPropagation()
-        if (!drag) touch(spec.id)
+        if (!dragRef.current) touch(spec.id)
       }}
       onPointerDown={(e) => {
         if (!movable) return
         e.stopPropagation()
+        e.object.setPointerCapture(e.pointerId)
+        dragRef.current = true
         setDrag(true)
         setDragging(true)
       }}
       onPointerMove={(e) => {
-        if (!drag) return
-        const w = worldFrom(e)
-        if (w) updatePoint(spec.id, dim === 2 ? [w[0], w[1], 0] : w)
+        if (!dragRef.current) return
+        e.stopPropagation()
+        apply(e)
       }}
-      onPointerUp={() => {
-        if (!drag) return
-        setDrag(false)
-        setDragging(false)
-      }}
+      onPointerUp={(e) => stopDrag(e)}
+      onPointerCancel={(e) => stopDrag(e)}
+      onLostPointerCapture={() => stopDrag()}
       onPointerOver={() => {
         document.body.style.cursor = movable ? 'grab' : 'pointer'
       }}
       onPointerOut={() => {
-        document.body.style.cursor = 'default'
+        if (!dragRef.current) document.body.style.cursor = 'default'
       }}
     >
-      <sphereGeometry args={[spec.ghost ? 0.18 : active ? 0.16 : 0.12, 22, 22]} />
+      <sphereGeometry args={[spec.ghost ? 0.22 : active || movable ? 0.2 : 0.14, 22, 22]} />
       <meshStandardMaterial
         color={color}
         emissive={color}
@@ -77,18 +124,9 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
         opacity={spec.ghost ? 0.35 : 1}
       />
       {spec.label && (
-        <Html position={[0, 0.28, 0]} center className="point-label point-label-hit" zIndexRange={[20, 0]}>
-          <button
-            type="button"
-            className="bg-transparent p-0 text-inherit"
-            onClick={(e) => {
-              e.stopPropagation()
-              touch(spec.id)
-            }}
-          >
-            {spec.label}
-          </button>
-        </Html>
+        <WorldLabel position={[0, 0.32, 0]} color={color} fontSize={0.14} onClick={() => touch(spec.id)}>
+          {spec.label}
+        </WorldLabel>
       )}
     </mesh>
   )
@@ -141,9 +179,9 @@ export function TensorGrid({
 
   const grid = (matrix: number[][], ox: number, oy: number, label: string) => (
     <group position={[ox, oy, 0]}>
-      <Html position={[0.72, 1.15, 0]} center className="point-label">
+      <WorldLabel position={[0.72, 1.15, 0]} fontSize={0.16} color="#67e8f9">
         {label}
-      </Html>
+      </WorldLabel>
       {matrix.map((row, i) =>
         row.map((value, j) => {
           const id = `cell-${i}${j}`
@@ -181,22 +219,22 @@ export function TensorGrid({
                   opacity={dimDiag ? 0.25 : 0.92}
                 />
               </mesh>
-              <Html center className="point-label">
+              <WorldLabel position={[0, 0, 0.08]} fontSize={0.12} color="#f8fafc">
                 {fmt(value, normalized ? 2 : 1)}
-              </Html>
+              </WorldLabel>
             </group>
           )
         }),
       )}
       {labels.map((l, i) => (
-        <Html key={`c${l}`} position={[i * cell, 0.55, 0]} center className="point-label">
-          b{l}
-        </Html>
+        <WorldLabel key={`c${l}`} position={[i * cell, 0.55, 0]} fontSize={0.12} color="#94a3b8">
+          {`b${l}`}
+        </WorldLabel>
       ))}
       {labels.map((l, i) => (
-        <Html key={`r${l}`} position={[-0.62, -i * cell, 0]} center className="point-label">
-          a{l}
-        </Html>
+        <WorldLabel key={`r${l}`} position={[-0.62, -i * cell, 0]} fontSize={0.12} color="#94a3b8">
+          {`a${l}`}
+        </WorldLabel>
       ))}
     </group>
   )
@@ -251,9 +289,9 @@ export function RightHandHint() {
         <sphereGeometry args={[0.08, 12, 12]} />
         <meshStandardMaterial color="#fff" />
       </mesh>
-      <Html center className="point-label">
+      <WorldLabel position={[0, 0.22, 0]} fontSize={0.14} color="#f8fafc">
         prawoskrętny
-      </Html>
+      </WorldLabel>
     </group>
   )
 }

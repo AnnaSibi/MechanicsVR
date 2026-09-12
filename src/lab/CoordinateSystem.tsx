@@ -1,9 +1,9 @@
-import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { DoubleSide, Vector3, type Mesh } from 'three'
 import { useSession } from '../store/session'
 import { AXIS, lookAlong } from './math3'
+import { WorldLabel } from './WorldLabel'
 
 function Tick({ axis, i, range }: { axis: 'x' | 'y' | 'z'; i: number; range: number }) {
   if (i === 0 || Math.abs(i) > range) return null
@@ -18,9 +18,9 @@ function Tick({ axis, i, range }: { axis: 'x' | 'y' | 'z'; i: number; range: num
         <boxGeometry args={size} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} />
       </mesh>
-      <Html center distanceFactor={14} className="point-label" style={{ color }}>
-        {i}
-      </Html>
+      <WorldLabel position={[0, -0.22, 0]} color={color} fontSize={0.14}>
+        {String(i)}
+      </WorldLabel>
     </group>
   )
 }
@@ -84,9 +84,9 @@ function AxisArrow({
         <coneGeometry args={[0.13, coneH, 20]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.45} />
       </mesh>
-      <Html position={[0, length + 0.42, 0]} center className="axis-label" style={{ color }}>
+      <WorldLabel position={[0, length + 0.42, 0]} color={color} fontSize={0.22}>
         {label}
-      </Html>
+      </WorldLabel>
     </group>
   )
 }
@@ -180,9 +180,9 @@ export function CoordinateSystem({
         </mesh>
       )}
       {origin && originLabel && (
-        <Html position={[0.28, 0.32, 0.12]} center className="axis-label" style={{ color: AXIS.origin }}>
+        <WorldLabel position={[0.28, 0.32, 0.12]} color={AXIS.origin} fontSize={0.18}>
           {originLabel}
-        </Html>
+        </WorldLabel>
       )}
     </group>
   )

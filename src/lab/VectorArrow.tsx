@@ -1,4 +1,4 @@
-import { Html, Line } from '@react-three/drei'
+import { Line } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Matrix4, Plane, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
@@ -6,9 +6,9 @@ import type { SnapSpec, VectorSpec } from '../curriculum/types'
 import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { AXIS, lookAlong, toVec3, v3 } from './math3'
+import { WorldLabel } from './WorldLabel'
 
 const CONE_H = 0.34
-const HIT_R = 0.28
 
 function flatten(p: Vec3, dim: 2 | 3, z: number): Vec3 {
   return dim === 2 ? [p[0], p[1], z] : p
@@ -145,7 +145,7 @@ export function VectorArrow({
   function worldFromEvent(e: ThreeEvent<PointerEvent>): Vec3 | null {
     if (e.ray) {
       if (dim === 2) plane.set(new Vector3(0, 0, 1), -poseRef.current.from[2])
-      else plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()).negate(), v3(poseRef.current.from))
+      else plane.setFromNormalAndCoplanarPoint(e.ray.direction, v3(poseRef.current.from))
       if (e.ray.intersectPlane(plane, hit)) return toVec3(hit)
     }
     return worldFromClient(e.nativeEvent)
@@ -178,6 +178,7 @@ export function VectorArrow({
   function start(kind: 'body' | 'tip', e: ThreeEvent<PointerEvent>) {
     if (!spec.constraint || spec.constraint === 'none') return
     e.stopPropagation()
+    e.object.setPointerCapture(e.pointerId)
     const world = worldFromEvent(e)
     if (!world) return
     if (kind === 'body' || spec.constraint === 'free' || spec.constraint === 'full' || spec.constraint === 'place' || spec.constraint === 'line') {
@@ -192,8 +193,15 @@ export function VectorArrow({
     setDragging(true)
   }
 
-  function finish() {
+  function finish(e?: ThreeEvent<PointerEvent>) {
     if (!grabbingRef.current) return
+    if (e) {
+      try {
+        e.object.releasePointerCapture(e.pointerId)
+      } catch {
+        /* already released */
+      }
+    }
     grabbingRef.current = null
     setGrabbing(null)
     setNearSnap(false)
@@ -203,9 +211,17 @@ export function VectorArrow({
     if (zoneId) checkSnap(spec.id, zoneId)
   }
 
+  function onMove(e: ThreeEvent<PointerEvent>) {
+    if (!grabbingRef.current) return
+    e.stopPropagation()
+    const world = worldFromEvent(e)
+    if (world) applyWorld(world)
+  }
+
   useEffect(() => {
     if (!grabbing) return
     const move = (ev: PointerEvent) => {
+      if (ev.pointerType !== 'mouse' && ev.pointerType !== 'touch' && ev.pointerType !== 'pen') return
       ev.preventDefault()
       const world = worldFromClient(ev)
       if (world) applyWorld(world)
@@ -278,6 +294,10 @@ export function VectorArrow({
       ) : (
         <group
           onPointerDown={(e) => start(spec.grabAnchor === 'tip' ? 'tip' : 'body', e)}
+          onPointerMove={onMove}
+          onPointerUp={(e) => finish(e)}
+          onPointerCancel={(e) => finish(e)}
+          onLostPointerCapture={() => finish()}
           onClick={(e) => {
             if (grabbing) return
             e.stopPropagation()
@@ -291,7 +311,7 @@ export function VectorArrow({
           }}
         >
           <mesh position={shaftCenter.toArray()} quaternion={quat} renderOrder={2}>
-            <cylinderGeometry args={[active ? 0.36 : HIT_R, active ? 0.36 : HIT_R, shaftLen + 0.2, 10]} />
+            <cylinderGeometry args={[active ? 0.42 : 0.34, active ? 0.42 : 0.34, shaftLen + 0.28, 10]} />
             <meshBasicMaterial transparent opacity={grabbable || active ? 0.08 : 0} color={spec.color} depthWrite={false} />
           </mesh>
           <mesh ref={shaft} position={shaftCenter.toArray()} quaternion={quat}>
@@ -338,23 +358,13 @@ export function VectorArrow({
         </group>
       )}
       {spec.label && (
-        <Html
-          position={to.clone().add(unit.clone().multiplyScalar(0.22)).add(new Vector3(0, 0.16, 0)).toArray()}
-          center
-          className="point-label point-label-hit"
-          zIndexRange={[20, 0]}
+        <WorldLabel
+          position={to.clone().add(unit.clone().multiplyScalar(0.22)).add(new Vector3(0, 0.18, 0)).toArray()}
+          color={spec.color}
+          onClick={() => touch(spec.id)}
         >
-          <button
-            type="button"
-            className="bg-transparent p-0 text-inherit"
-            onClick={(e) => {
-              e.stopPropagation()
-              touch(spec.id)
-            }}
-          >
-            {spec.label}
-          </button>
-        </Html>
+          {spec.label}
+        </WorldLabel>
       )}
     </group>
   )

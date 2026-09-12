@@ -1,0 +1,442 @@
+import { Text } from '@react-three/drei'
+import { useState } from 'react'
+import { getModule, PATHS } from '../curriculum'
+import { PERMUTATIONS } from '../curriculum/permutations'
+import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
+import { useSession } from '../store/session'
+import { FONT } from './font'
+import { exitVR } from './xr'
+import { goalCaption } from '../ui/goalCopy'
+
+const PANEL_W = 1.24
+const PANEL_H = 1.82
+const INNER = 1.1
+
+export function XrHud() {
+  const path = useSession((s) => s.path)
+  const setPath = useSession((s) => s.setPath)
+  const moduleId = useSession((s) => s.moduleId)
+  const track = useSession((s) => s.track)
+  const stepIndex = useSession((s) => s.stepIndex)
+  const steps = useSession((s) => s.steps)
+  const next = useSession((s) => s.next)
+  const prev = useSession((s) => s.prev)
+  const chooseMenu = useSession((s) => s.chooseMenu)
+  const muted = useSession((s) => s.muted)
+  const setMuted = useSession((s) => s.setMuted)
+  const feedback = useSession((s) => s.feedback)
+  const lambda = useSession((s) => s.lambda)
+  const angleDeg = useSession((s) => s.angleDeg)
+  const setLambda = useSession((s) => s.setLambda)
+  const setAngle = useSession((s) => s.setAngle)
+  const matrixNormalized = useSession((s) => s.matrixNormalized)
+  const setMatrixNormalized = useSession((s) => s.setMatrixNormalized)
+  const answerQuiz = useSession((s) => s.answerQuiz)
+  const reset = useSession((s) => s.resetStepRuntime)
+  const touched = useSession((s) => s.touched)
+  const poses = useSession((s) => s.poses)
+  const antisymOn = useSession((s) => s.antisymOn)
+  const setAntisymOn = useSession((s) => s.setAntisymOn)
+  const swapCross = useSession((s) => s.swapCross)
+  const setSwapCross = useSession((s) => s.setSwapCross)
+  const permutation = useSession((s) => s.permutation)
+  const tryPermutation = useSession((s) => s.tryPermutation)
+  const areaPhase = useSession((s) => s.areaPhase)
+  const touch = useSession((s) => s.touch)
+  const step = steps[stepIndex]
+  if (!step) return null
+
+  const text = step.narration[path]
+  const isMenu = step.goal.type === 'menu'
+  const canContinue = step.goal.type === 'continue' || step.goal.type === 'none'
+  const current = stepIndex + 1
+  const total = steps.length
+  const last = current === total
+  const a = poses.ta ?? poses.a
+  const b = poses.tb ?? poses.b
+  const hideReadouts = Boolean(step.scene.hideReadouts)
+  const liveDot =
+    a && b && !hideReadouts
+      ? (a.to[0] - a.from[0]) * (b.to[0] - b.from[0]) +
+        (a.to[1] - a.from[1]) * (b.to[1] - b.from[1]) +
+        (a.to[2] - a.from[2]) * (b.to[2] - b.from[2])
+      : null
+  const va = poses.a
+  const vb = poses.b
+  const vc = poses.c
+  const liveCross =
+    va && vb && !hideReadouts ? cross(sub(va.to, va.from), sub(vb.to, vb.from)) : null
+  const liveTriple =
+    va && vb && vc && !hideReadouts
+      ? scalarTriple(sub(va.to, va.from), sub(vb.to, vb.from), sub(vc.to, vc.from))
+      : null
+  const liveLen =
+    !hideReadouts && step.goal.type === 'length' && poses[step.goal.objectId]
+      ? length(sub(poses[step.goal.objectId].to, poses[step.goal.objectId].from))
+      : null
+  const practiceLabel = track === 'practice' ? 'ćwiczenia' : path === 'A' ? 'dzieci' : path === 'B' ? 'student' : 'student+'
+  const mod = getModule(moduleId)
+  const showFormulas = path !== 'A'
+  const antisymLabel = path === 'A' ? 'Lustro kratki' : path === 'B' ? 'Różnica tabel' : 'Antysymetria'
+  const normalizeLabel = path === 'A' ? 'Wyrównaj kolory' : 'Normalizacja'
+
+  let cursor = PANEL_H / 2 - 0.08
+  const gap = 0.026
+  const place = (h: number) => {
+    cursor -= h / 2
+    const y = cursor
+    cursor -= h / 2 + gap
+    return y
+  }
+
+  const headerY = place(0.14)
+  const pathY = place(0.11)
+  const narrH = Math.min(0.52, 0.12 + Math.ceil(text.length / 48) * 0.042)
+  const narrY = place(narrH)
+  const hintY = step.hint ? place(0.1) : null
+  const formulaY = step.scene.formula && showFormulas ? place(0.16) : null
+  const boardY = step.scene.board ? place(0.16) : null
+  const liveY =
+    showFormulas && (liveLen != null || liveDot != null || liveCross || liveTriple != null) ? place(0.1) : null
+  const feedbackY = feedback ? place(0.12) : null
+  const chipsY = step.scene.chips ? place(0.12) : null
+  const quizY = step.goal.type === 'quiz' ? place(0.28) : null
+  const menuY = isMenu ? place(0.14) : null
+  const lambdaY = step.scene.lambdaControl ? place(0.12) : null
+  const angleY = step.scene.angleControl ? place(0.12) : null
+  const togY = step.scene.antisymToggle || step.scene.swapCrossToggle || step.scene.matrix ? place(0.12) : null
+  const permY = step.scene.permutationBoard ? place(0.28) : null
+  const goalY = place(0.08)
+  const navY = place(0.13)
+  const exitY = place(0.12)
+
+  return (
+    <group position={[-1.48, 1.28, -2.05]}>
+      <mesh position={[0, 0, -0.035]} renderOrder={-1}>
+        <boxGeometry args={[PANEL_W, PANEL_H, 0.05]} />
+        <meshStandardMaterial color="#0b1220" metalness={0.12} roughness={0.55} />
+      </mesh>
+      <mesh position={[0, 0, -0.062]}>
+        <boxGeometry args={[PANEL_W + 0.03, PANEL_H + 0.03, 0.02]} />
+        <meshStandardMaterial color="#164e63" emissive="#164e63" emissiveIntensity={0.35} />
+      </mesh>
+
+      <HudText position={[0, headerY + 0.028, 0.01]} fontSize={0.032} color="#67e8f9">
+        {`${mod.title} · ${practiceLabel} · ${current}/${total}`}
+      </HudText>
+      <HudText position={[0, headerY - 0.028, 0.01]} fontSize={0.04} color="#f8fafc">
+        {step.title}
+      </HudText>
+
+      <group position={[0, pathY, 0.02]}>
+        {PATHS.map((p, i) => (
+          <XrBtn
+            key={p.id}
+            position={[(i - 1) * 0.38, 0, 0]}
+            w={0.34}
+            h={0.1}
+            label={p.id === 'A' ? 'A dzieci' : p.id === 'B' ? 'B student' : 'C student+'}
+            active={path === p.id}
+            onClick={() => setPath(p.id)}
+          />
+        ))}
+      </group>
+
+      <HudText
+        position={[-INNER / 2, narrY + narrH / 2 - 0.02, 0.01]}
+        fontSize={0.036}
+        color="#e2e8f0"
+        anchorX="left"
+        anchorY="top"
+        maxWidth={INNER}
+      >
+        {text || '—'}
+      </HudText>
+
+      {hintY != null && step.hint && (
+        <HudText position={[0, hintY, 0.01]} fontSize={0.03} color="#67e8f9" maxWidth={INNER}>
+          {step.hint}
+        </HudText>
+      )}
+
+      {formulaY != null && step.scene.formula && (
+        <HudText position={[0, formulaY, 0.01]} fontSize={0.032} color="#a5f3fc" maxWidth={INNER}>
+          {`${step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}${step.scene.formula}`}
+        </HudText>
+      )}
+
+      {boardY != null && step.scene.board && (
+        <HudText position={[0, boardY, 0.01]} fontSize={0.03} color="#fde68a" maxWidth={INNER}>
+          {`${step.scene.board.title}: ${step.scene.board.text}`}
+        </HudText>
+      )}
+
+      {liveY != null && (
+        <HudText position={[0, liveY, 0.01]} fontSize={0.032} color="#fef3c7" maxWidth={INNER}>
+          {[
+            liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : null,
+            liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : null,
+            liveCross && (moduleId === 4 || moduleId === 5)
+              ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})`
+              : null,
+            liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)}` : null,
+          ]
+            .filter(Boolean)
+            .join('   ')}
+        </HudText>
+      )}
+
+      {feedbackY != null && feedback && (
+        <HudText position={[0, feedbackY, 0.01]} fontSize={0.032} color="#fecdd3" maxWidth={INNER}>
+          {feedback}
+        </HudText>
+      )}
+
+      {chipsY != null && step.scene.chips && (
+        <group position={[0, chipsY, 0.02]}>
+          {step.scene.chips.map((chip, i) => {
+            const n = step.scene.chips!.length
+            const x = (i - (n - 1) / 2) * Math.min(0.36, INNER / Math.max(n, 1))
+            return (
+              <XrBtn
+                key={chip.id}
+                position={[x, 0, 0]}
+                w={0.32}
+                h={0.1}
+                label={chip.label}
+                active={touched.includes(chip.id)}
+                onClick={() => touch(chip.id)}
+              />
+            )
+          })}
+        </group>
+      )}
+
+      {quizY != null && step.goal.type === 'quiz' && (
+        <group position={[0, quizY, 0.02]}>
+          {step.goal.options.map((opt, i) => {
+            const col = i % 2
+            const row = Math.floor(i / 2)
+            const rows = Math.ceil(step.goal.type === 'quiz' ? step.goal.options.length / 2 : 1)
+            return (
+              <XrBtn
+                key={opt}
+                position={[col === 0 ? -0.28 : 0.28, (rows - 1) * 0.06 - row * 0.12, 0]}
+                w={0.52}
+                h={0.1}
+                label={opt}
+                onClick={() => answerQuiz(i)}
+              />
+            )
+          })}
+        </group>
+      )}
+
+      {menuY != null && isMenu && step.goal.type === 'menu' && (
+        <group position={[0, menuY, 0.02]}>
+          {step.goal.actions.map((item, i) => {
+            const n = step.goal.type === 'menu' ? step.goal.actions.length : 0
+            const x = (i - (n - 1) / 2) * 0.38
+            return (
+              <XrBtn
+                key={item.action}
+                position={[x, 0, 0]}
+                w={0.34}
+                h={0.11}
+                label={item.label}
+                active={item.action === 'next'}
+                onClick={() => chooseMenu(item.action)}
+              />
+            )
+          })}
+        </group>
+      )}
+
+      {lambdaY != null && (
+        <group position={[0, lambdaY, 0.02]}>
+          <HudText position={[-0.42, 0, 0.01]} fontSize={0.034} color="#cbd5e1">
+            {`λ = ${fmt(lambda, 2)}`}
+          </HudText>
+          <XrBtn position={[0.12, 0, 0]} w={0.16} h={0.1} label="−" onClick={() => setLambda(lambda - 0.1)} />
+          <XrBtn position={[0.32, 0, 0]} w={0.16} h={0.1} label="+" onClick={() => setLambda(lambda + 0.1)} />
+        </group>
+      )}
+
+      {angleY != null && (
+        <group position={[0, angleY, 0.02]}>
+          <HudText position={[-0.42, 0, 0.01]} fontSize={0.034} color="#cbd5e1">
+            {`α = ${fmt(angleDeg, 0)}°`}
+          </HudText>
+          <XrBtn position={[0.12, 0, 0]} w={0.16} h={0.1} label="−" onClick={() => setAngle(angleDeg - 5)} />
+          <XrBtn position={[0.32, 0, 0]} w={0.16} h={0.1} label="+" onClick={() => setAngle(angleDeg + 5)} />
+        </group>
+      )}
+
+      {togY != null && (
+        <group position={[0, togY, 0.02]}>
+          {step.scene.antisymToggle && (
+            <XrBtn
+              position={[-0.38, 0, 0]}
+              w={0.36}
+              h={0.1}
+              label={antisymLabel}
+              active={antisymOn}
+              onClick={() => setAntisymOn(!antisymOn)}
+            />
+          )}
+          {step.scene.swapCrossToggle && (
+            <XrBtn
+              position={[0, 0, 0]}
+              w={0.32}
+              h={0.1}
+              label="a×b ↔ b×a"
+              active={swapCross}
+              onClick={() => setSwapCross(!swapCross)}
+            />
+          )}
+          {step.scene.matrix && (
+            <XrBtn
+              position={[0.38, 0, 0]}
+              w={0.36}
+              h={0.1}
+              label={normalizeLabel}
+              active={matrixNormalized}
+              onClick={() => setMatrixNormalized(!matrixNormalized)}
+            />
+          )}
+        </group>
+      )}
+
+      {permY != null && (
+        <group position={[0, permY, 0.02]}>
+          {PERMUTATIONS.map((p, i) => {
+            const col = i % 2
+            const row = Math.floor(i / 2)
+            return (
+              <XrBtn
+                key={p.id}
+                position={[col === 0 ? -0.28 : 0.28, 0.1 - row * 0.11, 0]}
+                w={0.52}
+                h={0.1}
+                label={`${p.even ? '+' : '−'} ${p.label}`}
+                active={permutation === p.id}
+                onClick={() => tryPermutation(p.id)}
+              />
+            )
+          })}
+        </group>
+      )}
+
+      <HudText position={[0, goalY, 0.01]} fontSize={0.028} color="#94a3b8" maxWidth={INNER}>
+        {`Cel: ${goalCaption(step.goal, areaPhase)}`}
+      </HudText>
+
+      <group position={[0, navY, 0.02]}>
+        <XrBtn position={[-0.4, 0, 0]} w={0.28} h={0.11} label="Wstecz" onClick={prev} />
+        <XrBtn position={[-0.08, 0, 0]} w={0.28} h={0.11} label="Reset" onClick={reset} />
+        {!isMenu && (
+          <XrBtn
+            position={[0.32, 0, 0]}
+            w={0.36}
+            h={0.11}
+            label={last && canContinue ? 'Zakończ' : 'Dalej'}
+            active
+            onClick={next}
+          />
+        )}
+      </group>
+
+      <group position={[0, exitY, 0.02]}>
+        <XrBtn position={[-0.28, 0, 0]} w={0.48} h={0.11} label={muted ? 'Włącz głos' : 'Wycisz'} onClick={() => setMuted(!muted)} />
+        <XrBtn position={[0.32, 0, 0]} w={0.48} h={0.11} label="Wyjdź z VR" onClick={() => exitVR()} />
+      </group>
+    </group>
+  )
+}
+
+function HudText({
+  position,
+  children,
+  fontSize,
+  color,
+  maxWidth,
+  anchorX = 'center',
+  anchorY = 'middle',
+}: {
+  position: [number, number, number]
+  children: string
+  fontSize: number
+  color: string
+  maxWidth?: number
+  anchorX?: 'left' | 'center' | 'right'
+  anchorY?: 'top' | 'middle' | 'bottom'
+}) {
+  return (
+    <Text
+      position={position}
+      font={FONT}
+      fontSize={fontSize}
+      color={color}
+      anchorX={anchorX}
+      anchorY={anchorY}
+      maxWidth={maxWidth}
+      overflowWrap="break-word"
+      whiteSpace="normal"
+      outlineWidth={fontSize * 0.04}
+      outlineColor="#07090f"
+    >
+      {children}
+    </Text>
+  )
+}
+
+function XrBtn({
+  position,
+  w,
+  h,
+  label,
+  onClick,
+  active = false,
+}: {
+  position: [number, number, number]
+  w: number
+  h: number
+  label: string
+  onClick: () => void
+  active?: boolean
+}) {
+  const [hov, setHov] = useState(false)
+  const color = active ? '#155e75' : hov ? '#1e3a5f' : '#152033'
+  return (
+    <group position={position}>
+      <mesh
+        onClick={(e) => {
+          e.stopPropagation()
+          onClick()
+        }}
+        onPointerDown={(e) => e.stopPropagation()}
+        onPointerOver={() => setHov(true)}
+        onPointerOut={() => setHov(false)}
+      >
+        <boxGeometry args={[w, h, 0.035]} />
+        <meshStandardMaterial
+          color={color}
+          emissive={active || hov ? '#22d3ee' : '#000000'}
+          emissiveIntensity={active ? 0.28 : hov ? 0.18 : 0}
+        />
+      </mesh>
+      <Text
+        position={[0, 0, 0.02]}
+        font={FONT}
+        fontSize={Math.min(0.038, w / Math.max(label.length * 0.55, 4))}
+        color="#f8fafc"
+        anchorX="center"
+        anchorY="middle"
+        maxWidth={w - 0.04}
+        overflowWrap="break-word"
+      >
+        {label}
+      </Text>
+    </group>
+  )
+}

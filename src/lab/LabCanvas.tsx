@@ -1,36 +1,53 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
-import { XR, XROrigin } from '@react-three/xr'
+import { IfInSessionMode, XR, XROrigin, useXR } from '@react-three/xr'
 import { Quaternion, Vector3 } from 'three'
 import { useSession } from '../store/session'
 import { lookAlong } from './math3'
 import { World } from './World'
+import { XrHud } from './XrHud'
 import { xrStore } from './xr'
 
-export function LabCanvas() {
+function LabOrbit() {
   const dragging = useSession((s) => s.dragging)
+  const inXR = useXR((s) => s.session != null)
+  return (
+    <OrbitControls
+      enabled={!dragging && !inXR}
+      enableDamping
+      makeDefault
+      dampingFactor={0.08}
+      minDistance={4}
+      maxDistance={28}
+      target={[0, 0.3, 0]}
+    />
+  )
+}
+
+export function LabCanvas() {
   return (
     <Canvas
       dpr={[1, 1.75]}
-      gl={{ antialias: true, alpha: false }}
+      gl={{ antialias: true, alpha: false, localClippingEnabled: true }}
       camera={{ position: [6.6, 4.2, 11.2], fov: 46, near: 0.1, far: 80 }}
       onCreated={({ gl }) => {
         gl.setClearColor('#070b14')
         gl.domElement.style.touchAction = 'none'
+        try {
+          gl.xr.setReferenceSpaceType('local-floor')
+        } catch {
+          /* desktop / no XR */
+        }
       }}
     >
       <XR store={xrStore}>
-        <XROrigin position={[0, 0, 9]} />
+        <XROrigin position={[0, 0, 9]}>
+          <IfInSessionMode allow="immersive-vr">
+            <XrHud />
+          </IfInSessionMode>
+        </XROrigin>
         <World />
-        <OrbitControls
-          enabled={!dragging}
-          enableDamping
-          makeDefault
-          dampingFactor={0.08}
-          minDistance={4}
-          maxDistance={28}
-          target={[0, 0.3, 0]}
-        />
+        <LabOrbit />
       </XR>
     </Canvas>
   )

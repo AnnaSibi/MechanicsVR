@@ -23,7 +23,7 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 - **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
 
-Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest, Vision Pro i inne z WebXR) użyj przycisku **Wejdź do VR**.
+Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; kamerę trzyma headset.
 
 ## Uruchomienie na swoim komputerze
 
@@ -36,25 +36,52 @@ npm install
 npm run dev
 ```
 
-W przeglądarce otwórz [http://127.0.0.1:43141](http://127.0.0.1:43141).
+Dev serwer działa na **HTTPS** (port `43141`), żeby Quest mógł odpalić WebXR przez Wi-Fi, bez kabla.
+
+Na komputerze otwórz [https://127.0.0.1:43141](https://127.0.0.1:43141) i zaakceptuj certyfikat deweloperski.
 
 ```bash
 npm test      # testy algebry wektorowej
 npm run build # produkcja
 ```
 
-Gogle VR (Quest i inne z WebXR) wymagają HTTPS albo `localhost` — po `npm run dev` wejdź z tego samego komputera / sieci i użyj przycisku **Wejdź do VR**.
+Produkcja (Vercel / własny HTTPS) nie wymaga samopodpisanego certyfikatu.
+
+## Quest 3 przez Wi-Fi (bez kabla)
+
+1. Komputer i gogle w **tej samej sieci Wi-Fi**.
+2. `npm run dev` — na stronie startowej algebraVR widać adres LAN, np. `https://192.168.0.12:43141`.
+3. W **Meta Browser** na Quescie wpisz ten adres (https, nie http).
+4. Zaakceptuj ostrzeżenie o certyfikacie (dev, samopodpisany).
+5. Wybierz ścieżkę i moduł, potem **Wejdź do VR**.
+6. **Wyjdź z VR** jest na panelu 3D po lewej — wracasz do widoku web w przeglądarce.
+
+Jeśli laserów nie widać, sprawdź czy sesja VR naprawdę wystartowała (nie sam podgląd 2D w oknie przeglądarki).
+
+### Awaryjnie: USB + adb reverse
+
+WebXR na Quescie i tak wymaga bezpiecznego kontekstu, więc zostaw HTTPS:
+
+```bash
+adb reverse tcp:43141 tcp:43141
+```
+
+W Meta Browser: `https://127.0.0.1:43141` (zaakceptuj certyfikat).
 
 ## Sterowanie
 
 | Gest | Pulpit | VR |
 | --- | --- | --- |
-| Dotknięcie | klik | laser + trigger albo poke |
-| Chwyt wektora | przeciągnij trzon lub grot | grab pointer |
+| Dotknięcie | klik | laser z kontrolera + trigger albo poke dłonią |
+| Chwyt wektora | przeciągnij trzon lub grot | laser albo grab pointer — przeciąganie w płaszczyźnie promienia |
 | Snap | upuść w świecącym pierścieniu | to samo |
-| Skalowanie λ | grot albo suwak | grot |
+| Skalowanie λ | grot albo suwak | grot albo przyciski ± na panelu 3D |
+| Lekcja A/B/C, Dalej, quiz | HUD HTML | panel 3D po lewej od sceny |
+| Wyjście z VR | — | przycisk **Wyjdź z VR** na panelu (albo systemowy Quest) |
 | Narracja | Web Speech API (pl-PL), można wyciszyć | to samo |
 
 Układ współrzędnych jest **prawoskrętny** (X, Y, Z jak w matematyce), niezależnie od konwencji silnika.
 
 Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, −2, 1). Iloczyn mieszany prosty: 12; nachylony: 15.
+
+Później: passthrough (immersive-ar) i ewentualna natywna aplikacja na Quest.

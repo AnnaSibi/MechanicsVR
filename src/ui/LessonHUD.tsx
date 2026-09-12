@@ -6,12 +6,14 @@ import {
   VolumeX,
   X,
 } from 'lucide-react'
+import { useState } from 'react'
 import { getModule } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { xrStore } from '../lab/xr'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
+import { goalCaption } from './goalCopy'
 
 export function LessonHUD() {
   const path = useSession((s) => s.path)
@@ -46,6 +48,7 @@ export function LessonHUD() {
   const triedPerms = useSession((s) => s.triedPerms)
   const areaPhase = useSession((s) => s.areaPhase)
   const touch = useSession((s) => s.touch)
+  const [vrError, setVrError] = useState<string | null>(null)
   const step = steps[stepIndex]
   if (!step) return null
   const text = step.narration[path]
@@ -98,7 +101,16 @@ export function LessonHUD() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={() => xrStore.enterVR().catch(() => undefined)}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setVrError(null)
+                void xrStore.enterVR().catch(() => {
+                  setVrError('WebXR niedostępne. Otwórz stronę przez HTTPS na goglach (Quest).')
+                })
+              }}
+            >
               Wejdź do VR
             </Button>
             <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)}>
@@ -344,41 +356,8 @@ export function LessonHUD() {
               </div>
             )}
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              Cel kroku:{' '}
-              {step.goal.type === 'touch' && 'dotknij wskazany obiekt'}
-              {step.goal.type === 'touch-any' && 'wybierz właściwy punkt'}
-              {step.goal.type === 'touch-all' && 'dotknij wszystkie wskazane obiekty'}
-              {step.goal.type === 'snap' && 'przeciągnij do świecącego pierścienia'}
-              {step.goal.type === 'lambda' && `ustaw λ ≈ ${fmt(step.goal.value, 2)}`}
-              {step.goal.type === 'place' && 'przenieś punkt do celu'}
-              {step.goal.type === 'quiz' && 'wybierz odpowiedź'}
-              {step.goal.type === 'dot-zero' && 'obróć b aż a·b ≈ 0'}
-              {step.goal.type === 'angle' && `ustaw kąt ≈ ${step.goal.value}°`}
-              {step.goal.type === 'product-xx' && 'uzyskaj aₓbₓ = 6'}
-              {step.goal.type === 'orientation' && 'ustaw wektory prostopadle'}
-              {step.goal.type === 'continue' && 'przeczytaj i idź dalej'}
-              {step.goal.type === 'none' && 'automatycznie'}
-              {step.goal.type === 'toggle-antisym' && 'włącz antysymetrię'}
-              {step.goal.type === 'moved-both' && 'porusz grotami a i b'}
-              {step.goal.type === 'area-extrema' &&
-                (areaPhase === 0 ? 'ustaw maksymalne pole, potem minimalne' : 'teraz zgaś pole (wektory prawie równoległe)')}
-              {step.goal.type === 'swap-cross' && 'włącz b×a'}
-              {step.goal.type === 'triple-volume' &&
-                (step.goal.mode === 'max'
-                  ? 'obróć c aż V = Vmax'
-                  : step.goal.mode === 'half'
-                    ? 'obróć c aż V ≈ Vmax/2'
-                    : step.goal.mode === 'zero'
-                      ? 'ustaw S ≈ 0 (koplanarność)'
-                      : step.goal.mode === 'abs'
-                        ? `ustaw |[a, b, c]| ≈ ${step.goal.value ?? 0}`
-                        : 'obróć c aż S < 0')}
-              {step.goal.type === 'permutation' && `wypróbuj ${step.goal.count} kolejności`}
-              {step.goal.type === 'length' && `ustaw |v| ≈ ${step.goal.value}`}
-              {step.goal.type === 'components' && 'ustaw składowe wektora'}
-              {step.goal.type === 'dot-value' && `ustaw a · b ≈ ${step.goal.value}`}
-              {step.goal.type === 'area-value' && `ustaw |a × b| ≈ ${step.goal.value}`}
-              {step.goal.type === 'menu' && 'wybierz: jeszcze raz, następne lub sala'}
+              Cel kroku: {goalCaption(step.goal, areaPhase)}
+              {vrError ? ` · ${vrError}` : ''}
             </p>
           </aside>
         </div>
