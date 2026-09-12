@@ -89,3 +89,50 @@ body {
     opacity: 0;
   }
 }
+
+.sarrus-board {
+  min-width: 220px;
+  border-radius: 14px;
+  border: 1px solid rgba(102, 240, 255, 0.28);
+  background: rgba(8, 12, 24, 0.9);
+  padding: 10px 12px;
+  color: #e8eef8;
+  font-family: var(--font-serif);
+  font-size: 13px;
+}
+
+.sarrus-title {
+  margin-bottom: 8px;
+  color: #66f0ff;
+  font-size: 12px;
+}
+
+.sarrus-board table {
+  border-collapse: collapse;
+}
+
+.sarrus-board td {
+  min-width: 28px;
+  padding: 4px 6px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sarrus-copy {
+  color: #9aa7c2;
+}
+
+.sarrus-plus {
+  margin: 8px 0 0;
+  color: #5dff8a;
+}
+
+.sarrus-minus {
+  margin: 4px 0 0;
+  color: #ff6b6b;
+}
+
+.sarrus-result {
+  margin: 8px 0 0;
+  color: #ffd166;
+}

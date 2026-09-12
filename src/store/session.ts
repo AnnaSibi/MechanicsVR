@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { getModule, type ModuleId, type PathId } from '../curriculum'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
-import { angleBetween, dist, dot, length, sub, type Vec3 } from '../lib/vec'
+import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { speakPolish, stopSpeech } from '../lib/speech'
 
 export type Pose = { from: Vec3; to: Vec3 }
@@ -25,6 +25,12 @@ type SessionState = {
   celebrate: boolean
   speechEnded: boolean
   hasInteracted: boolean
+  antisymOn: boolean
+  swapCross: boolean
+  areaPhase: 0 | 1
+  permutation: string
+  triedPerms: string[]
+  movedIds: string[]
 
   step: () => Step
   scene: () => SceneSpec
@@ -48,6 +54,10 @@ type SessionState = {
   updateVectorPose: (id: string, pose: Pose) => void
   updatePoint: (id: string, position: Vec3) => void
   checkSnap: (objectId: string, zoneId: string) => void
+  setAntisymOn: (v: boolean) => void
+  setSwapCross: (v: boolean) => void
+  tryPermutation: (id: string) => void
+  setPoseSilent: (id: string, pose: Pose) => void
 }
 
 function posesFrom(scene: SceneSpec): Record<string, Pose> {
@@ -83,7 +93,10 @@ function scheduleNext(get: () => SessionState) {
   }, 280)
 }
 
-function maybeAdvanceFromLive(get: () => SessionState) {
+function maybeAdvanceFromLive(
+  get: () => SessionState,
+  set: (partial: Partial<SessionState> | ((s: SessionState) => Partial<SessionState>)) => void,
+) {
   if (liveLock || !get().hasInteracted) return
   const goal = get().step().goal
   const poses = get().poses
@@ -115,12 +128,54 @@ function maybeAdvanceFromLive(get: () => SessionState) {
     if (goal.type === 'orientation' && goal.mode === 'parallel') {
       const la = length(da)
       const lb = length(db)
-      if (la > 0.2 && lb > 0.2 && Math.abs(Math.abs(d) / (la * lb) - 1) < 0.08) scheduleNext(get)
+      if (la > 0.2 && lb > 0.2 && Math.abs(Math.abs(d) / (la * lb) - 1) < 0.08) {
+        scheduleNext(get)
+      }
     }
     return
   }
   if (goal.type === 'angle' && Math.abs(get().angleDeg - goal.value) <= goal.tolerance) {
     scheduleNext(get)
+    return
+  }
+  if (goal.type === 'moved-both') {
+    if (goal.ids.every((id) => get().movedIds.includes(id))) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'area-extrema') {
+    const a = poses.a
+    const b = poses.b
+    if (!a || !b) return
+    const da = sub(a.to, a.from)
+    const db = sub(b.to, b.from)
+    const la = length(da)
+    const lb = length(db)
+    if (la < 0.2 || lb < 0.2) return
+    const sin = length(cross(da, db)) / (la * lb)
+    const phase = get().areaPhase
+    if (phase === 0 && sin >= 0.82) {
+      set({ areaPhase: 1, feedback: 'Duże pole jest. Teraz zbliż wektory, aż równoległobok zgaśnie.' })
+      return
+    }
+    if (phase === 1 && sin <= 0.18) scheduleNext(get)
+    return
+  }
+  if (goal.type === 'triple-volume') {
+    const a = poses.a
+    const b = poses.b
+    const c = poses.c
+    if (!a || !b || !c) return
+    const da = sub(a.to, a.from)
+    const db = sub(b.to, b.from)
+    const dc = sub(c.to, c.from)
+    const S = scalarTriple(da, db, dc)
+    const vmax = length(cross(da, db)) * length(dc)
+    if (vmax < 0.4) return
+    const ratio = Math.abs(S) / vmax
+    if (goal.mode === 'max' && ratio >= 0.9) scheduleNext(get)
+    if (goal.mode === 'half' && Math.abs(ratio - 0.5) <= 0.12) scheduleNext(get)
+    if (goal.mode === 'zero' && ratio <= 0.08) scheduleNext(get)
+    if (goal.mode === 'negative' && S < -0.12 * vmax) scheduleNext(get)
   }
 }
 
@@ -142,6 +197,12 @@ export const useSession = create<SessionState>((set, get) => ({
   celebrate: false,
   speechEnded: false,
   hasInteracted: false,
+  antisymOn: false,
+  swapCross: false,
+  areaPhase: 0,
+  permutation: 'abc',
+  triedPerms: [],
+  movedIds: [],
 
   step: () => getModule(get().moduleId).steps[get().stepIndex],
   scene: () => get().step().scene,
@@ -171,6 +232,12 @@ export const useSession = create<SessionState>((set, get) => ({
       celebrate: false,
       speechEnded: false,
       hasInteracted: false,
+      antisymOn: first.scene.matrix?.mode === 'antisym',
+      swapCross: false,
+      areaPhase: 0,
+      permutation: 'abc',
+      triedPerms: [],
+      movedIds: [],
     })
     queueMicrotask(() => get().speakCurrent())
     if (first.goal.type === 'none') window.setTimeout(() => get().next(), 400)
@@ -212,7 +279,7 @@ export const useSession = create<SessionState>((set, get) => ({
     } else {
       set({ lambda, hasInteracted: true })
     }
-    maybeAdvanceFromLive(get)
+    maybeAdvanceFromLive(get, set)
   },
 
   setAngle: (deg) => {
@@ -230,7 +297,7 @@ export const useSession = create<SessionState>((set, get) => ({
     } else {
       set({ angleDeg: deg, hasInteracted: true })
     }
-    maybeAdvanceFromLive(get)
+    maybeAdvanceFromLive(get, set)
   },
 
   speakCurrent: () => {
@@ -268,6 +335,12 @@ export const useSession = create<SessionState>((set, get) => ({
       celebrate: Boolean(nextStep.celebrate),
       speechEnded: false,
       hasInteracted: false,
+      antisymOn: nextStep.scene.matrix?.mode === 'antisym',
+      swapCross: false,
+      areaPhase: 0,
+      permutation: 'abc',
+      triedPerms: [],
+      movedIds: [],
     })
     queueMicrotask(() => {
       get().speakCurrent()
@@ -293,6 +366,12 @@ export const useSession = create<SessionState>((set, get) => ({
       celebrate: false,
       speechEnded: false,
       hasInteracted: false,
+      antisymOn: prevStep.scene.matrix?.mode === 'antisym',
+      swapCross: false,
+      areaPhase: 0,
+      permutation: 'abc',
+      triedPerms: [],
+      movedIds: [],
     })
     queueMicrotask(() => get().speakCurrent())
   },
@@ -307,6 +386,12 @@ export const useSession = create<SessionState>((set, get) => ({
       pointPos: pointsFrom(step.scene),
       lambda: 1,
       hasInteracted: false,
+      antisymOn: step.scene.matrix?.mode === 'antisym',
+      swapCross: false,
+      areaPhase: 0,
+      permutation: 'abc',
+      triedPerms: [],
+      movedIds: [],
     })
   },
 
@@ -322,7 +407,10 @@ export const useSession = create<SessionState>((set, get) => ({
       id.startsWith('axis-') ||
       id === 'origin' ||
       id.startsWith('bivector-') ||
-      id.startsWith('line-')
+      id.startsWith('line-') ||
+      id.startsWith('comp-') ||
+      id.startsWith('solid-') ||
+      id.startsWith('shadow-')
 
     if (goal.type === 'touch') {
       if (id === goal.id) get().next()
@@ -338,6 +426,13 @@ export const useSession = create<SessionState>((set, get) => ({
       if (!goal.ids.includes(id)) {
         if (isCandidate) set({ feedback: step.wrongText ?? 'Inna kolejność / inny obiekt.' })
         return
+      }
+      if (goal.ordered) {
+        const expected = goal.ids[get().touched.length]
+        if (id !== expected) {
+          set({ feedback: step.wrongText ?? 'Inna kolejność / inny obiekt.' })
+          return
+        }
       }
       const nextTouched = get().touched.includes(id) ? get().touched : [...get().touched, id]
       set({ touched: nextTouched, feedback: null })
@@ -369,8 +464,9 @@ export const useSession = create<SessionState>((set, get) => ({
     if (a && b && (id === 'tb' || id === 'b')) {
       angleDeg = (angleBetween(sub(a.to, a.from), sub(b.to, b.from)) * 180) / Math.PI
     }
-    set({ poses, lambda, angleDeg, feedback: null, hasInteracted: true })
-    maybeAdvanceFromLive(get)
+    const movedIds = get().movedIds.includes(id) ? get().movedIds : [...get().movedIds, id]
+    set({ poses, lambda, angleDeg, feedback: null, hasInteracted: true, movedIds })
+    maybeAdvanceFromLive(get, set)
   },
 
   updatePoint: (id, position) => {
@@ -387,5 +483,26 @@ export const useSession = create<SessionState>((set, get) => ({
     if (goal.type === 'snap' && goal.objectId === objectId && goal.zoneId === zoneId) {
       get().next()
     }
+  },
+
+  setAntisymOn: (antisymOn) => {
+    set({ antisymOn, hasInteracted: true })
+    if (antisymOn && get().step().goal.type === 'toggle-antisym') scheduleNext(get)
+  },
+
+  setSwapCross: (swapCross) => {
+    set({ swapCross, hasInteracted: true })
+    if (swapCross && get().step().goal.type === 'swap-cross') scheduleNext(get)
+  },
+
+  tryPermutation: (id) => {
+    const tried = get().triedPerms.includes(id) ? get().triedPerms : [...get().triedPerms, id]
+    set({ permutation: id, triedPerms: tried, hasInteracted: true })
+    const goal = get().step().goal
+    if (goal.type === 'permutation' && tried.length >= goal.count) scheduleNext(get)
+  },
+
+  setPoseSilent: (id, pose) => {
+    set({ poses: { ...get().poses, [id]: pose } })
   },
 }))

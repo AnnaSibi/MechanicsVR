@@ -11,6 +11,9 @@ import {
   sub,
   tensor,
   trace,
+  antisymmetric,
+  det3,
+  scalarTriple,
 } from './vec'
 
 describe('algebra wektorowa', () => {
@@ -69,5 +72,34 @@ describe('algebra wektorowa', () => {
     const sum = add(sub(aTo, aFrom), bDisp)
     expect(bTo).toEqual([3, 3, 0])
     expect(sum).toEqual([3, 3, 0])
+  })
+
+  it('liczy a×b = (4, −2, 1) dla a=(1,2,0), b=(0,1,2)', () => {
+    const n = cross([1, 2, 0], [0, 1, 2])
+    expect(n).toEqual([4, -2, 1])
+    expect(length(n)).toBeCloseTo(Math.sqrt(21))
+    expect(dot(n, [1, 2, 0])).toBe(0)
+    expect(dot(n, [0, 1, 2])).toBe(0)
+    const A = antisymmetric([1, 2, 0], [0, 1, 2])
+    expect(A[0][0]).toBe(0)
+    expect(A[1][2]).toBe(4)
+    expect(A[0][1]).toBe(1)
+  })
+
+  it('liczy iloczyn mieszany prosty S = 12', () => {
+    expect(scalarTriple([0, 0, 1], [3, 0, 0], [0, 4, 0])).toBe(12)
+    expect(cross([0, 0, 1], [3, 0, 0])).toEqual([0, 3, 0])
+  })
+
+  it('liczy iloczyn mieszany nachylony S = 15', () => {
+    const a: [number, number, number] = [2, 0, 1]
+    const b: [number, number, number] = [3, 0, -1]
+    const c: [number, number, number] = [-1, 3, 0]
+    const n = cross(a, b)
+    expect(n[0]).toBeCloseTo(0)
+    expect(n[1]).toBeCloseTo(5)
+    expect(n[2]).toBeCloseTo(0)
+    expect(scalarTriple(a, b, c)).toBe(15)
+    expect(det3([a, b, c])).toBe(15)
   })
 })

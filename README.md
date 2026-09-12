@@ -1,8 +1,16 @@
 # algebraVR
 
-Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu uTopiVR: wektory w R², wektory w R³ i wersory oraz iloczyn skalarny jako ślad iloczynu tensorowego.
+Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu uTopiVR: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany.
 
-Dokumentacja źródłowa: dr inż. Anna Sibilska, Maria Bogusz — moduły 1–3.
+**Autorka:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+
+## Anotacja
+
+Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorce.
+
+Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
+
+Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi oznaczenia z art. 50 rozporządzenia (UE) 2024/1689.
 
 ## Co jest w laboratorium
 
@@ -10,6 +18,8 @@ Dokumentacja źródłowa: dr inż. Anna Sibilska, Maria Bogusz — moduły 1–3
 - **Moduł 1** — układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, dodawanie metodą trójkąta.
 - **Moduł 2** — R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja.
 - **Moduł 3** — intensywność, a⊗b, norma Frobeniusa, a·b = tr(a⊗b), kąt i rzut.
+- **Moduł 4** — antysymetria a∧b, biwektor i a×b, trzy cienie / trzy det, reguła Sarrusa, własności iloczynu wektorowego.
+- **Moduł 5** — iloczyn mieszany (a×b)·c, objętość równoległościanu, czworościan 1/6, det 3×3 i permutacje.
 
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest, Vision Pro i inne z WebXR) użyj przycisku **Wejdź do VR**.
 
@@ -40,3 +50,5 @@ npm run build # produkcja
 | Narracja | Web Speech API (pl-PL), można wyciszyć | to samo |
 
 Układ współrzędnych jest **prawoskrętny** (X, Y, Z jak w matematyce), niezależnie od konwencji silnika.
+
+Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, −2, 1). Iloczyn mieszany prosty: 12; nachylony: 15.

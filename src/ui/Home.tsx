@@ -1,4 +1,5 @@
 import { Headphones, VolumeX } from 'lucide-react'
+import { ANNOTATION, ATTRIBUTION } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
 import { PreviewCanvas } from '../lab/LabCanvas'
 import { primeVoices } from '../lib/speech'
@@ -31,7 +32,7 @@ export function Home() {
 
         <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
           Wejdź do wirtualnego laboratorium algebry wektorowej. Chwytaj osie, ślizgaj wektory po linii działania,
-          składaj wersory i odczytuj iloczyn skalarny ze śladu macierzy a⊗b — zgodnie ze ścieżką dydaktyczną kursu.
+          składaj wersory, odczytuj a·b ze śladu a⊗b, buduj a×b z biwektora i licz objętość iloczynem mieszanym.
         </p>
 
         <section className="mt-8">
@@ -63,7 +64,7 @@ export function Home() {
 
         <section className="mt-8 pb-10">
           <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Wejdź do modułu</h2>
-          <div className="mt-3 grid gap-3 lg:grid-cols-3">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {MODULES.map((m) => (
               <article
                 key={m.id}
@@ -77,6 +78,8 @@ export function Home() {
                   {m.id === 1 && 'Układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, metoda trójkąta.'}
                   {m.id === 2 && 'R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja â = a/|a|.'}
                   {m.id === 3 && 'Intensywność, iloczyn tensorowy, norma Frobeniusa, ślad i kąt między wektorami.'}
+                  {m.id === 4 && 'Antysymetria a∧b, pole równoległoboku, trzy cienie i a×b z reguły Sarrusa.'}
+                  {m.id === 5 && 'Iloczyn mieszany (a×b)·c, objętość równoległościanu, czworościan 1/6 i det 3×3.'}
                 </p>
                 <Button className="mt-4 w-full" onClick={() => enterLab(m.id)}>
                   Start lekcji
@@ -84,10 +87,14 @@ export function Home() {
               </article>
             ))}
           </div>
-          <p className="mt-6 max-w-2xl text-xs leading-relaxed text-slate-500">
-            Na podstawie dokumentacji dydaktycznej dr inż. Anny Sibilskiej i Marii Bogusz (moduły 1–3). Pulpit:
-            kliknięcie = dotknięcie, przeciąganie = chwyt. Na goglach: przycisk „Wejdź do VR” (WebXR).
-          </p>
+          <footer className="mt-6 max-w-3xl space-y-3 pb-4 text-xs leading-relaxed text-slate-500">
+            <p className="text-slate-400">{ATTRIBUTION}</p>
+            <p className="whitespace-pre-line">{ANNOTATION}</p>
+            <p>
+              Na podstawie dokumentacji dydaktycznej (moduły 1–5). Pulpit: kliknięcie = dotknięcie, przeciąganie =
+              chwyt. Na goglach: przycisk „Wejdź do VR” (WebXR).
+            </p>
+          </footer>
         </section>
       </div>
     </div>

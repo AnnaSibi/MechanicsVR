@@ -27,6 +27,19 @@ function applyConstraint(
   const dir0 = sub(spec.to, spec.from)
   const disp = sub(pose.to, pose.from)
 
+  if (spec.constraint === 'orbit' || spec.constraint === 'tip') {
+    const origin = pose.from
+    let rel = sub(world, origin)
+    if (dim === 2) rel = [rel[0], rel[1], 0]
+    const n = length(rel)
+    if (n < 1e-4) return pose
+    if (spec.constraint === 'orbit') {
+      const radius = Math.max(length(disp), 0.4)
+      return { from: origin, to: add(origin, scale(rel, radius / n)) }
+    }
+    return { from: origin, to: flatten(add(origin, rel), dim, z) }
+  }
+
   if (spec.constraint === 'scale' || (grab === 'tip' && spec.constraint !== 'free' && spec.constraint !== 'full' && spec.constraint !== 'place' && spec.constraint !== 'line')) {
     const origin = pose.from
     const dir = length(dir0) > 1e-6 ? dir0 : ([1, 0, 0] as Vec3)
@@ -34,16 +47,6 @@ function applyConstraint(
       ((world[0] - origin[0]) * dir[0] + (world[1] - origin[1]) * dir[1] + (world[2] - origin[2]) * dir[2]) /
       Math.max(length(dir) ** 2, 1e-8)
     return { from: origin, to: add(origin, scale(dir, t)) }
-  }
-
-  if (spec.constraint === 'orbit') {
-    const origin = pose.from
-    const radius = Math.max(length(disp), 0.4)
-    let rel = sub(world, origin)
-    if (dim === 2) rel = [rel[0], rel[1], 0]
-    const n = length(rel)
-    if (n < 1e-4) return pose
-    return { from: origin, to: add(origin, scale(rel, radius / n)) }
   }
 
   if (spec.constraint === 'line') {
@@ -292,7 +295,7 @@ export function VectorArrow({
           <mesh
             position={coneCenter.toArray()}
             quaternion={quat}
-            onPointerDown={(e) => start(spec.constraint === 'scale' || spec.constraint === 'orbit' ? 'tip' : 'body', e)}
+            onPointerDown={(e) => start(spec.constraint === 'scale' || spec.constraint === 'orbit' || spec.constraint === 'tip' ? 'tip' : 'body', e)}
           >
             <coneGeometry args={[0.14, CONE_H, 18]} />
             <meshStandardMaterial

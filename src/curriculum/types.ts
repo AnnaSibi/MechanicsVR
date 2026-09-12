@@ -1,7 +1,7 @@
 import type { Vec3 } from '../lib/vec'
 
 export type PathId = 'A' | 'B' | 'C'
-export type ModuleId = 1 | 2 | 3
+export type ModuleId = 1 | 2 | 3 | 4 | 5
 
 export type Narration = {
   A: string
@@ -17,7 +17,7 @@ export type PointSpec = {
   ghost?: boolean
 }
 
-export type VectorConstraint = 'none' | 'line' | 'free' | 'scale' | 'full' | 'orbit' | 'place'
+export type VectorConstraint = 'none' | 'line' | 'free' | 'scale' | 'full' | 'orbit' | 'place' | 'tip'
 
 export type VectorSpec = {
   id: string
@@ -47,8 +47,17 @@ export type MatrixSpec = {
   aId: string
   bId: string
   normalized?: boolean
-  highlight?: 'diag' | 'aybz' | 'axbx' | 'off'
+  highlight?: 'diag' | 'aybz' | 'axbx' | 'off' | 'yz' | 'xz' | 'xy' | 'antisym'
+  mode?: 'tensor' | 'antisym' | 'compare'
 }
+
+export type PairRef = { aId: string; bId: string; color?: string }
+
+export type TripleRef = { aId: string; bId: string; cId: string }
+
+export type SarrusKind = 'cross-frame' | 'cross-copy' | 'cross-plus' | 'cross-minus' | 'cross-result' | 'triple'
+
+export type SolidKind = '1' | '1/2' | '1/6'
 
 export type BrickSpec = {
   i: number
@@ -80,6 +89,19 @@ export type SceneSpec = {
   angleControl?: boolean
   bricks?: BrickSpec
   rightHand?: boolean
+  parallelogram?: PairRef
+  parallelepiped?: TripleRef
+  crossProduct?: boolean
+  faceShadows?: boolean
+  chainComponents?: boolean
+  sarrus?: SarrusKind
+  heightLine?: boolean
+  solids?: SolidKind[]
+  permutationBoard?: boolean
+  antisymToggle?: boolean
+  swapCrossToggle?: boolean
+  demoOrbit?: boolean
+  sumGhost?: boolean
 }
 
 export type Goal =
@@ -87,7 +109,7 @@ export type Goal =
   | { type: 'continue' }
   | { type: 'touch'; id: string }
   | { type: 'touch-any'; ids: string[] }
-  | { type: 'touch-all'; ids: string[] }
+  | { type: 'touch-all'; ids: string[]; ordered?: boolean }
   | { type: 'snap'; objectId: string; zoneId: string }
   | { type: 'lambda'; value: number; tolerance: number }
   | { type: 'place'; objectId: string; position: Vec3; tolerance: number }
@@ -96,6 +118,12 @@ export type Goal =
   | { type: 'angle'; value: number; tolerance: number }
   | { type: 'product-xx'; value: number }
   | { type: 'orientation'; mode: 'parallel' | 'perpendicular'; aId: string; bId: string }
+  | { type: 'toggle-antisym' }
+  | { type: 'moved-both'; ids: string[] }
+  | { type: 'area-extrema' }
+  | { type: 'swap-cross' }
+  | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' }
+  | { type: 'permutation'; count: number }
 
 export type Step = {
   id: string

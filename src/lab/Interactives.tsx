@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Color, DoubleSide, Plane, Raycaster, Vector2, Vector3, type Group } from 'three'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec } from '../curriculum/types'
 import { getModule } from '../curriculum'
-import { fmt, frobenius, tensor, type Vec3 } from '../lib/vec'
+import { fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { toVec3, v3 } from './math3'
 
@@ -112,35 +112,48 @@ export function TensorGrid({
   normalized: boolean
 }) {
   const touch = useSession((s) => s.touch)
+  const antisymOn = useSession((s) => s.antisymOn)
   const a = poses[spec.aId]
   const b = poses[spec.bId]
   if (!a || !b) return null
   const av: Vec3 = [a.to[0] - a.from[0], a.to[1] - a.from[1], a.to[2] - a.from[2]]
   const bv: Vec3 = [b.to[0] - b.from[0], b.to[1] - b.from[1], b.to[2] - b.from[2]]
-  let m = tensor(av, bv)
+  const mode = spec.mode === 'antisym' || antisymOn ? 'antisym' : spec.mode ?? 'tensor'
+  let m = mode === 'antisym' ? antisymmetric(av, bv) : tensor(av, bv)
+  if (mode === 'compare' && !antisymOn) {
+    /* keep tensor(a,b); second grid below */
+  }
   const F = frobenius(m) || 1
   if (normalized) m = m.map((row) => row.map((v) => v / F))
   const labels = ['x', 'y', 'z']
   const origin: [number, number, number] = [4.6, 2.4, 0]
   const cell = 0.72
   const maxAbs = Math.max(0.001, ...m.flat().map((v) => Math.abs(v)))
+  const title = mode === 'antisym' ? 'a⊗b − b⊗a' : 'a ⊗ b'
 
-  return (
-    <group position={origin}>
+  const grid = (matrix: number[][], ox: number, oy: number, label: string) => (
+    <group position={[ox, oy, 0]}>
       <Html position={[0.72, 1.15, 0]} center className="point-label">
-        a ⊗ b {normalized ? '/ ‖A‖F' : ''}
+        {label}
       </Html>
-      {m.map((row, i) =>
+      {matrix.map((row, i) =>
         row.map((value, j) => {
           const id = `cell-${i}${j}`
           const highlighted =
             spec.highlight === 'diag'
               ? i === j
-              : spec.highlight === 'aybz'
+              : spec.highlight === 'aybz' || spec.highlight === 'yz'
                 ? i === 1 && j === 2
-                : spec.highlight === 'axbx'
-                  ? i === 0 && j === 0
-                  : spec.highlight !== 'off'
+                : spec.highlight === 'xz'
+                  ? i === 0 && j === 2
+                  : spec.highlight === 'xy'
+                    ? i === 0 && j === 1
+                    : spec.highlight === 'antisym'
+                      ? i !== j
+                      : spec.highlight === 'axbx'
+                        ? i === 0 && j === 0
+                        : spec.highlight !== 'off'
+          const dimDiag = mode === 'antisym' && i === j
           const t = value / maxAbs
           const color = new Color().setRGB(t > 0 ? t : 0, 0.12, t < 0 ? -t : 0.08)
           return (
@@ -157,7 +170,7 @@ export function TensorGrid({
                   emissive={highlighted ? '#66f0ff' : color}
                   emissiveIntensity={highlighted ? 0.45 : 0.12}
                   transparent
-                  opacity={0.92}
+                  opacity={dimDiag ? 0.25 : 0.92}
                 />
               </mesh>
               <Html center className="point-label">
@@ -177,6 +190,15 @@ export function TensorGrid({
           a{l}
         </Html>
       ))}
+    </group>
+  )
+
+  const ba = spec.mode === 'compare' && !antisymOn ? tensor(bv, av) : null
+
+  return (
+    <group position={origin}>
+      {grid(m, 0, 0, `${title}${normalized ? ' / ‖A‖F' : ''}`)}
+      {ba && grid(ba, 0, -3.05, 'b ⊗ a')}
     </group>
   )
 }

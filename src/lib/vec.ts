@@ -128,3 +128,23 @@ export function round(n: number, digits = 2): number {
 export function fmt(n: number, digits = 2): string {
   return String(round(n, digits))
 }
+
+export function matrixSub(a: number[][], b: number[][]): number[][] {
+  return a.map((row, i) => row.map((v, j) => v - b[i][j]))
+}
+
+export function antisymmetric(a: Vec3, b: Vec3): number[][] {
+  return matrixSub(tensor(a, b), tensor(b, a))
+}
+
+export function scalarTriple(a: Vec3, b: Vec3, c: Vec3): number {
+  return dot(cross(a, b), c)
+}
+
+export function det3(rows: [Vec3, Vec3, Vec3]): number {
+  return scalarTriple(rows[0], rows[1], rows[2])
+}
+
+export function parallelogramArea(a: Vec3, b: Vec3): number {
+  return length(cross(a, b))
+}

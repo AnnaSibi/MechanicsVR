@@ -1,12 +1,29 @@
 import { useLayoutEffect } from 'react'
 import { useThree } from '@react-three/fiber'
 import { getModule } from '../curriculum'
-import { add, sub, type Vec3 } from '../lib/vec'
+import { permuteTriple } from '../curriculum/permutations'
+import { add, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
 import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks } from './Interactives'
+import {
+  ComponentChain,
+  DemoOrbitB,
+  FaceShadows,
+  FractionSolids,
+  HeightLine,
+  LidCopy,
+  LiveCross,
+  ParallelepipedFill,
+  ParallelogramFill,
+  SarrusBoard,
+} from './Solids'
 import { VectorArrow } from './VectorArrow'
 import { AXIS } from './math3'
+
+function poseVec(pose: Pose): Vec3 {
+  return sub(pose.to, pose.from)
+}
 
 function CameraRig({ dim }: { dim: 2 | 3 }) {
   const camera = useThree((s) => s.camera)
@@ -25,6 +42,8 @@ export function World() {
   const pointPos = useSession((s) => s.pointPos)
   const touched = useSession((s) => s.touched)
   const matrixNormalized = useSession((s) => s.matrixNormalized)
+  const swapCross = useSession((s) => s.swapCross)
+  const permutation = useSession((s) => s.permutation)
   const step = getModule(moduleId).steps[stepIndex]
   const scene = step.scene
 
@@ -36,6 +55,28 @@ export function World() {
         : step.goal.type === 'snap'
           ? [step.goal.objectId]
           : []
+
+  const a = poses.a
+  const b = poses.b
+  const c = poses.c
+  const remapped = scene.permutationBoard && a && b && c
+    ? (() => {
+        const o = a.from
+        const t = permuteTriple(permutation, poseVec(a), poseVec(b), poseVec(c))
+        return {
+          a: { from: o, to: add(o, t.u) },
+          b: { from: o, to: add(o, t.v) },
+          c: { from: o, to: add(o, t.w) },
+        } satisfies Record<string, Pose>
+      })()
+    : poses
+  const S =
+    remapped.a && remapped.b && remapped.c
+      ? scalarTriple(poseVec(remapped.a), poseVec(remapped.b), poseVec(remapped.c))
+      : 0
+  const planeColor = S >= 0 ? '#ff6b6b' : '#5aa7ff'
+  const hasStaticCross = scene.vectors.some((v) => v.id === 'cross-fixed' || v.id === 'axb' || v.id === 'cross')
+  const pair = scene.parallelogram
 
   return (
     <>
@@ -79,13 +120,33 @@ export function World() {
       {scene.snaps.map((z) => (
         <SnapRing key={z.id} spec={z} dim={scene.dim} />
       ))}
-      <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
+      {scene.sumGhost !== false && !scene.parallelogram && !scene.crossProduct && !scene.parallelepiped && (
+        <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
+      )}
+      {pair && (
+        <ParallelogramFill spec={pair} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : pair.color} />
+      )}
+      {scene.parallelepiped && !scene.solids && (
+        <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />
+      )}
+      {scene.crossProduct && !hasStaticCross && (
+        <LiveCross poses={scene.permutationBoard ? remapped : poses} swapped={swapCross} dim={scene.dim} />
+      )}
+      {scene.faceShadows && pair && <FaceShadows spec={pair} poses={poses} />}
+      {scene.chainComponents && <ComponentChain poses={poses} dim={scene.dim} />}
+      {scene.sarrus && <SarrusBoard kind={scene.sarrus} />}
+      {scene.heightLine && scene.parallelepiped && <HeightLine spec={scene.parallelepiped} poses={poses} />}
+      {pointPos['lid-handle'] && pair && <LidCopy spec={pair} poses={poses} lid={pointPos['lid-handle']} />}
+      {scene.solids && scene.parallelepiped && (
+        <FractionSolids kinds={scene.solids} spec={scene.parallelepiped} poses={poses} />
+      )}
       {scene.matrix?.visible && (
         <TensorGrid spec={scene.matrix} poses={poses} normalized={matrixNormalized || Boolean(scene.matrix.normalized)} />
       )}
       {scene.bricks && <UnitBricks spec={scene.bricks} />}
       {scene.rightHand && <RightHandHint />}
       {step.id === '3.5.02' && <PerpCircle />}
+      {scene.demoOrbit && <DemoOrbitB poses={poses} />}
     </>
   )
 }

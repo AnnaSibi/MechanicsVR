@@ -7,8 +7,9 @@ import {
   X,
 } from 'lucide-react'
 import { getModule } from '../curriculum'
+import { PERMUTATIONS } from '../curriculum/permutations'
 import { xrStore } from '../lab/xr'
-import { fmt } from '../lib/vec'
+import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
 
@@ -33,6 +34,14 @@ export function LessonHUD() {
   const reset = useSession((s) => s.resetStepRuntime)
   const touched = useSession((s) => s.touched)
   const poses = useSession((s) => s.poses)
+  const antisymOn = useSession((s) => s.antisymOn)
+  const setAntisymOn = useSession((s) => s.setAntisymOn)
+  const swapCross = useSession((s) => s.swapCross)
+  const setSwapCross = useSession((s) => s.setSwapCross)
+  const permutation = useSession((s) => s.permutation)
+  const tryPermutation = useSession((s) => s.tryPermutation)
+  const triedPerms = useSession((s) => s.triedPerms)
+  const areaPhase = useSession((s) => s.areaPhase)
   const mod = getModule(moduleId)
   const step = mod.steps[stepIndex]
   const text = step.narration[path]
@@ -48,6 +57,15 @@ export function LessonHUD() {
         (a.to[1] - a.from[1]) * (b.to[1] - b.from[1]) +
         (a.to[2] - a.from[2]) * (b.to[2] - b.from[2])
       : null
+  const va = poses.a
+  const vb = poses.b
+  const vc = poses.c
+  const liveCross =
+    va && vb
+      ? cross(sub(va.to, va.from), sub(vb.to, vb.from))
+      : null
+  const liveTriple =
+    va && vb && vc ? scalarTriple(sub(va.to, va.from), sub(vb.to, vb.from), sub(vc.to, vc.from)) : null
 
   return (
     <>
@@ -97,8 +115,48 @@ export function LessonHUD() {
               {text || '—'}
             </p>
             {step.hint && <p className="mt-2 text-xs text-cyan-200/90">{step.hint}</p>}
+            {step.scene.antisymToggle && (
+              <label className="mt-3 flex items-center gap-2 text-sm text-slate-200 lg:hidden">
+                <input
+                  type="checkbox"
+                  checked={antisymOn}
+                  onChange={(e) => setAntisymOn(e.target.checked)}
+                  className="accent-cyan-300"
+                />
+                Włącz antysymetrię a⊗b − b⊗a
+              </label>
+            )}
+            {step.scene.swapCrossToggle && (
+              <label className="mt-3 flex items-center gap-2 text-sm text-slate-200 lg:hidden">
+                <input
+                  type="checkbox"
+                  checked={swapCross}
+                  onChange={(e) => setSwapCross(e.target.checked)}
+                  className="accent-amber-300"
+                />
+                a×b ↔ b×a
+              </label>
+            )}
+            {step.scene.permutationBoard && (
+              <div className="mt-3 grid grid-cols-2 gap-1.5 lg:hidden">
+                {PERMUTATIONS.map((p) => (
+                  <button
+                    key={`m-${p.id}`}
+                    type="button"
+                    onClick={() => tryPermutation(p.id)}
+                    className={`rounded-lg border px-2 py-1.5 text-left text-[11px] ${
+                      permutation === p.id
+                        ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
+                        : 'border-white/10 bg-white/5 text-slate-300'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            )}
             {step.scene.formula && (
-              <p className="mt-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 font-serif text-sm text-cyan-100">
+              <p className="mt-3 whitespace-pre-line rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-3 py-2 font-serif text-sm text-cyan-100">
                 {step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}
                 {step.scene.formula}
               </p>
@@ -179,6 +237,64 @@ export function LessonHUD() {
             {liveDot != null && (
               <p className="mt-3 font-serif text-sm text-cyan-100">a · b = {fmt(liveDot, 2)}</p>
             )}
+            {liveCross && (moduleId === 4 || moduleId === 5) && (
+              <p className="mt-3 font-serif text-sm text-amber-100">
+                {swapCross ? 'b×a' : 'a×b'} = ({fmt(swapCross ? -liveCross[0] : liveCross[0], 1)},{' '}
+                {fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, {fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})
+                <br />
+                |a×b| = {fmt(length(liveCross), 2)}
+              </p>
+            )}
+            {liveTriple != null && moduleId === 5 && (
+              <p className="mt-2 font-serif text-sm text-pink-100">
+                S = (a×b)·c = {fmt(liveTriple, 2)}
+                <br />
+                V = |S| = {fmt(Math.abs(liveTriple), 2)}
+              </p>
+            )}
+            {step.scene.antisymToggle && (
+              <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={antisymOn}
+                  onChange={(e) => setAntisymOn(e.target.checked)}
+                  className="accent-cyan-300"
+                />
+                Włącz antysymetrię a⊗b − b⊗a
+              </label>
+            )}
+            {step.scene.swapCrossToggle && (
+              <label className="mt-3 flex items-center gap-2 text-sm text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={swapCross}
+                  onChange={(e) => setSwapCross(e.target.checked)}
+                  className="accent-amber-300"
+                />
+                a×b ↔ b×a
+              </label>
+            )}
+            {step.scene.permutationBoard && (
+              <div className="mt-3 grid grid-cols-2 gap-1.5">
+                {PERMUTATIONS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => tryPermutation(p.id)}
+                    className={`rounded-lg border px-2 py-1.5 text-left text-[11px] ${
+                      permutation === p.id
+                        ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
+                        : triedPerms.includes(p.id)
+                          ? 'border-white/20 bg-white/10 text-slate-200'
+                          : 'border-white/10 bg-white/5 text-slate-300'
+                    }`}
+                  >
+                    <span className={p.even ? 'text-emerald-300' : 'text-rose-300'}>{p.even ? '+' : '−'}</span>{' '}
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            )}
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
               Cel kroku:{' '}
               {step.goal.type === 'touch' && 'dotknij wskazany obiekt'}
@@ -194,6 +310,20 @@ export function LessonHUD() {
               {step.goal.type === 'orientation' && 'ustaw wektory prostopadle'}
               {step.goal.type === 'continue' && 'przeczytaj i idź dalej'}
               {step.goal.type === 'none' && 'automatycznie'}
+              {step.goal.type === 'toggle-antisym' && 'włącz antysymetrię'}
+              {step.goal.type === 'moved-both' && 'porusz grotami a i b'}
+              {step.goal.type === 'area-extrema' &&
+                (areaPhase === 0 ? 'ustaw maksymalne pole, potem minimalne' : 'teraz zgaś pole (wektory prawie równoległe)')}
+              {step.goal.type === 'swap-cross' && 'włącz b×a'}
+              {step.goal.type === 'triple-volume' &&
+                (step.goal.mode === 'max'
+                  ? 'obróć c aż V = Vmax'
+                  : step.goal.mode === 'half'
+                    ? 'obróć c aż V ≈ Vmax/2'
+                    : step.goal.mode === 'zero'
+                      ? 'ustaw S ≈ 0 (koplanarność)'
+                      : 'obróć c aż S < 0')}
+              {step.goal.type === 'permutation' && `wypróbuj ${step.goal.count} kolejności`}
             </p>
           </aside>
         </div>

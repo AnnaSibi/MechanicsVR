@@ -1,6 +1,8 @@
 import { module1Steps } from './module1'
 import { module2Steps } from './module2'
 import { module3Steps } from './module3'
+import { module4Steps } from './module4'
+import { module5Steps } from './module5'
 import type { ModuleDef, ModuleId, PathId } from './types'
 
 export const PATHS: { id: PathId; title: string; audience: string; description: string }[] = [
@@ -20,7 +22,7 @@ export const PATHS: { id: PathId; title: string; audience: string; description: 
     id: 'C',
     title: 'Ścieżka C',
     audience: 'Studenci+',
-    description: 'Pełny język akademicki: więzy, biwektor, tensor, ślad i kolinearność.',
+    description: 'Pełny język akademicki: więzy, biwektor, tensor, ślad, a×b i iloczyn mieszany.',
   },
 ]
 
@@ -45,6 +47,20 @@ export const MODULES: ModuleDef[] = [
     subtitle: 'Iloczyn skalarny',
     color: '#ff8ad4',
     steps: module3Steps,
+  },
+  {
+    id: 4,
+    title: 'Moduł 4',
+    subtitle: 'Iloczyn wektorowy',
+    color: '#5dff8a',
+    steps: module4Steps,
+  },
+  {
+    id: 5,
+    title: 'Moduł 5',
+    subtitle: 'Iloczyn mieszany',
+    color: '#5aa7ff',
+    steps: module5Steps,
   },
 ]
 
