@@ -55,6 +55,17 @@ export function Home() {
           iloczyny.
         </p>
 
+        <aside className="mt-5 max-w-xl rounded-2xl border border-cyan-300/25 bg-cyan-300/8 px-4 py-3 text-sm leading-relaxed text-slate-200">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-200/90">Quest 3 · Wi-Fi · HTTPS</p>
+          <p className="mt-1">
+            Ta sama sieć co komputer. W Meta Browser otwórz adres HTTPS, zaakceptuj certyfikat, wejdź do
+            lekcji i naciśnij <strong className="text-white">Wejdź do VR</strong>.
+          </p>
+          <p className="mt-2 font-mono text-xs text-cyan-100 sm:text-sm">
+            {(questUrls.length > 0 ? questUrls : ['https://127.0.0.1:43141']).join('  ·  ')}
+          </p>
+        </aside>
+
         <section className="mt-8">
           <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Wybierz ścieżkę narracji</h2>
           <div className="mt-3 grid gap-3 md:grid-cols-3">

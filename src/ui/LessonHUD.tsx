@@ -100,22 +100,25 @@ export function LessonHUD() {
               <div className="truncate text-sm text-white">{step.section}</div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setVrError(null)
-                void xrStore.enterVR().catch(() => {
-                  setVrError('WebXR niedostępne. Otwórz stronę przez HTTPS na goglach (Quest).')
-                })
-              }}
-            >
-              Wejdź do VR
-            </Button>
-            <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)}>
-              {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
-            </Button>
+          <div className="flex flex-col items-end gap-1">
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setVrError(null)
+                  void xrStore.enterVR().catch(() => {
+                    setVrError('WebXR niedostępne na tym urządzeniu. Otwórz HTTPS na goglach Quest.')
+                  })
+                }}
+              >
+                Wejdź do VR
+              </Button>
+              <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)}>
+                {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
+              </Button>
+            </div>
+            {vrError && <p className="max-w-[16rem] text-right text-[11px] leading-snug text-amber-200">{vrError}</p>}
           </div>
         </header>
 
@@ -357,7 +360,6 @@ export function LessonHUD() {
             )}
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
               Cel kroku: {goalCaption(step.goal, areaPhase)}
-              {vrError ? ` · ${vrError}` : ''}
             </p>
           </aside>
         </div>
