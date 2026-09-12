@@ -163,9 +163,8 @@ export function LessonHUD() {
             </div>
         </header>
 
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 top-[4.75rem] flex justify-end sm:bottom-4 sm:left-4 sm:right-4 sm:top-[5.25rem]">
-          <div className="flex h-full min-h-0 w-full max-w-md flex-col items-stretch gap-3 lg:max-w-[28rem]">
-          <article className="pointer-events-auto max-h-[min(42vh,26rem)] w-full overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
+        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(26rem,calc(100%-1.5rem))] flex-col gap-3 sm:right-4 md:w-[min(26rem,38vw)]">
+          <article className="pointer-events-auto max-h-[min(42vh,26rem)] overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/88 p-4 backdrop-blur">
             <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
               <span>
                 {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total} · ${step.id}`}
@@ -412,7 +411,6 @@ export function LessonHUD() {
               Cel kroku: {goalCaption(step.goal, areaPhase)}
             </p>
           </aside>
-          </div>
         </div>
       </div>
       {celebrate && <Confetti />}
