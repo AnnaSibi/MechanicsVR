@@ -1,9 +1,7 @@
-import { Sparkles, Stars } from '@react-three/drei'
+import { Sky, Sparkles, Stars } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useLayoutEffect } from 'react'
-import { BackSide } from 'three'
 import { useSession } from '../store/session'
-import { IS_QUEST } from './device'
 import type { VrEnv } from './vrEnv'
 
 const FLOOR_Y = -8.5
@@ -23,15 +21,15 @@ function Tree({ pos, color, scale }: { pos: [number, number, number]; color: str
   return (
     <group position={pos} scale={scale}>
       <mesh position={[0, 0.7, 0]} castShadow={false}>
-        <cylinderGeometry args={[0.16, 0.28, 1.4, 6]} />
+        <cylinderGeometry args={[0.16, 0.28, 1.4, 8]} />
         <meshStandardMaterial color="#7a4a32" roughness={0.9} />
       </mesh>
       <mesh position={[0, 1.85, 0]}>
-        <sphereGeometry args={[0.95, 14, 14]} />
+        <sphereGeometry args={[0.95, 20, 20]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.22} roughness={0.55} />
       </mesh>
       <mesh position={[0.55, 1.55, 0.2]}>
-        <sphereGeometry args={[0.48, 12, 12]} />
+        <sphereGeometry args={[0.48, 16, 16]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.18} roughness={0.55} />
       </mesh>
     </group>
@@ -41,24 +39,12 @@ function Tree({ pos, color, scale }: { pos: [number, number, number]; color: str
 function StoryWorld() {
   return (
     <group>
-      <color attach="background" args={['#f3cfe3']} />
-      <mesh>
-        <sphereGeometry args={[55, 16, 12]} />
-        <meshBasicMaterial color="#cfe8ff" side={BackSide} depthWrite={false} />
-      </mesh>
-      <mesh position={[18, 22, -12]}>
-        <sphereGeometry args={[4.2, 12, 12]} />
-        <meshBasicMaterial color="#ffe7a8" />
-      </mesh>
-      {!IS_QUEST && <Stars radius={70} depth={30} count={700} factor={3} saturation={0.5} fade speed={0.35} />}
-      {!IS_QUEST && (
-        <>
-          <Sparkles count={40} scale={[12, 6, 12]} size={3.2} speed={0.35} color="#ffe7a3" opacity={0.8} />
-          <Sparkles count={24} scale={[10, 5, 10]} size={2} speed={0.5} color="#ffc6e4" opacity={0.65} position={[0, 1.4, 0]} />
-        </>
-      )}
+      <Sky sunPosition={[4, 1.2, 8]} turbidity={8} rayleigh={2.4} mieCoefficient={0.006} mieDirectionalG={0.7} />
+      <Stars radius={80} depth={40} count={1200} factor={3.2} saturation={0.6} fade speed={0.4} />
+      <Sparkles count={70} scale={[12, 6, 12]} size={3.5} speed={0.35} color="#ffe7a3" opacity={0.85} />
+      <Sparkles count={40} scale={[10, 5, 10]} size={2.2} speed={0.55} color="#ffc6e4" opacity={0.7} position={[0, 1.4, 0]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, FLOOR_Y, 0]}>
-        <circleGeometry args={[42, 32]} />
+        <circleGeometry args={[42, 48]} />
         <meshStandardMaterial color="#d8f3dc" roughness={0.95} />
       </mesh>
       {TREES.map((t) => (

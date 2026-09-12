@@ -7,8 +7,8 @@
 }
 
 @theme {
-  --font-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Noto Sans", ui-serif, Georgia, serif;
+  --font-sans: "Outfit", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", "Noto Sans", ui-serif, Georgia, serif;
   --color-lab: #070b14;
   --color-panel: #0c1422;
   --color-cyan: #66f0ff;
