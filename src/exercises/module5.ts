@@ -1,5 +1,5 @@
 import { scalarTriple } from '../lib/vec'
-import { assemble, arrow, C_A, C_B, C_C, r3, st } from './helpers'
+import { assemble, arrow, C_A, C_B, C_C, r3, st, startTip } from './helpers'
 import { fmtV, notCollinear, pick, quiz, thirdIndependent, type Rng, shuffle } from './rng'
 
 export function buildModule5(rng: Rng) {
@@ -23,7 +23,7 @@ function ex51(rng: Rng) {
       'Ustaw a',
       `Ustaw a = ${fmtV(a)} na całkowitej siatce. Współrzędne są na tablicy.`,
       r3({
-        vectors: [arrow('a', [1, 0, 0], C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
+        vectors: [arrow('a', startTip(a, [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
         integerSnap: true,
         board,
       }),
@@ -37,7 +37,7 @@ function ex51(rng: Rng) {
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
-          arrow('b', [0, 1, 0], C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('b', startTip(b, [0, 1, 0]), C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         integerSnap: true,
         board,
@@ -53,7 +53,7 @@ function ex51(rng: Rng) {
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
           arrow('b', b, C_B, { label: 'b' }),
-          arrow('c', [0, 0, 1], C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('c', startTip(c, [0, 0, 1]), C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         integerSnap: true,
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
@@ -81,11 +81,12 @@ function ex52(rng: Rng) {
   const a: [number, number, number] = [2, 0, 0]
   const b: [number, number, number] = [0, 2, 0]
   const V = pick(rng, [4, 8])
+  const startC: [number, number, number] = V === 4 ? [0, 0, 2] : [0, 0, 1]
   const base = {
     vectors: [
       arrow('a', a, C_A, { label: 'a' }),
       arrow('b', b, C_B, { label: 'b' }),
-      arrow('c', [0, 0, 1], C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
+      arrow('c', startC, C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
     ],
     integerSnap: true,
     parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
@@ -109,7 +110,7 @@ function ex52(rng: Rng) {
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
           arrow('b', b, C_B, { label: 'b' }),
-          arrow('c', [0, 0, 1], C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('c', startC, C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
         ],
       }),
       { type: 'triple-volume', mode: 'abs', value: V },
@@ -216,7 +217,7 @@ function ex55(rng: Rng) {
       `Osie startują jako wektory jednostkowe. Ustaw a na (${sa}, 0, 0).`,
       r3({
         vectors: [
-          arrow('a', [1, 0, 0], C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('a', startTip([sa, 0, 0], [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' }),
           arrow('b', [0, 1, 0], C_B, { label: 'b' }),
           arrow('c', [0, 0, 1], C_C, { label: 'c' }),
         ],
@@ -233,7 +234,7 @@ function ex55(rng: Rng) {
       r3({
         vectors: [
           pose.a,
-          arrow('b', [0, 1, 0], C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('b', startTip([0, sb, 0], [0, 1, 0]), C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
           arrow('c', [0, 0, 1], C_C, { label: 'c' }),
         ],
         integerSnap: true,
@@ -250,7 +251,7 @@ function ex55(rng: Rng) {
         vectors: [
           pose.a,
           pose.b,
-          arrow('c', [0, 0, 1], C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('c', startTip([0, 0, sc], [0, 0, 1]), C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         integerSnap: true,
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },

@@ -30,12 +30,17 @@ function ex11(rng: Rng) {
 
 function ex12(rng: Rng) {
   const P = ivec(rng, -3, 3, 2)
-  const Q = ivec(rng, -3, 3, 2)
+  let Q = ivec(rng, -3, 3, 2)
+  for (let i = 0; i < 24 && Q[0] === P[0] && Q[1] === P[1]; i++) Q = ivec(rng, -3, 3, 2)
+  if (Q[0] === P[0] && Q[1] === P[1]) Q = [P[0] === 0 ? 1 : 0, P[1] === 0 ? 1 : P[1], 0]
   const points = [
     { id: 'P', position: P, label: `P ${fmtV(P, 2)}` },
     { id: 'Q', position: Q, label: `Q ${fmtV(Q, 2)}` },
   ]
   const start: Vec3 = P[0] === 0 && P[1] === 0 ? [1, 1, 0] : [0, 0, 0]
+  let tip: Vec3 = add(P, [2, 1, 0])
+  if (Math.hypot(tip[0] - Q[0], tip[1] - Q[1]) < 0.55) tip = add(P, [-1, 2, 0])
+  if (Math.hypot(tip[0] - Q[0], tip[1] - Q[1]) < 0.55) tip = add(P, [0, -2, 0])
   return [
     st(
       '1.2a',
@@ -58,7 +63,7 @@ function ex12(rng: Rng) {
       r2({
         points,
         vectors: [
-          arrow('hooked', Q, C_A, {
+          arrow('hooked', tip, C_A, {
             from: P,
             label: 'v',
             constraint: 'tip',

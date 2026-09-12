@@ -1,12 +1,13 @@
 import { Line } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { DoubleSide, Matrix4, Plane, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
+import { DoubleSide, Matrix4, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
 import type { SnapSpec, VectorSpec } from '../curriculum/types'
 import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
-import { AXIS, lookAlong, toVec3, v3 } from './math3'
+import { AXIS, lookAlong, v3 } from './math3'
 import { WorldLabel } from './WorldLabel'
+import { DragPlane } from './dragPlane'
 
 const CONE_H = 0.34
 
@@ -127,27 +128,16 @@ export function VectorArrow({
   const coneCenter = from.clone().addScaledVector(unit, shaftLen + CONE_H / 2)
   const handle = from.clone().addScaledVector(unit, shaftLen * 0.45)
 
-  const plane = useMemo(() => new Plane(), [])
+  const plane = useMemo(() => new DragPlane(), [])
   const raycaster = useMemo(() => new Raycaster(), [])
   const ndc = useMemo(() => new Vector2(), [])
-  const hit = useMemo(() => new Vector3(), [])
 
   function worldFromClient(ev: PointerEvent): Vec3 | null {
-    const rect = gl.domElement.getBoundingClientRect()
-    ndc.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1)
-    raycaster.setFromCamera(ndc, camera)
-    if (dim === 2) plane.set(new Vector3(0, 0, 1), -poseRef.current.from[2])
-    else plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()), v3(poseRef.current.from))
-    if (!raycaster.ray.intersectPlane(plane, hit)) return null
-    return toVec3(hit)
+    return plane.fromClient(ev, gl.domElement, camera, raycaster, ndc)
   }
 
   function worldFromEvent(e: ThreeEvent<PointerEvent>): Vec3 | null {
-    if (e.ray) {
-      if (dim === 2) plane.set(new Vector3(0, 0, 1), -poseRef.current.from[2])
-      else plane.setFromNormalAndCoplanarPoint(e.ray.direction, v3(poseRef.current.from))
-      if (e.ray.intersectPlane(plane, hit)) return toVec3(hit)
-    }
+    if (e.ray) return plane.intersect(e.ray)
     return worldFromClient(e.nativeEvent)
   }
 
@@ -179,6 +169,7 @@ export function VectorArrow({
     if (!spec.constraint || spec.constraint === 'none') return
     e.stopPropagation()
     e.object.setPointerCapture(e.pointerId)
+    if (e.ray) plane.capture(e.ray, dim, [e.point.x, e.point.y, e.point.z])
     const world = worldFromEvent(e)
     if (!world) return
     if (kind === 'body' || spec.constraint === 'free' || spec.constraint === 'full' || spec.constraint === 'place' || spec.constraint === 'line') {

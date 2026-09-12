@@ -94,7 +94,26 @@ export function thirdIndependent(rng: Rng, a: Vec3, b: Vec3, lo: number, hi: num
 }
 
 export function quiz(rng: Rng, correct: string, wrongs: string[]): { options: string[]; correct: number } {
-  const unique = [correct, ...wrongs.filter((w) => w !== correct)]
+  const seen = new Set<string>([correct])
+  const unique = [correct]
+  const extras = wrongs.slice()
+  const n = Number(correct)
+  if (Number.isFinite(n) && correct.trim() !== '' && !Number.isNaN(n) && String(n) === correct) {
+    extras.push(
+      String(-n === n ? n + 3 : -n),
+      String(n + 4),
+      String(n - 5),
+      String(n + 7),
+      String(n - 3),
+      String(n === 0 ? 2 : 0),
+    )
+  }
+  for (const w of extras) {
+    if (seen.has(w)) continue
+    seen.add(w)
+    unique.push(w)
+    if (unique.length >= 4) break
+  }
   const options = shuffle(rng, unique)
   return { options, correct: options.indexOf(correct) }
 }

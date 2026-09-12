@@ -1,5 +1,5 @@
 import { say, scene2d, scene3d, type Goal, type SceneSpec, type Step, type VectorSpec } from '../curriculum/types'
-import type { Vec3 } from '../lib/vec'
+import { add, dist, type Vec3 } from '../lib/vec'
 
 export function st(
   id: string,
@@ -60,6 +60,14 @@ export function loopMenu(id: string, section: string, text: string, scene: Scene
     },
     { exerciseIndex },
   )
+}
+
+export function startTip(target: Vec3, preferred: Vec3): Vec3 {
+  const candidates: Vec3[] = [preferred, [1, 0, 0], [0, 1, 0], [0, 0, 1], [2, 0, 0], [0, 2, 0], [1, 1, 0], [0, 1, 1]]
+  for (const c of candidates) {
+    if (dist(c, target) >= 0.45) return c
+  }
+  return add(target, [0, 1, 0])
 }
 
 export const C_A = '#5dff8a'

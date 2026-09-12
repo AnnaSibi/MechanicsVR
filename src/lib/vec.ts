@@ -67,6 +67,44 @@ export function closestOnLine(point: Vec3, origin: Vec3, dir: Vec3): Vec3 {
   return addScaled(origin, dir, t)
 }
 
+/** Najbliższy punkt na prostej `origin + t·axis` względem prostej promienia. */
+export function closestOnLineToRay(origin: Vec3, axis: Vec3, rayOrigin: Vec3, rayDir: Vec3): Vec3 {
+  const w0 = sub(origin, rayOrigin)
+  const a = lengthSq(axis)
+  const b = dot(axis, rayDir)
+  const c = lengthSq(rayDir)
+  const d = dot(axis, w0)
+  const e = dot(rayDir, w0)
+  const denom = a * c - b * b
+  const t = Math.abs(denom) < 1e-10 ? -d / Math.max(a, 1e-12) : (b * e - c * d) / denom
+  return addScaled(origin, axis, t)
+}
+
+export function clampOnAxis(point: Vec3, origin: Vec3, axis: Vec3, minT = 0, maxT = 1): Vec3 {
+  const d = lengthSq(axis)
+  if (d < 1e-12) return origin
+  const t = dot(sub(point, origin), axis) / d
+  return addScaled(origin, axis, Math.min(maxT, Math.max(minT, t)))
+}
+
+/** Składniki S₊ Sarrusa dla a×b (wiersze î ĵ k̂ / a / b). */
+export function sarrusCrossPlus(a: Vec3, b: Vec3): Vec3 {
+  return [a[1] * b[2], a[2] * b[0], a[0] * b[1]]
+}
+
+/** Składniki S₋ Sarrusa dla a×b. */
+export function sarrusCrossMinus(a: Vec3, b: Vec3): Vec3 {
+  return [a[2] * b[1], a[0] * b[2], a[1] * b[0]]
+}
+
+export function sarrusDetPlus(a: Vec3, b: Vec3, c: Vec3): number {
+  return a[0] * b[1] * c[2] + a[1] * b[2] * c[0] + a[2] * b[0] * c[1]
+}
+
+export function sarrusDetMinus(a: Vec3, b: Vec3, c: Vec3): number {
+  return a[2] * b[1] * c[0] + a[0] * b[2] * c[1] + a[1] * b[0] * c[2]
+}
+
 export function formatVec(a: Vec3, digits = 0): string {
   const f = (n: number) => {
     const r = Number(n.toFixed(digits))

@@ -138,7 +138,7 @@ export function World() {
       )}
       {scene.faceShadows && pair && <FaceShadows spec={pair} poses={poses} />}
       {scene.chainComponents && <ComponentChain poses={poses} dim={scene.dim} />}
-      {scene.sarrus && <SarrusBoard kind={scene.sarrus} />}
+      {scene.sarrus && <SarrusBoard kind={scene.sarrus} poses={poses} />}
       {scene.heightLine && scene.parallelepiped && <HeightLine spec={scene.parallelepiped} poses={poses} />}
       {pointPos['lid-handle'] && pair && <LidCopy spec={pair} poses={poses} lid={pointPos['lid-handle']} />}
       {scene.solids && scene.parallelepiped && (

@@ -15,6 +15,9 @@ export type PointSpec = {
   label?: string
   color?: string
   ghost?: boolean
+  /** Ślizg po prostej (np. kopia podstawy wzdłuż c). */
+  axis?: Vec3
+  axisOrigin?: Vec3
 }
 
 export type VectorConstraint = 'none' | 'line' | 'free' | 'scale' | 'full' | 'orbit' | 'place' | 'tip'

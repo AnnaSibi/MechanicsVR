@@ -136,11 +136,11 @@ export const module5Steps: Step[] = [
       'Przenieś kopię podstawy na drugi koniec wektora c. Powstaje równoległościan. Objętość liczy się na żywo.',
       'Przenieś kopię podstawy na drugi koniec wektora c. W ten sposób powstaje równoległościan. Gdy c jest prostopadły do podstawy, jest to graniastosłup prosty, a długość c jest jego wysokością.',
     ),
-    hint: 'Chwyć zieloną kopię podstawy (jasna kula) i dociągnij ją do grotu c.',
+    hint: 'Chwyć zieloną kopię ramki albo słup i przesuń wzdłuż c aż do grotu.',
     scene: triple1({
       parallelogram: { aId: 'a', bId: 'b' },
-      points: [{ id: 'lid-handle', position: [1.2, 0.6, 0.4], label: 'kopia podstawy', color: '#5dff8a' }],
-      snaps: [{ id: 'lid-on-c', position: C1, forObject: 'lid-handle', anchor: 'tail', radius: 0.7 }],
+      points: [{ id: 'lid-handle', position: [0, 0.12, 0], label: 'kopia podstawy', color: '#5dff8a', axis: C1, axisOrigin: O }],
+      snaps: [{ id: 'lid-on-c', position: C1, forObject: 'lid-handle', anchor: 'tail', radius: 0.55 }],
     }),
     goal: { type: 'place', objectId: 'lid-handle', position: C1, tolerance: 0.55 },
   },
@@ -152,7 +152,7 @@ export const module5Steps: Step[] = [
     narration: say(
       'Pole dna razy wysokość to wielkość pudełka. Tu liczba wynosi 12. Minus znaczyłby tylko „na drugą stronę”.',
       'Pole podstawy razy wysokość to zorientowana objętość. Geometryczna objętość jest wartością bezwzględną. Tu V = 12.',
-      'Pole podstawy pomnożone przez wysokość daje objętość równoległościanu. Dlatego iloczyn mieszany (a×b)·c daje zorientowaną objętość bryły S. Jej wartość bezwzględna równa jest geometryczną objętością równoległościanu.',
+      'Pole podstawy pomnożone przez wysokość daje objętość równoległościanu. Dlatego iloczyn mieszany (a×b)·c daje zorientowaną objętość bryły S. Jej wartość bezwzględna jest równa geometrycznej objętości równoległościanu.',
     ),
     scene: triple1({
       parallelogram: { aId: 'a', bId: 'b' },
@@ -209,11 +209,11 @@ export const module5Steps: Step[] = [
       'c nie jest już wysokością, tylko nachyloną krawędzią. Rzut c na a×b to wysokość. Narysuj ją na podstawę.',
       'Wektor c nie jest już wysokością tej bryły, ale jej nachyloną krawędzią boczną. Dlatego korzystamy z iloczynu skalarnego i otrzymujemy rzut wektora c na kierunek a×b, czyli prostopadły do podstawy. Narysuj wysokość biegnącą z końca c prostopadle na podstawę.',
     ),
-    hint: 'Przeciągnij punkt h na podstawę, prostopadle od grotu c — do świecącego pierścienia.',
+    hint: 'Chwyć punkt h albo biały słup i przesuń prostopadle na podstawę — do świecącego pierścienia.',
     scene: triple2({
       heightLine: true,
-      points: [{ id: 'height-handle', position: C2, label: 'h', color: '#ffffff' }],
-      snaps: [{ id: 'foot', position: FOOT, forObject: 'height-handle', anchor: 'tail', radius: 0.7 }],
+      points: [{ id: 'height-handle', position: C2, label: 'h', color: '#ffffff', axis: [0, -3, 0], axisOrigin: C2 }],
+      snaps: [{ id: 'foot', position: FOOT, forObject: 'height-handle', anchor: 'tail', radius: 0.5 }],
     }),
     goal: { type: 'place', objectId: 'height-handle', position: FOOT, tolerance: 0.5 },
   },

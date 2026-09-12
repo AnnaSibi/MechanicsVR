@@ -1,53 +1,75 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Color, DoubleSide, Plane, Raycaster, Vector2, Vector3, type Group } from 'three'
+import { Color, DoubleSide, Ray, Raycaster, Vector2, type Group } from 'three'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec } from '../curriculum/types'
-import { fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
+import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
-import { toVec3, v3 } from './math3'
+import { DragPlane, slideRayOnAxis } from './dragPlane'
+import { lookAlong, v3 } from './math3'
 import { WorldLabel } from './WorldLabel'
 
-export function PointSphere({ spec, position, active }: { spec: PointSpec; position: Vec3; active: boolean }) {
-  const touch = useSession((s) => s.touch)
+type PointDragSpec = Pick<PointSpec, 'axis' | 'axisOrigin'>
+
+export function usePointDrag(id: string, spec: PointDragSpec) {
   const updatePoint = useSession((s) => s.updatePoint)
   const setDragging = useSession((s) => s.setDragging)
   const dim = useSession((s) => s.steps[s.stepIndex]?.scene.dim ?? 3)
+  const snaps = useSession((s) => s.steps[s.stepIndex]?.scene.snaps ?? [])
+  const pos = useSession((s) => s.pointPos[id])
   const { camera, gl } = useThree()
   const [drag, setDrag] = useState(false)
-  const plane = useMemo(() => new Plane(), [])
+  const dragRef = useRef(false)
+  const posRef = useRef<Vec3>(pos ?? [0, 0, 0])
+  const offsetRef = useRef<Vec3>([0, 0, 0])
+  const plane = useMemo(() => new DragPlane(), [])
   const raycaster = useMemo(() => new Raycaster(), [])
   const ndc = useMemo(() => new Vector2(), [])
-  const hit = useMemo(() => new Vector3(), [])
-  const movable = spec.id.endsWith('-handle')
-  const color = spec.color ?? (active ? '#66f0ff' : '#d7e6ff')
+  const specRef = useRef(spec)
+  const snapsRef = useRef(snaps)
+  const dimRef = useRef(dim)
 
-  const posRef = useRef(position)
-  const dragRef = useRef(false)
   useEffect(() => {
-    posRef.current = position
-  }, [position])
+    specRef.current = spec
+  }, [spec])
+  useEffect(() => {
+    snapsRef.current = snaps
+  }, [snaps])
+  useEffect(() => {
+    dimRef.current = dim
+  }, [dim])
+  useEffect(() => {
+    if (pos) posRef.current = pos
+  }, [pos])
 
-  function worldFrom(e: ThreeEvent<PointerEvent>): Vec3 | null {
-    if (e.ray) {
-      if (dim === 2) plane.set(new Vector3(0, 0, 1), -posRef.current[2])
-      else plane.setFromNormalAndCoplanarPoint(e.ray.direction, v3(posRef.current))
-      if (e.ray.intersectPlane(plane, hit)) return toVec3(hit)
+  function hitFromRay(ray: Ray): Vec3 | null {
+    const axis = specRef.current.axis
+    if (axis) return slideRayOnAxis(ray, specRef.current.axisOrigin ?? [0, 0, 0], axis)
+    return plane.intersect(ray)
+  }
+
+  function commit(world: Vec3, magnet: 'soft' | 'hard') {
+    const axis = specRef.current.axis
+    const origin = specRef.current.axisOrigin ?? [0, 0, 0]
+    let next: Vec3 = dimRef.current === 2 ? [world[0], world[1], 0] : world
+    if (axis) next = clampOnAxis(next, origin, axis, -0.03, 1.06)
+    const zone = snapsRef.current.find((z) => z.forObject === id)
+    if (zone) {
+      const d = dist(next, zone.position)
+      const r = zone.radius ?? 0.7
+      if (magnet === 'hard' && d <= r) next = zone.position
+      else if (magnet === 'soft' && d <= Math.min(0.42, r * 0.55)) next = zone.position
     }
-    const r = gl.domElement.getBoundingClientRect()
-    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
-    raycaster.setFromCamera(ndc, camera)
-    if (dim === 2) plane.set(new Vector3(0, 0, 1), -posRef.current[2])
-    else plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()), v3(posRef.current))
-    if (!raycaster.ray.intersectPlane(plane, hit)) return null
-    return toVec3(hit)
+    posRef.current = next
+    updatePoint(id, next)
   }
 
-  function apply(e: ThreeEvent<PointerEvent>) {
-    const w = worldFrom(e)
-    if (w) updatePoint(spec.id, dim === 2 ? [w[0], w[1], 0] : w)
+  function applyRay(ray: Ray, magnet: 'soft' | 'hard') {
+    const hit = hitFromRay(ray)
+    if (!hit) return
+    commit(add(hit, offsetRef.current), magnet)
   }
 
-  function stopDrag(e?: ThreeEvent<PointerEvent>) {
+  function stop(e?: ThreeEvent<PointerEvent>) {
     if (!dragRef.current) return
     if (e) {
       try {
@@ -55,6 +77,10 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
       } catch {
         /* already released */
       }
+      if (e.ray) applyRay(e.ray, 'hard')
+      else commit(posRef.current, 'hard')
+    } else {
+      commit(posRef.current, 'hard')
     }
     dragRef.current = false
     setDrag(false)
@@ -65,16 +91,11 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
     if (!drag) return
     const move = (ev: PointerEvent) => {
       if (ev.pointerType !== 'mouse' && ev.pointerType !== 'touch' && ev.pointerType !== 'pen') return
-      const r = gl.domElement.getBoundingClientRect()
-      ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1)
-      raycaster.setFromCamera(ndc, camera)
-      if (dim === 2) plane.set(new Vector3(0, 0, 1), -posRef.current[2])
-      else plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new Vector3()), v3(posRef.current))
-      if (!raycaster.ray.intersectPlane(plane, hit)) return
-      const w = toVec3(hit)
-      updatePoint(spec.id, dim === 2 ? [w[0], w[1], 0] : w)
+      ev.preventDefault()
+      const ray = plane.aimFromClient(ev, gl.domElement, camera, raycaster, ndc)
+      applyRay(ray, 'soft')
     }
-    const up = () => stopDrag()
+    const up = () => stop()
     window.addEventListener('pointermove', move, { passive: false })
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', up)
@@ -83,52 +104,144 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
     }
-  }, [drag, camera, dim, gl, spec.id, updatePoint])
+  }, [drag, camera, gl])
 
-  return (
-    <mesh
-      position={position}
-      onClick={(e) => {
-        e.stopPropagation()
-        if (!dragRef.current) touch(spec.id)
-      }}
-      onPointerDown={(e) => {
-        if (!movable) return
+  return {
+    drag,
+    handlers: {
+      onPointerDown: (e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation()
         e.object.setPointerCapture(e.pointerId)
+        const current = posRef.current
+        if (e.ray) {
+          plane.capture(e.ray, dimRef.current, current)
+          const hit = hitFromRay(e.ray)
+          offsetRef.current = hit ? [current[0] - hit[0], current[1] - hit[1], current[2] - hit[2]] : [0, 0, 0]
+        } else {
+          offsetRef.current = [0, 0, 0]
+        }
         dragRef.current = true
         setDrag(true)
         setDragging(true)
-      }}
-      onPointerMove={(e) => {
+      },
+      onPointerMove: (e: ThreeEvent<PointerEvent>) => {
         if (!dragRef.current) return
         e.stopPropagation()
-        apply(e)
-      }}
-      onPointerUp={(e) => stopDrag(e)}
-      onPointerCancel={(e) => stopDrag(e)}
-      onLostPointerCapture={() => stopDrag()}
-      onPointerOver={() => {
-        document.body.style.cursor = movable ? 'grab' : 'pointer'
-      }}
-      onPointerOut={() => {
-        if (!dragRef.current) document.body.style.cursor = 'default'
-      }}
-    >
-      <sphereGeometry args={[spec.ghost ? 0.22 : active || movable ? 0.2 : 0.14, 22, 22]} />
-      <meshStandardMaterial
-        color={color}
-        emissive={color}
-        emissiveIntensity={active ? 0.85 : spec.ghost ? 0.15 : 0.3}
-        transparent
-        opacity={spec.ghost ? 0.35 : 1}
-      />
-      {spec.label && (
-        <WorldLabel position={[0, 0.32, 0]} color={color} fontSize={0.14} onClick={() => touch(spec.id)}>
-          {spec.label}
-        </WorldLabel>
-      )}
+        if (e.ray) applyRay(e.ray, 'soft')
+      },
+      onPointerUp: (e: ThreeEvent<PointerEvent>) => stop(e),
+      onPointerCancel: (e: ThreeEvent<PointerEvent>) => stop(e),
+      onLostPointerCapture: () => stop(),
+    },
+  }
+}
+
+export function DragSpaceCatcher({
+  handlers,
+}: {
+  handlers: {
+    onPointerMove: (e: ThreeEvent<PointerEvent>) => void
+    onPointerUp: (e: ThreeEvent<PointerEvent>) => void
+    onPointerCancel: (e: ThreeEvent<PointerEvent>) => void
+  }
+}) {
+  return (
+    <mesh renderOrder={-10} {...handlers}>
+      <sphereGeometry args={[80, 12, 12]} />
+      <meshBasicMaterial transparent opacity={0} depthWrite={false} side={DoubleSide} />
     </mesh>
+  )
+}
+
+export function AxisGrab({
+  origin,
+  axis,
+  color,
+  handlers,
+  drag,
+}: {
+  origin: Vec3
+  axis: Vec3
+  color: string
+  handlers: ReturnType<typeof usePointDrag>['handlers']
+  drag: boolean
+}) {
+  const len = Math.hypot(axis[0], axis[1], axis[2])
+  if (len < 0.05) return null
+  const mid = [origin[0] + axis[0] * 0.5, origin[1] + axis[1] * 0.5, origin[2] + axis[2] * 0.5] as Vec3
+  const quat = lookAlong(v3(axis))
+  return (
+    <group>
+      <mesh
+        position={mid}
+        quaternion={quat}
+        {...handlers}
+        onPointerOver={() => {
+          document.body.style.cursor = 'grab'
+        }}
+        onPointerOut={() => {
+          if (!drag) document.body.style.cursor = 'default'
+        }}
+      >
+        <cylinderGeometry args={[0.32, 0.32, len + 0.5, 14]} />
+        <meshBasicMaterial color={color} transparent opacity={drag ? 0.28 : 0.14} depthWrite={false} />
+      </mesh>
+      <mesh position={mid} quaternion={quat}>
+        <cylinderGeometry args={[0.05, 0.05, len, 12]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={drag ? 0.85 : 0.4} />
+      </mesh>
+    </group>
+  )
+}
+
+export function PointSphere({ spec, position, active }: { spec: PointSpec; position: Vec3; active: boolean }) {
+  const touch = useSession((s) => s.touch)
+  const movable = spec.id.endsWith('-handle')
+  const color = spec.color ?? (active ? '#66f0ff' : '#d7e6ff')
+  const { drag, handlers } = usePointDrag(spec.id, spec)
+  const radius = spec.ghost ? 0.22 : movable ? 0.38 : active ? 0.18 : 0.14
+
+  return (
+    <group>
+      {movable && spec.axis && (
+        <AxisGrab
+          origin={spec.axisOrigin ?? [0, 0, 0]}
+          axis={spec.axis}
+          color={color}
+          handlers={handlers}
+          drag={drag}
+        />
+      )}
+      {drag && <DragSpaceCatcher handlers={handlers} />}
+      <mesh
+        position={position}
+        onClick={(e) => {
+          e.stopPropagation()
+          if (!drag) touch(spec.id)
+        }}
+        {...(movable ? handlers : {})}
+        onPointerOver={() => {
+          document.body.style.cursor = movable ? 'grab' : 'pointer'
+        }}
+        onPointerOut={() => {
+          if (!drag) document.body.style.cursor = 'default'
+        }}
+      >
+        <sphereGeometry args={[radius, 22, 22]} />
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={active || movable ? 0.85 : spec.ghost ? 0.15 : 0.3}
+          transparent
+          opacity={spec.ghost ? 0.35 : 1}
+        />
+        {spec.label && (
+          <WorldLabel position={[0, 0.42, 0]} color={color} fontSize={0.14} onClick={() => touch(spec.id)}>
+            {spec.label}
+          </WorldLabel>
+        )}
+      </mesh>
+    </group>
   )
 }
 

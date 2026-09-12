@@ -7,6 +7,9 @@ import {
   cross,
   length,
   projectOnDir,
+  sarrusCrossMinus,
+  sarrusCrossPlus,
+  scalarTriple,
   sub,
   type Vec3,
 } from '../lib/vec'
@@ -14,6 +17,7 @@ import { useSession, type Pose } from '../store/session'
 import { AXIS, lookAlong, v3 } from './math3'
 import { VectorArrow } from './VectorArrow'
 import { WorldLabel } from './WorldLabel'
+import { usePointDrag } from './Interactives'
 
 function poseVec(pose?: Pose): Vec3 {
   if (!pose) return [0, 0, 0]
@@ -293,6 +297,8 @@ export function LidCopy({
 }) {
   const a = poses[spec.aId]
   const b = poses[spec.bId]
+  const handle = useSession((s) => s.steps[s.stepIndex]?.scene.points.find((p) => p.id === 'lid-handle'))
+  const { handlers, drag } = usePointDrag('lid-handle', handle ?? {})
   if (!a || !b) return null
   const ua = poseVec(a)
   const vb = poseVec(b)
@@ -301,17 +307,34 @@ export function LidCopy({
   const p2 = v3(add(lid, add(ua, vb)))
   const p3 = v3(add(lid, vb))
   return (
-    <mesh geometry={quad(p0, p1, p2, p3)}>
-      <meshStandardMaterial
-        color="#5dff8a"
-        emissive="#5dff8a"
-        emissiveIntensity={0.3}
-        transparent
-        opacity={0.32}
-        side={DoubleSide}
-        depthWrite={false}
-      />
-    </mesh>
+    <group>
+      {drag && (
+        <mesh renderOrder={-10} {...handlers}>
+          <sphereGeometry args={[80, 12, 12]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} side={DoubleSide} />
+        </mesh>
+      )}
+      <mesh
+        geometry={quad(p0, p1, p2, p3)}
+        {...handlers}
+        onPointerOver={() => {
+          document.body.style.cursor = 'grab'
+        }}
+        onPointerOut={() => {
+          if (!drag) document.body.style.cursor = 'default'
+        }}
+      >
+        <meshStandardMaterial
+          color="#5dff8a"
+          emissive="#5dff8a"
+          emissiveIntensity={drag ? 0.7 : 0.35}
+          transparent
+          opacity={drag ? 0.62 : 0.48}
+          side={DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+    </group>
   )
 }
 
@@ -460,15 +483,56 @@ const TRIPLE_ROWS = [
   ['−1', '3', '0'],
 ]
 
-export function SarrusBoard({ kind }: { kind: SarrusKind }) {
-  const cross = kind.startsWith('cross')
-  const rows = cross ? CROSS_ROWS : TRIPLE_ROWS
+function cell(n: number): string {
+  const r = Math.round(n)
+  if (Math.abs(n - r) < 1e-6) return String(Object.is(r, -0) ? 0 : r)
+  return n.toFixed(1)
+}
+
+function poseDisp(pose?: Pose): Vec3 {
+  if (!pose) return [0, 0, 0]
+  return sub(pose.to, pose.from)
+}
+
+export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<string, Pose> }) {
+  const isCross = kind.startsWith('cross')
+  const a = poseDisp(poses.a)
+  const b = poseDisp(poses.b)
+  const c = poseDisp(poses.c)
+  const hasLive = Boolean(poses.a && poses.b && (isCross || poses.c))
+  const rows = isCross
+    ? hasLive
+      ? [
+          ['î', 'ĵ', 'k̂'],
+          [cell(a[0]), cell(a[1]), cell(a[2])],
+          [cell(b[0]), cell(b[1]), cell(b[2])],
+        ]
+      : CROSS_ROWS
+    : hasLive
+      ? [
+          [cell(a[0]), cell(a[1]), cell(a[2])],
+          [cell(b[0]), cell(b[1]), cell(b[2])],
+          [cell(c[0]), cell(c[1]), cell(c[2])],
+        ]
+      : TRIPLE_ROWS
   const copy = kind === 'cross-copy' || kind === 'cross-plus' || kind === 'cross-minus' || kind === 'cross-result' || kind === 'triple'
   const plus = kind === 'cross-plus' || kind === 'cross-result' || kind === 'triple'
   const minus = kind === 'cross-minus' || kind === 'cross-result' || kind === 'triple'
   const extra = copy ? rows.map((r) => r.slice(0, 2)) : []
-  const title = cross ? 'det [ î ĵ k̂ ; a ; b ]' : 'det [ a ; b ; c ]'
-  const result = cross ? 'S₊ − S₋ = 4î − 2ĵ + k̂' : 'S₊ − S₋ = 15'
+  const title = isCross ? 'det [ î ĵ k̂ ; a ; b ]' : 'det [ a ; b ; c ]'
+  const n = cross(a, b)
+  const S = scalarTriple(a, b, c)
+  const plusV = sarrusCrossPlus(a, b)
+  const minusV = sarrusCrossMinus(a, b)
+  const plusText = isCross
+    ? `S₊ = ${cell(plusV[0])}î + ${cell(plusV[1])}ĵ + ${cell(plusV[2])}k̂`
+    : `S₊ = ${cell(a[0])}·${cell(b[1])}·${cell(c[2])} + ${cell(a[1])}·${cell(b[2])}·${cell(c[0])} + ${cell(a[2])}·${cell(b[0])}·${cell(c[1])}`
+  const minusText = isCross
+    ? `S₋ = ${cell(minusV[0])}î + ${cell(minusV[1])}ĵ + ${cell(minusV[2])}k̂`
+    : `S₋ = ${cell(a[2])}·${cell(b[1])}·${cell(c[0])} + ${cell(a[0])}·${cell(b[2])}·${cell(c[1])} + ${cell(a[1])}·${cell(b[0])}·${cell(c[2])}`
+  const result = isCross
+    ? `S₊ − S₋ = ${cell(n[0])}î ${n[1] < 0 ? '−' : '+'} ${cell(Math.abs(n[1]))}ĵ ${n[2] < 0 ? '−' : '+'} ${cell(Math.abs(n[2]))}k̂`
+    : `S₊ − S₋ = ${cell(S)}`
   return (
     <group position={[5.4, 2.6, 0]}>
       <mesh position={[1.1, -0.15, -0.04]}>
@@ -495,12 +559,12 @@ export function SarrusBoard({ kind }: { kind: SarrusKind }) {
         )}
       {plus && (
         <WorldLabel position={[1.1, -0.6, 0.04]} fontSize={0.11} color="#5dff8a">
-          {cross ? 'S₊ = 4î + 0ĵ + 1k̂' : 'S₊ = 2·0·0 + 0·(−1)·(−1) + 1·3·3 = 9'}
+          {plusText}
         </WorldLabel>
       )}
       {minus && (
         <WorldLabel position={[1.1, -0.82, 0.04]} fontSize={0.11} color="#ff6b6b">
-          {cross ? 'S₋ = 0î + 2ĵ + 0k̂' : 'S₋ = 1·0·(−1) + 2·(−1)·3 + 0·3·0 = −6'}
+          {minusText}
         </WorldLabel>
       )}
       {(kind === 'cross-result' || kind === 'triple') && (

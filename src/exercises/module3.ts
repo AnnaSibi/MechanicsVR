@@ -9,6 +9,9 @@ export function buildModule3(rng: Rng) {
 function ex31(rng: Rng) {
   const [a, b] = notCollinear(rng, -3, 3, 3)
   const S = dot(a, b)
+  let start: [number, number, number] = [0, 1, 0]
+  if (Math.abs(dot(a, start) - S) < 0.4) start = [0, 0, 1]
+  if (Math.abs(dot(a, start) - S) < 0.4) start = [1, 1, 0]
   return [
     st(
       '3.1',
@@ -18,7 +21,7 @@ function ex31(rng: Rng) {
       r3({
         vectors: [
           arrow('ta', a, C_A, { label: 'a' }),
-          arrow('tb', [1, 0, 0], C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('tb', start, C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         matrix: { visible: true, aId: 'ta', bId: 'tb', highlight: 'diag' },
         integerSnap: true,
@@ -40,10 +43,10 @@ function ex32(rng: Rng) {
     st(
       '3.2a',
       'Ćwiczenie 3.2 — odgadnij relację',
-      'Ukryty wektor B',
-      'Wektor B jest ukryty. Odgadnij, czy A i B są prostopadłe, równoległe zgodnie, czy równoległe przeciwnie.',
+      'Wektory A i B',
+      'Obejrzyj wektory A i B. Czy są prostopadłe, równoległe zgodnie, czy równoległe przeciwnie?',
       r2({
-        vectors: [arrow('a', a, C_A, { label: 'A' })],
+        vectors: [arrow('a', a, C_A, { label: 'A' }), arrow('b', b, C_B, { label: 'B' })],
       }),
       { type: 'quiz', options: labels, correct },
       { wrongText: 'Inna relacja. Pomyśl o kącie i zwrocie.' },
@@ -67,6 +70,7 @@ function ex33(rng: Rng) {
   const S = pick(rng, [-3, 0, 3, 6])
   const cos = Math.max(-1, Math.min(1, S / (la * lb)))
   const deg = Math.round((Math.acos(cos) * 180) / Math.PI)
+  const startB: [number, number, number] = Math.abs(S - la * lb) < 0.5 ? [0, lb, 0] : [lb, 0, 0]
   return [
     st(
       '3.3',
@@ -76,7 +80,7 @@ function ex33(rng: Rng) {
       r2({
         vectors: [
           arrow('ta', [la, 0, 0], C_A, { label: 'a' }),
-          arrow('tb', [lb, 0, 0], C_B, { label: 'b', constraint: 'orbit', grabAnchor: 'tip' }),
+          arrow('tb', startB, C_B, { label: 'b', constraint: 'orbit', grabAnchor: 'tip' }),
         ],
         angleControl: true,
       }),

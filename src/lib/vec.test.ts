@@ -2,18 +2,24 @@ import { describe, expect, it } from 'vitest'
 import {
   add,
   angleBetween,
+  clampOnAxis,
+  closestOnLineToRay,
   cross,
+  det3,
   dot,
   frobenius,
   length,
   normalize,
+  sarrusCrossMinus,
+  sarrusCrossPlus,
+  sarrusDetMinus,
+  sarrusDetPlus,
   scale,
+  scalarTriple,
   sub,
   tensor,
   trace,
   antisymmetric,
-  det3,
-  scalarTriple,
 } from './vec'
 
 describe('algebra wektorowa', () => {
@@ -101,5 +107,24 @@ describe('algebra wektorowa', () => {
     expect(n[2]).toBeCloseTo(0)
     expect(scalarTriple(a, b, c)).toBe(15)
     expect(det3([a, b, c])).toBe(15)
+  })
+
+  it('odtwarza a×b i det z reguły Sarrusa', () => {
+    const a: [number, number, number] = [1, 2, 0]
+    const b: [number, number, number] = [0, 1, 2]
+    const c: [number, number, number] = [2, 0, 1]
+    const plus = sarrusCrossPlus(a, b)
+    const minus = sarrusCrossMinus(a, b)
+    expect(sub(plus, minus)).toEqual(cross(a, b))
+    expect(sarrusDetPlus(a, b, c) - sarrusDetMinus(a, b, c)).toBe(scalarTriple(a, b, c))
+  })
+
+  it('rzutuje promień na oś bez skoku', () => {
+    const onAxis = closestOnLineToRay([0, 0, 0], [0, 4, 0], [5, 2, 0], [-1, 0, 0])
+    expect(onAxis[0]).toBeCloseTo(0)
+    expect(onAxis[1]).toBeCloseTo(2)
+    expect(onAxis[2]).toBeCloseTo(0)
+    const clamped = clampOnAxis([0, 9, 0], [0, 0, 0], [0, 4, 0])
+    expect(clamped).toEqual([0, 4, 0])
   })
 })

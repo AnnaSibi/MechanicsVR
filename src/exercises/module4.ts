@@ -1,6 +1,6 @@
-import { cross, scale, type Vec3 } from '../lib/vec'
-import { assemble, arrow, C_A, C_B, C_K, C_R, r2, r3, st } from './helpers'
-import { decoys, fmtV, ivec, notCollinear, pick, quiz, type Rng, shuffle } from './rng'
+import { almostEqual, cross, length, scale, sub, type Vec3 } from '../lib/vec'
+import { assemble, arrow, C_A, C_B, C_K, C_R, r2, r3, st, startTip } from './helpers'
+import { decoys, fmtV, ivec, key, notCollinear, pick, quiz, type Rng, shuffle } from './rng'
 
 export function buildModule4(rng: Rng) {
   return assemble('m4', [ex41(rng), ex42(rng), ex43(rng), ex44(rng), ex45(rng)])
@@ -40,7 +40,18 @@ function ex42(rng: Rng) {
   const missing = pick(rng, ['a', 'b'] as const)
   const known = missing === 'a' ? b : a
   const target = missing === 'a' ? a : b
-  const extras = decoys(rng, 4, -3, 3, 3, [a, b, r, scale(r, -1)])
+  const forbidden = [a, b, r, scale(r, -1)]
+  const extras: Vec3[] = []
+  const seen = new Set(forbidden.map(key))
+  let guard = 0
+  while (extras.length < 4 && guard++ < 120) {
+    const d = ivec(rng, -3, 3, 3)
+    if (seen.has(key(d))) continue
+    const produced = missing === 'a' ? cross(d, known) : cross(known, d)
+    if (almostEqual(produced, r, 0.2) || length(sub(d, target)) < 0.2) continue
+    seen.add(key(d))
+    extras.push(d)
+  }
   const pool = shuffle(rng, [target, ...extras])
   const hit = pool.findIndex((p) => p[0] === target[0] && p[1] === target[1] && p[2] === target[2])
   return [
@@ -125,7 +136,7 @@ function ex44(rng: Rng) {
       'Ustaw a',
       `Ustaw wektor a w punkcie ${fmtV(a)}. Przeciągnij koniec do całkowitych współrzędnych.`,
       r3({
-        vectors: [arrow('a', [1, 0, 0], C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
+        vectors: [arrow('a', startTip(a, [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
         integerSnap: true,
       }),
       { type: 'place', objectId: 'a', position: a, tolerance: 0.35 },
@@ -138,7 +149,7 @@ function ex44(rng: Rng) {
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
-          arrow('b', [0, 1, 0], C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('b', startTip(b, [0, 1, 0]), C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         integerSnap: true,
       }),
@@ -153,7 +164,7 @@ function ex44(rng: Rng) {
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
           arrow('b', b, C_B, { label: 'b' }),
-          arrow('r', [0, 0, 1], C_R, { label: 'a×b', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('r', startTip(r, [0, 0, 1]), C_R, { label: 'a×b', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         integerSnap: true,
         parallelogram: { aId: 'a', bId: 'b' },
@@ -191,7 +202,7 @@ function ex45(rng: Rng) {
       'Ćwiczenie 4.5 — pole trójkąta',
       `½P = ${Pstar}`,
       `Ustaw kąt tak, aby pole trójkąta ½ |a × b| wynosiło ${Pstar}. Równoległobok ma wtedy pole ${2 * Pstar}.`,
-      scene([0, lb, 0]),
+      scene([lb * Math.cos(Math.PI / 9), lb * Math.sin(Math.PI / 9), 0]),
       { type: 'area-value', aId: 'a', bId: 'b', value: 2 * Pstar, tolerance: 0.35 },
     ),
     st(
