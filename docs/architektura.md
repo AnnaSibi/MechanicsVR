@@ -1,4 +1,4 @@
-# Architektura techniczna algebraVR
+# Architektura techniczna MechanicsVR
 
 Wirtualne laboratorium algebry wektorowej w przeglądarce i na goglach (WebXR). Jeden kod, trzy ścieżki narracji, te same gesty.
 

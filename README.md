@@ -1,4 +1,4 @@
-# algebraVR
+# MechanicsVR
 
 Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany.
 
@@ -51,7 +51,7 @@ Produkcja (Vercel / własny HTTPS) nie wymaga samopodpisanego certyfikatu.
 ## Quest 3 przez Wi-Fi (bez kabla)
 
 1. Komputer i gogle w **tej samej sieci Wi-Fi**.
-2. `npm run dev` — na stronie startowej algebraVR widać adres LAN, np. `https://192.168.0.12:43141`.
+2. `npm run dev` — na stronie startowej MechanicsVR widać adres LAN, np. `https://192.168.0.12:43141`.
 3. W **Meta Browser** na Quescie wpisz ten adres (https, nie http).
 4. Zaakceptuj ostrzeżenie o certyfikacie (dev, samopodpisany).
 5. Wybierz ścieżkę i moduł, potem **Wejdź do VR**.

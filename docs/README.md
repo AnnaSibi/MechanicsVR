@@ -1,4 +1,4 @@
-# Dokumentacja algebraVR
+# Dokumentacja MechanicsVR
 
 Wirtualne laboratorium algebry wektorowej (WebXR). Autorka: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
 

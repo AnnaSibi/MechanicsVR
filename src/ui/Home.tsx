@@ -1,6 +1,6 @@
 import { Headphones, VolumeX } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { ANNOTATION, ATTRIBUTION } from '../content/credits'
+import { APP_NAME, ANNOTATION, ATTRIBUTION } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
 import { PreviewCanvas } from '../lab/PreviewCanvas'
@@ -50,7 +50,7 @@ export function Home() {
         <header className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] uppercase tracking-[0.28em] text-cyan-300/80">laboratorium</p>
-            <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">algebraVR</h1>
+            <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">{APP_NAME}</h1>
           </div>
           <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
             {muted ? <VolumeX size={18} /> : <Headphones size={18} />}

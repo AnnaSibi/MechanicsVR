@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { MODULES, PATHS } from '../src/curriculum'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../src/curriculum/types'
-import { ATTRIBUTION, ANNOTATION } from '../src/content/credits'
+import { APP_NAME, ATTRIBUTION, ANNOTATION } from '../src/content/credits'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../src/exam/difficulty'
 import { buildExam } from '../src/exam/buildExam'
 import { buildPractice } from '../src/exercises'
@@ -466,7 +466,7 @@ function writeEgzamin(): void {
 }
 
 function writeIndex(stats: { steps: number; splitAb: number; splitBc: number }): void {
-  const text = `# Dokumentacja algebraVR
+  const text = `# Dokumentacja ${APP_NAME}
 
 Wirtualne laboratorium algebry wektorowej (WebXR). ${ATTRIBUTION}.
 

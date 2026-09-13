@@ -1,3 +1,5 @@
+export const APP_NAME = 'MechanicsVR'
+
 export const AUTHOR = 'dr inż. Anna Sibilska'
 export const CONSULTANT = 'Maria Bogusz'
 

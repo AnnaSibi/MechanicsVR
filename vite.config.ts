@@ -40,7 +40,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     basicSsl({
-      name: 'algebravr-lan',
+      name: 'mechanicsvr-lan',
       domains: ['localhost', '127.0.0.1', '::1', ...lanIps()],
     }),
     lanHostsPlugin(),
