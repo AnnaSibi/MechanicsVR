@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { getModule } from '../curriculum'
 import { buildPractice } from '../exercises'
-import { buildJumpGroups } from './jumpList'
+import { buildJumpGroups } from './jumpGroups.ts'
 
 describe('lista skoku', () => {
   it('grupuje kroki lekcji według sekcji', () => {

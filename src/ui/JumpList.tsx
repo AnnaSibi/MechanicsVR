@@ -1,7 +1,7 @@
 import { ChevronDown, List } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useSession } from '../store/session'
-import { buildJumpGroups } from './jumpList'
+import { buildJumpGroups } from './jumpGroups.ts'
 
 export function JumpList() {
   const steps = useSession((s) => s.steps)

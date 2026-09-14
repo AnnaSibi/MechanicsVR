@@ -11,7 +11,7 @@ import { FONT } from './font'
 import { toVec3, yawTowardXZ } from './math3'
 import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
-import { buildJumpGroups } from '../ui/jumpList'
+import { buildJumpGroups } from '../ui/jumpGroups.ts'
 import { goalCaption } from '../ui/goalCopy'
 
 const PANEL_W = 1.24

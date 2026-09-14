@@ -16,7 +16,7 @@ import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
 import { EXAM_DIFFICULTY } from '../exam/difficulty'
-import { JumpList } from './JumpList'
+import { JumpList } from './JumpList.tsx'
 import { goalCaption } from './goalCopy'
 
 export function LessonHUD() {
