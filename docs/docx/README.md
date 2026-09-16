@@ -21,6 +21,8 @@ Autorka: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
 | [23-most-dwuprzeslowy.docx](23-most-dwuprzeslowy.docx) | II. Statyka · Lekcja 6 | Most dwuprzęsłowy |
 | [24-kratownica-metoda-wezlow.docx](24-kratownica-metoda-wezlow.docx) | II. Statyka · Lekcja 7 | Kratownica — metoda węzłów |
 | [25-rama-ciecie-w-przegubach.docx](25-rama-ciecie-w-przegubach.docx) | II. Statyka · Lekcja 8 | Rama — cięcie w przegubach |
+| [26-redukcja-w-3d.docx](26-redukcja-w-3d.docx) | II. Statyka · Lekcja 9 | Redukcja w 3D |
+| [27-rownowaga-bryly-3d.docx](27-rownowaga-bryly-3d.docx) | II. Statyka · Lekcja 10 | Równowaga bryły 3D |
 | [09-kinematyka-punktu.docx](09-kinematyka-punktu.docx) | III. Kinematyka · Lekcja 1 | Kinematyka punktu |
 | [10-ruch-krzywoliniowy.docx](10-ruch-krzywoliniowy.docx) | III. Kinematyka · Lekcja 2 | Ruch krzywoliniowy |
 | [11-cialo-sztywne.docx](11-cialo-sztywne.docx) | III. Kinematyka · Lekcja 3 | Ciało sztywne |
