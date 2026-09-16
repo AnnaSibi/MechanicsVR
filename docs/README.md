@@ -17,6 +17,9 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | szablony 1.1–5.6 + przykładowy zestaw |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
+| [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
+| [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |
+| [most-zadanie-21.md](most-zadanie-21.md) | dydaktyka / korekta | karty kroków zadania 21 |
 
 ## Liczby (stan eksportu)
 
