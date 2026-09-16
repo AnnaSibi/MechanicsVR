@@ -19,6 +19,8 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
 | [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
 | [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |
+| [docx/24-kratownica-metoda-wezlow.docx](docx/24-kratownica-metoda-wezlow.docx) | dydaktyka / wydruk | Statyka lekcja 7 · zadanie 5 (kratownica)
+| [docx/25-rama-ciecie-w-przegubach.docx](docx/25-rama-ciecie-w-przegubach.docx) | dydaktyka / wydruk | Statyka lekcja 8 · zadanie 6 (rama)
 | [most-zadanie-21.md](most-zadanie-21.md) | dydaktyka / korekta | karty kroków zadania 21 |
 
 ## Liczby (stan eksportu)
