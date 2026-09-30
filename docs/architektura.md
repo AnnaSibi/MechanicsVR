@@ -54,7 +54,7 @@ scripts/loadKursFs.ts   ten sam YAML dla eksportu dokumentacji (Node)
 
 Opis pól: [kurs/README.md](kurs/README.md). Wydruk do korekty ze studentami (`lekcje-sciezki-i-interakcje.md`, CSV, DOCX) powstaje z tych plików: `npx --yes tsx scripts/export-docs.ts`.
 
-Ćwiczenia i egzamin zostają w kodzie — losują liczby przy starcie.
+Ćwiczenia i egzamin mają szablon w `docs/praktyka/` (`gen(int, lo, hi)` na liczbach). Sala nadal losuje je w kodzie: identyfikator gestu i treść quizu powstają po tasowaniu, więc sam plik jeszcze nie zastępuje generatora.
 
 **Zakazy językowe (testowane):**
 
@@ -141,14 +141,15 @@ npm run build
 src/
   App.tsx                 home | lab | report
   curriculum/             odczyt lekcji z docs/kurs
-  exercises/              banki 1.1–5.6 (losowe)
-  exam/                   10 pytań (losowe)
+  exercises/              banki 1.1–5.6 (losowe; szablon w docs/praktyka)
+  exam/                   10 pytań (losowe; szablon w docs/praktyka)
   lab/                    WebGL + WebXR
   store/session.ts        jedyny store
   ui/                     Home, HUD, JumpList, raport
   lib/vec.ts              algebra
 docs/kurs/                źródło kroków lekcji (YAML)
-docs/                     wydruk (eksport z YAML, ćwiczeń i egzaminu)
+docs/praktyka/            szablon ćwiczeń i egzaminu (gen), nie odczytywany przez salę
+docs/                     wydruk (eksport z YAML lekcji oraz z kodu ćwiczeń i egzaminu)
 scripts/export-docs.ts    regeneracja wydruku
 scripts/dump-kurs.ts      jednorazowy zrzut ze starych module*.ts — nie po ręcznej korekcie
 ```
