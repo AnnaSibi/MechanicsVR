@@ -1,3 +1,4 @@
+/** Archiwum. Aplikacja czyta kroki z docs/kurs/*.yaml, nie z tego pliku. */
 import { say, scene3d, type PointSpec, type SceneSpec, type Step, type VectorSpec } from './types'
 import type { Vec3 } from '../lib/vec'
 

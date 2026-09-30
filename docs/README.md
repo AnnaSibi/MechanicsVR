@@ -13,7 +13,8 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 | Plik | Dla kogo | Treść |
 |---|---|---|
 | [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
-| [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | **korekta ze studentami** | wszystkie kroki lekcji, A/B/C i gest |
+| [kurs/README.md](kurs/README.md) | **redakcja lekcji** | YAML: scena, interakcja, narracja A/B/C — to czyta aplikacja |
+| [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | szablony 1.1–5.6 + przykładowy zestaw |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
@@ -36,4 +37,4 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 npx --yes tsx scripts/export-docs.ts
 ```
 
-Eksport czyta wyłącznie `src/curriculum`, `src/exercises` i `src/exam` — nie przepisuj ręcznie tabel A/B/C, zmień źródło i odpal skrypt.
+Eksport czyta kroki lekcji z `docs/kurs/*.yaml`, a ćwiczenia i egzamin z `src/exercises` i `src/exam`. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML i odpal skrypt.

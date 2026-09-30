@@ -38,15 +38,23 @@ Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`. Ćwicz
 
 Krok (`Step`) to jednostka dydaktyczna: **jedna scena + jeden cel + trzy teksty TTS**.
 
+Sala czyta kroki z **`docs/kurs/*.yaml`**. Korekta narracji, gestu i sceny jest edycją tego pliku — `module1.ts`–`module5.ts` to archiwum sprzed tego odczytu i aplikacja ich nie ładuje.
+
 ```
+docs/kurs/          źródło kroków (YAML): scena, cel, narracja A/B/C
 src/curriculum/
-  types.ts      PathId, SceneSpec, Goal, Step, say()
-  module1.ts … module5.ts
+  parseKurs.ts      walidacja YAML → Step
+  loadBundled.ts    import plików do aplikacji (Vite)
+  paths.ts          ścieżki A / B / C
+  index.ts          MODULES, getModule()
+  types.ts          SceneSpec, Goal, Step
   permutations.ts   6 kolejności (a×b)·c
-  index.ts          MODULES, PATHS, getModule()
+scripts/loadKursFs.ts   ten sam YAML dla eksportu dokumentacji (Node)
 ```
 
-`say(A, B?, C?)` — jeden argument kopiuje tekst na trzy poziomy; dwa argumenty dają A i B=C; trzy — pełny rozdział.
+Opis pól: [kurs/README.md](kurs/README.md). Wydruk do korekty ze studentami (`lekcje-sciezki-i-interakcje.md`, CSV, DOCX) powstaje z tych plików: `npx --yes tsx scripts/export-docs.ts`.
+
+Ćwiczenia i egzamin zostają w kodzie — losują liczby przy starcie.
 
 **Zakazy językowe (testowane):**
 
@@ -132,15 +140,17 @@ npm run build
 ```
 src/
   App.tsx                 home | lab | report
-  curriculum/             lekcje 1–5
-  exercises/              banki 1.1–5.6
-  exam/                   10 pytań
+  curriculum/             odczyt lekcji z docs/kurs
+  exercises/              banki 1.1–5.6 (losowe)
+  exam/                   10 pytań (losowe)
   lab/                    WebGL + WebXR
   store/session.ts        jedyny store
   ui/                     Home, HUD, JumpList, raport
   lib/vec.ts              algebra
-docs/                     ta dokumentacja (eksport ze źródła)
-scripts/export-docs.ts    regeneracja docs/
+docs/kurs/                źródło kroków lekcji (YAML)
+docs/                     wydruk (eksport z YAML, ćwiczeń i egzaminu)
+scripts/export-docs.ts    regeneracja wydruku
+scripts/dump-kurs.ts      jednorazowy zrzut ze starych module*.ts — nie po ręcznej korekcie
 ```
 
 ## 10. VR / Quest

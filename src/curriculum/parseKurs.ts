@@ -1,0 +1,177 @@
+import { parse } from 'yaml'
+import type { Vec3 } from '../lib/vec'
+import type { Goal, ModuleDef, ModuleId, Narration, SceneSpec, Step } from './types'
+
+const MODULE_IDS: ModuleId[] = [1, 2, 3, 4, 5]
+
+const GOAL_TYPES = new Set([
+  'none',
+  'continue',
+  'touch',
+  'touch-any',
+  'touch-all',
+  'snap',
+  'lambda',
+  'place',
+  'quiz',
+  'dot-zero',
+  'angle',
+  'product-xx',
+  'orientation',
+  'toggle-antisym',
+  'moved-both',
+  'area-extrema',
+  'swap-cross',
+  'triple-volume',
+  'permutation',
+  'length',
+  'components',
+  'dot-value',
+  'area-value',
+  'menu',
+])
+
+const MODES = new Set(['auto', 'explore', 'goal'])
+
+function fail(file: string, msg: string): never {
+  throw new Error(`${file}: ${msg}`)
+}
+
+function rec(value: unknown, file: string, what: string): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail(file, `${what} musi być obiektem`)
+  return value as Record<string, unknown>
+}
+
+function asString(value: unknown, file: string, what: string): string {
+  if (typeof value !== 'string') fail(file, `${what} musi być tekstem`)
+  return value
+}
+
+function vec3(value: unknown, file: string, what: string): Vec3 {
+  if (!Array.isArray(value) || value.length !== 3 || value.some((n) => typeof n !== 'number' || !Number.isFinite(n))) {
+    fail(file, `${what} musi być [x, y, z]`)
+  }
+  return [value[0], value[1], value[2]]
+}
+
+function narrationOf(raw: unknown, file: string, stepId: string): Narration {
+  if (typeof raw === 'string') return { A: raw, B: raw, C: raw }
+  const n = rec(raw, file, `${stepId}: narracja`)
+  const A = asString(n.A ?? '', file, `${stepId}: narracja.A`)
+  const B = asString(n.B ?? A, file, `${stepId}: narracja.B`)
+  const C = asString(n.C ?? B, file, `${stepId}: narracja.C`)
+  return { A, B, C }
+}
+
+function goalOf(raw: unknown, file: string, stepId: string): Goal {
+  const g = rec(raw, file, `${stepId}: cel`)
+  const type = g.type
+  if (typeof type !== 'string' || !GOAL_TYPES.has(type)) {
+    fail(file, `${stepId}: nieznany cel „${String(type)}”. Nowy typ gestu wymaga kodu silnika.`)
+  }
+  return g as Goal
+}
+
+function sceneOf(raw: unknown, file: string, stepId: string): SceneSpec {
+  const s = rec(raw, file, `${stepId}: scena`)
+  const dim = s.dim
+  if (dim !== 2 && dim !== 3) fail(file, `${stepId}: scena.dim musi być 2 albo 3`)
+  const vectors = Array.isArray(s.vectors) ? s.vectors : []
+  for (const v of vectors) {
+    const vec = rec(v, file, `${stepId}: wektor`)
+    asString(vec.id, file, `${stepId}: wektor.id`)
+    asString(vec.color, file, `${stepId}: wektor ${String(vec.id)} color`)
+    vec3(vec.from, file, `${stepId}: wektor ${String(vec.id)} from`)
+    vec3(vec.to, file, `${stepId}: wektor ${String(vec.id)} to`)
+  }
+  const points = Array.isArray(s.points) ? s.points : []
+  for (const p of points) {
+    const pt = rec(p, file, `${stepId}: punkt`)
+    asString(pt.id, file, `${stepId}: punkt.id`)
+    vec3(pt.position, file, `${stepId}: punkt ${String(pt.id)}`)
+  }
+  return {
+    ...(s as SceneSpec),
+    dim,
+    points: points as SceneSpec['points'],
+    vectors: vectors as SceneSpec['vectors'],
+    snaps: Array.isArray(s.snaps) ? (s.snaps as SceneSpec['snaps']) : [],
+  }
+}
+
+function modeOf(goal: Goal, given: unknown, file: string, stepId: string): Step['mode'] {
+  if (given == null || given === '') {
+    if (goal.type === 'none') return 'auto'
+    if (goal.type === 'continue') return 'explore'
+    return 'goal'
+  }
+  if (typeof given !== 'string' || !MODES.has(given)) fail(file, `${stepId}: tryb „${String(given)}”`)
+  return given as Step['mode']
+}
+
+function optText(value: unknown): string | undefined {
+  return typeof value === 'string' && value.length > 0 ? value : undefined
+}
+
+export function parseStep(raw: unknown, file: string, index: number): Step {
+  const s = rec(raw, file, `krok ${index + 1}`)
+  const id = asString(s.id, file, `krok ${index + 1} id`)
+  const goal = goalOf(s.goal ?? s.cel, file, id)
+  const step: Step = {
+    id,
+    section: asString(s.section ?? s.sekcja, file, `${id}: sekcja`),
+    title: asString(s.title ?? s.tytul, file, `${id}: tytuł`),
+    mode: modeOf(goal, s.mode ?? s.tryb, file, id),
+    narration: narrationOf(s.narration ?? s.narracja, file, id),
+    scene: sceneOf(s.scene ?? s.scena, file, id),
+    goal,
+  }
+  const hint = optText(s.hint)
+  const wrongText = optText(s.wrongText ?? s.po_bledzie)
+  const expectedText = optText(s.expectedText ?? s.oczekiwane)
+  if (hint) step.hint = hint
+  if (wrongText) step.wrongText = wrongText
+  if (expectedText) step.expectedText = expectedText
+  if (s.celebrate === true) step.celebrate = true
+  return step
+}
+
+export function parseKursDocument(text: string, file: string): ModuleDef {
+  const doc = rec(parse(text), file, 'plik')
+  const id = doc.id
+  if (typeof id !== 'number' || !MODULE_IDS.includes(id as ModuleId)) {
+    fail(file, `id modułu ${String(id)} — dozwolone 1–5`)
+  }
+  const list = doc.kroki ?? doc.steps
+  if (!Array.isArray(list) || list.length === 0) fail(file, 'brak listy kroki')
+  const steps = list.map((item, i) => parseStep(item, file, i))
+  const seen = new Set<string>()
+  for (const step of steps) {
+    if (seen.has(step.id)) fail(file, `powtórzone id ${step.id}`)
+    seen.add(step.id)
+  }
+  return {
+    id: id as ModuleId,
+    title: asString(doc.title, file, 'title'),
+    subtitle: asString(doc.subtitle, file, 'subtitle'),
+    color: asString(doc.color, file, 'color'),
+    steps,
+  }
+}
+
+export function modulesFromTexts(entries: { file: string; text: string }[]): ModuleDef[] {
+  const modules = entries
+    .filter((e) => e.file.endsWith('.yaml') || e.file.endsWith('.yml'))
+    .map((e) => parseKursDocument(e.text, e.file))
+    .sort((a, b) => a.id - b.id)
+  if (modules.length === 0) fail('docs/kurs', 'nie ma plików .yaml')
+  const ids = new Set<number>()
+  for (const mod of modules) {
+    if (ids.has(mod.id)) fail('docs/kurs', `dwa pliki modułu ${mod.id}`)
+    ids.add(mod.id)
+  }
+  for (const id of MODULE_IDS) {
+    if (!ids.has(id)) fail('docs/kurs', `brak modułu ${id}`)
+  }
+  return modules
+}
