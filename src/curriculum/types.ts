@@ -1,7 +1,39 @@
 import type { Vec3 } from '../lib/vec'
 
 export type PathId = 'A' | 'B' | 'C'
-export type ModuleId = 1 | 2 | 3 | 4 | 5
+export type ModuleId =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15
+  | 16
+  | 17
+  | 18
+  | 19
+  | 20
+  | 21
+  | 22
+  | 23
+  | 24
+  | 25
+  | 26
+  | 27
+
+/** Identyfikatory lekcji, które sala ładuje z YAML. */
+export const LESSON_IDS: ModuleId[] = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+]
 
 export type Narration = {
   A: string
@@ -35,6 +67,10 @@ export type VectorSpec = {
   opacity?: number
   dashed?: boolean
   hiddenShaft?: boolean
+  /** Odcinek bez grotu (belka, pręt). */
+  segment?: boolean
+  /** Fałsz: rysunek tła, bez kliknięcia. */
+  pick?: boolean
 }
 
 export type SnapSpec = {
@@ -108,7 +144,13 @@ export type SceneSpec = {
   integerSnap?: boolean
   hideReadouts?: boolean
   guideRadius?: number
+  /** Środek okręgu `guideRadius` (domyślnie O). */
+  guideCenter?: Vec3
   board?: { id: string; title: string; text: string }
+  /** Zacieniowany sześcian. Klik zalicza `id`, gdy `pick` nie jest fałszem. */
+  cube?: { origin: Vec3; size: number; color?: string; id?: string; pick?: boolean; opacity?: number }
+  /** Przyciski Start / Reset laboratorium ruchu. Trajektorii Freneta sala jeszcze nie liczy. */
+  motionLab?: { kind: 'frenet'; playId?: string; resetId?: string }
   plane?: { u: Vec3; w: Vec3; color?: string }
   chips?: { id: string; label: string }[]
 }
@@ -138,6 +180,8 @@ export type Goal =
   | { type: 'dot-value'; aId: string; bId: string; value: number; tolerance: number }
   | { type: 'area-value'; aId: string; bId: string; value: number; tolerance: number }
   | { type: 'menu'; actions: { label: string; action: 'retry' | 'next' | 'sala' }[] }
+  /** Start laboratorium. Sala zalicza dotknięcie przycisku; śladu spirali nie rysuje. */
+  | { type: 'play-motion'; minArc?: number }
 
 export type Step = {
   id: string
@@ -152,6 +196,10 @@ export type Step = {
   expectedText?: string
   celebrate?: boolean
   exerciseIndex?: number
+  /** Krok jest tylko na tych ścieżkach. */
+  paths?: PathId[]
+  /** Zastępuje `goal` na wybranej ścieżce. */
+  goalByPath?: Partial<Record<PathId, Goal>>
 }
 
 export type ModuleDef = {
@@ -159,6 +207,10 @@ export type ModuleDef = {
   title: string
   subtitle: string
   color: string
+  dzial?: string
+  blurb?: string
+  /** Fałsz: karta na sali nie ma losowanych ćwiczeń. */
+  hasPractice?: boolean
   steps: Step[]
 }
 

@@ -4,7 +4,7 @@ Każdy plik to jedna lekcja. Lista `kroki` ma te same pola co `docs/kurs`: scena
 
 Źródłem kroków są definicje lekcji, z których na gałęzi `main` powstały tabele Word w `docs/docx` (działy II–IV). Preliminaria matematyczne (lekcje 1–5 oraz 6–7: rzut i rozkład w bazie) zostają w `docs/kurs` i w swoich plikach Word. Tu są tylko statyka, kinematyka i dynamika.
 
-Sala na tej gałęzi czyta przy starcie wyłącznie `docs/kurs` (identyfikatory 1–5). Te pliki są dokumentacją kroków. Gest `play-motion`, sześcian Cauchy’ego i laboratorium Freneta są w scenie zapisane; silnik tej gałęzi ich jeszcze nie rysuje.
+Sala ładuje te pliki razem z `docs/kurs`. Karty mechaniki nie mają przycisku ćwiczeń: zestawy 1.1–5.6 zostają w kodzie.
 
 | Plik | Dział | Lekcja |
 |---|---|---|

@@ -7,6 +7,8 @@ id: 1
 title: Moduł 1
 subtitle: Wektory w R²
 color: "#66f0ff"
+dzial: I. Preliminaria matematyczne
+blurb: Układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, metoda trójkąta.
 kroki:
   - id: 1.1.01
     section: 1.1 Układ R²

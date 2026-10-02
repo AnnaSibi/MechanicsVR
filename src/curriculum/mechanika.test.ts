@@ -1,60 +1,30 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { parse } from 'yaml'
 import { describe, expect, it } from 'vitest'
+import { lessonStepsForPath } from './forPath'
+import { getModule } from './index'
+import { LESSON_IDS } from './types'
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), '../../docs/mechanika')
+const mechanicsIds = LESSON_IDS.filter((id) => id > 5)
 
-const files = [
-  '06-sily-i-linia-dzialania.yaml',
-  '07-moment-sily-i-para.yaml',
-  '08-rownowaga.yaml',
-  '09-kinematyka-punktu.yaml',
-  '10-ruch-krzywoliniowy.yaml',
-  '11-cialo-sztywne.yaml',
-  '12-zasady-newtona.yaml',
-  '13-ped-i-poped.yaml',
-  '14-praca-i-energia.yaml',
-  '17-redukcja-ukladu-sil.yaml',
-  '18-belka-i-reakcje.yaml',
-  '19-rzut-ukosny.yaml',
-  '20-toczenie-i-icr.yaml',
-  '21-moment-pedu.yaml',
-  '22-zderzenia.yaml',
-  '23-most-dwuprzeslowy.yaml',
-  '24-kratownica-metoda-wezlow.yaml',
-  '25-rama-ciecie-w-przegubach.yaml',
-  '26-redukcja-w-3d.yaml',
-  '27-rownowaga-bryly-3d.yaml',
-]
-
-describe('lekcje mechaniki', () => {
-  it('ma dwadzieścia plików ze spisu main', () => {
-    const onDisk = readdirSync(dir).filter((name) => name.endsWith('.yaml')).sort()
-    expect(onDisk).toEqual([...files].sort())
+describe('lekcje mechaniki z YAML', () => {
+  it('sala ładuje dwadzieścia lekcji mechaniki i 209 kroków', () => {
+    expect(mechanicsIds.filter((id) => id < 15 || id > 16)).toHaveLength(20)
+    const steps = mechanicsIds
+      .filter((id) => id < 15 || id > 16)
+      .reduce((n, id) => n + getModule(id).steps.length, 0)
+    expect(steps).toBe(209)
+    expect(getModule(15).subtitle).toBe('Rzut wektora')
+    expect(getModule(16).subtitle).toBe('Rozkład w bazie')
+    expect(getModule(6).dzial).toBe('II. Statyka')
+    expect(getModule(6).hasPractice).toBe(false)
+    expect(getModule(1).hasPractice).toBe(true)
   })
 
-  it('każdy krok ma narrację A/B/C, scenę i gest', () => {
-    let steps = 0
-    for (const file of files) {
-      const doc = parse(readFileSync(join(dir, file), 'utf8')) as {
-        id: number
-        kroki: { id: string; narration: { A: string; B: string; C: string }; scene: { dim: number }; goal: { type: string } }[]
-      }
-      expect(doc.kroki.length).toBeGreaterThan(0)
-      const seen = new Set<string>()
-      for (const step of doc.kroki) {
-        expect(seen.has(step.id)).toBe(false)
-        seen.add(step.id)
-        expect(typeof step.narration.A).toBe('string')
-        expect(typeof step.narration.B).toBe('string')
-        expect(typeof step.narration.C).toBe('string')
-        expect(step.scene.dim === 2 || step.scene.dim === 3).toBe(true)
-        expect(step.goal.type.length).toBeGreaterThan(0)
-        steps += 1
-      }
-    }
-    expect(steps).toBe(209)
+  it('podmienia gest według ścieżki i zostawia Start laboratorium', () => {
+    expect(getModule(10).steps.some((step) => step.goal.type === 'play-motion')).toBe(true)
+    const onA = lessonStepsForPath(getModule(6).steps, 'A')
+    const onB = lessonStepsForPath(getModule(6).steps, 'B')
+    expect(onA.some((step) => step.id === '6.8.01')).toBe(false)
+    expect(onB.some((step) => step.id === '6.8.01')).toBe(true)
+    expect(onB.find((step) => step.id === '6.0.04')?.goal.type).toBe('quiz')
   })
 })

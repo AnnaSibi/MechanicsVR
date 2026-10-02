@@ -7,6 +7,8 @@ id: 4
 title: Moduł 4
 subtitle: Iloczyn wektorowy
 color: "#5dff8a"
+dzial: I. Preliminaria matematyczne
+blurb: Strzałka wystająca z ramki, trzy cienie, a×b, prawa dłoń i pole.
 kroki:
   - id: 4.1.01
     section: 4.1 Antysymetria i a∧b

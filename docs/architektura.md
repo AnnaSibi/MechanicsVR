@@ -38,10 +38,11 @@ Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`. Ćwicz
 
 Krok (`Step`) to jednostka dydaktyczna: **jedna scena + jeden cel + trzy teksty TTS**.
 
-Sala czyta kroki z **`docs/kurs/*.yaml`**. Korekta narracji, gestu i sceny jest edycją tego pliku — `module1.ts`–`module5.ts` to archiwum sprzed tego odczytu i aplikacja ich nie ładuje.
+Sala czyta kroki z **`docs/kurs/*.yaml`** (preliminaria) i **`docs/mechanika/*.yaml`** (statyka, kinematyka, dynamika). Korekta narracji, gestu albo sceny jest edycją tego pliku — `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje.
 
 ```
-docs/kurs/          źródło kroków (YAML): scena, cel, narracja A/B/C
+docs/kurs/          preliminaria (YAML): scena, cel, narracja A/B/C
+docs/mechanika/     statyka, kinematyka, dynamika (ten sam YAML)
 src/curriculum/
   parseKurs.ts      walidacja YAML → Step
   loadBundled.ts    import plików do aplikacji (Vite)
@@ -140,14 +141,15 @@ npm run build
 ```
 src/
   App.tsx                 home | lab | report
-  curriculum/             odczyt lekcji z docs/kurs
+  curriculum/             odczyt lekcji z docs/kurs i docs/mechanika
   exercises/              banki 1.1–5.6 (losowe; szablon w docs/praktyka)
   exam/                   10 pytań (losowe; szablon w docs/praktyka)
   lab/                    WebGL + WebXR
   store/session.ts        jedyny store
   ui/                     Home, HUD, JumpList, raport
   lib/vec.ts              algebra
-docs/kurs/                źródło kroków lekcji (YAML)
+docs/kurs/                źródło preliminariów (YAML)
+docs/mechanika/           źródło lekcji mechaniki (YAML)
 docs/praktyka/            szablon ćwiczeń i egzaminu (gen), nie odczytywany przez salę
 docs/                     wydruk (eksport z YAML lekcji oraz z kodu ćwiczeń i egzaminu)
 scripts/export-docs.ts    regeneracja wydruku

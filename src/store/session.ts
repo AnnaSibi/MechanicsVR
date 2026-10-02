@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { getModule, type ModuleId, type PathId } from '../curriculum'
+import { lessonStepsForPath } from '../curriculum/forPath'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
 import { buildPractice } from '../exercises'
 import { buildExam } from '../exam/buildExam'
@@ -383,7 +384,7 @@ export const useSession = create<SessionState>((set, get) => ({
   setPath: (path) => set({ path }),
 
   enterLab: (moduleId) => {
-    const steps = getModule(moduleId).steps
+    const steps = lessonStepsForPath(getModule(moduleId).steps, get().path)
     const first = steps[0]
     cancelPending()
     stopSpeech()
@@ -663,6 +664,11 @@ export const useSession = create<SessionState>((set, get) => ({
       id.startsWith('shadow-') ||
       id.startsWith('board-')
 
+    if (goal.type === 'play-motion') {
+      const playId = step.scene.motionLab?.playId ?? 'play'
+      if (id === playId) succeed(get, set)
+      return
+    }
     if (goal.type === 'touch') {
       if (id === goal.id) succeed(get, set)
       else if (isCandidate) fail(get, set, step.wrongText ?? 'To nie jest właściwy obiekt.')

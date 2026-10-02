@@ -7,6 +7,8 @@ id: 3
 title: Moduł 3
 subtitle: Iloczyn skalarny
 color: "#ff8ad4"
+dzial: I. Preliminaria matematyczne
+blurb: Intensywność, tabela dziewięciu iloczynów, mapa kolorów, iloczyn skalarny i kąt.
 kroki:
   - id: 3.1.01
     section: 3.1 Intensywność

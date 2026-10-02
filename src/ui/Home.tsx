@@ -124,23 +124,20 @@ export function Home() {
                 className="flex flex-col rounded-2xl border border-white/10 bg-[#0c1422]/80 p-5 backdrop-blur"
               >
                 <div className="text-xs" style={{ color: m.color }}>
+                  {m.dzial ? `${m.dzial} · ` : ''}
                   {m.title} · {m.steps.length} kroków
                 </div>
                 <h3 className="mt-1 font-serif text-2xl text-white">{m.subtitle}</h3>
-                <p className="mt-2 flex-1 text-sm text-slate-400">
-                  {m.id === 1 && 'Układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, metoda trójkąta.'}
-                  {m.id === 2 && 'R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja â = a/|a|.'}
-                  {m.id === 3 && 'Intensywność, tabela dziewięciu iloczynów, mapa kolorów, iloczyn skalarny i kąt.'}
-                  {m.id === 4 && 'Strzałka wystająca z ramki, trzy cienie, a×b, prawa dłoń i pole.'}
-                  {m.id === 5 && 'Pudełko na trzech strzałkach, objętość, czworościan 1/6 i znak trójki.'}
-                </p>
-                <div className="mt-4 grid grid-cols-2 gap-2">
+                <p className="mt-2 flex-1 text-sm text-slate-400">{m.blurb}</p>
+                <div className={`mt-4 grid gap-2 ${m.hasPractice === false ? 'grid-cols-1' : 'grid-cols-2'}`}>
                   <Button className="w-full" onClick={() => enterLab(m.id)}>
                     Start lekcji
                   </Button>
-                  <Button variant="outline" className="w-full" onClick={() => enterPractice(m.id)}>
-                    Ćwiczenia
-                  </Button>
+                  {m.hasPractice !== false && (
+                    <Button variant="outline" className="w-full" onClick={() => enterPractice(m.id)}>
+                      Ćwiczenia
+                    </Button>
+                  )}
                 </div>
               </article>
             ))}

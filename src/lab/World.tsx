@@ -3,6 +3,7 @@ import { useThree } from '@react-three/fiber'
 import { useXR } from '@react-three/xr'
 import { DoubleSide, BufferAttribute, BufferGeometry, Vector3 } from 'three'
 import { permuteTriple } from '../curriculum/permutations'
+import type { SceneSpec } from '../curriculum/types'
 import { add, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
@@ -149,17 +150,42 @@ export function World() {
       {scene.rightHand && <RightHandHint />}
       {step.id === '3.5.02' && <PerpCircle />}
       {scene.demoOrbit && <DemoOrbitB poses={poses} />}
-      {scene.guideRadius != null && <GuideRing radius={scene.guideRadius} />}
+      {scene.guideRadius != null && <GuideRing radius={scene.guideRadius} center={scene.guideCenter} />}
+      {scene.cube && <CauchyCube spec={scene.cube} />}
       {scene.plane && <GuidePlane u={scene.plane.u} w={scene.plane.w} color={scene.plane.color} />}
     </>
   )
 }
 
-function GuideRing({ radius }: { radius: number }) {
+function GuideRing({ radius, center }: { radius: number; center?: Vec3 }) {
   return (
-    <mesh>
+    <mesh position={center ?? [0, 0, 0]}>
       <ringGeometry args={[Math.max(0.05, radius - 0.045), radius + 0.045, 72]} />
       <meshBasicMaterial color="#66f0ff" transparent opacity={0.55} side={DoubleSide} />
+    </mesh>
+  )
+}
+
+function CauchyCube({ spec }: { spec: NonNullable<SceneSpec['cube']> }) {
+  const touch = useSession((s) => s.touch)
+  const id = spec.id ?? 'T'
+  return (
+    <mesh
+      position={spec.origin}
+      raycast={spec.pick === false ? () => null : undefined}
+      onClick={(e) => {
+        if (spec.pick === false) return
+        e.stopPropagation()
+        touch(id)
+      }}
+    >
+      <boxGeometry args={[spec.size, spec.size, spec.size]} />
+      <meshStandardMaterial
+        color={spec.color ?? '#e4b4f0'}
+        transparent
+        opacity={spec.opacity ?? 0.35}
+        depthWrite={false}
+      />
     </mesh>
   )
 }

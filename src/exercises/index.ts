@@ -25,9 +25,12 @@ export function buildPractice(moduleId: ModuleId, seed: number): PracticeBank {
       return buildModule4(rng)
     case 5:
       return buildModule5(rng)
+    default:
+      throw new Error(`Moduł ${moduleId} nie ma losowanych ćwiczeń.`)
   }
 }
 
 export function exerciseCount(moduleId: ModuleId): number {
+  if (moduleId > 5) return 0
   return moduleId === 5 ? 6 : 5
 }

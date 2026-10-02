@@ -22,8 +22,8 @@ Puste `narration.B` kopiuje `A`, puste `C` kopiuje `B`.
 
 - Nowy **rodzaj** gestu (np. zupełnie nowy `goal.type`) — silnik w `src/store/session.ts` musi go znać.
 - Nowy **widget** sceny, którego renderer jeszcze nie rysuje.
-- **Ćwiczenia** i **egzamin** — szablon z `gen(int, …)` jest w `docs/praktyka/`. Sala i tak liczy zestaw w `src/exercises` i `src/exam`, bo część gestów dostaje identyfikator dopiero po tasowaniu.
-- Szósty moduł — identyfikatory lekcji są na razie 1–5.
+- **Ćwiczenia** i **egzamin** — szablon z `gen(int, …)` jest w `docs/praktyka/`. Sala liczy zestaw w `src/exercises` i `src/exam`, bo identyfikator poprawnej strzałki i treść quizu powstają po tasowaniu.
+- Lekcje mechaniki są w `docs/mechanika/` i sala je ładuje. Nie mają losowanych ćwiczeń.
 
 Word i `lekcje-sciezki-i-interakcje.md` to wydruk do korekty ze studentami. Po poprawce w YAML odświeża je:
 

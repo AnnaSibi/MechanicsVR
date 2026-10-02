@@ -129,7 +129,8 @@ export function VectorArrow({
   const quat = lookAlong(dir)
   const opacity = spec.opacity ?? 1
   const unit = len > 1e-6 ? dir.clone().normalize() : new Vector3(0, 1, 0)
-  const shaftLen = Math.max(0.06, len - CONE_H)
+  const head = spec.segment ? 0 : CONE_H
+  const shaftLen = Math.max(0.06, len - head)
   const shaftCenter = from.clone().addScaledVector(unit, shaftLen / 2)
   const coneCenter = from.clone().addScaledVector(unit, shaftLen + CONE_H / 2)
   const handle = from.clone().addScaledVector(unit, shaftLen * 0.45)
@@ -309,9 +310,10 @@ export function VectorArrow({
       ) : (
         <group
           pointerEventsType={denyGrab}
+          raycast={spec.pick === false ? () => null : undefined}
           {...dragHandlers}
           onClick={(e) => {
-            if (grabbing) return
+            if (grabbing || spec.pick === false) return
             e.stopPropagation()
             touch(spec.id)
           }}
@@ -339,21 +341,23 @@ export function VectorArrow({
               wireframe={spec.dashed}
             />
           </mesh>
-          <mesh
-            position={coneCenter.toArray()}
-            quaternion={quat}
-            pointerEventsType={denyGrab}
-            onPointerDown={(e) => start(spec.constraint === 'scale' || spec.constraint === 'orbit' || spec.constraint === 'tip' ? 'tip' : 'body', e)}
-          >
-            <coneGeometry args={[0.14, CONE_H, 18]} />
-            <meshStandardMaterial
-              color={spec.color}
-              emissive={spec.color}
-              emissiveIntensity={0.5}
-              transparent
-              opacity={opacity}
-            />
-          </mesh>
+          {spec.segment ? null : (
+            <mesh
+              position={coneCenter.toArray()}
+              quaternion={quat}
+              pointerEventsType={denyGrab}
+              onPointerDown={(e) => start(spec.constraint === 'scale' || spec.constraint === 'orbit' || spec.constraint === 'tip' ? 'tip' : 'body', e)}
+            >
+              <coneGeometry args={[0.14, CONE_H, 18]} />
+              <meshStandardMaterial
+                color={spec.color}
+                emissive={spec.color}
+                emissiveIntensity={0.5}
+                transparent
+                opacity={opacity}
+              />
+            </mesh>
+          )}
           <mesh position={from.toArray()}>
             <sphereGeometry args={[0.1, 16, 16]} />
             <meshStandardMaterial color={spec.color} emissive={spec.color} emissiveIntensity={0.4} />

@@ -7,6 +7,8 @@ id: 2
 title: Moduł 2
 subtitle: Wektory w R³ i wersory
 color: "#ffd166"
+dzial: I. Preliminaria matematyczne
+blurb: R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja â = a/|a|.
 kroki:
   - id: 2.1.01
     section: 2.1 Układ R³
