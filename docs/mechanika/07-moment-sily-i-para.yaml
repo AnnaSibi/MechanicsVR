@@ -1,6 +1,6 @@
 # Lekcja mechaniki w tym samym zapisie co preliminaria (docs/kurs): scena, cel, narracja A/B/C.
 # Spis na main: docs/docx (II. Statyka, III. Kinematyka, IV. Dynamika).
-# Sala na tej gałęzi czyta na razie tylko docs/kurs (lekcje 1–5).
+# Sala ładuje ten plik razem z docs/kurs.
 
 id: 7
 dzial: II. Statyka

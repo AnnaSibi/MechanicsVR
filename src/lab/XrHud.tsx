@@ -262,7 +262,7 @@ export function XrHud() {
       </mesh>
 
       <HudText position={[0, headerY + 0.028, 0.01]} fontSize={0.032} color="#67e8f9">
-        {`${track === 'exam' ? 'Egzamin' : mod.title} · ${practiceLabel} · ${current}/${total}`}
+        {`${track === 'exam' ? 'Egzamin' : mod.subtitle} · ${practiceLabel} · ${current}/${total}`}
       </HudText>
       <HudText position={[0, headerY - 0.028, 0.01]} fontSize={0.04} color="#f8fafc">
         {step.title}
