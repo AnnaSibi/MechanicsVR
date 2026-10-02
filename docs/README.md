@@ -13,11 +13,10 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 | Plik | Dla kogo | Treść |
 |---|---|---|
 | [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
-| [kurs/README.md](kurs/README.md) | **redakcja lekcji** | YAML preliminariów: scena, interakcja, narracja A/B/C — to czyta aplikacja |
-| [mechanika/README.md](mechanika/README.md) | redakcja mechaniki | YAML preliminariów fizycznych, statyki, kinematyki i dynamiki |
+| [lekcje/README.md](lekcje/README.md) | **redakcja lekcji** | `RR-rozdział-LL-lekcja-teoria.yaml` czyta sala; obok jest `…-cwiczenia.yaml` |
 | [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
-| [praktyka/](praktyka/README.md) | **redakcja ćwiczeń i egzaminu** | szablon z `gen(int, …)` / `gen(float, …)`; sala go jeszcze nie czyta |
+| [lekcje/00-egzamin-cwiczenia.yaml](lekcje/00-egzamin-cwiczenia.yaml) | redakcja egzaminu | szablon 10 pytań; sala liczy go w kodzie |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | jedna realizacja (ziarno 7) + skrót gestów |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład ziarna 7 |
 | [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
@@ -39,4 +38,4 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 npx --yes tsx scripts/export-docs.ts
 ```
 
-Eksport czyta kroki lekcji z `docs/kurs/*.yaml`, a przykładowy zestaw ćwiczeń i egzaminu z `src/exercises` i `src/exam` (ziarno 7). Szablon losowania — `gen(int, lo, hi)` — jest w `docs/praktyka/` i eksport go nie nadpisuje. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML lekcji i odpal skrypt.
+Eksport czyta kroki z `docs/lekcje/*-teoria.yaml`, a przykładowy zestaw ćwiczeń i egzaminu z `src/exercises` i `src/exam` (ziarno 7). Szablon losowania — `gen(int, lo, hi)` — leży w `docs/lekcje/*-cwiczenia.yaml` i eksport go nie nadpisuje. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML teorii i odpal skrypt.

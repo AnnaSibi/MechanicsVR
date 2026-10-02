@@ -1,0 +1,1613 @@
+# Dokument: 01-preliminaria-matematyczne-05-iloczyn-mieszany-teoria
+# Ćwiczenia tej lekcji: 01-preliminaria-matematyczne-05-iloczyn-mieszany-cwiczenia.yaml
+# Sala czyta tylko pliki *-teoria.yaml. Opis pól: docs/lekcje/README.md
+
+id: 5
+title: Moduł 5
+subtitle: Iloczyn mieszany
+color: "#5aa7ff"
+dzial: I. Preliminaria matematyczne
+blurb: Pudełko na trzech strzałkach, objętość, czworościan 1/6 i znak trójki.
+kroki:
+  - id: 5.1.01
+    section: 5.1 Wstęp do iloczynu mieszanego
+    title: Trzy wektory i wzór
+    mode: goal
+    narration:
+      A: "Trzem strzałkom dajemy jedną liczbę: najpierw wystająca z dwóch, potem „ile trzecia idzie w tę stronę”. Dotknij kolejno a, b i c."
+      B: "Trzem wektorom iloczyn mieszany przypisuje jedną liczbę: [a, b, c] = a·(b×c). Dotknij kolejno a, b i c."
+      C: Iloczyn mieszany dotyczy trzech wektorów w R³ i zapisujemy go jako (a×b)·c. Najpierw tworzymy iloczyn wektorowy, a potem mnożymy go skalarnie przez trzeci wektor. Dotknij kolejno trzech wektorów.
+    hint: "Kolejność: a, potem b, na końcu c."
+    wrongText: Dotykaj kolejno a, b i c.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 4
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      formula: "[a, b, c] = (a×b)·c"
+    goal:
+      type: touch-all
+      ids:
+        - a
+        - b
+        - c
+      ordered: true
+  - id: 5.1.02
+    section: 5.1 Wstęp do iloczynu mieszanego
+    title: Równoległościan
+    mode: explore
+    narration:
+      A: Ta liczba mówi, jak duże jest pudełko na trzech strzałkach. Minus znaczy tylko „na drugą stronę”.
+      B: Ta liczba to zorientowana objętość równoległościanu. Geometryczna objętość jest jej wartością bezwzględną.
+      C: Trzy wektory wyznaczają równoległościan. Pole podstawy razy wysokość daje zorientowaną objętość S = (a×b)·c. Wartość bezwzględna to geometryczna objętość V.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 4
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      formula: a=(0,0,1), b=(3,0,0), c=(0,4,0)
+    goal:
+      type: continue
+  - id: 5.2.01
+    section: 5.2 Równoległościan — kąty proste
+    title: Zbuduj podstawę
+    mode: explore
+    narration:
+      A: Dwie strzałki rozpinają ramkę — dno pudełka.
+      B: Na wektorach a i b rozpięty jest równoległobok — podstawa bryły.
+      C: Na wektorach a i b rozpięty jest równoległobok.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 4
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+    goal:
+      type: continue
+  - id: 5.2.02
+    section: 5.2 Równoległościan — kąty proste
+    title: Wektor pola a×b
+    mode: explore
+    narration:
+      A: Strzałka wystająca z ramki ma długość równą polu dna. Tu długość wynosi 3.
+      B: Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to pole równoległoboku.
+      C: Wiesz już, że zorientowane pole tego równoległoboku jest wyrażone przez iloczyn wektorowy a×b. Jego wynikiem jest wektor o długości równej geometrycznemu polu równoległoboku i zwrocie odpowiadającemu jego orientacji.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 4
+            - 0
+          color: "#ff8ad4"
+          label: c
+        - id: axb
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 3
+            - 0
+          color: "#ffd166"
+          label: a×b
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      formula: a×b = (0, 3, 0),  |a×b| = 3
+    goal:
+      type: continue
+  - id: 5.2.03
+    section: 5.2 Równoległościan — kąty proste
+    title: Zbuduj równoległościan
+    mode: goal
+    narration:
+      A: "Przenieś kopię ramki na koniec trzeciej strzałki. Powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12."
+      B: Przenieś kopię podstawy na drugi koniec wektora c. Powstaje równoległościan. Objętość liczy się na żywo.
+      C: Przenieś kopię podstawy na drugi koniec wektora c. W ten sposób powstaje równoległościan. Gdy c jest prostopadły do podstawy, jest to graniastosłup prosty, a długość c jest jego wysokością.
+    hint: Chwyć zieloną kopię ramki albo słup i przesuń wzdłuż c aż do grotu.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: lid-handle
+          position:
+            - 0
+            - 0.12
+            - 0
+          label: kopia podstawy
+          color: "#5dff8a"
+          axis:
+            - 0
+            - 4
+            - 0
+          axisOrigin:
+            - 0
+            - 0
+            - 0
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 4
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps:
+        - id: lid-on-c
+          position:
+            - 0
+            - 4
+            - 0
+          forObject: lid-handle
+          anchor: tail
+          radius: 0.55
+      parallelogram:
+        aId: a
+        bId: b
+    goal:
+      type: place
+      objectId: lid-handle
+      position:
+        - 0
+        - 4
+        - 0
+      tolerance: 0.55
+  - id: 5.2.04
+    section: 5.2 Równoległościan — kąty proste
+    title: V = (a×b)·c
+    mode: explore
+    narration:
+      A: Pole dna razy wysokość to wielkość pudełka. Tu liczba wynosi 12. Minus znaczyłby tylko „na drugą stronę”.
+      B: Pole podstawy razy wysokość to zorientowana objętość. Geometryczna objętość jest wartością bezwzględną. Tu V = 12.
+      C: Pole podstawy pomnożone przez wysokość daje objętość równoległościanu. Dlatego iloczyn mieszany (a×b)·c daje zorientowaną objętość bryły S. Jej wartość bezwzględna jest równa geometrycznej objętości równoległościanu.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 4
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      formula: S = (a×b)·c = 12,   V = |S| = 12
+    goal:
+      type: continue
+  - id: 5.3.01
+    section: 5.3 Nachylone wektory
+    title: c nachylone
+    mode: explore
+    narration:
+      A: Pociągnij grot. Pudełko puchnie albo spłaszcza się — liczba zmienia się od razu. Teraz trzecia strzałka jest pochyła.
+      B: Porusz wektorami i patrz, jak zmienia się bryła. Objętość liczy się na żywo. Teraz c nie jest prostopadłe do podstawy.
+      C: "Dla pochyłych wektorów iloczyn mieszany nadal oznacza objętość: pole podstawy razy rzut c na kierunek a×b. Porusz wektorami; V liczy się na żywo."
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      formula: a=(2,0,1), b=(3,0,−1), c=(−1,3,0)
+    goal:
+      type: continue
+  - id: 5.3.02
+    section: 5.3 Nachylone wektory
+    title: Zbuduj podstawę
+    mode: explore
+    narration:
+      A: Znowu ramka z dwóch strzałek. Wystająca strzałka ma długość 5.
+      B: Znowu podstawa — równoległobok na a i b. Jego pole nadal wyraża a×b.
+      C: Znowu zacznij od podstawy — równoległoboku rozpiętego na wektorach a i b. Jego zorientowane pole nadal jest wyrażone przez iloczyn wektorowy a×b.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+          opacity: 0.4
+        - id: axb
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 5
+            - 0
+          color: "#ffd166"
+          label: a×b
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      formula: a×b = (0, 5, 0)
+    goal:
+      type: continue
+  - id: 5.3.03
+    section: 5.3 Nachylone wektory
+    title: Narysuj wysokość
+    mode: goal
+    narration:
+      A: Trzecia strzałka jest pochyła, więc wysokość to cień na wystającą strzałkę. Narysuj ten cień na dno.
+      B: c nie jest już wysokością, tylko nachyloną krawędzią. Rzut c na a×b to wysokość. Narysuj ją na podstawę.
+      C: Wektor c nie jest już wysokością tej bryły, ale jej nachyloną krawędzią boczną. Dlatego korzystamy z iloczynu skalarnego i otrzymujemy rzut wektora c na kierunek a×b, czyli prostopadły do podstawy. Narysuj wysokość biegnącą z końca c prostopadle na podstawę.
+    hint: Chwyć punkt h albo biały słup i przesuń prostopadle na podstawę — do świecącego pierścienia.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: height-handle
+          position:
+            - -1
+            - 3
+            - 0
+          label: h
+          color: "#ffffff"
+          axis:
+            - 0
+            - -3
+            - 0
+          axisOrigin:
+            - -1
+            - 3
+            - 0
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps:
+        - id: foot
+          position:
+            - -1
+            - 0
+            - 0
+          forObject: height-handle
+          anchor: tail
+          radius: 0.5
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      heightLine: true
+    goal:
+      type: place
+      objectId: height-handle
+      position:
+        - -1
+        - 0
+        - 0
+      tolerance: 0.5
+  - id: 5.3.04
+    section: 5.3 Nachylone wektory
+    title: V = (a×b)·c
+    mode: explore
+    narration:
+      A: "Ta sama liczba: pole ramki razy wysokość-cień. Tu pudełko ma 15."
+      B: Iloczyn skalarny łączy pole podstawy z rzutem c. Dostajemy zorientowaną objętość. Tu V = 15.
+      C: Iloczyn skalarny łączy zorientowane pole podstawy z rzutem wektora c na kierunek normalny. Otrzymujemy S, czyli zorientowaną objętość równoległościanu. Jej wartość bezwzględna jest geometryczną objętością bryły.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      heightLine: true
+      formula: S = (a×b)·c = 15,   V = |S| = 15
+    goal:
+      type: continue
+  - id: 5.3.05
+    section: 5.3 Nachylone wektory
+    title: Objętość maksymalna
+    mode: goal
+    narration:
+      A: Obróć trzecią strzałkę, aż pudełko będzie największe. Największe jest, gdy stoi prosto na ramce.
+      B: Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy.
+      C: Długości wektorów pozostają stałe. Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy jest on prostopadły do podstawy — cos α wynosi wtedy 1. Gdy c przechyla się od kierunku prostopadłego w stronę płaszczyzny podstawy, α rośnie od 0° do 90°, a geometryczna objętość maleje do zera.
+    hint: Chwyć grot c i obracaj, aż strzałka a×b i c będą prawie równoległe.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+          constraint: orbit
+          grabAnchor: tip
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+    goal:
+      type: triple-volume
+      mode: max
+  - id: 5.3.06
+    section: 5.3 Nachylone wektory
+    title: V o połowę
+    mode: goal
+    narration:
+      A: Teraz nachyl trzecią strzałkę, aż pudełko będzie o połowę mniejsze.
+      B: Teraz obróć c tak, żeby geometryczna objętość bryły spadła o połowę.
+      C: Teraz obróć c tak, żeby geometryczna objętość bryły spadła o połowę.
+    hint: Nachyl c, aż V ≈ Vmax / 2.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+          constraint: orbit
+          grabAnchor: tip
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+    goal:
+      type: triple-volume
+      mode: half
+  - id: 5.3.07
+    section: 5.3 Nachylone wektory
+    title: Wektory komplanarne
+    mode: goal
+    narration:
+      A: Połóż trzecią strzałkę na ramce dwóch pierwszych. Pudełko staje się płaskie — liczba zero.
+      B: Obróć wektor c tak, aby znalazł się w płaszczyźnie rozpiętej przez a i b. Wysokość spada do zera, więc iloczyn mieszany też wynosi zero. Wektory są wtedy komplanarne.
+      C: Obróć c tak, żeby znalazł się w płaszczyźnie a i b. Trzy wektory są komplanarne. Wysokość spada do zera, objętość i iloczyn mieszany też.
+    hint: Połóż c na płaszczyźnie podstawy — S ≈ 0.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+          constraint: orbit
+          grabAnchor: tip
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+    goal:
+      type: triple-volume
+      mode: zero
+  - id: 5.3.08
+    section: 5.3 Nachylone wektory
+    title: Ujemny iloczyn mieszany
+    mode: goal
+    narration:
+      A: Zamień stronę trzeciej strzałki. Pudełko wygląda tak samo, liczba zmienia znak.
+      B: Zamień miejscami stronę c. Objętość zostaje ta sama, a znak iloczynu się odwraca.
+      C: Obróć wektor c tak, żeby przeszedł na drugą stronę płaszczyzny podstawy — kąt pomiędzy wektorem c a kierunkiem a×b będzie wtedy rozwarty, a cos α będzie ujemny. Cały iloczyn mieszany również zmienił znak na minus. Geometryczna objętość nadal jest wartością bezwzględną iloczynu mieszanego. Zmiana znaku oznacza zmianę orientacji uporządkowanej trójki wektorów.
+    hint: Przenieś c pod płaszczyznę podstawy, aż S < 0.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+          constraint: orbit
+          grabAnchor: tip
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+    goal:
+      type: triple-volume
+      mode: negative
+  - id: 5.4.01
+    section: 5.4 Czworościan 1/6
+    title: Przekrój po przekątnej
+    mode: goal
+    narration:
+      A: Wróćmy do plusa. Przetnij pudełko po przekątnej na pół. Dotknij grotów a i b.
+      B: Wróćmy do dodatniego znaku. Dotknij grotów a i b, żeby przeciąć równoległościan wzdłuż przekątnej podstawy na pół.
+      C: Wróćmy do przypadku dodatniego. Taką bryłę możemy podzielić na mniejsze części. Dotknij grotów wektorów a i b, żeby przeciąć równoległościan wzdłuż przekątnej podstawy na pół.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+    goal:
+      type: touch-all
+      ids:
+        - a
+        - b
+  - id: 5.4.02
+    section: 5.4 Czworościan 1/6
+    title: Wskaż czworościan
+    mode: goal
+    narration:
+      A: Połówkę tniemy na trzy ostrosłupy. Piramidka na a, b i c to jedna szósta pudełka. Dotknij jej wierzchołków.
+      B: Powstał graniastosłup o trójkątnej podstawie. Można go podzielić na trzy ostrosłupy o tej samej objętości. Czworościan na a, b i c ma jedną szóstą objętości równoległościanu. Dotknij wierzchołków.
+      C: Powstał graniastosłup o trójkątnej podstawie. Można go podzielić na trzy ostrosłupy o tej samej objętości. Jeden z nich zbudowany bezpośrednio na wektorach a, b i c. Dotknij jego wierzchołków.
+    hint: Dotknij O oraz grotów a, b i c.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      solids:
+        - 1/2
+        - 1/6
+    goal:
+      type: touch-all
+      ids:
+        - origin
+        - a
+        - b
+        - c
+  - id: 5.4.03
+    section: 5.4 Czworościan 1/6
+    title: 1 → 1/2 → 1/6
+    mode: goal
+    narration:
+      A: Dotknij brył 1, ½ i ⅙. Piramidka to jedna szósta pudełka.
+      B: "Dotknij kolejno brył: 1, 1/2, 1/6. Czworościan ma jedną szóstą objętości równoległościanu."
+      C: "Najpierw podzieliliśmy objętość przez dwa, potem przez trzy. Czworościan ma w takim razie jedną szóstą objętości równoległościanu z iloczynu mieszanego. Dotknij kolejno brył: 1, 1/2, 1/6."
+    wrongText: "Kolejność: najpierw całość (1), potem połowa, na końcu czworościan 1/6."
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      solids:
+        - "1"
+        - 1/2
+        - 1/6
+    goal:
+      type: touch-all
+      ids:
+        - solid-1
+        - solid-half
+        - solid-sixth
+      ordered: true
+  - id: 5.5.01
+    section: 5.5 Wyznacznik macierzy
+    title: Wyznacznik ze współrzędnych
+    mode: explore
+    narration:
+      A: Tę samą liczbę można odczytać z tabeli trzech wierszy. W sali nie układamy skomplikowanego rachunku — wystarczy wiedzieć, że to ten sam wynik.
+      B: Iloczyn mieszany [a, b, c] jest równy wyznacznikowi macierzy, której wiersze to a, b i c.
+      C: Klasyczne obliczenia zastępujemy wyznacznikiem macierzy o wierszach a, b i c. Wynik to to samo S. Reguła Sarrusa zostaje w implementacji jako opcja rachunku, nie jako osobny tok sali v4.0.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      sarrus: triple
+    goal:
+      type: continue
+  - id: 5.5.02
+    section: 5.5 Wyznacznik macierzy
+    title: Sarrus i objętość 15
+    mode: explore
+    narration:
+      A: Z tabeli wychodzi 15 — tyle samo co z pudełka.
+      B: "Wynik to ta sama zorientowana objętość: 15. Oba zapisy dają tę samą liczbę."
+      C: Wynik to zorientowana objętość bryły — to samo S, które liczyliśmy za pomocą iloczynu mieszanego jako pole podstawy razy wysokość. Oba zapisy dają nam ten sam wynik — 15. Minory 2×2 w rozwinięciu reguły Sarrusa to składowe iloczynu wektorowego, które pojawiły się w poprzednim rozdziale.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      sarrus: triple
+      formula: |-
+        (a×b)·c = S = 15
+        det = 15
+        |S| = V = 15
+    goal:
+      type: continue
+  - id: 5.5.03
+    section: 5.5 Wyznacznik macierzy
+    title: Kolejność wektorów
+    mode: goal
+    narration:
+      A: "Przesuń nazwy w kółko: plus zostaje. Jedna zamiana — minus. Wypróbuj cztery ustawienia."
+      B: Przy przestawieniu cyklicznym znak zostaje. Dwie zamiany dają plus, jedna — minus. Wypróbuj cztery konfiguracje.
+      C: Przesunięcie cykliczne znaku nie zmienia. Parzysta liczba zamian daje plus, nieparzysta — minus. Naciskając przyciski zmieniasz kolejność wektorów. Wypróbuj 4 różne konfiguracje.
+    hint: Zielone przyciski to parzyste permutacje (+), czerwone — nieparzyste (−).
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      permutationBoard: true
+    goal:
+      type: permutation
+      count: 4
+  - id: 5.5.04
+    section: 5.5 Wyznacznik macierzy
+    title: Koplanarność
+    mode: goal
+    narration:
+      A: Cztery pinezki leżą na jednej kartce, gdy trzy kroki między nimi dają puste pudełko. Połóż c na ramce a i b.
+      B: "Cztery punkty leżą na jednej płaszczyźnie, gdy iloczyn mieszany wektorów AB, AC i AD wynosi zero. Tu: połóż c w płaszczyźnie a i b."
+      C: Współpłaszczyznowość punktów A, B, C, D jest równoważna komplanarności wektorów AB, AC i AD, czyli [AB, AC, AD] = 0. Ustaw c w płaszczyźnie a i b — objętość i iloczyn mieszany wynoszą wtedy zero.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+          constraint: tip
+          grabAnchor: tip
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+          constraint: tip
+          grabAnchor: tip
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+          constraint: tip
+          grabAnchor: tip
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      permutationBoard: true
+    goal:
+      type: triple-volume
+      mode: zero
+  - id: 5.6.01
+    section: 5.6 Podsumowanie
+    title: Dwa sposoby, jedna liczba
+    mode: explore
+    narration:
+      A: Jedna liczba opisuje trójkę. Jej wielkość to objętość, zero — wszystko leży płasko. Koniec kursu. Brawo!
+      B: Jedna liczba opisuje trójkę wektorów. Jej wartość bezwzględna to objętość, a zero oznacza, że wektory leżą w jednej płaszczyźnie. Koniec kursu.
+      C: "Na tym kończymy kurs: od R² i R³ przez wektory aż do iloczynów skalarnego, wektorowego i mieszanego. Zero iloczynu mieszanego to komplanarność; wartość bezwzględna to objętość. Gratulacje!"
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - -1
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 3
+            - 0
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
+      rightHand: true
+      formula: "[a, b, c] = (a×b)·c = det[a; b; c]"
+    goal:
+      type: continue
+    celebrate: true

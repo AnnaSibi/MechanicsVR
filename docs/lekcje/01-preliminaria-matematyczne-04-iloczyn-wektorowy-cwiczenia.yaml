@@ -1,0 +1,96 @@
+# Dokument: 01-preliminaria-matematyczne-04-iloczyn-wektorowy-cwiczenia
+# Teoria tej lekcji: 01-preliminaria-matematyczne-04-iloczyn-wektorowy-teoria.yaml
+# Notacja gen: docs/lekcje/README.md
+# Sala liczy zestaw w src/exercises, nie z tego pliku. Identyfikator sali zostaje 4.
+
+id: 4
+dokument: 01-preliminaria-matematyczne-04-iloczyn-wektorowy
+ile: 5
+cwiczenia:
+  - id: "4.1"
+    tytul: Ćwiczenie 4.1 — wskaż a × b
+    gest: touch
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      r: a × b
+      wabiki: { ile: 4, zakres: "gen(int, -4, 4)", dim: 3, zakazane: [r, −r, a, b] }
+      pula: { tasuj: [r, −r, oraz wabiki] }
+    scena:
+      dim: 3
+      parallelogram: { aId: a, bId: b }
+      rightHand: true
+    cel: { type: touch, id: kandydat równy r, odrzucone: −r }
+    narracja: Wskaż wektor a × b. Zielony to a, niebieski to b. Pamiętaj o regule prawej dłoni — wektor przeciwny nie jest poprawny.
+
+  - id: "4.2"
+    tytul: Ćwiczenie 4.2 — odtwórz czynnik
+    gest: touch
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      r: a × b
+      brakuje: "gen(choice, a, b)"
+      wabiki:
+        ile: 4
+        zakres: "gen(int, -3, 3)"
+        dim: 3
+        proby: 120
+        odrzuc:
+          - wektor z listy [a, b, r, −r]
+          - wektor bliski brakującemu czynnikowi (odległość < 0.2)
+          - wektor, którego iloczyn z danym czynnikiem daje r z tolerancją 0.2
+      pula: { tasuj: [brakujący, oraz wabiki] }
+    scena: { dim: 3, rightHand: true, r: złoty, znany: niebieski }
+    cel: { type: touch, id: kandydat równy brakującemu }
+    narracja: "Dany jest wynik r = a × b (złoty) oraz drugi czynnik. Wskaż brakujący wektor."
+    uwaga: Predykat wabika nie jest przedziałem gen(int).
+
+  - id: "4.3"
+    tytul: Ćwiczenie 4.3 — wyznacznik i Sarrus
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      r: a × b
+      chips: { tasuj_wizualnie: [ax, ay, az, bx, by, bz] }
+    kroki:
+      - id: "4.3a"
+        gest: touch-all
+        kolejnosc_zaliczenia: [ax, ay, az, bx, by, bz]
+        ordered: true
+        scena: { sarrus: cross-frame, chips: potasowane, formula: wyznacznik }
+        narracja: "Wpisz składowe do macierzy. Dotykaj etykiet w kolejności wiersza a, potem b. a = {fmt(a)}, b = {fmt(b)}."
+        uwaga: Kolejność na ekranie jest tasowana. Kolejność gestu jest stała.
+      - id: "4.3b"
+        gest: quiz
+        quiz:
+          poprawna: "{fmt(r)}"
+          wabiki: ["{fmt(−r)}", "{fmt(a)}", "{fmt(b)}"]
+          tasuj: true
+          dopycha_do: 4
+        scena: { sarrus: cross-result, parallelogram: { aId: a, bId: b }, r: złoty z etykietą a×b }
+        narracja: Schemat Sarrusa jest gotowy. Który wektor to a × b?
+
+  - id: "4.4"
+    tytul: Ćwiczenie 4.4 — siatka całkowita
+    gest: place
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      r: a × b
+    kroki:
+      - { id: "4.4a", obiekt: a, cel: a, start: "startTip(a), pierwszy kandydat (1, 0, 0)", tolerance: 0.35 }
+      - { id: "4.4b", obiekt: b, cel: b, start: "startTip(b), pierwszy kandydat (0, 1, 0)", tolerance: 0.35 }
+      - { id: "4.4c", obiekt: r, cel: r, start: "startTip(r), pierwszy kandydat (0, 0, 1)", tolerance: 0.4, parallelogram: true }
+    scena: { dim: 3, integerSnap: true, constraint: tip, grabAnchor: tip }
+    narracja: "Ustaw wektor w podanym punkcie całkowitym. a = {fmt(a)}, b = {fmt(b)}, a × b = {fmt(r)}."
+    uwaga: "startTip wybiera pierwszy punkt z listy [(1,0,0), (0,1,0), (0,0,1), (2,0,0), (0,2,0), (1,1,0), (0,1,1)] odległy od celu o co najmniej 0.45."
+
+  - id: "4.5"
+    tytul: Ćwiczenie 4.5 — pole równoległoboku
+    gest: area-value
+    stale: { "|a|": 3, "|b|": 2, a: [3, 0, 0], Pmax: 6 }
+    los:
+      P: "gen(choice, 2, 3)"
+    scena: { dim: 2, parallelogram: true, angleControl: true, b: { constraint: orbit, grabAnchor: tip } }
+    kroki:
+      - { id: "4.5a", value: P, tolerance: 0.35, start_b: [0, 2, 0], narracja: "pole |a × b| = {P}" }
+      - { id: "4.5b", value: 2*P, tolerance: 0.35, start_b: "długość 2 pod kątem π/9", narracja: "pole trójkąta ½|a × b| = {P}" }
+      - { id: "4.5c", value: 6, tolerance: 0.3, start_b: [2, 0, 0], narracja: wektory prostopadle }
+      - { id: "4.5d", value: 0, tolerance: 0.28, start_b: [0, 2, 0], narracja: wektory równolegle }

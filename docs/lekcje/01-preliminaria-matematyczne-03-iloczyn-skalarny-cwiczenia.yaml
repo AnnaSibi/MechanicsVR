@@ -1,0 +1,88 @@
+# Dokument: 01-preliminaria-matematyczne-03-iloczyn-skalarny-cwiczenia
+# Teoria tej lekcji: 01-preliminaria-matematyczne-03-iloczyn-skalarny-teoria.yaml
+# Notacja gen: docs/lekcje/README.md
+# Sala liczy zestaw w src/exercises, nie z tego pliku. Identyfikator sali zostaje 3.
+
+id: 3
+dokument: 01-preliminaria-matematyczne-03-iloczyn-skalarny
+ile: 5
+cwiczenia:
+  - id: "3.1"
+    tytul: Ćwiczenie 3.1 — ustaw iloczyn skalarny
+    gest: dot-value
+    los:
+      para: { zakres: "gen(int, -3, 3)", dim: 3, para: niewspółliniowa }
+      S: a · b
+      start_b: "(0, 1, 0); gdy |a·start − S| < 0.4, to (0, 0, 1); gdy nadal, to (1, 1, 0)"
+    scena:
+      dim: 3
+      integerSnap: true
+      matrix: { visible: true, aId: ta, bId: tb, highlight: diag }
+      wektory:
+        - { id: ta, to: a, etykieta: a }
+        - { id: tb, to: start_b, etykieta: b, constraint: tip, grabAnchor: tip }
+    cel: { type: dot-value, aId: ta, bId: tb, value: S, tolerance: 0.35 }
+    narracja: "Ustaw wektor b tak, aby a · b wynosiło {S}. Na żywo widzisz a ⊗ b i ślad."
+
+  - id: "3.2"
+    tytul: Ćwiczenie 3.2 — odgadnij relację
+    los:
+      rodzaj: "gen(choice, perp, same, opp)"
+      a: [3, 0, 0]
+      b: "perp → (0, gen(choice, 2, 3), 0); same → (gen(choice, 2, 3, 4), 0, 0); opp → (−gen(choice, 2, 3), 0, 0)"
+    kroki:
+      - id: "3.2a"
+        gest: quiz
+        opcje_stale: [prostopadłe, równoległe zgodnie, równoległe przeciwnie]
+        poprawna: indeks rodzaju, bez tasowania
+        narracja: Obejrzyj wektory A i B. Czy są prostopadłe, równoległe zgodnie, czy równoległe przeciwnie?
+      - id: "3.2b"
+        gest: continue
+        narracja: Oto wektor B. Sprawdź, czy Twoja odpowiedź zgadza się z obrazem.
+    scena: { dim: 2, wektory: [A zielony, B niebieski] }
+
+  - id: "3.3"
+    tytul: Ćwiczenie 3.3 — kąt przy stałych długościach
+    gest: dot-value
+    stale: { "|a|": 3, "|b|": 2, a: [3, 0, 0] }
+    los:
+      S: "gen(choice, -3, 0, 3, 6)"
+      kat_stopnie: "zaokrąglony arccos(S / 6), przycięty do [−1, 1]"
+      start_b: "(0, 2, 0), gdy |S − 6| < 0.5; inaczej (2, 0, 0)"
+    scena:
+      dim: 2
+      angleControl: true
+      wektor_b: { constraint: orbit, grabAnchor: tip }
+    cel: { type: dot-value, value: S, tolerance: 0.4 }
+    narracja: "Długości są zablokowane: |a| = 3, |b| = 2. Ustaw kąt tak, aby a · b wynosiło {S}. Docelowy kąt to około {kat}°."
+
+  - id: "3.4"
+    tytul: Ćwiczenie 3.4 — oszacuj iloczyn
+    gest: quiz
+    los:
+      para: { zakres: "gen(int, -3, 3)", dim: 3, para: niewspółliniowa }
+      S: zaokrąglone a · b
+      przedzial: "{S−2} … {S+2}"
+      wabiki: ["{S−10} … {S−6}", "{S+6} … {S+10}"]
+      quiz: { tasuj: true, dopycha_do: 4 }
+    scena: { dim: 3, hideReadouts: true, a: zielony, b: niebieski }
+    narracja: Obejrzyj wektory a i b. Nie pokazuję liczby — oszacuj a · b co do rzędu wielkości.
+    po_bledzie: "To inny przedział. Wartość wynosi {S}."
+    uwaga: Indeks poprawnej odpowiedzi powstaje po tasowaniu.
+
+  - id: "3.5"
+    tytul: Ćwiczenie 3.5 — liczba, wektor, niewykonalne
+    gest: quiz
+    los: { tasuj: osiem kart, opcje bez tasowania }
+    opcje: [LICZBA, WEKTOR, NIEWYKONALNE]
+    karty:
+      - { expr: a · b, rodzaj: LICZBA }
+      - { expr: a + b, rodzaj: WEKTOR }
+      - { expr: (a · b) a, rodzaj: WEKTOR }
+      - { expr: (a · b) + c, rodzaj: NIEWYKONALNE }
+      - { expr: a · (b + c), rodzaj: LICZBA }
+      - { expr: "|a| b", rodzaj: WEKTOR }
+      - { expr: a · b · c, rodzaj: NIEWYKONALNE }
+      - { expr: (a + b) · (a − b), rodzaj: LICZBA }
+    scena: { dim: 2, formula: wyrażenie }
+    narracja: "Sklasyfikuj wyrażenie {expr}."

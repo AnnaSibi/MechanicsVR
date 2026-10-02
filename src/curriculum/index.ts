@@ -3,7 +3,7 @@ import type { ModuleId } from './types'
 
 export { PATHS } from './paths'
 
-/** Kroki lekcji pochodzą z docs/kurs/*.yaml, nie z module1.ts–module5.ts. */
+/** Kroki lekcji pochodzą z docs/lekcje/*-teoria.yaml, nie z module1.ts–module5.ts. */
 export const MODULES = loadBundledModules()
 
 export function getModule(id: ModuleId) {

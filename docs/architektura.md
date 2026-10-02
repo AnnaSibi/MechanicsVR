@@ -38,11 +38,10 @@ Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`. Ćwicz
 
 Krok (`Step`) to jednostka dydaktyczna: **jedna scena + jeden cel + trzy teksty TTS**.
 
-Sala czyta kroki z **`docs/kurs/*.yaml`** (preliminaria matematyczne) i **`docs/mechanika/*.yaml`** (preliminaria fizyczne, statyka, kinematyka, dynamika). Korekta narracji, gestu albo sceny jest edycją tego pliku — `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje.
+Sala czyta kroki z **`docs/lekcje/*-teoria.yaml`**. Nazwa pliku to `RR-nazwa-rozdziału-LL-nazwa-lekcji-teoria.yaml`: numer rozdziału, nazwa rozdziału, numer lekcji, nazwa lekcji. Bliźniaczy `*-cwiczenia.yaml` sala pomija. `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje.
 
 ```
-docs/kurs/          preliminaria (YAML): scena, cel, narracja A/B/C
-docs/mechanika/     statyka, kinematyka, dynamika (ten sam YAML)
+docs/lekcje/        teoria (*-teoria.yaml) i ćwiczenia (*-cwiczenia.yaml)
 src/curriculum/
   parseKurs.ts      walidacja YAML → Step
   loadBundled.ts    import plików do aplikacji (Vite)
@@ -53,9 +52,9 @@ src/curriculum/
 scripts/loadKursFs.ts   ten sam YAML dla eksportu dokumentacji (Node)
 ```
 
-Opis pól: [kurs/README.md](kurs/README.md). Wydruk do korekty ze studentami (`lekcje-sciezki-i-interakcje.md`, CSV, DOCX) powstaje z tych plików: `npx --yes tsx scripts/export-docs.ts`.
+Opis pól i numeracji: [lekcje/README.md](lekcje/README.md). Wydruk do korekty ze studentami (`lekcje-sciezki-i-interakcje.md`, CSV, DOCX) powstaje z plików teorii: `npx --yes tsx scripts/export-docs.ts`.
 
-Ćwiczenia i egzamin mają szablon w `docs/praktyka/` (`gen(int, lo, hi)` na liczbach). Sala nadal losuje je w kodzie: identyfikator gestu i treść quizu powstają po tasowaniu, więc sam plik jeszcze nie zastępuje generatora.
+Ćwiczenia i egzamin mają szablon obok lekcji (`*-cwiczenia.yaml`, `00-egzamin-cwiczenia.yaml`, notacja `gen(int, lo, hi)`). Sala nadal losuje je w kodzie: identyfikator gestu i treść quizu powstają po tasowaniu, więc sam plik jeszcze nie zastępuje generatora.
 
 **Zakazy językowe (testowane):**
 
@@ -141,16 +140,17 @@ npm run build
 ```
 src/
   App.tsx                 home | lab | report
-  curriculum/             odczyt lekcji z docs/kurs i docs/mechanika
-  exercises/              banki 1.1–5.6 (losowe; szablon w docs/praktyka)
-  exam/                   10 pytań (losowe; szablon w docs/praktyka)
+  curriculum/             odczyt teorii z docs/lekcje/*-teoria.yaml
+  exercises/              banki 1.1–5.6 (losowe; szablon w docs/lekcje/*-cwiczenia.yaml)
+  exam/                   10 pytań (losowe; szablon w docs/lekcje/00-egzamin-cwiczenia.yaml)
   lab/                    WebGL + WebXR
   store/session.ts        jedyny store
   ui/                     Home, HUD, JumpList, raport
   lib/vec.ts              algebra
-docs/kurs/                źródło preliminariów (YAML)
-docs/mechanika/           źródło lekcji mechaniki (YAML)
-docs/praktyka/            szablon ćwiczeń i egzaminu (gen), nie odczytywany przez salę
+docs/lekcje/              teoria i ćwiczenia; nazwa: RR-rozdział-LL-lekcja-teoria|cwiczenia
+docs/kurs/                przekierowanie do docs/lekcje (rozdział 01)
+docs/mechanika/           przekierowanie do docs/lekcje (rozdziały 02–05)
+docs/praktyka/            przekierowanie do docs/lekcje (pliki ćwiczeń)
 docs/                     wydruk (eksport z YAML lekcji oraz z kodu ćwiczeń i egzaminu)
 scripts/export-docs.ts    regeneracja wydruku
 scripts/dump-kurs.ts      jednorazowy zrzut ze starych module*.ts — nie po ręcznej korekcie

@@ -1,10 +1,32 @@
 import { describe, expect, it } from 'vitest'
+
+const teoriaFiles = Object.keys(
+  import.meta.glob('../../docs/lekcje/*-teoria.yaml', { eager: true, query: '?raw', import: 'default' }),
+)
+const cwiczeniaFiles = Object.keys(
+  import.meta.glob('../../docs/lekcje/*-cwiczenia.yaml', { eager: true, query: '?raw', import: 'default' }),
+)
+const DOC_NAME = /^\d{2}-[a-z0-9-]+-\d{2}-[a-z0-9-]+$/
 import { modulesByChapter } from './chapters'
 import { lessonStepsForPath } from './forPath'
 import { getModule, MODULES } from './index'
 import { LESSON_IDS } from './types'
 
 const mechanicsIds = LESSON_IDS.filter((id) => id > 5)
+
+describe('numeracja plików dokumentacji', () => {
+  it('każda teoria ma bliźniaczy plik ćwiczeń, a nazwa niesie rozdział i lekcję', () => {
+    expect(teoriaFiles).toHaveLength(28)
+    const twins = cwiczeniaFiles.filter((file) => !file.endsWith('/00-egzamin-cwiczenia.yaml'))
+    expect(twins).toHaveLength(28)
+    expect(cwiczeniaFiles.some((file) => file.endsWith('/00-egzamin-cwiczenia.yaml'))).toBe(true)
+    for (const file of teoriaFiles) {
+      const base = file.slice(file.lastIndexOf('/') + 1).replace(/-teoria\.yaml$/, '')
+      expect(base).toMatch(DOC_NAME)
+      expect(twins.some((twin) => twin.endsWith(`/${base}-cwiczenia.yaml`))).toBe(true)
+    }
+  })
+})
 
 describe('lekcje mechaniki z YAML', () => {
   it('sala ładuje mechanikę, a zasady Newtona są w preliminariach fizycznych', () => {

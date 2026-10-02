@@ -1,5 +1,5 @@
 /**
- * Jednorazowy zrzut kroków z module1.ts–module5.ts do docs/kurs/*.yaml.
+ * Jednorazowy zrzut kroków z module1.ts–module5.ts do docs/lekcje/*-teoria.yaml.
  * Po pierwszym zrzucie źródłem jest YAML. Nie odpalaj tego skryptu na plikach już poprawianych ręcznie.
  *
  *   npx --yes tsx scripts/dump-kurs.ts
@@ -17,14 +17,14 @@ import { parseKursDocument } from '../src/curriculum/parseKurs'
 import type { Step } from '../src/curriculum/types'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const outDir = join(root, 'docs', 'kurs')
+const outDir = join(root, 'docs', 'lekcje')
 
 const modules: { id: number; title: string; subtitle: string; color: string; file: string; steps: Step[] }[] = [
-  { id: 1, title: 'Moduł 1', subtitle: 'Wektory w R²', color: '#66f0ff', file: '01-wektory-w-r2.yaml', steps: module1Steps },
-  { id: 2, title: 'Moduł 2', subtitle: 'Wektory w R³ i wersory', color: '#ffd166', file: '02-wektory-w-r3.yaml', steps: module2Steps },
-  { id: 3, title: 'Moduł 3', subtitle: 'Iloczyn skalarny', color: '#ff8ad4', file: '03-iloczyn-skalarny.yaml', steps: module3Steps },
-  { id: 4, title: 'Moduł 4', subtitle: 'Iloczyn wektorowy', color: '#5dff8a', file: '04-iloczyn-wektorowy.yaml', steps: module4Steps },
-  { id: 5, title: 'Moduł 5', subtitle: 'Iloczyn mieszany', color: '#5aa7ff', file: '05-iloczyn-mieszany.yaml', steps: module5Steps },
+  { id: 1, title: 'Moduł 1', subtitle: 'Wektory w R²', color: '#66f0ff', file: '01-preliminaria-matematyczne-01-wektory-w-r2-teoria.yaml', steps: module1Steps },
+  { id: 2, title: 'Moduł 2', subtitle: 'Wektory w R³ i wersory', color: '#ffd166', file: '01-preliminaria-matematyczne-02-wektory-w-r3-teoria.yaml', steps: module2Steps },
+  { id: 3, title: 'Moduł 3', subtitle: 'Iloczyn skalarny', color: '#ff8ad4', file: '01-preliminaria-matematyczne-03-iloczyn-skalarny-teoria.yaml', steps: module3Steps },
+  { id: 4, title: 'Moduł 4', subtitle: 'Iloczyn wektorowy', color: '#5dff8a', file: '01-preliminaria-matematyczne-04-iloczyn-wektorowy-teoria.yaml', steps: module4Steps },
+  { id: 5, title: 'Moduł 5', subtitle: 'Iloczyn mieszany', color: '#5aa7ff', file: '01-preliminaria-matematyczne-05-iloczyn-mieszany-teoria.yaml', steps: module5Steps },
 ]
 
 function plain<T>(value: T): T {
@@ -46,7 +46,7 @@ function canon(value: unknown): unknown {
 
 const header = `# Źródło kroków tej lekcji. Aplikacja czyta ten plik przy starcie.
 # Korekta: narracja (A dzieci, B student, C student+), cel (interakcja), scena.
-# Opis pól: docs/kurs/README.md
+# Opis pól: docs/lekcje/README.md
 # Nie odtwarzaj tego pliku skryptem dump-kurs.ts po ręcznej korekcie.
 
 `

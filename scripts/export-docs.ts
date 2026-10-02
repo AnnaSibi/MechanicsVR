@@ -17,7 +17,7 @@ import { loadKursDir } from './loadKursFs'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'docs')
 const EXAMPLE_SEED = 7
-const MODULES = loadKursDir(join(root, 'docs', 'kurs'))
+const MODULES = loadKursDir(join(root, 'docs', 'lekcje'))
 
 function esc(s: string): string {
   return s.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim()
@@ -500,7 +500,7 @@ ${ANNOTATION}
 npx --yes tsx scripts/export-docs.ts
 \`\`\`
 
-Eksport czyta kroki lekcji z \`docs/kurs/*.yaml\`, a ćwiczenia i egzamin z \`src/exercises\` i \`src/exam\`. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML i odpal skrypt.
+Eksport czyta kroki z \`docs/lekcje/*-teoria.yaml\`, a ćwiczenia i egzamin z \`src/exercises\` i \`src/exam\`. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML teorii i odpal skrypt.
 `
   writeFileSync(join(outDir, 'README.md'), text)
 }

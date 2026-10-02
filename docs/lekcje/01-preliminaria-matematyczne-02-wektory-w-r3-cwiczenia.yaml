@@ -1,0 +1,83 @@
+# Dokument: 01-preliminaria-matematyczne-02-wektory-w-r3-cwiczenia
+# Teoria tej lekcji: 01-preliminaria-matematyczne-02-wektory-w-r3-teoria.yaml
+# Notacja gen: docs/lekcje/README.md
+# Sala liczy zestaw w src/exercises, nie z tego pliku. Identyfikator sali zostaje 2.
+
+id: 2
+dokument: 01-preliminaria-matematyczne-02-wektory-w-r3
+ile: 5
+cwiczenia:
+  - id: "2.1"
+    tytul: Ćwiczenie 2.1 — punkt i wektor wodzący
+    kroki:
+      - id: "2.1a"
+        gest: touch
+        los:
+          P: { x: "gen(int, -3, 3)", y: "gen(int, -3, 3)", z: "gen(int, -3, 3)", odrzuc: wektor zerowy }
+          pula: { unikalne: 8, zakres: "gen(int, -3, 3)", dim: 3, wymagane: [P], tasuj: true }
+        scena: { dim: 3, integerSnap: true, points: pula bez etykiet }
+        cel: { type: touch, id: punkt równy P }
+        narracja: "Dotknij punkt P = {fmt(P)}."
+      - id: "2.1b"
+        gest: continue
+        scena:
+          dim: 3
+          points: [{ id: P, etykieta: P, pozycja: P }]
+          wektor: { id: a, to: P, etykieta: OP, kolor: "#5dff8a" }
+        cel: { type: continue }
+        narracja: "Patrz: z O wychodzi wektor wodzący do P. Cienie na ścianach pokazują składowe."
+
+  - id: "2.2"
+    tytul: Ćwiczenie 2.2 — kombinacja i, j, k
+    gest: touch
+    los:
+      t: { x: "gen(int, -3, 3)", y: "gen(int, -3, 3)", z: "gen(int, -3, 3)", odrzuc: wektor zerowy }
+      pula: { unikalne: 6, zakres: "gen(int, -3, 3)", dim: 3, wymagane: [t], tasuj: true }
+    scena:
+      dim: 3
+      wektory: "6 strzałek, etykieta = fmt współrzędnych (wyjątek: na wektorach są liczby)"
+    cel: { type: touch, id: strzałka równa t }
+    narracja: "Wskaż wektor {combo(t)}."
+
+  - id: "2.3"
+    tytul: Ćwiczenie 2.3 — suma i różnica
+    gest: touch
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      wabiki: { ile: 4, zakres: "gen(int, -3, 3)", dim: 3, zakazane: [a+b, a-b, a, b] }
+      pula: { tasuj: [a+b, a-b, oraz 4 wabiki] }
+    kroki: [a plus b, a minus b]
+    scena: { dim: 3, sumGhost: false, a: zielony, b: niebieski, kandydaci: k1… }
+    cel: { type: touch, id: kandydat równy a+b albo a−b }
+    narracja: "Wskaż {a plus b | a minus b}. Zielony to a, niebieski to b."
+
+  - id: "2.4"
+    tytul: Ćwiczenie 2.4 — mnożenie przez skalar
+    gest: touch
+    los:
+      a: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa, uzyte: pierwsza }
+      lambda: "gen(choice, -2, -1, 2, 3)"
+      cel: lambda * a
+      wabiki: { ile: 4, zakres: "gen(int, -4, 4)", dim: 3, zakazane: [λa, a, −λa] }
+      pula: { tasuj: [λa, oraz wabiki] }
+    scena: { dim: 3, a: zielony, kandydaci: k1… }
+    cel: { type: touch, id: kandydat równy λa }
+    narracja: "Wskaż wektor λ a przy λ = {λ}. Zielony to a."
+
+  - id: "2.5"
+    tytul: Ćwiczenie 2.5 — normalna do płaszczyzny
+    gest: touch-any
+    los:
+      n: { x: "gen(int, -2, 2)", y: "gen(int, -2, 2)", z: "gen(int, -2, 2)", odrzuc: wektor zerowy }
+      wabiki: { ile: 4, zakres: "gen(int, -3, 3)", dim: 3, zakazane: [n, −n] }
+      pula: { tasuj: [n, −n, oraz 4 wabiki] }
+    scena:
+      dim: 3
+      wektory: kandydaci n1…
+      plane:
+        widget: plane
+        normalna: n
+        ramka: "pochodna, nie gen(float): u = n × pomocniczy, pomocniczy = k gdy |n_z| < 0.85, inaczej i; długość u i w wynosi 2.4"
+        kolor: "#5aa7ff"
+    cel: { type: touch-any, ids: indeksy n oraz −n po tasowaniu }
+    narracja: Wskaż wektor prostopadły do półprzezroczystej płaszczyzny. Dopuszczalny jest też wektor przeciwny.

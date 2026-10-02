@@ -196,15 +196,15 @@ export function modulesFromTexts(
     .filter((e) => e.file.endsWith('.yaml') || e.file.endsWith('.yml'))
     .map((e) => parseKursDocument(e.text, e.file))
     .sort((a, b) => a.id - b.id)
-  if (modules.length === 0) fail('docs/kurs', 'nie ma plików .yaml')
+  if (modules.length === 0) fail('docs/lekcje', 'nie ma plików *-teoria.yaml')
   const ids = new Set<number>()
   for (const mod of modules) {
-    if (ids.has(mod.id)) fail('docs/kurs', `dwa pliki modułu ${mod.id}`)
+    if (ids.has(mod.id)) fail('docs/lekcje', `dwa pliki modułu ${mod.id}`)
     ids.add(mod.id)
   }
   if (options?.requireAll) {
     for (const id of MODULE_IDS) {
-      if (!ids.has(id)) fail('docs/kurs', `brak modułu ${id}`)
+      if (!ids.has(id)) fail('docs/lekcje', `brak modułu ${id}`)
     }
   }
   return modules
