@@ -1,0 +1,442 @@
+# Dokument: 01-preliminaria-matematyczne-08-dywergencja-i-rotacja-teoria
+# Ćwiczenia tej lekcji: 01-preliminaria-matematyczne-08-dywergencja-i-rotacja-cwiczenia.yaml
+# Sala czyta teorię i dokleja kroki z pliku ćwiczeń.
+
+id: 31
+dzial: I. Preliminaria matematyczne
+title: Lekcja 8
+subtitle: "Dywergencja i rotacja pola"
+color: "#66f0ff"
+blurb: "Wypływ i krążenie pola wektorowego: div F oraz rot F, razem z rachunkiem na prostych polach."
+kroki:
+  - id: "31.0.00"
+    section: "Dywergencja i rotacja"
+    title: "Aktywacja"
+    mode: auto
+    narration:
+      A: ""
+      B: ""
+      C: ""
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors: []
+      snaps: []
+    goal:
+      type: none
+  - id: "31.1.01"
+    section: "Dywergencja i rotacja"
+    title: "Strzałki wychodzą"
+    mode: goal
+    narration:
+      A: "Strzałki rozchodzą się z punktu. Dotknij strzałki w prawo."
+      B: "Źródło: dodatni wypływ. Dotknij F na osi x."
+      C: "div F > 0 w modelu źródła. Dotknij strzałkę Fx."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: Fx
+          from: [0.4, 0, 0]
+          to: [1.8, 0, 0]
+          color: "#ff9f43"
+          label: "F"
+        - id: Fy
+          from: [0, 0.4, 0]
+          to: [0, 1.6, 0]
+          color: "#ff9f43"
+          label: "F"
+      snaps: []
+      board:
+        id: board
+        title: "Źródło"
+        text: "strzałki wychodzą"
+    wrongText: "Wybierz strzałkę odchodzącą w prawo."
+    goal:
+      type: touch
+      id: Fx
+  - id: "31.1.02"
+    section: "Dywergencja i rotacja"
+    title: "Co mierzy div"
+    mode: goal
+    narration:
+      A: "Dywergencja mówi, czy strzałki z otoczenia punktu…"
+      B: "Wskaż sens div F."
+      C: "Ślad jakobianu. Wskaż sens."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Patrz na wyjście, nie na okrążenie."
+    expectedText: "wypływają"
+    goal:
+      type: quiz
+      options:
+        - "wypływają"
+        - "krążą w kółko"
+        - "są masą"
+        - "leżą na poziomicy"
+      correct: 0
+  - id: "31.1.03"
+    section: "Dywergencja i rotacja"
+    title: "Rachunek źródła"
+    mode: goal
+    narration:
+      A: "F = (x, y, 0). Ile wynosi dywergencja?"
+      B: "Oblicz ∂F_x/∂x + ∂F_y/∂y + ∂F_z/∂z."
+      C: "1 + 1 + 0 = 2. Wskaż div F."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "div"
+        text: "F = (x, y, 0)"
+    wrongText: "Każda składowa x i y dokłada jedynkę."
+    expectedText: "2"
+    goal:
+      type: quiz
+      options:
+        - "2"
+        - "0"
+        - "1"
+        - "x + y"
+      correct: 0
+  - id: "31.1.04"
+    section: "Dywergencja i rotacja"
+    title: "Ściek"
+    mode: goal
+    narration:
+      A: "Strzałki zbiegają się do punktu. Jaki znak ma dywergencja?"
+      B: "Znak div w ścieku. Wskaż go."
+      C: "Wpływ. Wskaż znak."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Wchodzące strzałki dają ujemny wypływ."
+    expectedText: "ujemny"
+    goal:
+      type: quiz
+      options:
+        - "ujemny"
+        - "dodatni"
+        - "równy długości"
+        - "zawsze 2"
+      correct: 0
+  - id: "31.2.01"
+    section: "Dywergencja i rotacja"
+    title: "Strzałki krążą"
+    mode: goal
+    narration:
+      A: "Strzałki idą po okręgu. Dotknij jednej z nich."
+      B: "Pole o niezerowej rotacji. Dotknij Ft."
+      C: "rot F ∥ k dla tego przykładu płaskiego. Dotknij Ft."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: Ft
+          from: [1.2, 0.2, 0]
+          to: [0.2, 1.2, 0]
+          color: "#66f0ff"
+          label: "F"
+        - id: Fs
+          from: [-0.2, 1.2, 0]
+          to: [-1.2, 0.2, 0]
+          color: "#7eb6ff"
+          label: "F"
+      snaps: []
+      board:
+        id: board
+        title: "Krążenie"
+        text: "F = (−y, x)"
+    wrongText: "Wybierz strzałkę na okręgu."
+    goal:
+      type: touch
+      id: Ft
+  - id: "31.2.02"
+    section: "Dywergencja i rotacja"
+    title: "Co mierzy rot"
+    mode: goal
+    narration:
+      A: "Rotacja mówi, czy pole wokół punktu…"
+      B: "Wskaż sens rot F."
+      C: "∇ × F. Wskaż sens."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Kciuk prawej dłoni wstaje przy krążeniu."
+    expectedText: "krąży"
+    goal:
+      type: quiz
+      options:
+        - "krąży"
+        - "tylko wypływa"
+        - "jest liczbą temperatury"
+        - "jest podporą"
+      correct: 0
+  - id: "31.2.03"
+    section: "Dywergencja i rotacja"
+    title: "Rachunek wiru"
+    mode: goal
+    narration:
+      A: "F = (−y, x, 0). Jaka jest rotacja?"
+      B: "Oblicz (rot F)_z = ∂F_y/∂x − ∂F_x/∂y."
+      C: "1 − (−1) = 2. Wskaż rot F."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "rot"
+        text: "F = (−y, x, 0)"
+    wrongText: "Składowa z wychodzi z kartki."
+    expectedText: "(0, 0, 2)"
+    goal:
+      type: quiz
+      options:
+        - "(0, 0, 2)"
+        - "(0, 0, 0)"
+        - "(2, 0, 0)"
+        - "(−y, x, 0)"
+      correct: 0
+  - id: "31.2.04"
+    section: "Dywergencja i rotacja"
+    title: "Wir bez źródła"
+    mode: goal
+    narration:
+      A: "Dla F = (−y, x, 0) dywergencja wynosi…"
+      B: "Oblicz div F."
+      C: "∂(−y)/∂x + ∂x/∂y = 0. Wskaż div F."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "To pole krąży i nie jest źródłem."
+    expectedText: "0"
+    goal:
+      type: quiz
+      options:
+        - "0"
+        - "2"
+        - "1"
+        - "−2"
+      correct: 0
+  - id: "31.2.05"
+    section: "Dywergencja i rotacja"
+    title: "Źródło bez wiru"
+    mode: goal
+    narration:
+      A: "Dla F = (x, y, 0) rotacja wynosi…"
+      B: "Oblicz rot F."
+      C: "∂y/∂x − ∂x/∂y = 0. Wskaż rot F."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Rozchodzenie się na boki nie jest krążeniem."
+    expectedText: "(0, 0, 0)"
+    goal:
+      type: quiz
+      options:
+        - "(0, 0, 0)"
+        - "(0, 0, 2)"
+        - "(2, 2, 0)"
+        - "(x, y, 0)"
+      correct: 0
+  - id: "31.9.00"
+    section: "Dywergencja i rotacja"
+    title: "Domknięcie"
+    mode: goal
+    narration:
+      A: "Która para jest dobrze przypisana?"
+      B: "Wskaż przypisanie operatorów."
+      C: "div — wypływ, rot — krążenie. Wskaż parę."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Nazwy z tej lekcji trzymaj przy ich obrazkach."
+    expectedText: "div wypływ, rot krążenie"
+    celebrate: true
+    goal:
+      type: quiz
+      options:
+        - "div wypływ, rot krążenie"
+        - "div krążenie, rot wypływ"
+        - "oba liczą masę"
+        - "oba są polami skalarnymi"
+      correct: 0

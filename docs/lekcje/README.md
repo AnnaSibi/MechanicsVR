@@ -1,6 +1,6 @@
 # Lekcje — teoria i ćwiczenia
 
-Sala czyta wyłącznie pliki `*-teoria.yaml`. Plik `*-cwiczenia.yaml` jest szablonem do korekty. Losowany zestaw 1.1–5.6 i egzamin nadal powstają w `src/exercises` i `src/exam`.
+Sala czyta pliki `*-teoria.yaml`, a potem dokleja listę `kroki` z bliźniaczego `*-cwiczenia.yaml`. Klucz `cwiczenia` (zapis `gen`) zostaje szablonem losowanego banku. Losowany zestaw 1.1–5.6 i egzamin nadal powstają w `src/exercises` i `src/exam`.
 
 ## Nazwa pliku
 
@@ -21,28 +21,37 @@ RR-nazwa-rozdzialu-LL-nazwa-lekcji-cwiczenia.yaml
 
 Egzamin nie jest lekcją rozdziału: [00-egzamin-cwiczenia.yaml](00-egzamin-cwiczenia.yaml).
 
-Pole `id` wewnątrz YAML zostaje identyfikatorem sali (1–28). Od niego zależą banki w kodzie. Nazwa pliku go nie zastępuje.
+Pole `id` wewnątrz YAML zostaje identyfikatorem sali. Od niego zależą banki w kodzie. Nazwa pliku go nie zastępuje.
+
+Wykaz lekcji matematyki, fizyki i statyki ma w pliku ćwiczeń co najmniej 12 kroków pod kluczem `kroki`. Rzut wektora i rozkład w bazie zostają jako lekcje 9 i 10 preliminariów matematycznych. Kinematyka i dynamika mają dotychczasowy układ.
 
 | Dokument | RR | Rozdział | LL | Lekcja |
 |---|---|---|---|---|
-| `01-preliminaria-matematyczne-01-wektory-w-r2` | 01 | preliminaria-matematyczne | 01 | wektory-w-r2 |
-| `01-preliminaria-matematyczne-02-wektory-w-r3` | 01 | preliminaria-matematyczne | 02 | wektory-w-r3 |
+| `01-preliminaria-matematyczne-01-wektor-w-2d` | 01 | preliminaria-matematyczne | 01 | wektor-w-2d |
+| `01-preliminaria-matematyczne-02-wektor-w-3d` | 01 | preliminaria-matematyczne | 02 | wektor-w-3d |
 | `01-preliminaria-matematyczne-03-iloczyn-skalarny` | 01 | preliminaria-matematyczne | 03 | iloczyn-skalarny |
 | `01-preliminaria-matematyczne-04-iloczyn-wektorowy` | 01 | preliminaria-matematyczne | 04 | iloczyn-wektorowy |
 | `01-preliminaria-matematyczne-05-iloczyn-mieszany` | 01 | preliminaria-matematyczne | 05 | iloczyn-mieszany |
-| `01-preliminaria-matematyczne-06-rzut-wektora` | 01 | preliminaria-matematyczne | 06 | rzut-wektora |
-| `01-preliminaria-matematyczne-07-rozklad-w-bazie` | 01 | preliminaria-matematyczne | 07 | rozklad-w-bazie |
-| `02-preliminaria-fizyczne-01-dynamika-punktu-moment-stopnie-swobody` | 02 | preliminaria-fizyczne | 01 | dynamika-punktu-moment-stopnie-swobody |
-| `03-statyka-01-sily-i-linia-dzialania` | 03 | statyka | 01 | sily-i-linia-dzialania |
-| `03-statyka-02-moment-sily-i-para` | 03 | statyka | 02 | moment-sily-i-para |
-| `03-statyka-03-rownowaga` | 03 | statyka | 03 | rownowaga |
+| `01-preliminaria-matematyczne-06-skalar-wektor-tensor` | 01 | preliminaria-matematyczne | 06 | skalar-wektor-tensor |
+| `01-preliminaria-matematyczne-07-pole-skalarne-i-wektorowe` | 01 | preliminaria-matematyczne | 07 | pole-skalarne-i-wektorowe |
+| `01-preliminaria-matematyczne-08-dywergencja-i-rotacja` | 01 | preliminaria-matematyczne | 08 | dywergencja-i-rotacja |
+| `01-preliminaria-matematyczne-09-rzut-wektora` | 01 | preliminaria-matematyczne | 09 | rzut-wektora |
+| `01-preliminaria-matematyczne-10-rozklad-w-bazie` | 01 | preliminaria-matematyczne | 10 | rozklad-w-bazie |
+| `02-preliminaria-fizyczne-01-sila-i-dynamika-newtona` | 02 | preliminaria-fizyczne | 01 | sila-i-dynamika-newtona |
+| `02-preliminaria-fizyczne-02-moment-i-ruch` | 02 | preliminaria-fizyczne | 02 | moment-i-ruch |
+| `02-preliminaria-fizyczne-03-energia-i-praca` | 02 | preliminaria-fizyczne | 03 | energia-i-praca |
+| `02-preliminaria-fizyczne-04-ped-sila-energia` | 02 | preliminaria-fizyczne | 04 | ped-sila-energia |
+| `02-preliminaria-fizyczne-05-pole-silowe-grawitacja` | 02 | preliminaria-fizyczne | 05 | pole-silowe-grawitacja |
+| `03-statyka-01-stopnie-swobody` | 03 | statyka | 01 | stopnie-swobody |
+| `03-statyka-02-reakcje-wiezy-podpory` | 03 | statyka | 02 | reakcje-wiezy-podpory |
+| `03-statyka-03-warunki-rownowagi` | 03 | statyka | 03 | warunki-rownowagi |
 | `03-statyka-04-redukcja-ukladu-sil` | 03 | statyka | 04 | redukcja-ukladu-sil |
 | `03-statyka-05-belka-i-reakcje` | 03 | statyka | 05 | belka-i-reakcje |
 | `03-statyka-06-most-dwuprzeslowy` | 03 | statyka | 06 | most-dwuprzeslowy |
-| `03-statyka-07-kratownica-metoda-wezlow` | 03 | statyka | 07 | kratownica-metoda-wezlow |
-| `03-statyka-08-rama-ciecie-w-przegubach` | 03 | statyka | 08 | rama-ciecie-w-przegubach |
+| `03-statyka-07-kratownice` | 03 | statyka | 07 | kratownice |
+| `03-statyka-08-rama` | 03 | statyka | 08 | rama |
 | `03-statyka-09-redukcja-w-3d` | 03 | statyka | 09 | redukcja-w-3d |
-| `03-statyka-10-rownowaga-bryly-3d` | 03 | statyka | 10 | rownowaga-bryly-3d |
+| `03-statyka-10-rownowaga-w-3d` | 03 | statyka | 10 | rownowaga-w-3d |
 | `04-kinematyka-01-kinematyka-punktu` | 04 | kinematyka | 01 | kinematyka-punktu |
 | `04-kinematyka-02-ruch-krzywoliniowy` | 04 | kinematyka | 02 | ruch-krzywoliniowy |
 | `04-kinematyka-03-cialo-sztywne` | 04 | kinematyka | 03 | cialo-sztywne |
@@ -54,7 +63,7 @@ Pole `id` wewnątrz YAML zostaje identyfikatorem sali (1–28). Od niego zależ�
 | `05-dynamika-04-moment-pedu` | 05 | dynamika | 04 | moment-pedu |
 | `05-dynamika-05-zderzenia` | 05 | dynamika | 05 | zderzenia |
 
-Każdy wiersz ma dwa pliki: `…-teoria.yaml` i `…-cwiczenia.yaml`. Przycisk Ćwiczenia na sali jest tylko przy lekcjach 01–05 preliminariów matematycznych (`ile` > 0). Pozostałe pliki ćwiczeń mają `cwiczenia: []`.
+Każdy wiersz ma dwa pliki: `…-teoria.yaml` i `…-cwiczenia.yaml`. Przycisk Ćwiczenia na sali jest tylko przy lekcjach 1–5 preliminariów matematycznych, bo losowany bank nadal liczy kod. Kroki z klucza `kroki` i tak wchodzą na koniec lekcji. Wykaz matematyki, fizyki i statyki ma ich co najmniej dwanaście.
 
 
 ## Notacja `gen`

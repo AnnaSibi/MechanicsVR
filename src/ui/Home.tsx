@@ -65,8 +65,8 @@ export function Home() {
         </header>
 
         <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Cztery działy kursu: preliminaria, statyka, kinematyka i dynamika. Ścieżka A, B albo C zmienia
-          słowa narracji w lekcji — i trudność egzaminu.
+          Pięć działów kursu: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i
+          dynamika. Ścieżka A, B albo C zmienia słowa narracji w lekcji — i trudność egzaminu.
         </p>
 
         <nav className="mt-5 flex max-w-3xl flex-wrap gap-2" aria-label="Działy kursu">

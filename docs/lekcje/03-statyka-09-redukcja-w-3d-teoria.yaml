@@ -5,9 +5,9 @@
 id: 26
 dzial: II. Statyka
 title: Lekcja 9
-subtitle: Redukcja w 3D
+subtitle: "Redukcja sił w 3D"
 color: "#c44569"
-blurb: Płyta z siłami w przestrzeni, R i M_O, zmiana bieguna — zadanie 4 z tutoriala 3.
+blurb: "Wypadkowa i moment w przestrzeni oraz przeniesienie redukcji do innego bieguna."
 kroki:
   - id: 26.1.01
     section: 26.1 Redukcja 3D

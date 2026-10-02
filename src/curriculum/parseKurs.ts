@@ -160,6 +160,15 @@ function goalByPathOf(raw: unknown, file: string, stepId: string): Step['goalByP
   return out
 }
 
+/** Kroki z klucza `kroki` w pliku ćwiczeń. Szablon `cwiczenia:` (gen) jest pomijany. */
+export function stepsFromKroki(text: string, file: string): Step[] {
+  const doc = parse(text)
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return []
+  const list = (doc as Record<string, unknown>).kroki
+  if (!Array.isArray(list)) return []
+  return list.map((item, i) => parseStep(item, file, i))
+}
+
 export function parseKursDocument(text: string, file: string): ModuleDef {
   const doc = rec(parse(text), file, 'plik')
   const id = doc.id

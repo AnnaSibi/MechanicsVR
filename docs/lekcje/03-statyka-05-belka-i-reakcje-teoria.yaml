@@ -5,9 +5,9 @@
 id: 18
 dzial: II. Statyka
 title: Lekcja 5
-subtitle: Belka i reakcje
+subtitle: "Belka i reakcje"
 color: "#eccc68"
-blurb: Belka swobodnie podparta, ΣM_A i ΣF_y, zadanie na R_A, R_B krok po kroku.
+blurb: "Reakcje belki, obciążenie ciągłe oraz podpory przesuwna, cylindryczna i zamurowanie."
 kroki:
   - id: 18.1.01
     section: 18.1 Belka
@@ -655,3 +655,273 @@ kroki:
       ids:
         - RA
         - RB
+  - id: "18.3.01"
+    section: "Obciążenie ciągłe i podpory"
+    title: "Deszcz sił"
+    mode: explore
+    narration:
+      A: "Obciążenie ciągłe q zamieniasz na jedną siłę q razy długość, zaczepioną w środku odcinka. Idź dalej."
+      B: "Q = qL w środku ciężkości prostokąta obciążenia. Idź dalej."
+      C: "Dla q = const środek leży w połowie przedziału. Idź dalej."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "q"
+        text: "Q = qL w połowie"
+    goal:
+      type: continue
+  - id: "18.3.02"
+    section: "Obciążenie ciągłe i podpory"
+    title: "Wypadkowa q"
+    mode: goal
+    narration:
+      A: "q = 2 kN/m na 4 m. Jaka jest wypadkowa?"
+      B: "Oblicz qL."
+      C: "8 kN. Wskaż Q."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Wysokość razy szerokość prostokąta."
+    expectedText: "8 kN"
+    goal:
+      type: quiz
+      options:
+        - "8 kN"
+        - "2 kN"
+        - "6 kN"
+        - "4 kN"
+      correct: 0
+  - id: "18.3.03"
+    section: "Obciążenie ciągłe i podpory"
+    title: "Gdzie ją postawić"
+    mode: goal
+    narration:
+      A: "Jednostajne q na całej belce. Wypadkową stawiasz…"
+      B: "Wskaż punkt zaczepienia."
+      C: "Środek odcinka. Wskaż punkt."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Środek prostokąta jest w połowie."
+    expectedText: "w połowie długości"
+    goal:
+      type: quiz
+      options:
+        - "w połowie długości"
+        - "zawsze na lewej podporze"
+        - "poza belką"
+        - "w nieskończoności"
+      correct: 0
+  - id: "18.3.04"
+    section: "Obciążenie ciągłe i podpory"
+    title: "Trzy podpory"
+    mode: goal
+    narration:
+      A: "Która trójka jest podporami belki: rolka, przegub, ściana?"
+      B: "Wskaż nazwy."
+      C: "Przesuwna, cylindryczna, zamurowanie. Wskaż trójkę."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Jedna, dwie albo trzy niewiadome."
+    expectedText: "przesuwna, cylindryczna, zamurowanie"
+    goal:
+      type: quiz
+      options:
+        - "przesuwna, cylindryczna, zamurowanie"
+        - "kulista, nić, gradient"
+        - "węzeł, sekcja, pręt"
+        - "para, pęd, praca"
+      correct: 0
+  - id: "18.3.05"
+    section: "Obciążenie ciągłe i podpory"
+    title: "Ile niewiadomych"
+    mode: goal
+    narration:
+      A: "Przegub i rolka. Ile reakcji?"
+      B: "2 + 1. Wskaż sumę."
+      C: "Belka wyznaczalna. Wskaż liczbę."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Tyle, ile równań belki płaskiej."
+    expectedText: "3"
+    goal:
+      type: quiz
+      options:
+        - "3"
+        - "4"
+        - "1"
+        - "6"
+      correct: 0
+  - id: "18.3.06"
+    section: "Obciążenie ciągłe i podpory"
+    title: "Wspornik"
+    mode: goal
+    narration:
+      A: "Ściana z lewej, siła pionowa F na końcu wspornika długości L. Jaki moment utwierdzenia?"
+      B: "|M| = FL. Wskaż wartość."
+      C: "ΣM w zamurowaniu. Wskaż |M|."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Ramię od ściany do siły wynosi L."
+    expectedText: "F L"
+    goal:
+      type: quiz
+      options:
+        - "F L"
+        - "F / L"
+        - "F"
+        - "0"
+      correct: 0
+  - id: "18.9.00"
+    section: "Obciążenie ciągłe i podpory"
+    title: "Domknięcie"
+    mode: goal
+    narration:
+      A: "Po zamianie q na wypadkową piszesz…"
+      B: "Równania równowagi. Wskaż kolejny krok."
+      C: "ΣF = 0 i ΣM = 0. Wskaż krok."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Wypadkowa q jest zwykłą siłą na rysunku."
+    expectedText: "równania równowagi belki"
+    celebrate: true
+    goal:
+      type: quiz
+      options:
+        - "równania równowagi belki"
+        - "rotację pola"
+        - "metodę węzłów kratownicy"
+        - "zasadę pędu"
+      correct: 0

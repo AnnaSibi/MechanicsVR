@@ -3,11 +3,11 @@
 # Sala czyta tylko pliki *-teoria.yaml. Opis pól: docs/lekcje/README.md
 
 id: 5
-title: Moduł 5
-subtitle: Iloczyn mieszany
+title: Lekcja 5
+subtitle: "Iloczyn mieszany"
 color: "#5aa7ff"
 dzial: I. Preliminaria matematyczne
-blurb: Pudełko na trzech strzałkach, objętość, czworościan 1/6 i znak trójki.
+blurb: "Pudełko na trzech strzałkach, objętość, czworościan i znak orientacji."
 kroki:
   - id: 5.1.01
     section: 5.1 Wstęp do iloczynu mieszanego

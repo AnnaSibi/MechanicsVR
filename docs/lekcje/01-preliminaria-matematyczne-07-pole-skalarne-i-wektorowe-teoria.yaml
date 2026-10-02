@@ -1,0 +1,433 @@
+# Dokument: 01-preliminaria-matematyczne-07-pole-skalarne-i-wektorowe-teoria
+# Ćwiczenia tej lekcji: 01-preliminaria-matematyczne-07-pole-skalarne-i-wektorowe-cwiczenia.yaml
+# Sala czyta teorię i dokleja kroki z pliku ćwiczeń.
+
+id: 30
+dzial: I. Preliminaria matematyczne
+title: Lekcja 7
+subtitle: "Pole skalarne i pole wektorowe"
+color: "#7dffb3"
+blurb: "Liczba w każdym punkcie, poziomica, strzałka w każdym punkcie i gradient jako strzałka wzrostu."
+kroki:
+  - id: "30.0.00"
+    section: "Pole skalarne i wektorowe"
+    title: "Aktywacja"
+    mode: auto
+    narration:
+      A: ""
+      B: ""
+      C: ""
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors: []
+      snaps: []
+    goal:
+      type: none
+  - id: "30.1.01"
+    section: "Pole skalarne i wektorowe"
+    title: "Liczba w punkcie"
+    mode: goal
+    narration:
+      A: "W każdym miejscu pokoju jest temperatura: jedna liczba. Dotknij punktu z napisem 20."
+      B: "Pole skalarne przypisuje punktowi liczbę. Dotknij P, gdzie φ = 20."
+      C: "φ: obszar → R. Dotknij punkt o wartości 20."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: P
+          position: [1.2, 0.8, 0.2]
+          label: "20"
+          color: "#ffb45d"
+      vectors: []
+      snaps: []
+      board:
+        id: board
+        title: "Pole skalarne"
+        text: "φ(P) = 20"
+    wrongText: "Szukaj liczby, nie strzałki."
+    goal:
+      type: touch
+      id: P
+  - id: "30.1.02"
+    section: "Pole skalarne i wektorowe"
+    title: "Czym jest temperatura"
+    mode: goal
+    narration:
+      A: "Temperatura w punkcie jest…"
+      B: "Wskaż typ wielkości T(P)."
+      C: "Rząd zerowy. Wskaż typ."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "φ"
+        text: "liczba w każdym punkcie"
+    wrongText: "W punkcie stoi jedna liczba."
+    expectedText: "liczbą"
+    goal:
+      type: quiz
+      options:
+        - "liczbą"
+        - "strzałką"
+        - "tabelką 3×3"
+        - "momentem"
+      correct: 0
+  - id: "30.1.03"
+    section: "Pole skalarne i wektorowe"
+    title: "Poziomica"
+    mode: goal
+    narration:
+      A: "Dwa punkty mają tę samą temperaturę 20. Dotknij punktu P."
+      B: "Oba punkty leżą na poziomicy φ = 20. Dotknij P."
+      C: "φ⁻¹(20). Dotknij P na poziomicy."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: Q
+          position: [-1.1, 0.4, 0.2]
+          label: "20"
+          color: "#ffb45d"
+        - id: P
+          position: [1.2, 0.8, 0.2]
+          label: "20"
+          color: "#ffd166"
+      vectors: []
+      snaps: []
+      board:
+        id: board
+        title: "Poziomica"
+        text: "φ = 20"
+    wrongText: "Wybierz punkt opisany liczbą 20."
+    goal:
+      type: touch
+      id: P
+  - id: "30.1.04"
+    section: "Pole skalarne i wektorowe"
+    title: "Ta sama liczba"
+    mode: goal
+    narration:
+      A: "Punkty o tej samej wartości pola skalarnego tworzą…"
+      B: "Wskaż nazwę zbioru φ = const."
+      C: "Zbiór poziomicowy. Wskaż nazwę."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Na poziomicy liczba się nie zmienia."
+    expectedText: "poziomicę"
+    goal:
+      type: quiz
+      options:
+        - "poziomicę"
+        - "strzałkę siły"
+        - "oś obrotu"
+        - "podporę"
+      correct: 0
+  - id: "30.2.01"
+    section: "Pole skalarne i wektorowe"
+    title: "Strzałka w punkcie"
+    mode: goal
+    narration:
+      A: "Wiatr w każdym miejscu rysujesz strzałką. Dotknij strzałki F."
+      B: "Pole wektorowe przypisuje punktowi wektor. Dotknij F."
+      C: "F: obszar → R³. Dotknij wartość pola w punkcie."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: Fx
+          from: [0.4, 0, 0]
+          to: [1.8, 0, 0]
+          color: "#ff9f43"
+          label: "F"
+        - id: Fy
+          from: [0, 0.4, 0]
+          to: [0, 1.6, 0]
+          color: "#ff9f43"
+          label: "F"
+      snaps: []
+      board:
+        id: board
+        title: "Pole wektorowe"
+        text: "w każdym punkcie strzałka"
+    wrongText: "Szukaj strzałki pola."
+    goal:
+      type: touch
+      id: Fx
+  - id: "30.2.02"
+    section: "Pole skalarne i wektorowe"
+    title: "Wiatr a temperatura"
+    mode: goal
+    narration:
+      A: "Wiatr to pole strzałek, temperatura to pole liczb. Które jest wektorowe?"
+      B: "Wskaż pole wektorowe."
+      C: "Wartością jest wektor. Wskaż przykład."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Strzałka ma zwrot."
+    expectedText: "wiatr"
+    goal:
+      type: quiz
+      options:
+        - "wiatr"
+        - "temperatura"
+        - "masa"
+        - "czas"
+      correct: 0
+  - id: "30.2.03"
+    section: "Pole skalarne i wektorowe"
+    title: "Wartość w punkcie"
+    mode: goal
+    narration:
+      A: "Pole F = (−y, x). W punkcie (1, 0) strzałka ma składowe…"
+      B: "Oblicz F(1, 0)."
+      C: "F_x = −y, F_y = x. Wskaż F(1, 0)."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "F = (−y, x)"
+        text: "punkt (1, 0)"
+    wrongText: "Podstaw współrzędne punktu do wzoru pola."
+    expectedText: "(0, 1)"
+    goal:
+      type: quiz
+      options:
+        - "(0, 1)"
+        - "(1, 0)"
+        - "(−1, 0)"
+        - "(0, 0)"
+      correct: 0
+  - id: "30.2.04"
+    section: "Pole skalarne i wektorowe"
+    title: "Gradient"
+    mode: explore
+    narration:
+      A: "Z pola liczbowego umiesz zbudować strzałki wzrostu: w którą stronę liczba rośnie najszybciej. Idź dalej."
+      B: "Gradient ∇φ jest polem wektorowym zrobionym z pola skalarnego. Idź dalej."
+      C: "∇φ = (∂φ/∂x, ∂φ/∂y, ∂φ/∂z). Idź dalej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Gradient"
+        text: "strzałka najszybszego wzrostu φ"
+    goal:
+      type: continue
+  - id: "30.2.05"
+    section: "Pole skalarne i wektorowe"
+    title: "Jedna strzałka to za mało"
+    mode: goal
+    narration:
+      A: "Pole wektorowe to…"
+      B: "Wskaż definicję."
+      C: "F przypisane każdemu punktowi obszaru. Wskaż definicję."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Inny punkt może nieść inną strzałkę."
+    expectedText: "strzałka w każdym punkcie"
+    goal:
+      type: quiz
+      options:
+        - "strzałka w każdym punkcie"
+        - "jedna strzałka na cały rysunek"
+        - "sama liczba"
+        - "podpora"
+      correct: 0
+  - id: "30.9.00"
+    section: "Pole skalarne i wektorowe"
+    title: "Domknięcie"
+    mode: goal
+    narration:
+      A: "Następny krok języka pól: czy strzałki się rozchodzą i czy krążą. Która para nazw to mierzy?"
+      B: "Wskaż operatory z następnej lekcji."
+      C: "div i rot. Wskaż parę."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+    wrongText: "Jedno mierzy wypływ, drugie krążenie."
+    expectedText: "dywergencja i rotacja"
+    celebrate: true
+    goal:
+      type: quiz
+      options:
+        - "dywergencja i rotacja"
+        - "masa i ciężar"
+        - "przegub i rolka"
+        - "długość i wersor"
+      correct: 0

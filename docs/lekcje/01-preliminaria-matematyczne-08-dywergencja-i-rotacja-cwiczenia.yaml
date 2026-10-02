@@ -1,0 +1,525 @@
+# Dokument: 01-preliminaria-matematyczne-08-dywergencja-i-rotacja-cwiczenia
+# Teoria tej lekcji: 01-preliminaria-matematyczne-08-dywergencja-i-rotacja-teoria.yaml
+# Klucz kroki: ćwiczenia doklejane na końcu lekcji.
+
+id: 31
+dokument: 01-preliminaria-matematyczne-08-dywergencja-i-rotacja
+ile: 12
+cwiczenia: []
+kroki:
+  - id: "31.c.01"
+    section: "Ćwiczenia"
+    title: "Dywergencja radialna"
+    mode: goal
+    narration:
+      A: "F = (x, y, z). Ile wynosi div F?"
+      B: "Oblicz ∂F_x/∂x + ∂F_y/∂y + ∂F_z/∂z."
+      C: "1 + 1 + 1 = 3. Wskaż dywergencję."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Dywergencja radialna"
+        text: "Oblicz ∂F_x/∂x + ∂F_y/∂y + ∂F_z/∂z."
+    wrongText: "Każda składowa daje jedynkę."
+    expectedText: "3"
+    goal:
+      type: quiz
+      options:
+        - "3"
+        - "0"
+        - "1"
+        - "x+y+z"
+      correct: 0
+  - id: "31.c.02"
+    section: "Ćwiczenia"
+    title: "Źródło na płaszczyźnie"
+    mode: goal
+    narration:
+      A: "F = (x, y, 0). Ile wynosi div F?"
+      B: "Oblicz dywergencję."
+      C: "∂x/∂x + ∂y/∂y + 0 = 2. Wskaż wynik."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Źródło na płaszczyźnie"
+        text: "Oblicz dywergencję."
+    wrongText: "Składowa z nie dokłada pochodnej."
+    expectedText: "2"
+    goal:
+      type: quiz
+      options:
+        - "2"
+        - "0"
+        - "1"
+        - "3"
+      correct: 0
+  - id: "31.c.03"
+    section: "Ćwiczenia"
+    title: "Pole wiru"
+    mode: goal
+    narration:
+      A: "F = (−y, x, 0). Ile wynosi div F?"
+      B: "Oblicz dywergencję pola wirowego."
+      C: "∂(−y)/∂x = 0 i ∂x/∂y = 0. Wskaż div F."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Pole wiru"
+        text: "Oblicz dywergencję pola wirowego."
+    wrongText: "To pole krąży, nie rozchodzi się."
+    expectedText: "0"
+    goal:
+      type: quiz
+      options:
+        - "0"
+        - "2"
+        - "1"
+        - "−1"
+      correct: 0
+  - id: "31.c.04"
+    section: "Ćwiczenia"
+    title: "Rotacja wiru"
+    mode: goal
+    narration:
+      A: "F = (−y, x, 0). Jaki jest rot F?"
+      B: "Oblicz ∇ × F."
+      C: "Składowa z rotacji to ∂F_y/∂x − ∂F_x/∂y = 1 − (−1) = 2. Wskaż wektor."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Rotacja wiru"
+        text: "Oblicz ∇ × F."
+    wrongText: "Krążenie dokłada dwójkę na osi z."
+    expectedText: "(0, 0, 2)"
+    goal:
+      type: quiz
+      options:
+        - "(0, 0, 2)"
+        - "(0, 0, 0)"
+        - "(2, 0, 0)"
+        - "(−y, x, 0)"
+      correct: 0
+  - id: "31.c.05"
+    section: "Ćwiczenia"
+    title: "Rotacja źródła"
+    mode: goal
+    narration:
+      A: "F = (x, y, 0). Jaki jest rot F?"
+      B: "Oblicz ∇ × F dla pola radialnego na płaszczyźnie."
+      C: "∂F_y/∂x − ∂F_x/∂y = 0. Wskaż rotację."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Rotacja źródła"
+        text: "Oblicz ∇ × F dla pola radialnego na płaszczyźnie."
+    wrongText: "Strzałki wychodzące na boki nie krążą."
+    expectedText: "(0, 0, 0)"
+    goal:
+      type: quiz
+      options:
+        - "(0, 0, 0)"
+        - "(0, 0, 2)"
+        - "(2, 0, 0)"
+        - "(x, y, 0)"
+      correct: 0
+  - id: "31.c.06"
+    section: "Ćwiczenia"
+    title: "Znaczenie div"
+    mode: goal
+    narration:
+      A: "Dywergencja w punkcie mierzy…"
+      B: "Wskaż sens div F."
+      C: "Dodatnia dywergencja: źródło. Wskaż sens."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Znaczenie div"
+        text: "Wskaż sens div F."
+    wrongText: "Patrzysz, czy strzałki wychodzą, czy wchodzą."
+    expectedText: "wypływ z otoczenia punktu"
+    goal:
+      type: quiz
+      options:
+        - "wypływ z otoczenia punktu"
+        - "krążenie wokół punktu"
+        - "długość wektora"
+        - "masę punktu"
+      correct: 0
+  - id: "31.c.07"
+    section: "Ćwiczenia"
+    title: "Znaczenie rot"
+    mode: goal
+    narration:
+      A: "Rotacja w punkcie mierzy…"
+      B: "Wskaż sens rot F."
+      C: "Rotacja jest związana z cyrkulacją. Wskaż sens."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Znaczenie rot"
+        text: "Wskaż sens rot F."
+    wrongText: "Patrzysz, czy strzałki idą w kółko."
+    expectedText: "krążenie wokół punktu"
+    goal:
+      type: quiz
+      options:
+        - "krążenie wokół punktu"
+        - "wypływ z punktu"
+        - "wartość pola skalarnego"
+        - "liczbę podpór"
+      correct: 0
+  - id: "31.c.08"
+    section: "Ćwiczenia"
+    title: "Wpływ"
+    mode: goal
+    narration:
+      A: "Strzałki schodzą się do punktu i tam kończą. Jaki znak ma dywergencja w tym punkcie?"
+      B: "Znak div F w ścieku."
+      C: "Wpływ ujemny. Wskaż znak."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Wpływ"
+        text: "Znak div F w ścieku."
+    wrongText: "Strzałki wchodzą, więc wypływ jest ujemny."
+    expectedText: "ujemny"
+    goal:
+      type: quiz
+      options:
+        - "ujemny"
+        - "dodatni"
+        - "równy rotacji"
+        - "zawsze zero"
+      correct: 0
+  - id: "31.c.09"
+    section: "Ćwiczenia"
+    title: "Pole stałe"
+    mode: goal
+    narration:
+      A: "F = (3, −1, 2) wszędzie. Ile wynosi div F?"
+      B: "Pochodne stałych są zerem. Wskaż div F."
+      C: "rot i div pola stałego znikają. Wskaż div."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Pole stałe"
+        text: "Pochodne stałych są zerem. Wskaż div F."
+    wrongText: "Stała strzałka nie ma wypływu."
+    expectedText: "0"
+    goal:
+      type: quiz
+      options:
+        - "0"
+        - "3"
+        - "4"
+        - "2"
+      correct: 0
+  - id: "31.c.10"
+    section: "Ćwiczenia"
+    title: "Wir bez wypływu"
+    mode: goal
+    narration:
+      A: "Które zdanie pasuje do F = (−y, x, 0)?"
+      B: "div F = 0 oraz rot F = 2k. Wskaż zdanie."
+      C: "Pole solenoidalne o niezerowej rotacji. Wskaż zdanie."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Wir bez wypływu"
+        text: "div F = 0 oraz rot F = 2k. Wskaż zdanie."
+    wrongText: "To przykład z poprzednich dwóch rachunków."
+    expectedText: "krąży i ma dywergencję zero"
+    goal:
+      type: quiz
+      options:
+        - "krąży i ma dywergencję zero"
+        - "ma dywergencję 2 i rotację zero"
+        - "jest polem skalarnym"
+        - "jest wektorem zerowym"
+      correct: 0
+  - id: "31.c.11"
+    section: "Ćwiczenia"
+    title: "Wzór div"
+    mode: goal
+    narration:
+      A: "Który zapis jest dywergencją w R³?"
+      B: "Wskaż definicję div F."
+      C: "Ślad jakobianu. Wskaż wzór."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Wzór div"
+        text: "Wskaż definicję div F."
+    wrongText: "Sumujesz pochodne składowych po własnych zmiennych."
+    expectedText: "∂F_x/∂x + ∂F_y/∂y + ∂F_z/∂z"
+    goal:
+      type: quiz
+      options:
+        - "∂F_x/∂x + ∂F_y/∂y + ∂F_z/∂z"
+        - "∂F_z/∂y − ∂F_y/∂z"
+        - "F_x + F_y + F_z"
+        - "|F|"
+      correct: 0
+  - id: "31.c.12"
+    section: "Ćwiczenia"
+    title: "Wzór rot z"
+    mode: goal
+    narration:
+      A: "Który zapis jest składową z rotacji?"
+      B: "Wskaż (rot F)_z."
+      C: "(∇ × F)_z = ∂F_y/∂x − ∂F_x/∂y. Wskaż wzór."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from: [0, 0, 0]
+          to: [1.8, 0.9, 0.4]
+          color: "#66f0ff"
+          label: "v"
+      snaps: []
+      board:
+        id: board
+        title: "Wzór rot z"
+        text: "Wskaż (rot F)_z."
+    wrongText: "Mieszasz pochodne składowych x i y."
+    expectedText: "∂F_y/∂x − ∂F_x/∂y"
+    goal:
+      type: quiz
+      options:
+        - "∂F_y/∂x − ∂F_x/∂y"
+        - "∂F_x/∂x + ∂F_y/∂y"
+        - "F_x F_y"
+        - "∂F_z/∂z"
+      correct: 0

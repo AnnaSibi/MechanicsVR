@@ -23,19 +23,18 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 | [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |
 | [most-zadanie-21.md](most-zadanie-21.md) | dydaktyka / korekta | karty kroków zadania 21 |
 
-## Liczby (stan eksportu)
+## Liczby
 
-- Kroków lekcji: **157**
-- Z różnym tekstem A i B: **152**
-- Z różnym tekstem B i C: **150**
-- Moduły: 5 (R², R³, skalarny, wektorowy, mieszany)
-- Ćwiczenia: 5 na moduł 1–4, 6 na moduł 5
+- Lekcje w sali: **35** (matematyka 10, fizyka 5, statyka 10, kinematyka 5, dynamika 5)
+- Kroki teorii: **491**
+- Wykaz matematyki, fizyki i statyki: **23** lekcje, po **12** kroków ćwiczeń w kluczu `kroki`
+- Losowany przycisk Ćwiczenia: moduły 1–4 po 5 zadań, moduł 5 ma 6
 - Egzamin: 10 pytań, trudność A łagodny / B standard / C wymagający
 
 ## Regeneracja
 
 ```bash
-npx --yes tsx scripts/export-docs.ts
+python3 scripts/export_docx.py
 ```
 
-Eksport czyta kroki z `docs/lekcje/*-teoria.yaml`, a przykładowy zestaw ćwiczeń i egzaminu z `src/exercises` i `src/exam` (ziarno 7). Szablon losowania — `gen(int, lo, hi)` — leży w `docs/lekcje/*-cwiczenia.yaml` i eksport go nie nadpisuje. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML teorii i odpal skrypt.
+Word czyta `docs/lekcje`: teorię i, gdy jest, listę `kroki`. Arkusz korekty (`export-docs.ts`) czyta teorię oraz przykładowy zestaw z `src/exercises` i `src/exam` (ziarno 7). Szablon `gen` w plikach ćwiczeń zostaje. Tabele poprawiasz w YAML, potem odpalasz skrypt.
