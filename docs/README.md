@@ -13,7 +13,8 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 | Plik | Dla kogo | Treść |
 |---|---|---|
 | [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
-| [kurs/README.md](kurs/README.md) | **redakcja lekcji** | YAML: scena, interakcja, narracja A/B/C — to czyta aplikacja |
+| [kurs/README.md](kurs/README.md) | **redakcja lekcji** | YAML preliminariów: scena, interakcja, narracja A/B/C — to czyta aplikacja |
+| [mechanika/README.md](mechanika/README.md) | redakcja mechaniki | YAML statyki, kinematyki i dynamiki — ten sam zapis kroków; sala ich jeszcze nie ładuje |
 | [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
 | [praktyka/](praktyka/README.md) | **redakcja ćwiczeń i egzaminu** | szablon z `gen(int, …)` / `gen(float, …)`; sala go jeszcze nie czyta |

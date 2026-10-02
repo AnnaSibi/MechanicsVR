@@ -1,0 +1,657 @@
+# Lekcja mechaniki w tym samym zapisie co preliminaria (docs/kurs): scena, cel, narracja A/B/C.
+# Spis na main: docs/docx (II. Statyka, III. Kinematyka, IV. Dynamika).
+# Sala na tej gałęzi czyta na razie tylko docs/kurs (lekcje 1–5).
+
+id: 18
+dzial: II. Statyka
+title: Lekcja 5
+subtitle: Belka i reakcje
+color: "#eccc68"
+blurb: Belka swobodnie podparta, ΣM_A i ΣF_y, zadanie na R_A, R_B krok po kroku.
+kroki:
+  - id: 18.1.01
+    section: 18.1 Belka
+    title: Aktywacja
+    mode: auto
+    narration:
+      A: ""
+      B: ""
+      C: ""
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      xyPlane: true
+      points: []
+      vectors: []
+      snaps: []
+    goal:
+      type: none
+  - id: 18.1.02
+    section: 18.1 Belka
+    title: Dwie podpory
+    mode: goal
+    narration:
+      A: Deska na dwóch nogach, ciężar na środku. Nogi pchają do góry. Dotknij ciężaru.
+      B: Belka AB, podpory w A i B, ciężar G pośrodku. Reakcje R_A, R_B. Dotknij G.
+      C: "Belka swobodnie podparta, obciążenie skupione. Statycznie wyznaczalna: ΣF_y = 0, ΣM_A = 0. Dotknij G."
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: A
+          position:
+            - -2
+            - 1.25
+            - 0
+          label: A
+        - id: B
+          position:
+            - 2
+            - 1.25
+            - 0
+          label: B
+      vectors:
+        - id: beam
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#e8d5a3"
+          segment: true
+          label: belka
+        - id: legA
+          from:
+            - -2
+            - 0
+            - 0
+          to:
+            - -2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: legB
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: G
+          from:
+            - 0
+            - 1.25
+            - 0
+          to:
+            - 0
+            - 0.15
+            - 0
+          color: "#ff9f43"
+          label: G
+        - id: RA
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - -2
+            - 2.7
+            - 0
+          color: "#5dff8a"
+          label: R_A
+        - id: RB
+          from:
+            - 2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 2.7
+            - 0
+          color: "#5dff8a"
+          label: R_B
+      snaps: []
+      formula: R_A + R_B = G
+    goal:
+      type: touch
+      id: G
+  - id: 18.2.01
+    section: 18.2 Zadanie — belka krok po kroku
+    title: Dane
+    mode: explore
+    narration:
+      A: Zadanie. Deska długości 4, ciężar 10 na środku. Szukamy pchań nóg. Czytaj i idź dalej.
+      B: Zadanie. Belka L = 4, G = 10 w środku, podpory A i B na końcach. Wyznacz R_A, R_B. Idź do kroku 1.
+      C: Zadanie. AB = 4, G = 10 w x = 2 od A. ΣM_A = 0, potem ΣF_y = 0. Przejdź do kroku 1.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: A
+          position:
+            - -2
+            - 1.25
+            - 0
+          label: A
+        - id: B
+          position:
+            - 2
+            - 1.25
+            - 0
+          label: B
+      vectors:
+        - id: beam
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#e8d5a3"
+          segment: true
+          label: belka
+        - id: legA
+          from:
+            - -2
+            - 0
+            - 0
+          to:
+            - -2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: legB
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: G
+          from:
+            - 0
+            - 1.25
+            - 0
+          to:
+            - 0
+            - 0.15
+            - 0
+          color: "#ff9f43"
+          label: G
+      snaps: []
+      board:
+        id: z18
+        title: Zadanie
+        text: |-
+          L=4, G=10 w środku.
+          1) G
+          2) R_B z ΣM_A
+          3) R_A
+          4) sprawdzenie
+    goal:
+      type: continue
+  - id: 18.2.02
+    section: 18.2 Zadanie — belka krok po kroku
+    title: Krok 1 — ciężar
+    mode: goal
+    narration:
+      A: Dotknij ciężaru na środku deski.
+      B: Krok 1. Dotknij G — jedyne obciążenie dane.
+      C: Krok 1. Wskaż siłę czynną G.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: A
+          position:
+            - -2
+            - 1.25
+            - 0
+          label: A
+        - id: B
+          position:
+            - 2
+            - 1.25
+            - 0
+          label: B
+      vectors:
+        - id: beam
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#e8d5a3"
+          segment: true
+          label: belka
+        - id: legA
+          from:
+            - -2
+            - 0
+            - 0
+          to:
+            - -2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: legB
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: G
+          from:
+            - 0
+            - 1.25
+            - 0
+          to:
+            - 0
+            - 0.15
+            - 0
+          color: "#ff9f43"
+          label: G
+      snaps: []
+    goal:
+      type: touch
+      id: G
+  - id: 18.2.03
+    section: 18.2 Zadanie — belka krok po kroku
+    title: Krok 2 — moment w A
+    mode: goal
+    narration:
+      A: "Kręcenie ciężaru wokół A: ramię 2, ciężar 10. Noga B musi dać tyle samo. Ile wynosi R_B?"
+      B: "Krok 2. ΣM_A = 0: G · 2 − R_B · 4 = 0. Wybierz R_B."
+      C: Krok 2. R_B = (G L/2) / L = G/2. Wybierz.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: A
+          position:
+            - -2
+            - 1.25
+            - 0
+          label: A
+        - id: B
+          position:
+            - 2
+            - 1.25
+            - 0
+          label: B
+      vectors:
+        - id: beam
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#e8d5a3"
+          segment: true
+          label: belka
+        - id: legA
+          from:
+            - -2
+            - 0
+            - 0
+          to:
+            - -2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: legB
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: G
+          from:
+            - 0
+            - 1.25
+            - 0
+          to:
+            - 0
+            - 0.15
+            - 0
+          color: "#ff9f43"
+          label: G
+        - id: RB
+          from:
+            - 2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 2.7
+            - 0
+          color: "#5dff8a"
+          label: R_B
+      snaps: []
+      formula: R_B · 4 = 10 · 2
+    wrongText: R_B · 4 = 20, więc R_B = 5. Nie cały ciężar na B.
+    expectedText: "5"
+    goal:
+      type: quiz
+      options:
+        - "5"
+        - "10"
+        - 2,5
+        - "6"
+      correct: 0
+  - id: 18.2.04
+    section: 18.2 Zadanie — belka krok po kroku
+    title: Krok 3 — suma pionowa
+    mode: goal
+    narration:
+      A: Ciężar 10 w dół, noga B daje 5 w górę. Ile musi dać noga A?
+      B: "Krok 3. ΣF_y = 0: R_A + R_B − G = 0. Wybierz R_A."
+      C: Krok 3. R_A = G − R_B. Wybierz.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: A
+          position:
+            - -2
+            - 1.25
+            - 0
+          label: A
+        - id: B
+          position:
+            - 2
+            - 1.25
+            - 0
+          label: B
+      vectors:
+        - id: beam
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#e8d5a3"
+          segment: true
+          label: belka
+        - id: legA
+          from:
+            - -2
+            - 0
+            - 0
+          to:
+            - -2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: legB
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: G
+          from:
+            - 0
+            - 1.25
+            - 0
+          to:
+            - 0
+            - 0.15
+            - 0
+          color: "#ff9f43"
+          label: G
+        - id: RA
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - -2
+            - 2.7
+            - 0
+          color: "#5dff8a"
+          label: R_A
+        - id: RB
+          from:
+            - 2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 2.7
+            - 0
+          color: "#5dff8a"
+          label: R_B
+      snaps: []
+      formula: R_A + 5 − 10 = 0
+    wrongText: "Symetria: środek → R_A = R_B = 5."
+    expectedText: "5"
+    goal:
+      type: quiz
+      options:
+        - "5"
+        - "10"
+        - "0"
+        - "6"
+      correct: 0
+  - id: 18.2.05
+    section: 18.2 Zadanie — belka krok po kroku
+    title: Krok 4 — obie reakcje
+    mode: goal
+    narration:
+      A: Dotknij obu nóg — obie pchają po 5 w górę.
+      B: "Krok 4. Dotknij R_A i R_B. Sprawdzenie: 5+5=10."
+      C: Krok 4. Wskaż obie reakcje. ΣF_y i ΣM są spełnione.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: A
+          position:
+            - -2
+            - 1.25
+            - 0
+          label: A
+        - id: B
+          position:
+            - 2
+            - 1.25
+            - 0
+          label: B
+      vectors:
+        - id: beam
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#e8d5a3"
+          segment: true
+          label: belka
+        - id: legA
+          from:
+            - -2
+            - 0
+            - 0
+          to:
+            - -2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: legB
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1.25
+            - 0
+          color: "#9aa7c2"
+          segment: true
+          opacity: 0.8
+        - id: G
+          from:
+            - 0
+            - 1.25
+            - 0
+          to:
+            - 0
+            - 0.15
+            - 0
+          color: "#ff9f43"
+          label: G
+        - id: RA
+          from:
+            - -2
+            - 1.25
+            - 0
+          to:
+            - -2
+            - 2.7
+            - 0
+          color: "#5dff8a"
+          label: R_A
+        - id: RB
+          from:
+            - 2
+            - 1.25
+            - 0
+          to:
+            - 2
+            - 2.7
+            - 0
+          color: "#5dff8a"
+          label: R_B
+      snaps: []
+    celebrate: true
+    goal:
+      type: touch-all
+      ids:
+        - RA
+        - RB
