@@ -36,6 +36,21 @@ describe('bank ćwiczeń', () => {
     expect(spoken).toMatch(/Ustaw|Dotknij|Wskaż|Obejrzyj|Sklasyfikuj|Wybierz|Odgadnij/)
   })
 
+  it('otwiera stały bank z sekcji Ćwiczenia', () => {
+    const bank = buildPractice(36, 1)
+    expect(bank.starts).toHaveLength(12)
+    expect(bank.steps[bank.starts[0]!]?.id).toBe('36.c.01')
+    expect(bank.steps[bank.starts[0]!]?.exerciseIndex).toBe(0)
+    const menus = bank.steps.filter((step) => step.goal.type === 'menu')
+    expect(menus).toHaveLength(12)
+    const last = menus[11]
+    if (last?.goal.type === 'menu') {
+      expect(last.goal.actions.some((action) => action.action === 'next')).toBe(false)
+      expect(last.goal.actions.some((action) => action.action === 'sala')).toBe(true)
+    }
+    expect(() => buildPractice(9, 1)).toThrow(/nie ma ćwiczeń/)
+  })
+
   it('nie pisze współrzędnych na punktach do wskazania', () => {
     for (const id of modules) {
       const bank = buildPractice(id, 3)

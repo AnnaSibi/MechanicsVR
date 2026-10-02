@@ -15,7 +15,8 @@ function withExerciseSteps(modules: ModuleDef[], extras: Map<number, Step[]>): M
       if (seen.has(step.id)) throw new Error(`Powtórzone id ${step.id} w module ${mod.id}`)
       seen.add(step.id)
     }
-    return { ...mod, steps: [...mod.steps, ...extra] }
+    const hasExercises = extra.some((step) => step.section === 'Ćwiczenia')
+    return { ...mod, steps: [...mod.steps, ...extra], hasPractice: mod.hasPractice || hasExercises }
   })
 }
 

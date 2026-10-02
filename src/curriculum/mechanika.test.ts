@@ -54,8 +54,11 @@ describe('lekcje mechaniki z YAML', () => {
       const exercises = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia')
       expect(exercises.length).toBeGreaterThanOrEqual(12)
     }
-    expect(getModule(29).hasPractice).toBe(false)
+    expect(getModule(29).hasPractice).toBe(true)
+    expect(getModule(36).hasPractice).toBe(true)
     expect(getModule(1).hasPractice).toBe(true)
+    expect(getModule(9).hasPractice).toBe(false)
+    expect(getModule(12).hasPractice).toBe(false)
     expect(getModule(9).steps).toHaveLength(7)
     expect(getModule(10).steps).toHaveLength(14)
     expect(getModule(11).steps).toHaveLength(7)

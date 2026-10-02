@@ -28,7 +28,7 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 - Lekcje w sali: **35** (matematyka 10, fizyka 5, statyka 10, kinematyka 5, dynamika 5)
 - Kroki teorii: **491**
 - Wykaz matematyki, fizyki i statyki: **23** lekcje, po **12** kroków ćwiczeń w kluczu `kroki`
-- Losowany przycisk Ćwiczenia: moduły 1–4 po 5 zadań, moduł 5 ma 6
+- Przycisk Ćwiczenia: lekcje z sekcją Ćwiczenia w kluczu `kroki` (wykaz ma 12 zadań). Moduły 1–4 nadal losują 5 zadań, moduł 5 losuje 6. Kinematyka i dynamika bez tego przycisku.
 - Egzamin: 10 pytań, trudność A łagodny / B standard / C wymagający
 
 ## Regeneracja

@@ -54,7 +54,7 @@ scripts/loadKursFs.ts   ten sam YAML dla eksportu dokumentacji (Node)
 
 Opis pól i numeracji: [lekcje/README.md](lekcje/README.md). Wydruk do korekty ze studentami (`lekcje-sciezki-i-interakcje.md`, CSV, DOCX) powstaje z plików teorii: `npx --yes tsx scripts/export-docs.ts`.
 
-Ćwiczenia i egzamin mają szablon obok lekcji (`*-cwiczenia.yaml`, `00-egzamin-cwiczenia.yaml`, notacja `gen(int, lo, hi)`). Sala nadal losuje je w kodzie: identyfikator gestu i treść quizu powstają po tasowaniu, więc sam plik jeszcze nie zastępuje generatora.
+Ćwiczenia i egzamin mają szablon obok lekcji (`*-cwiczenia.yaml`, `00-egzamin-cwiczenia.yaml`, notacja `gen(int, lo, hi)`). Lekcje 1–5 i egzamin sala nadal losuje w kodzie. Pozostałe lekcje z sekcją Ćwiczenia otwierają stałe kroki z klucza `kroki`.
 
 **Zakazy językowe (testowane):**
 

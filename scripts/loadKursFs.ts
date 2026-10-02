@@ -30,6 +30,7 @@ export function loadKursDir(dir: string): ModuleDef[] {
   return modules.map((mod) => {
     const extra = extras.get(mod.id)
     if (!extra?.length) return mod
-    return { ...mod, steps: [...mod.steps, ...extra] }
+    const hasExercises = extra.some((step) => step.section === 'Ćwiczenia')
+    return { ...mod, steps: [...mod.steps, ...extra], hasPractice: mod.hasPractice || hasExercises }
   })
 }
