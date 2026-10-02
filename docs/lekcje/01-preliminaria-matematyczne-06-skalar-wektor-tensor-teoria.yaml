@@ -40,9 +40,9 @@ kroki:
     title: Skalar
     mode: goal
     narration:
-      A: Na scenie widać skalar - punkt opatrzony liczbą. Liczba nie wyznacza kierunku. Proszę dotknąć skalara.
-      B: Skalar jest wielkością określoną przez wartość oraz jednostkę, gdy ją podano. Skalarowi nie przypisuje się kierunku. Proszę dotknąć punktu S.
-      C: Skalar jest tensorem rzędu zerowego. Jego wartość nie zależy od orientacji bazy. Proszę dotknąć punktu S.
+      A: "Na scenie widać skalar: punkt z liczbą 5 kg. Liczba mówi, ile czegoś jest, i nie wskazuje strony świata. Proszę dotknąć skalara."
+      B: "Skalar jest wielkością określoną przez wartość oraz jednostkę, gdy ją podano. Masie 5 kg nie przypisuje się kierunku ani zwrotu. Ciężar tej samej masy byłby już wektorem. Proszę dotknąć punktu S."
+      C: "Skalar jest tensorem rzędu zerowego: zero wskaźników, wartość nie zależy od orientacji bazy. Składowa wektora tej własności nie ma, więc nie jest skalarem. Proszę dotknąć punktu S."
     scene:
       dim: 3
       axisRange: 5
@@ -76,9 +76,9 @@ kroki:
     title: Wektor
     mode: goal
     narration:
-      A: Obok punktu pojawił się wektor który wygląda jak strzała. Proszę dotknąć wektor.
-      B: Wektor charakteryzują wartość, kierunek oraz zwrot. Wartość odczytuje się z długości odcinka skierowanego, zwrot — z położenia grota. Proszę dotknąć wektora V.
-      C: Wektor jest tensorem rzędu pierwszego. W bazie ortonormalnej ma trzy składowe. Proszę dotknąć wektora V.
+      A: "Obok punktu pojawił się wektor. Wygląda jak strzała: ma długość, stronę i grot. Sama liczba 5 kg tego nie ma. Proszę dotknąć wektor."
+      B: "Wektor charakteryzują wartość, kierunek oraz zwrot. Wartość odczytuje się z długości odcinka skierowanego, zwrot — z położenia grota. Trzy składowe w układzie XYZ opisują tę samą strzałę. Proszę dotknąć wektora V."
+      C: "Wektor jest tensorem rzędu pierwszego. W bazie ortonormalnej ma trzy składowe i jeden wskaźnik. Przy obrocie bazy składowe się mieszają, strzała w przestrzeni zostaje. Proszę dotknąć wektora V."
     scene:
       dim: 3
       axisRange: 5
@@ -133,9 +133,9 @@ kroki:
     title: Rząd dwa
     mode: goal
     narration:
-      A: Proszę dotknąć ściany sześcianu.
-      B: "Sześcian służy wyłącznie za ilustrację. Przedstawia wielkość, której składowe zależą od kierunku: składowe normalne są prostopadłe do ściany, styczne leżą w jej płaszczyźnie. Siła takiej struktury nie posiada. Proszę dotknąć ściany."
-      C: Sześcian ilustruje tensor rzędu drugiego, na przykład tensor naprężeń Cauchy’ego. Ma on dziewięć składowych; przy symetrii σ_ij = σ_ji niezależnych pozostaje sześć. Siła jest tensorem rzędu pierwszego. Proszę dotknąć ściany. Ponowne dotknięcie odsłania macierz składowych.
+      A: "Sześcian nie jest kolejną strzałą. Na ściance widać jedną kreskę prostopadłą i dwie leżące na ściance. To tabelka naprężenia. Proszę dotknąć ściany sześcianu."
+      B: "Sześcian służy wyłącznie za ilustrację. Przedstawia wielkość, której składowe zależą od kierunku ścianki: składowe normalne σ są prostopadłe do ściany, styczne τ leżą w jej płaszczyźnie. Siła takiej struktury nie posiada — siła to jedna strzała. Proszę dotknąć ściany."
+      C: "Sześcian ilustruje tensor rzędu drugiego, na przykład tensor naprężeń Cauchy’ego. Ma on dziewięć składowych; przy symetrii σ_ij = σ_ji niezależnych pozostaje sześć. Siła jest tensorem rzędu pierwszego i nie niesie pary wskaźników. Proszę dotknąć ściany. Ponowne dotknięcie odsłania macierz składowych."
     scene:
       dim: 3
       axisRange: 5
@@ -299,9 +299,9 @@ kroki:
     title: "Quiz: wektor"
     mode: goal
     narration:
-      A: Który z trzech przedmiotów przedstawia wektor?
-      B: Który z podanych obiektów przedstawia wektor?
-      C: "Siły nie przedstawia się sześcianem naprężeń, ponieważ:"
+      A: "Który z trzech przedmiotów przedstawia wektor? Punkt z liczbą nie ma grotu, sześcian ma ścianki. Zostaje strzała. Proszę dotknąć wektora."
+      B: "Który z podanych obiektów przedstawia wektor? Masa jest skalarem, sześcian naprężeń tensorem rzędu drugiego. Wektor to odcinek skierowany V. Proszę go dotknąć."
+      C: "Siły nie przedstawia się sześcianem naprężeń, ponieważ siła ma jeden wskaźnik i jeden grot, a sześcian koduje wielkość o dwóch wskaźnikach. Proszę dotknąć wektora V."
     scene:
       dim: 3
       axisRange: 5
@@ -451,35 +451,17 @@ kroki:
         aId: V
         bId: Tn
     wrongText: Wektor to strzałka. Punkt z liczbą jest skalarem, sześcian — ilustracją rzędu dwa.
-    expectedText: strzałka
     goal:
       type: touch
       id: V
-    goalByPath:
-      B:
-        type: quiz
-        options:
-          - Punkt z liczbą
-          - Strzałka
-          - Sześcian
-          - Układ osi
-        correct: 1
-      C:
-        type: quiz
-        options:
-          - siła ma dziewięć składowych
-          - siła jest tensorem rzędu drugiego
-          - siła jest tensorem rzędu pierwszego, naprężenie zaś — polem określonym na przekroju
-          - sześcian nie ma kierunku
-        correct: 2
-  - id: "29.9.00"
+  - id: "6.0.05"
     section: "Skalar, wektor, tensor"
     title: "Domknięcie"
     mode: goal
     narration:
-      A: "Liczba, strzałka, tabelka na ściankach. Która kolejność jest właściwa?"
-      B: "Wskaż kolejność według rzędu."
-      C: "0, 1 i 2 wskaźniki. Wskaż kolejność."
+      A: "Liczba, strzałka, tabelka na ściankach. Która kolejność jest właściwa? Od rzeczy bez kierunku do rzeczy, która pyta o dwie strony."
+      B: "Wskaż kolejność według rzędu: zero, jeden, dwa wskaźniki."
+      C: "Rząd 0, 1 i 2. Skalar, wektor, tensor. Wskaż kolejność."
     scene:
       dim: 3
       axisRange: 4

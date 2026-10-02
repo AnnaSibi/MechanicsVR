@@ -7,7 +7,7 @@ dokument: 01-preliminaria-matematyczne-06-skalar-wektor-tensor
 ile: 12
 cwiczenia: []
 kroki:
-  - id: "29.c.01"
+  - id: "6.c.01"
     section: "Ćwiczenia"
     title: "Skalar"
     mode: goal
@@ -50,7 +50,7 @@ kroki:
         - "tabelka 3×3"
         - "linia działania"
       correct: 0
-  - id: "29.c.02"
+  - id: "6.c.02"
     section: "Ćwiczenia"
     title: "Wektor"
     mode: goal
@@ -93,7 +93,7 @@ kroki:
         - "sześcian naprężeń"
         - "układ osi"
       correct: 0
-  - id: "29.c.03"
+  - id: "6.c.03"
     section: "Ćwiczenia"
     title: "Rząd"
     mode: goal
@@ -136,7 +136,7 @@ kroki:
         - "rząd pierwszy"
         - "czysty skalar"
       correct: 0
-  - id: "29.c.04"
+  - id: "6.c.04"
     section: "Ćwiczenia"
     title: "Masa a siła"
     mode: goal
@@ -179,7 +179,7 @@ kroki:
         - "linia działania"
         - "wypadkowa"
       correct: 0
-  - id: "29.c.05"
+  - id: "6.c.05"
     section: "Ćwiczenia"
     title: "Linia a rząd"
     mode: goal
@@ -222,7 +222,7 @@ kroki:
         - "skalar"
         - "para sił"
       correct: 0
-  - id: "29.c.06"
+  - id: "6.c.06"
     section: "Ćwiczenia"
     title: "Siła nie jest sześcianem"
     mode: goal
@@ -265,7 +265,7 @@ kroki:
         - "siła nie ma zwrotu"
         - "siła jest masą"
       correct: 0
-  - id: "29.c.07"
+  - id: "6.c.07"
     section: "Ćwiczenia"
     title: "Jednostka masy"
     mode: goal
@@ -308,7 +308,7 @@ kroki:
         - "N·m"
         - "Pa"
       correct: 0
-  - id: "29.c.08"
+  - id: "6.c.08"
     section: "Ćwiczenia"
     title: "Składowe wektora"
     mode: goal
@@ -351,7 +351,7 @@ kroki:
         - "6"
         - "9"
       correct: 0
-  - id: "29.c.09"
+  - id: "6.c.09"
     section: "Ćwiczenia"
     title: "Składowe tensora"
     mode: goal
@@ -394,7 +394,7 @@ kroki:
         - "1"
         - "2"
       correct: 0
-  - id: "29.c.10"
+  - id: "6.c.10"
     section: "Ćwiczenia"
     title: "Temperatura"
     mode: goal
@@ -437,7 +437,7 @@ kroki:
         - "tensor rzędu drugiego"
         - "moment siły"
       correct: 0
-  - id: "29.c.11"
+  - id: "6.c.11"
     section: "Ćwiczenia"
     title: "Moment a siła"
     mode: goal
@@ -480,7 +480,7 @@ kroki:
         - "tensor 3×3"
         - "masa"
       correct: 0
-  - id: "29.c.12"
+  - id: "6.c.12"
     section: "Ćwiczenia"
     title: "Para pojęć"
     mode: goal
