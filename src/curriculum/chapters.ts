@@ -2,7 +2,8 @@ import type { ModuleDef } from './types'
 
 /** Kolejność działów na ekranie startowym, zgodna ze spisem kursu. */
 export const CHAPTERS: { id: string; short: string }[] = [
-  { id: 'I. Preliminaria matematyczne', short: 'Preliminaria' },
+  { id: 'I. Preliminaria matematyczne', short: 'Matematyczne' },
+  { id: 'Preliminaria fizyczne', short: 'Fizyczne' },
   { id: 'II. Statyka', short: 'Statyka' },
   { id: 'III. Kinematyka', short: 'Kinematyka' },
   { id: 'IV. Dynamika', short: 'Dynamika' },

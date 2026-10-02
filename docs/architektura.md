@@ -38,7 +38,7 @@ Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`. Ćwicz
 
 Krok (`Step`) to jednostka dydaktyczna: **jedna scena + jeden cel + trzy teksty TTS**.
 
-Sala czyta kroki z **`docs/kurs/*.yaml`** (preliminaria) i **`docs/mechanika/*.yaml`** (statyka, kinematyka, dynamika). Korekta narracji, gestu albo sceny jest edycją tego pliku — `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje.
+Sala czyta kroki z **`docs/kurs/*.yaml`** (preliminaria matematyczne) i **`docs/mechanika/*.yaml`** (preliminaria fizyczne, statyka, kinematyka, dynamika). Korekta narracji, gestu albo sceny jest edycją tego pliku — `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje.
 
 ```
 docs/kurs/          preliminaria (YAML): scena, cel, narracja A/B/C

@@ -21,7 +21,9 @@ export function Home() {
   const setMuted = useSession((s) => s.setMuted)
   const [questUrls, setQuestUrls] = useState<string[]>([])
   const [previewReady, setPreviewReady] = useState(false)
-  const [chapterId, setChapterId] = useState(CHAPTERS[1]?.id ?? CHAPTERS[0]?.id ?? '')
+  const [chapterId, setChapterId] = useState(
+    CHAPTERS.find((item) => item.id === 'II. Statyka')?.id ?? CHAPTERS[0]?.id ?? '',
+  )
   const chapter = CHAPTERS.find((item) => item.id === chapterId) ?? CHAPTERS[0]
 
   useEffect(() => {

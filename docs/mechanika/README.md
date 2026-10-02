@@ -2,13 +2,14 @@
 
 Każdy plik to jedna lekcja. Lista `kroki` ma te same pola co `docs/kurs`: scena, cel (gest), narracja A / B / C.
 
-Źródłem kroków są definicje lekcji, z których na gałęzi `main` powstały tabele Word w `docs/docx` (działy II–IV). Preliminaria matematyczne (lekcje 1–5 oraz 6–7: rzut i rozkład w bazie) zostają w `docs/kurs` i w swoich plikach Word. Tu są tylko statyka, kinematyka i dynamika.
+Źródłem kroków są definicje lekcji, z których na gałęzi `main` powstały tabele Word w `docs/docx` (działy II–IV). Preliminaria matematyczne (lekcje 1–5 oraz 6–7: rzut i rozkład w bazie) zostają w `docs/kurs`. Tu są preliminaria fizyczne, statyka, kinematyka i dynamika.
 
 Sala ładuje te pliki razem z `docs/kurs`. Karty mechaniki nie mają przycisku ćwiczeń: zestawy 1.1–5.6 zostają w kodzie.
 
 | Plik | Dział | Lekcja |
 |---|---|---|
-| [06-sily-i-linia-dzialania.yaml](06-sily-i-linia-dzialania.yaml) | II. Statyka · 1 | Siły i linia działania (21 kroków) |
+| [28-preliminaria-fizyczne.yaml](28-preliminaria-fizyczne.yaml) | Preliminaria fizyczne · 1 | Dynamika punktu, moment i stopnie swobody (16) |
+| [06-sily-i-linia-dzialania.yaml](06-sily-i-linia-dzialania.yaml) | II. Statyka · 1 | Siły i linia działania (13 kroków) |
 | [07-moment-sily-i-para.yaml](07-moment-sily-i-para.yaml) | II. Statyka · 2 | Moment siły i para (7) |
 | [08-rownowaga.yaml](08-rownowaga.yaml) | II. Statyka · 3 | Równowaga (7) |
 | [17-redukcja-ukladu-sil.yaml](17-redukcja-ukladu-sil.yaml) | II. Statyka · 4 | Redukcja układu sił (6) |
@@ -29,4 +30,4 @@ Sala ładuje te pliki razem z `docs/kurs`. Karty mechaniki nie mają przycisku �
 | [21-moment-pedu.yaml](21-moment-pedu.yaml) | IV. Dynamika · 4 | Moment pędu (8) |
 | [22-zderzenia.yaml](22-zderzenia.yaml) | IV. Dynamika · 5 | Zderzenia (7) |
 
-Razem 209 kroków. Numery plików są zgodne ze spisem `docs/docx` na `main`.
+Razem 217 kroków, w tym 16 w preliminariach fizycznych. Numery plików 06–27 są zgodne ze spisem `docs/docx` na `main`. Lekcja 28 jest nowym działem: zasady dynamiki punktu, definicja momentu i stopnie swobody.

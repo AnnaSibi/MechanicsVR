@@ -53,15 +53,6 @@ export function World() {
   if (!step) return null
   const scene = step.scene
 
-  const goalIds =
-    step.goal.type === 'touch'
-      ? [step.goal.id]
-      : step.goal.type === 'touch-any' || step.goal.type === 'touch-all'
-        ? step.goal.ids
-        : step.goal.type === 'snap'
-          ? [step.goal.objectId]
-          : []
-
   const a = poses.a
   const b = poses.b
   const c = poses.c
@@ -116,7 +107,7 @@ export function World() {
           spec={v}
           pose={poses[v.id] ?? { from: v.from, to: v.to }}
           dim={scene.dim}
-          active={goalIds.includes(v.id) || touched.includes(v.id)}
+          active={touched.includes(v.id)}
           integerSnap={Boolean(scene.integerSnap)}
         />
       ))}
