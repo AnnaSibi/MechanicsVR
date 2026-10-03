@@ -99,4 +99,70 @@ describe('lekcje mechaniki z YAML', () => {
     expect(getModule(29).steps.some((step) => step.id === '6.0.05')).toBe(true)
     expect(getModule(29).steps.some((step) => step.id === '6.c.01')).toBe(true)
   })
+
+  it('lekcje 7 i 8 idą krokami z dokumentacji modułów 1–8', () => {
+    const field = getModule(30)
+    const div = getModule(31)
+    expect(field.steps.slice(0, 8).map((step) => step.id)).toEqual([
+      '7.1.01',
+      '7.1.02',
+      '7.1.03',
+      '7.2.01',
+      '7.2.02',
+      '7.2.03',
+      '7.2.04',
+      '7.2.05',
+    ])
+    expect(div.steps.slice(0, 8).map((step) => step.id)).toEqual([
+      '8.1.01',
+      '8.1.02',
+      '8.1.03',
+      '8.1.04',
+      '8.2.01',
+      '8.2.02',
+      '8.2.03',
+      '8.2.04',
+    ])
+    const gridB = lessonStepsForPath(field.steps, 'B').find((step) => step.id === '7.1.01')
+    const gridA = lessonStepsForPath(field.steps, 'A').find((step) => step.id === '7.1.01')
+    expect(gridB?.goal).toEqual({ type: 'touch', id: 'n_200' })
+    expect(gridA?.goal.type).toBe('touch-any')
+    expect(gridB?.narration.A).toContain('czerwonego węzła')
+    expect(gridB?.narration.B).toContain('n_200')
+    const n200 = gridB?.scene.points.find((point) => point.id === 'n_200')
+    expect(n200?.position).toEqual([2, 0, 0])
+    expect(n200?.color).toBe('#ff3b3b')
+    expect(gridB?.scene.points).toHaveLength(125)
+    const arrow = field.steps.find((step) => step.id === '7.2.01')?.scene.vectors.find((vector) => vector.id === 'F_10')
+    expect(arrow?.from).toEqual([1, 0, 0])
+    expect(arrow?.to).toEqual([1, 1, 0])
+    expect(field.steps.find((step) => step.id === '7.2.02')?.goal).toEqual({
+      type: 'snap',
+      objectId: 'sample',
+      zoneId: 'tip-010',
+    })
+    expect(field.steps.find((step) => step.id === '7.2.05')?.goal).toMatchObject({
+      type: 'snap',
+      objectId: 'grad',
+      zoneId: 'normal-x',
+    })
+    const source = div.steps.find((step) => step.id === '8.1.01')
+    expect(source?.scene.vectors.find((vector) => vector.id === 'F_10')?.to).toEqual([2, 0, 0])
+    expect(source?.narration.B).toContain('div F = 2')
+    expect(div.steps.find((step) => step.id === '8.1.02')?.goal.type).toBe('components')
+    expect(div.steps.find((step) => step.id === '8.2.01')?.scene.vectors.find((vector) => vector.id === 'rot')?.to).toEqual([
+      0, 0, 2,
+    ])
+    expect(lessonStepsForPath(div.steps, 'B').find((step) => step.id === '8.2.01')?.goal).toEqual({
+      type: 'touch',
+      id: 'Ft',
+    })
+    expect(div.steps.find((step) => step.id === '8.2.04')?.goal).toEqual({ type: 'touch', id: 'n_10' })
+    expect(field.steps.some((step) => step.id === '7.c.12')).toBe(true)
+    expect(div.steps.some((step) => step.id === '8.c.12')).toBe(true)
+    expect(field.steps.some((step) => step.id === '30.1.01')).toBe(false)
+    expect(div.steps.some((step) => step.id === '31.1.01')).toBe(false)
+    expect(field.hasPractice).toBe(true)
+    expect(div.hasPractice).toBe(true)
+  })
 })
