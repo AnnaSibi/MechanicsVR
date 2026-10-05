@@ -92,8 +92,9 @@ Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, �
 
 ## Dokumentacja
 
-Pełny opis techniczny, trzy ścieżki narracji (do korekty ze studentami), bank ćwiczeń i egzamin:
+Kurs ma pięć działów: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Moduły 1–5 powyżej to pierwsze lekcje matematyki. Reszta sali jest w YAML.
 
+- [docs/projekt.md](docs/projekt.md) — architektura, zawartość, YAML i Word, modele CAD, testy, optymalizacja
 - [docs/README.md](docs/README.md) — spis
 - [docs/lekcje-sciezki-i-interakcje.md](docs/lekcje-sciezki-i-interakcje.md) — A / B / C i gest przy każdym kroku lekcji
 - [docs/korekta-narracji.csv](docs/korekta-narracji.csv) — ten sam materiał do arkusza

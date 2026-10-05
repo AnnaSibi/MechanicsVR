@@ -38,7 +38,7 @@ Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`. Ćwicz
 
 Krok (`Step`) to jednostka dydaktyczna: **jedna scena + jeden cel + trzy teksty TTS**.
 
-Sala czyta kroki z **`docs/lekcje/*-teoria.yaml`**. Nazwa pliku to `RR-nazwa-rozdziału-LL-nazwa-lekcji-teoria.yaml`: numer rozdziału, nazwa rozdziału, numer lekcji, nazwa lekcji. Bliźniaczy `*-cwiczenia.yaml` sala pomija. `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje.
+Sala czyta kroki z **`docs/lekcje/*-teoria.yaml`**, a potem dokleja listę `kroki` z bliźniaczego `*-cwiczenia.yaml`. Nazwa pliku to `RR-nazwa-rozdziału-LL-nazwa-lekcji-teoria.yaml`: numer rozdziału, nazwa rozdziału, numer lekcji, nazwa lekcji. Klucz `cwiczenia:` (zapis `gen`) zostaje szablonem. `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje. Szerszy opis, w tym modele CAD i optymalizacja: [projekt.md](projekt.md).
 
 ```
 docs/lekcje/        teoria (*-teoria.yaml) i ćwiczenia (*-cwiczenia.yaml)
@@ -52,7 +52,7 @@ src/curriculum/
 scripts/loadKursFs.ts   ten sam YAML dla eksportu dokumentacji (Node)
 ```
 
-Opis pól i numeracji: [lekcje/README.md](lekcje/README.md). Wydruk do korekty ze studentami (`lekcje-sciezki-i-interakcje.md`, CSV, DOCX) powstaje z plików teorii: `npx --yes tsx scripts/export-docs.ts`.
+Opis pól i numeracji: [lekcje/README.md](lekcje/README.md). Arkusz korekty (`lekcje-sciezki-i-interakcje.md`, CSV) powstaje przez `npx --yes tsx scripts/export-docs.ts`. Tabele Word w `docs/docx` powstają przez `python3 scripts/export_docx.py`. Różnicę sześciu i czterech kolumn opisuje [projekt.md](projekt.md).
 
 Ćwiczenia i egzamin mają szablon obok lekcji (`*-cwiczenia.yaml`, `00-egzamin-cwiczenia.yaml`, notacja `gen(int, lo, hi)`). Lekcje 1–5 i egzamin sala nadal losuje w kodzie. Pozostałe lekcje z sekcją Ćwiczenia otwierają stałe kroki z klucza `kroki`.
 
@@ -128,7 +128,14 @@ Iloczyn wektorowy: \((a_y b_z - a_z b_y,\; a_z b_x - a_x b_z,\; a_x b_y - a_y b_
 | `src/exercises/correctness.test.ts` | cele nie są spełnione na starcie, quizy, 4.4c ≠ 0 |
 | `src/exam/buildExam.test.ts` | 10 pytań, \|a×b\| całkowite, punkty bez cyfr |
 | `src/store/session.test.ts` | nawigacja, sala, egzamin |
-| `src/ui/jumpList.test.ts` | lista kroków / ćwiczeń |
+| `src/ui/jumpGroups.test.ts` | lista kroków / ćwiczeń |
+| `src/curriculum/mechanika.test.ts` | numeracja plików, działy, ćwiczenia wykazu, kroki lekcji 6–8 |
+| `src/curriculum/kurs.test.ts` | start modułu 1 |
+| `src/exercises/practice.test.ts` | bank losowany i bank z sekcji Ćwiczenia |
+| `src/lab/orbit.test.ts` | drążki orbity |
+| `src/lab/xrOrigin.test.ts` | kamera VR na początek układu |
+
+Pełna tabela i liczby kroków: [projekt.md](projekt.md).
 
 ```bash
 npm test
