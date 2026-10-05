@@ -2,7 +2,7 @@
 
 Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany.
 
-**Autorka:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+**Autorka:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
 
 ## Anotacja
 
@@ -14,7 +14,7 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 ## Co jest w laboratorium
 
-- **Ścieżka A / B / C** — te same gesty i scena, inne słowa. A: dzieci (plansza, strzałka, klocek, ramka, pudełko; bez wzorów). B: student, TTS v4.0 słowo w słowo (w module 3 tabela dziewięciu iloczynów, bez słowa „tensor”). C: student+, język tomu (wersory, a⊗b i ślad, biwektor, Sarrus, iloczyn mieszany).
+- **Ścieżka A / B / C** — te same gesty i scena, inne słowa. A: młodzież (plansza, strzałka, klocek, ramka, pudełko; bez wzorów). B: student, TTS v4.0 słowo w słowo (w module 3 tabela dziewięciu iloczynów, bez słowa „tensor”). C: student+, język tomu (wersory, a⊗b i ślad, biwektor, Sarrus, iloczyn mieszany).
 - **Moduł 1** — układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, dodawanie metodą trójkąta.
 - **Moduł 2** — R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja.
 - **Moduł 3** — intensywność, tabela 3×3 / a⊗b, mapa kolorów, a·b jako ślad, kąt i rzut.

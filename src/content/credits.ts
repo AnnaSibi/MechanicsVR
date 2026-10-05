@@ -3,7 +3,17 @@ export const APP_NAME = 'MechanicsVR'
 export const AUTHOR = 'dr inż. Anna Sibilska'
 export const CONSULTANT = 'Maria Bogusz'
 
-export const ATTRIBUTION = `Autorka: ${AUTHOR} · Konsultacja: ${CONSULTANT}`
+/** Konsultacja dotyczy wyłącznie modułów 1–5: wektor w 2D, wektor w 3D, iloczyn skalarny, wektorowy i mieszany. */
+export const CONSULTED_MODULE_IDS = [1, 2, 3, 4, 5] as const
+
+export function moduleAttribution(moduleId: number): string {
+  const author = `Autorka: ${AUTHOR}`
+  return (CONSULTED_MODULE_IDS as readonly number[]).includes(moduleId)
+    ? `${author} · Konsultacja: ${CONSULTANT}`
+    : author
+}
+
+export const ATTRIBUTION = `Autorka: ${AUTHOR}. Konsultacja modułów 1–5: ${CONSULTANT}.`
 
 export const ANNOTATION = `Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorce.
 

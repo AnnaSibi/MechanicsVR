@@ -45,7 +45,7 @@ function canon(value: unknown): unknown {
 }
 
 const header = `# Źródło kroków tej lekcji. Aplikacja czyta ten plik przy starcie.
-# Korekta: narracja (A dzieci, B student, C student+), cel (interakcja), scena.
+# Korekta: narracja (A młodzież, B student, C student+), cel (interakcja), scena.
 # Opis pól: docs/lekcje/README.md
 # Nie odtwarzaj tego pliku skryptem dump-kurs.ts po ręcznej korekcie.
 

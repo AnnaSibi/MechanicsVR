@@ -2,7 +2,7 @@
 
 Dokument do korekty ze studentami. Każdy krok ma **tę samą scenę i ten sam gest**, inne słowa na ścieżkach A / B / C.
 
-- **A — dzieci:** plansza, strzałka, klocek, ramka, pudełko; bez wzorów i żargonu tomu.
+- **A — młodzież:** plansza, strzałka, klocek, ramka, pudełko; bez wzorów i żargonu tomu.
 - **B — student:** TTS ze scenariusza v4.0 słowo w słowo. W module 3: „tabela dziewięciu iloczynów”, **bez słowa „tensor”**. Nigdy „odwrotny” — tylko **przeciwny**.
 - **C — student+:** język tomu (wersory, a⊗b i ślad, biwektor a∧b, Sarrus, iloczyn mieszany).
 
@@ -38,7 +38,7 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 
 ## Spis ścieżek
 
-- **Ścieżka A (Dzieci).** Jeden obraz na krok, drugie zdanie to polecenie gestu. Bez wzorów i żargonu: plansza, strzałka, klocek, pudełko.
+- **Ścieżka A (Młodzież).** Jeden obraz na krok, drugie zdanie to polecenie gestu. Bez wzorów i żargonu: plansza, strzałka, klocek, pudełko.
 - **Ścieżka B (Student).** TTS ze scenariusza v4.0 słowo w słowo. W module 3 tabela dziewięciu iloczynów — bez słowa „tensor”.
 - **Ścieżka C (Student+).** Język tomu: wersory, a⊗b i ślad, biwektor a∧b, Sarrus, iloczyn mieszany i orientacja trójki.
 
@@ -98,7 +98,7 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > 
 
@@ -129,7 +129,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Zacznij od tego punktu. To O — miejsce, od którego liczymy wszystko na planszy. Dotknij go.
 
@@ -160,7 +160,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > To O — miejsce, od którego liczymy wszystko na planszy.
 
@@ -191,7 +191,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
 
@@ -222,7 +222,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij osi X.
 
@@ -253,7 +253,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
 
@@ -284,7 +284,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Oś Y stoi pionowo, prosto do osi X. Razem robią kratkę planszy.
 
@@ -315,7 +315,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij osi Y.
 
@@ -346,7 +346,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Każde pole planszy ma dwie liczby: najpierw w bok, potem w górę albo w dół.
 
@@ -377,7 +377,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | To nie jest punkt o współrzędnej x = 2. Spróbuj ponownie. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Najpierw idź w bok. Wybierz pole, które ma pierwszą liczbę równą 2.
 
@@ -408,7 +408,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | To nie jest poprawny punkt. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wskaż pole (−2, −1). Ujemne liczby leżą na lewo i w dół od O.
 
@@ -439,7 +439,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Brawo, mamy już za sobą podstawy. Przejdziemy teraz do definicji wektorów.
 
@@ -470,7 +470,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > 
 
@@ -501,7 +501,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | To nie jest poprawny punkt. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Zlokalizuj pole o liczbach dwa i trzy.
 
@@ -532,7 +532,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | **Wektor zaczepiony w O.** a = (2, 3) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Połącz O z tym polem. Ta strzałka jest przyklejona do startu — to wektor zaczepiony. Dotknij go.
 
@@ -563,7 +563,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a = (aₓ, aᵧ) = (2, 3) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wektor traktujemy jak krok po planszy. Opisuje go kierunek, czyli linia, po której się poruszamy, zwrot, który mówi, w którą stronę po linii idziemy oraz długość kroku. Możemy go podzielić na składowe, które mówią o ruchu w poziomie i pionie, np. 2 w prawo i 3 w górę. Dotknij pionowej składowej wektora o długości |y|.
 
@@ -594,7 +594,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij poziomej części kroku — tej w bok.
 
@@ -625,7 +625,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | **Twierdzenie Pitagorasa.** \|a\| = √(2² + 3²) = √13 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Długość kroku liczymy z dwóch przyprostokątnych. Dla a = (3, 4) trójkąt 3–4–5 daje długość 5. Tu a = (2, 3).
 
@@ -656,7 +656,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 1 stopień swobody: ruch wzdłuż linii działania |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wektorem ślizgowym nazywamy krok, który możemy wykonywać tylko wzdłuż określonej linii. Przesuń go wzdłuż tej linii.
 
@@ -687,7 +687,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | Translacja równoległa: \|a\|, kierunek i zwrot stałe |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Tę samą strzałkę wolno przesunąć na inne pole. Długość i kierunek zostają — to wektor swobodny. Przesuń go.
 
@@ -718,7 +718,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Gratuluję, poznałeś definicję wektora i potrafisz rozróżnić wektor zaczepiony, ślizgowy i swobodny. Przejdziemy teraz do podstawowych operacji na wektorach — skalowania i sumowania.
 
@@ -749,7 +749,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | λa = (λ aₓ, λ aᵧ) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Teraz suwak będzie wydłużał i skracał krok.
 
@@ -780,7 +780,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | λ > 0  →  ten sam zwrot, inna długość |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Suwak w plus wydłuża krok, nie zmieniając strony. Ustaw λ = 2.
 
@@ -811,7 +811,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | λ < 0  →  ten sam kierunek, przeciwny zwrot |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Suwak na minus odwraca krok: ta sama linia, druga strona. Ustaw wartość ujemną.
 
@@ -842,7 +842,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | −a = (−1) · a |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Krok wstecz o tej samej długości to wektor przeciwny. Ustaw λ = −1.
 
@@ -873,7 +873,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Suwak umie wydłużyć, skrócić albo odwrócić krok. Dalej: dokładanie kroków.
 
@@ -904,7 +904,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a = (2, 1) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Teraz dołożymy drugi krok na koniec pierwszego.
 
@@ -935,7 +935,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a + b = (aₓ + bₓ, aᵧ + bᵧ) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dołóż drugi krok na koniec pierwszego. Razem dają jeden duży krok — sumę. Przeciągnij b na koniec a.
 
@@ -966,7 +966,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a + b = (2+1, 1+2) = (3, 3) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Z dwóch kroków złóż ramkę. Przekątna ramki to ta sama suma.
 
@@ -997,7 +997,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a + (−a) = 0 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Krok w przód i taki sam wstecz — wracasz na start. To wektor zerowy: początek i koniec w jednym punkcie.
 
@@ -1028,7 +1028,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 0 = (0, 0) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wektor zerowy ma pokrywające się początek i koniec. Dotknij O.
 
@@ -1059,7 +1059,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a − b = a + (−b) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Żeby odjąć b, odwróć ten krok i dołóż go na koniec a.
 
@@ -1090,7 +1090,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a − b = (2−1, 1−2) = (1, −1) |
 | Po błędzie | To nie jest wektor różnicy. Szukamy przekątnej od O do końca −b. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wskaż a − b — duży krok po odwróceniu b.
 
@@ -1121,7 +1121,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Koniec planszy. Dalej: pokój z trzecią osią. Brawo!
 
@@ -1206,7 +1206,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotąd chodziliśmy po kartce. Teraz dokładamy trzecią oś — do przodu i do tyłu. Tak powstaje przestrzeń R³.
 
@@ -1237,7 +1237,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Oś Z wystaje z kartki i stoi prosto do X i do Y. Układ jest prawoskrętny: palce od X do Y, kciuk pokazuje plus Z.
 
@@ -1268,7 +1268,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | To nie jest oś Z. Szukamy niebieskiej osi, prostopadłej do X i Y. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Oś Z wystaje z kartki i stoi prosto do X i do Y. Dotknij osi Z.
 
@@ -1299,7 +1299,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | P = (x, y, z) = (2, 1, 3) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Punkt w pokoju ma trzy liczby: w bok, w górę, w głąb. Tu P = (2, 1, 3).
 
@@ -1330,7 +1330,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | To nie jest P. Sprawdź znaki wszystkich trzech współrzędnych. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Punkt w pokoju ma trzy liczby: w bok, w górę, w głąb. Wskaż P = (2, 1, 3).
 
@@ -1361,7 +1361,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | Q = (−1, 2, −2) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Liczby mogą być na minusie. Tu Q = (−1, 2, −2).
 
@@ -1392,7 +1392,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | To nie jest Q. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Liczby mogą być na minusie. Wskaż Q = (−1, 2, −2).
 
@@ -1423,7 +1423,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | R = (1, −2, 2) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Przenieś pionek na pole R = (1, −2, 2).
 
@@ -1454,7 +1454,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > W pokoju każdy punkt ma trzy liczby. Prawa dłoń pokazuje, w którą stronę sterczy plus Z.
 
@@ -1485,7 +1485,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ta strzałka może latać i kręcić się. Przenieś ją we wskazane miejsce.
 
@@ -1516,7 +1516,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | v = (1, 2, 2)  — kierunek zamrożony |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Tę samą strzałkę wolno przenieść w inne miejsce pokoju. Długość i strona zostają. Przesuń ją.
 
@@ -1547,7 +1547,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | pole biwektora = \|v\| = 3 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Przy strzałce widać kartkę w poprzek. Pole kartki to długość strzałki. Dotknij kartki.
 
@@ -1578,7 +1578,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Przenieś strzałkę. Kartka jedzie razem z nią, ale nie kręci się. Dociągnij do celu.
 
@@ -1609,7 +1609,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | v = B − A = (1, 2, 2) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Składowe to koniec minus start. Dla v = (1, 2, 2) długość wychodzi 3.
 
@@ -1640,7 +1640,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij kolejno trzech klocków strzałki: w bok, w górę i w głąb.
 
@@ -1671,7 +1671,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | \|v\| = √(1²+2²+2²) = 3 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dla v = (1, 2, 2) długość wychodzi 3 — trzy liczby pod pierwiastkiem.
 
@@ -1702,7 +1702,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Różowa linia to tor strzałki. Przenieś strzałkę razem z torem, potem dotknij linii.
 
@@ -1733,7 +1733,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 1 stopień swobody |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Teraz strzałka ślizga się tylko po linii. Przesuń ją wzdłuż toru.
 
@@ -1764,7 +1764,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Strzałka z A do B jest przyklejona do startu. Umieść jej początek w punkcie A.
 
@@ -1795,7 +1795,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | umowa: początek w O |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dwa kroki są równe, gdy robią to samo — nieważne skąd. Dla wygody często startujemy z O.
 
@@ -1826,7 +1826,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzy rodzaje strzałek: przyklejona do startu, ślizgająca się po linii i wolna do przenoszenia. Długość może być ta sama — różni się, co wolno z nimi zrobić.
 
@@ -1857,7 +1857,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a = (2,1,1),  b = (−1,2,1) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Teraz dołożymy drugą strzałkę na koniec pierwszej.
 
@@ -1888,7 +1888,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dołóż b na koniec a. Osie dodajesz osobno. Wynik: (1, 3, 2). Kolejność nie szkodzi. Przesuń początek b na koniec a.
 
@@ -1919,7 +1919,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a + b = (1, 3, 2) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wynik prowadzi od startu pierwszej strzałki do końca drugiej. Tu (1, 3, 2). Kolejność nie szkodzi.
 
@@ -1950,7 +1950,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Odwróć b i dołóż. Wynik: (3, −1, 0). Zamiana kolejności odwraca wynik. Przesuń −b na koniec a.
 
@@ -1981,7 +1981,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a − b = (3, −1, 0)  ≠  b − a |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wynik odejmowania: (3, −1, 0). Zamiana kolejności odwraca strzałkę.
 
@@ -2012,7 +2012,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | \|i\| = \|j\| = \|k\| = 1 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzy klocki długości 1: czerwony i, zielony j, niebieski k.
 
@@ -2043,7 +2043,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij czerwonego klocka — to i, krok długości 1 w prawo.
 
@@ -2074,7 +2074,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij zielonego klocka — to j, krok długości 1 w górę.
 
@@ -2105,7 +2105,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij niebieskiego klocka — to k, krok długości 1 w głąb.
 
@@ -2136,7 +2136,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Przypisz klocki do osi: czerwony i, zielony j, niebieski k.
 
@@ -2167,7 +2167,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a = 2i + j + 3k |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Złóż z klocków a = (2, 1, 3): dwa czerwone, jeden zielony, trzy niebieskie.
 
@@ -2198,7 +2198,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a = (2, 1, 3) = 2i + j + 3k |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ten sam wektor: trzy liczby (2, 1, 3) albo klocki — dwa czerwone, jeden zielony, trzy niebieskie.
 
@@ -2229,7 +2229,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a + b = (aₓ+bₓ)i + (aᵧ+bᵧ)j + (a_z+b_z)k |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dodawanie w pokoju to dokładanie klocków tego samego koloru. Czerwone do czerwonych, zielone do zielonych, niebieskie do niebieskich.
 
@@ -2260,7 +2260,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dołóż drugą strzałkę na koniec pierwszej. Powstaje jeden duży krok. Przesuń początek b na koniec a.
 
@@ -2291,7 +2291,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a + b = 1 i + 3 j + 2 k |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Suma to jeden duży krok: jeden czerwony, trzy zielone, dwa niebieskie.
 
@@ -2322,7 +2322,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Krok wstecz ma klocki z minusem. Przenieś początek −b na koniec b.
 
@@ -2353,7 +2353,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | b + (−b) = 0 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Krok w przód i taki sam wstecz — wracasz na start. To wektor zerowy.
 
@@ -2384,7 +2384,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Żeby odjąć, odwróć drugi krok i dołóż. Przenieś −b na koniec a.
 
@@ -2415,7 +2415,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a − b = 3i − j |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wynik: trzy czerwone i jeden zielony wstecz. Zamiana kolejności odwraca strzałkę.
 
@@ -2446,7 +2446,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | (a+b)+c = a+(b+c) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzy strzałki można składać w dowolnej kolejności. Wynik ten sam.
 
@@ -2477,7 +2477,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a = (1, 2, 2),  \|a\| = 3 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Podziel strzałkę przez jej długość — zostaje sama strona świata, długość 1.
 
@@ -2508,7 +2508,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | \|a\| = 3 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dla a = (1, 2, 2) długość wynosi 3. Przez tę trójkę będziemy dzielić.
 
@@ -2539,7 +2539,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | â = a / \|a\| |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Skróć strzałkę do długości 1. Suwak mówi, ile razy jedna jest drugą.
 
@@ -2570,7 +2570,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | â = (1/3)i + (2/3)j + (2/3)k |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Zostaje sama strona świata: (⅓, ⅔, ⅔). Długość 1.
 
@@ -2601,7 +2601,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 0 / \|0\|  —  niedozwolone |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Kropki nie da się podzielić — nie ma strony świata. Wektora zerowego nie skracamy do 1.
 
@@ -2632,7 +2632,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Umiesz już chodzić po pokoju, składać klocki i skracać strzałkę do 1. Dalej: ile dwie strzałki idą w tę samą stronę.
 
@@ -2698,7 +2698,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | intensywność = (\|a\|, pole biwektora) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Suwak wydłuża strzałkę, skraca ją, odwraca albo gasi do kropki. Kierunek zostaje, dopóki suwak nie stoi na zerze.
 
@@ -2729,7 +2729,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 2a = (2, 4, 4) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Suwak w plus wydłuża strzałkę. Ustaw λ = 2.
 
@@ -2760,7 +2760,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 0,5 a = (0,5, 1, 1) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ustaw suwak na połowę. Strzałka jest krótsza, strona zostaje.
 
@@ -2791,7 +2791,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | −a = (−1, −2, −2) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ustaw suwak na minus jeden. Strzałka odwraca się na drugą stronę.
 
@@ -2822,7 +2822,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 0 · a = 0 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ustaw suwak na zero. Strzałka gaśnie do kropki. Kropka nie ma strony.
 
@@ -2853,7 +2853,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Suwak wydłuża, skraca, odwraca albo gasi strzałkę. Kierunek zostaje, dopóki suwak nie stoi na zerze.
 
@@ -2884,7 +2884,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a ⊗ b  →  macierz 3×3 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Z dwóch strzałek powstaje kratka dziewięciu okienek. W każdym okienku mnożymy jedną liczbę z pierwszej strzałki przez jedną z drugiej.
 
@@ -2915,7 +2915,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | (a ⊗ b)ᵢⱼ = aᵢ bⱼ |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > W każdym okienku kratki mnożymy jedną liczbę z pierwszej strzałki przez jedną z drugiej.
 
@@ -2946,7 +2946,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij okienka ay bz — tam mnożymy y z pierwszej strzałki przez z z drugiej.
 
@@ -2977,7 +2977,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | aₓ bₓ = 6 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Porusz strzałkami. Kratka liczy się od razu. Ustaw tak, by okienko ax bx pokazało 6.
 
@@ -3008,7 +3008,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Kratka dziewięciu okienek pokazuje wszystkie pary liczb z obu strzałek.
 
@@ -3039,7 +3039,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | ‖A‖F = √(Σ Aᵢⱼ²) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Żeby kolory były porównywalne, dzielimy kratkę przez jej „moc”. Potem okienka mieszczą się między minus jeden a plus jeden.
 
@@ -3070,7 +3070,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | Ã = A / ‖A‖F |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Włącz wyrównanie kolorów. Zostaje układ plusów i minusów — bez wielkości całej kratki.
 
@@ -3101,7 +3101,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Duża liczba — mocny kolor. Plus czerwony, minus niebieski.
 
@@ -3132,7 +3132,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Gdy strzałki idą razem, świeci się skos kratki. Gdy stoją prosto, skos gaśnie. Ustaw najpierw razem, potem prosto.
 
@@ -3163,7 +3163,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Po wyrównaniu kolorów widać, które pary idą razem. Z kratki wyciągniemy jedną liczbę — iloczyn skalarny.
 
@@ -3194,7 +3194,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a·b = tr(a ⊗ b) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Z całej kratki bierzemy tylko trzy okienka na skos: x·x, y·y, z·z. Dodaj je — to jedna liczba, iloczyn skalarny.
 
@@ -3225,7 +3225,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wskaż te trzy okienka na skos: x·x, y·y, z·z.
 
@@ -3256,7 +3256,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 2·3 + 1·2 + 3·1 = ? |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dodaj trzy liczby ze skosu. To jedna liczba — ile obie strzałki idą w tę samą stronę. Wybierz wynik.
 
@@ -3287,7 +3287,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Iloczyn skalarny bierze tylko trzy okienka na skos. Reszta kratki czeka na inną historię.
 
@@ -3318,7 +3318,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a · b = aₓbₓ + aᵧbᵧ + a_z b_z = 11 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Na co dzień zapisujemy to prościej: trzy iloczyny liczb o tych samych osiach, dodane do siebie.
 
@@ -3349,7 +3349,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a · b = 0  ⇔  a ⊥ b |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Obróć drugą strzałkę, aż liczba spadnie do zera. Wtedy stoi w poprzek pierwszej.
 
@@ -3380,7 +3380,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | płaszczyzna ⊥ a |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wokoło strzałki jest cały wianuszek kierunków w poprzek.
 
@@ -3411,7 +3411,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | n·p = 9−9+0 = 0,   n·q = 9−9+0 = 0 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Strzałka stercząca prosto z kartki to normalna tej kartki.
 
@@ -3442,7 +3442,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | α ostry → a·b > 0;   α = 90° → 0;   α rozwarty → < 0 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ostry kąt — liczba na plus. Kąt prosty — zero. Rozwarty — minus. Przesuń suwak i ustaw 60°.
 
@@ -3473,7 +3473,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | â · b = \|b\| cos α |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Cień jednej strzałki na drugą. Przy 90° cień znika. Przy 120° cień patrzy w tył. Ustaw 120°.
 
@@ -3504,7 +3504,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | cos α = 9 / 18 = 1/2   →   α = 60° |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Tę samą liczbę dostajesz ze wzoru z cosinusem. Tutaj cosα = 1/2.
 
@@ -3535,7 +3535,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | W = F · s |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Jedna liczba mówi, ile dwie strzałki idą w tę samą stronę. W fizyce nazywamy ją pracą, gdy strzałki to siła i droga. Kąt prosty — zero. Ostry — plus. Rozwarty — minus.
 
@@ -3599,7 +3599,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a = (1, 2, 0), b = (0, 1, 2) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > W poprzednim module braliśmy trzy okienka na skos kratki. Teraz patrzymy na resztę. Kolejność strzałek ma znaczenie — zaraz zamienimy je miejscami.
 
@@ -3630,7 +3630,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Po zamianie kratka wygląda inaczej. Odejmij jedną od drugiej — zostaje to, co zależy od kolejności. Włącz obliczenia.
 
@@ -3661,7 +3661,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a⊗b − b⊗a  jest antysymetryczna |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Skos zgasł. Okienka po dwóch stronach skosu są takie same, tylko z minusem. To lustrzane odbicie.
 
@@ -3692,7 +3692,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dwie strzałki rozpinają ramkę. Szukamy trzeciej strzałki, która wystaje prosto z ramki.
 
@@ -3723,7 +3723,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a∧b  ↔  a×b |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ta wystająca strzałka to iloczyn wektorowy. Stoi w poprzek obu i ma długość równą polu ramki.
 
@@ -3754,7 +3754,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Patrz, jak ramka i wystająca strzałka rosną albo gasną, gdy strzałki na ramce się ruszają.
 
@@ -3785,7 +3785,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Pociągnij groty obu strzałek. Patrz, jak puchnie ramka i jak długa jest strzałka wystająca z ramki.
 
@@ -3816,7 +3816,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Im bliżej kąta prostego, tym dłuższa wystająca strzałka. Przy 0° i 180° znika. Ustaw ramkę dużą, potem małą.
 
@@ -3847,7 +3847,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | b×a = −(a×b) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Zamień kolejność. Strzałka odwraca się na drugą stronę ramki.
 
@@ -3878,7 +3878,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ramka rzuca trzy cienie: na trzy ściany pokoju. Każdy cień to jedna liczba wystającej strzałki.
 
@@ -3909,7 +3909,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzy liczby strzałki liczymy ze składowych: każda to „kratka minus kratka”. Wynik jest strzałką, nie liczbą.
 
@@ -3940,7 +3940,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | (a×b)ₓ = aᵧb_z − a_zbᵧ = 4 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Cień na ścianie yz daje pierwszą liczbę wystającej strzałki. Tu wychodzi 4.
 
@@ -3971,7 +3971,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | (a×b)ᵧ = a_zbₓ − aₓb_z = −2 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Cień na ścianie xz daje drugą liczbę. Tu wychodzi minus 2.
 
@@ -4002,7 +4002,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | (a×b)_z = aₓbᵧ − aᵧbₓ = 1 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Cień na ścianie xy daje trzecią liczbę. Tu wychodzi 1.
 
@@ -4033,7 +4033,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | \|det YZ\| = 4,  \|det XZ\| = 2,  \|det XY\| = 1 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzy cienie dają trzy klocki: 4, minus 2 i 1. Z nich składa się wystająca strzałka.
 
@@ -4064,7 +4064,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a=(1,2,0), b=(0,1,2) → (4, −2, 1) |
 | Po błędzie | Inna kolejność. Najpierw X (YZ), potem Y (XZ), na końcu Z (XY). |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dla a = (1, 2, 0) i b = (0, 1, 2) wskaż strzałki 4, minus 2 i 1. Inne są pułapkami.
 
@@ -4095,7 +4095,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a×b = (4, −2, 1) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Złóż trzy klocki koniec do początku. Żółta strzałka to wynik: (4, −2, 1).
 
@@ -4126,7 +4126,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Tę samą strzałkę można odczytać z jednej tabeli trzech wierszy. Nie musisz układać skomplikowanego rachunku — wystarczy wiedzieć, że to ten sam wynik.
 
@@ -4157,7 +4157,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Na tablicy widać rachunek. Dla tej sali wystarczy wynik — to ta sama wystająca strzałka.
 
@@ -4188,7 +4188,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | S₊ = 4î + 0ĵ + 1k̂ |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Zielone linie na tablicy dają część plus. Zapamiętaj wynik, nie nazwę rachunku.
 
@@ -4219,7 +4219,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | S₋ = 0î + 2ĵ + 0k̂ |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Czerwone linie dają część minus.
 
@@ -4250,7 +4250,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | 4î − 2ĵ + k̂ = (4, −2, 1) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Plus minus minus daje wystającą strzałkę: (4, −2, 1). To ten sam wynik co z trzech cieni.
 
@@ -4281,7 +4281,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | \|a×b\| = √(16+4+1) = √21 / P = \|a\|·\|b\|·sin α = √21 / a·b = 2,  cos α = 2/5,  sin α = √21/5 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Długość wystającej strzałki to pole ramki. Przekątna tnie ramkę na pół — trójkąt ma połowę pola.
 
@@ -4312,7 +4312,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | (a×b)·a = 4−4+0 = 0 / (a×b)·b = 0−2+2 = 0 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wystająca strzałka stoi w poprzek obu strzałek ramki. Nie leży na ramce.
 
@@ -4343,7 +4343,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | b×a = (−4, 2, −1) = −(a×b) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Prawa dłoń: palce od pierwszej strzałki do drugiej, kciuk pokazuje wynik. Złóż strzałki na jedną linię — ramka znika, wystająca strzałka ma długość zero.
 
@@ -4374,7 +4374,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | \|a×b\| = P / (a×b)·a = (a×b)·b = 0 / a×b = −(b×a) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Zapamiętaj trzy rzeczy: długość to pole, strzałka stoi w poprzek obu, zwrot daje prawa dłoń.
 
@@ -4434,7 +4434,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | [a, b, c] = (a×b)·c |
 | Po błędzie | Dotykaj kolejno a, b i c. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzem strzałkom dajemy jedną liczbę: najpierw wystająca z dwóch, potem „ile trzecia idzie w tę stronę”. Dotknij kolejno a, b i c.
 
@@ -4465,7 +4465,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a=(0,0,1), b=(3,0,0), c=(0,4,0) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ta liczba mówi, jak duże jest pudełko na trzech strzałkach. Minus znaczy tylko „na drugą stronę”.
 
@@ -4496,7 +4496,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dwie strzałki rozpinają ramkę — dno pudełka.
 
@@ -4527,7 +4527,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a×b = (0, 3, 0),  \|a×b\| = 3 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Strzałka wystająca z ramki ma długość równą polu dna. Tu długość wynosi 3.
 
@@ -4558,7 +4558,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Przenieś kopię ramki na koniec trzeciej strzałki. Powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12.
 
@@ -4589,7 +4589,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | S = (a×b)·c = 12,   V = \|S\| = 12 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Pole dna razy wysokość to wielkość pudełka. Tu liczba wynosi 12. Minus znaczyłby tylko „na drugą stronę”.
 
@@ -4620,7 +4620,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a=(2,0,1), b=(3,0,−1), c=(−1,3,0) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Pociągnij grot. Pudełko puchnie albo spłaszcza się — liczba zmienia się od razu. Teraz trzecia strzałka jest pochyła.
 
@@ -4651,7 +4651,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | a×b = (0, 5, 0) |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Znowu ramka z dwóch strzałek. Wystająca strzałka ma długość 5.
 
@@ -4682,7 +4682,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzecia strzałka jest pochyła, więc wysokość to cień na wystającą strzałkę. Narysuj ten cień na dno.
 
@@ -4713,7 +4713,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | S = (a×b)·c = 15,   V = \|S\| = 15 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Ta sama liczba: pole ramki razy wysokość-cień. Tu pudełko ma 15.
 
@@ -4744,7 +4744,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Obróć trzecią strzałkę, aż pudełko będzie największe. Największe jest, gdy stoi prosto na ramce.
 
@@ -4775,7 +4775,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Teraz nachyl trzecią strzałkę, aż pudełko będzie o połowę mniejsze.
 
@@ -4806,7 +4806,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Połóż trzecią strzałkę na ramce dwóch pierwszych. Pudełko staje się płaskie — liczba zero.
 
@@ -4837,7 +4837,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Zamień stronę trzeciej strzałki. Pudełko wygląda tak samo, liczba zmienia znak.
 
@@ -4868,7 +4868,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Wróćmy do plusa. Przetnij pudełko po przekątnej na pół. Dotknij grotów a i b.
 
@@ -4899,7 +4899,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Połówkę tniemy na trzy ostrosłupy. Piramidka na a, b i c to jedna szósta pudełka. Dotknij jej wierzchołków.
 
@@ -4930,7 +4930,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | Kolejność: najpierw całość (1), potem połowa, na końcu czworościan 1/6. |
 
-**A — dzieci**
+**A — młodzież**
 
 > Dotknij brył 1, ½ i ⅙. Piramidka to jedna szósta pudełka.
 
@@ -4961,7 +4961,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Tę samą liczbę można odczytać z tabeli trzech wierszy. W sali nie układamy skomplikowanego rachunku — wystarczy wiedzieć, że to ten sam wynik.
 
@@ -4992,7 +4992,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | (a×b)·c = S = 15 / det = 15 / \|S\| = V = 15 |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Z tabeli wychodzi 15 — tyle samo co z pudełka.
 
@@ -5023,7 +5023,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Przesuń nazwy w kółko: plus zostaje. Jedna zamiana — minus. Wypróbuj cztery ustawienia.
 
@@ -5054,7 +5054,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Cztery pinezki leżą na jednej kartce, gdy trzy kroki między nimi dają puste pudełko. Połóż c na ramce a i b.
 
@@ -5085,7 +5085,7 @@ _Korekta (A / B / C / interakcja):_
 | Wzór na tablicy | [a, b, c] = (a×b)·c = det[a; b; c] |
 | Po błędzie | — |
 
-**A — dzieci**
+**A — młodzież**
 
 > Jedna liczba opisuje trójkę. Jej wielkość to objętość, zero — wszystko leży płasko. Koniec kursu. Brawo!
 

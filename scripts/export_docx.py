@@ -27,6 +27,13 @@ def load_steps(text: str) -> list[dict]:
     return data.get("kroki") or []
 
 
+def credit(module_id: object) -> str:
+    author = "dr inż. Anna Sibilska"
+    if module_id in (1, 2, 3, 4, 5):
+        return f"{author} · Konsultacja: Maria Bogusz"
+    return author
+
+
 def narr_text(narration) -> str:
     if isinstance(narration, str):
         body = narration.strip()
@@ -38,7 +45,7 @@ def narr_text(narration) -> str:
     c = str(narration.get("C") or "")
     if not a.strip() and not b.strip() and not c.strip():
         return "(cichy krok aktywacji)"
-    return f"A — dzieci: {a}\nB — student: {b}\nC — student+: {c}"
+    return f"A — młodzież: {a}\nB — student: {b}\nC — student+: {c}"
 
 
 def objects(scene: dict) -> str:
@@ -145,7 +152,7 @@ def write_doc(teoria_path: Path) -> None:
     run = title.add_run(f"{data.get('dzial', '')} · {data.get('title', '')} · {data.get('subtitle', '')}")
     run.bold = True
     run.font.size = Pt(16)
-    meta = doc.add_paragraph("dr inż. Anna Sibilska · Konsultacja: Maria Bogusz")
+    meta = doc.add_paragraph(credit(data.get("id")))
     meta.runs[0].italic = True
     if data.get("blurb"):
         doc.add_paragraph(str(data["blurb"]))
@@ -180,7 +187,7 @@ def readme(rows: list[tuple[str, str, str]]) -> str:
         "Każdy plik Word (A4 poziomo) ma tabelę: **Krok | Obiekty na scenie | Interakcja | Tekst objaśniający**.",
         "Gdy lekcja ma klucz `kroki` w pliku ćwiczeń, pod teorią jest druga tabela.",
         "",
-        "Autorka: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.",
+        "Autorka: dr inż. Anna Sibilska. Konsultacja modułów 1–5: Maria Bogusz. W pozostałych lekcjach stopka Word podaje samą autorkę.",
         "",
         "| Plik | Dział | Treść |",
         "|---|---|---|",

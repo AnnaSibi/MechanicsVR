@@ -2,7 +2,7 @@
 
 Wirtualne laboratorium mechaniki w przeglądarce i na goglach WebXR. Jeden program, pięć działów, trzy ścieżki narracji.
 
-**Autorka:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+**Autorka:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
 
 Nota prawna i spis plików pomocniczych: [README.md](README.md). Mapa katalogów i stos: [architektura.md](architektura.md). Numeracja plików lekcji: [lekcje/README.md](lekcje/README.md).
 
@@ -139,7 +139,7 @@ Belka, kratownica i rama zostają układami płaskimi z odcinków (`segment: tru
 
 | Ścieżka | Głos |
 |---|---|
-| A | dzieci: plansza, strzałka, klocek; bez wzorów na tablicy |
+| A | młodzież: plansza, strzałka, klocek; bez wzorów na tablicy |
 | B | student, tekst pod TTS |
 | C | student+: wersory, zapis tomu |
 
@@ -190,7 +190,7 @@ Część gestów z kolumny „Interakcja” silnik realizuje najbliższym istnie
 
 **Krok | Obiekty na scenie | Interakcja | Tekst objaśniający**
 
-Tekst objaśniający skleja trzy ścieżki w jednej komórce (`A — dzieci`, `B — student`, `C — student+`). Kolumna obiektów jest skrótem: wymiar, punkt, wektor, odcinek, tablica, sześcian, macierz. Nie powtarza pełnego stanu z sześciu kolumn (każdy węzeł siatki, każda strefa). Gdy plik ćwiczeń ma `kroki`, pod teorią jest druga tabela. Pusty tekst to „(cichy krok aktywacji)”.
+Tekst objaśniający skleja trzy ścieżki w jednej komórce (`A — młodzież`, `B — student`, `C — student+`). Kolumna obiektów jest skrótem: wymiar, punkt, wektor, odcinek, tablica, sześcian, macierz. Nie powtarza pełnego stanu z sześciu kolumn (każdy węzeł siatki, każda strefa). Gdy plik ćwiczeń ma `kroki`, pod teorią jest druga tabela. Pusty tekst to „(cichy krok aktywacji)”.
 
 Ten skrypt czyta teorię w całości i z pliku ćwiczeń tylko ogon po pierwszym `\nkroki:\n`. Tak omija zapis `gen`, którego `yaml` Pythona nie łyka w ćwiczeniach modułu 5 (znak `?` w kluczu). Parser JavaScript w sali ten ogon czyta bez tego podziału, byle plik był poprawnym YAML.
 
@@ -353,7 +353,7 @@ Pomiar, którego w repozytorium nie ma: czas klatki na Quest 3 i rozmiar paczki 
 
 ## 7. Mowa
 
-Głos lekcji to systemowy syntezator przeglądarki. ElevenLabs, inny serwis głosowy i wybór lektora w interfejsie **nie są podpięte**.
+Lepszy lektor da się podłączyć. Dziś go nie ma: lekcja czyta tekst głosem przeglądarki, a w interfejsie jest tylko wyciszenie. ElevenLabs ani inny serwis głosowy nie jest włączony. Podmiana siedzi w jednym miejscu, `speakPolish`, więc reszta sali może zostać.
 
 ### Co działa teraz
 

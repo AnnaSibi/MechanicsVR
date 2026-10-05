@@ -2,7 +2,7 @@
 
 Dokumentacja **zadania 21** z tutoriala *Mechanics – Tutorial, Part 1* (statyka układów płaskich bez tarcia). Źródło kroków: `src/curriculum/statics.ts` (`statics6Steps`, `bridgeFig`) oraz `src/exercises/statics.ts` (`buildStatics6`).
 
-Autorka: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
+Autorka: dr inż. Anna Sibilska.
 
 ## Dane zadania
 
@@ -71,7 +71,7 @@ Przejście **automatyczne** (ok. 0,4 s). Brak gestu ucznia.
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > _(cichy krok aktywacji)_
 
@@ -111,7 +111,7 @@ Krok **2 / 18** · sekcja *23.1 Most* · cel silnika: `touch`
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Most z dwóch jednakowych daszków. Na środku łączą się zawiasem C — tam wolno się zginać, nie wolno się rozerwać. Dotknij C.
 
@@ -151,7 +151,7 @@ Krok **3 / 18** · sekcja *23.1 Most* · cel silnika: `touch-all`
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Daszki stoją na dwóch nogach: O₁ z lewej i O₂ z prawej. Każda noga może pchać w bok i w górę. Dotknij obu nóg.
 
@@ -200,7 +200,7 @@ Krok **4 / 18** · sekcja *23.1 Most* · cel silnika: `touch`
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Lewe dach obciąża deszcz q i ciężar G. Prawe — ciężar G, poziome pchanie P i kręcenie M. Dotknij P.
 
@@ -261,7 +261,7 @@ _Oczekiwane:_ 4
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Patrzysz na cały most jak na jeden klocek. Dwie nogi, każda pcha w dwie strony. Ile strzałek reakcji nie znamy?
 
@@ -323,7 +323,7 @@ lewe: q · prawe: M, P
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Zadanie 21. Dwa jednakowe daszki ciężaru G, zawias C, nogi O₁ i O₂. Z lewej deszcz q, z prawej kręcenie M i pchanie P. Szukamy pchań w nogach. Czytaj i idź dalej.
 
@@ -376,7 +376,7 @@ Krok **7 / 18** · sekcja *23.2 Zadanie 21 — most krok po kroku* · cel silnik
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Zamień nogi na strzałki: w bok i w górę przy O₁ oraz O₂. Dotknij wszystkich czterech.
 
@@ -441,7 +441,7 @@ _Oczekiwane:_ 3
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Klocek na stole może jechać w bok, w górę i się kręcić — trzy ruchy. Tyle niezależnych równań „nic się nie rusza”. Wybierz, ile.
 
@@ -506,7 +506,7 @@ _Oczekiwane:_ RₓO₁ − RₓO₂ − P = 0
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > W bok: noga O₁ w prawo, noga O₂ w lewo, pchanie P w prawo. Który zapis jest „suma w bok = 0”?
 
@@ -571,7 +571,7 @@ _Oczekiwane:_ RᵧO₁ + RᵧO₂ − qa − 2G = 0
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > W górę: dwie nogi. W dół: deszcz q na długości a oraz dwa ciężary G. Który zapis?
 
@@ -628,7 +628,7 @@ Przeczytaj tekst i naciśnij **Dalej**.
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Trzecie równanie: kręcenie całego mostu wokół zawiasu C. Ciężary G się znoszą (ramiona a−e po obu stronach). Czytaj wzór i idź dalej.
 
@@ -701,7 +701,7 @@ RᵧO₁ = qa + 2G − RᵧO₂
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Równanie kręcenia wokół O₁ da się złożyć z trzech poprzednich (podstawiasz RₓO₁ i RᵧO₁). Czy to nowe, niezależne równanie?
 
@@ -756,7 +756,7 @@ _Podpowiedź:_ Zawias C to miejsce cięcia. Po rozdzieleniu każda strona dostaj
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Brakuje równania — most nie jest jednym klockiem, tylko dwoma daszkami ze wspólnym zawiasem. Rozetnij w C. Dotknij C.
 
@@ -807,7 +807,7 @@ Krok **14 / 18** · sekcja *23.2 Zadanie 21 — most krok po kroku* · cel silni
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Lewe dach samo. W C dorysuj pchania od prawego daszka: w bok i w górę. Dotknij błękitnej strzałki w bok przy C.
 
@@ -866,7 +866,7 @@ _Oczekiwane:_ RₓO₁ − RₓC = 0
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Na lewym dachu w bok: noga O₁ i pchanie od zawiasu. Który zapis?
 
@@ -916,7 +916,7 @@ Krok **16 / 18** · sekcja *23.2 Zadanie 21 — most krok po kroku* · cel silni
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Prawe dach. W C pchania od lewego są odwrotne — jak kłótnia: pchniesz w lewo, tamten czuje pchnięcie w prawo. Dotknij P.
 
@@ -984,7 +984,7 @@ lewe RᵧC ↑  ⇒  prawe RᵧC ↓
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Gdy skleisz oba daszki z powrotem, pchania w zawiasie muszą się znieść. Czy zwroty RₓC z lewej i z prawej są przeciwne?
 
@@ -1059,7 +1059,7 @@ lewe: ΣFₓ, ΣFᵧ, ΣM_O₁
 
 #### Tekst objaśniający
 
-**A — dzieci**
+**A — młodzież**
 
 > Dwa daszki, każdy z trzema „nic się nie rusza”, i sześć strzałek do znalezienia. Da się policzyć wszystkie?
 

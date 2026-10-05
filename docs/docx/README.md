@@ -3,7 +3,7 @@
 Każdy plik Word (A4 poziomo) ma tabelę: **Krok | Obiekty na scenie | Interakcja | Tekst objaśniający**.
 Gdy lekcja ma klucz `kroki` w pliku ćwiczeń, pod teorią jest druga tabela.
 
-Autorka: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
+Autorka: dr inż. Anna Sibilska. Konsultacja modułów 1–5: Maria Bogusz. W pozostałych lekcjach stopka Word podaje samą autorkę.
 
 | Plik | Dział | Treść |
 |---|---|---|

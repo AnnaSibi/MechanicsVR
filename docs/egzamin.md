@@ -10,7 +10,7 @@ Długość stała: **10 pytań**. Trudność zależy od ścieżki wybranej na st
 
 ## Szablon pytań (generator `buildExam`)
 
-| # | ID | Temat | A (dzieci) | B (student) | C (student+) |
+| # | ID | Temat | A (młodzież) | B (student) | C (student+) |
 |---|---|---|---|---|---|
 | 1 | e1 | punkt | 6 kropek w R², 1…3 | 8 punktów w R³, −2…2 | 8 punktów, −3…3, język „wektor wodzący OP” |
 | 2 | e2 | kombinacja | „n w prawo i m w górę” | wskaż wektor combo | wskaż kombinację wersorów |

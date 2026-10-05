@@ -93,7 +93,7 @@ export function LessonHUD() {
       : track === 'practice'
         ? 'Ćwiczenia'
         : path === 'A'
-          ? 'dzieci'
+          ? 'młodzież'
           : path === 'B'
             ? 'student'
             : 'student+'

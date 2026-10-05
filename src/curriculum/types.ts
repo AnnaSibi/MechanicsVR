@@ -223,7 +223,7 @@ export type ModuleDef = {
   steps: Step[]
 }
 
-/** A — dzieci; B — student (TTS v4.0); C — student+ (tom). Jeden argument = te same słowa na trzech poziomach. */
+/** A — młodzież; B — student (TTS v4.0); C — student+ (tom). Jeden argument = te same słowa na trzech poziomach. */
 export function say(A: string, B?: string, C?: string): Narration {
   const student = B ?? A
   const plus = C === undefined || C === '__' ? student : C

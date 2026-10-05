@@ -4,7 +4,7 @@ export const PATHS: { id: PathId; title: string; audience: string; description: 
   {
     id: 'A',
     title: 'Ścieżka A',
-    audience: 'Dzieci',
+    audience: 'Młodzież',
     description:
       'Jeden obraz na krok, drugie zdanie to polecenie gestu. Bez wzorów i żargonu: plansza, strzałka, klocek, pudełko.',
   },

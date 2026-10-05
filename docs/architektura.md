@@ -2,7 +2,7 @@
 
 Wirtualne laboratorium algebry wektorowej w przeglądarce i na goglach (WebXR). Jeden kod, trzy ścieżki narracji, te same gesty.
 
-**Autorka:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+**Autorka:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
 
 ## 1. Stos
 
