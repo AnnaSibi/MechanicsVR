@@ -116,7 +116,7 @@ Iloczyn wektorowy: \((a_y b_z - a_z b_y,\; a_z b_x - a_x b_z,\; a_x b_y - a_y b_
 
 ## 7. Mowa
 
-`src/lib/speech.ts` — Web Speech API, `pl-PL`. Tekst = `step.narration[path]`. Wyciszenie na Home i w HUD.
+`src/lib/speech.ts` — Web Speech API, `pl-PL`, tempo 1,02, pierwszy polski głos przeglądarki. Tekst = `step.narration[path]`. Wyciszenie na Home, w HUD i na panelu VR. Wyboru lektora i ElevenLabs nie ma; opis dopięcia: [projekt.md](projekt.md) §7.
 
 ## 8. Testy
 

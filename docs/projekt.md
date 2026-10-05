@@ -73,7 +73,7 @@ Układ jest prawoskrętny, Y w górę, początek na osiach lekcji. Kamera startu
 
 ### Mowa i zaliczenie
 
-`src/lib/speech.ts` czyta `step.narration[path]` przez Web Speech API, język `pl-PL`. Po poprawnym geście pauza `SUCCEED_MS` (720 ms) i przejście dalej. Ćwiczenie dokleja menu: jeszcze raz, następne, sala (`src/exercises/helpers.ts`).
+`src/lib/speech.ts` czyta `step.narration[path]` przez Web Speech API, język `pl-PL`. Wyboru lektora i ElevenLabs w programie nie ma; szczegóły w [§7](#7-mowa). Po poprawnym geście pauza `SUCCEED_MS` (720 ms) i przejście dalej. Ćwiczenie dokleja menu: jeszcze raz, następne, sala (`src/exercises/helpers.ts`).
 
 ## 2. Zawartość
 
@@ -262,6 +262,37 @@ Belka i kratownica zostają odcinkami. Podmiana pręta na profil z CAD rozjedzie
 
 Krok, który ma pokazać część maszyny, dostaje więc GLB w metrach, z nazwami meshy, po dopisaniu loadera i celu. STEP z dysku konstruktora zostaje przy eksporcie.
 
+### Wyświetlanie i interakcja, których jeszcze nie ma
+
+Dopięcie modeli do sali jest możliwe na obecnym stosie. Three.js i Drei już są w zależnościach. Poniższy układ opisuje tę funkcję, zanim wejdzie do kodu. Dziś `World` jej nie rysuje.
+
+**Plik.** Lekcja wskazuje GLB albo glTF 2.0 serwowany po HTTPS, obok aplikacji. Skala spieczona w metrach, oś Y w górę, nazwy węzłów bez spacji. STEP i plik warsztatowy zostają przy eksporcie do tego GLB.
+
+**Pole sceny.** `SceneSpec` dostaje listę modeli. Parser w `parseKurs.ts` przyjmuje ją tak jak punkty i strzałki. Przykład, jeszcze nieczytany przez salę:
+
+```yaml
+models:
+  - id: wspornik
+    url: /modele/wspornik.glb
+    position: [0, 0, 0]
+    rotation: [0, 0, 0]
+    scale: 1
+    parts:
+      - id: pokrywa
+        movable: true
+      - id: podstawa
+```
+
+`url` jest ścieżką w aplikacji. `parts` wymienia węzły z pliku, które lekcja zna po id. Węzeł pominięty na liście zostaje ozdobą: widać go, promień go nie łapie (`pick: false`).
+
+**Rysowanie.** `World` woła loader Drei (`useGLTF`) tylko na kroku, który ma `models`. Siatka stoi w położeniu, obrocie i skali z YAML, w tym samym układzie co osie lekcji. Jeden model na krok, do około 20 tysięcy trójkątów, gdy obok jest gęsta siatka punktów.
+
+**Dotknięcie.** Klik na pulpicie i laser w VR wołają `touch` z id części, tak jak dziś dla punktu. Cel `touch` z tym id zalicza krok. Podświetlenie idzie po najechaniu i po trafieniu, tym samym śladem co aktywny punkt.
+
+**Przesunięcie.** Część z `movable: true` chwyta się jak punkt o id kończącym się na `-handle`: płaszczyzna przeciągania, na Quest laser i spust. Chwyt palcami zostaje zdjęty, bo na strzałkach gubił mesh. Cel `place` porównuje położenie tej części z pozycją z YAML. Strefa snap może ją dociągnąć, tak jak żółty punkt.
+
+**Czego ten układ nie przejmuje z CAD.** Więzy złożenia, przekrój, wymiary PMI i edycja szkicu zostają w programie CAD. Animacja zapisana w glTF nie jest podpięta pod zegar lekcji. Belka i kratownica dalej są odcinkami; profil z GLB ich nie zastępuje, dopóki cele kroku celują w id odcinka.
+
 ## 5. Testy
 
 `npm test` odpala Vitest. Ostatni pełny przebieg tej gałęzi: **12 plików, 71 testów**. `npm run build` to `tsc -b` i build Vite. `npm run lint` to oxlint.
@@ -319,3 +350,38 @@ Antialiasing jest włączony. Na goglach, gdy klatka spadnie, pierwszym cięciem
 Loader glTF warto trzymać przy leniwym wejściu do sali, tak jak `LabApp`, i wołać `useGLTF` tylko na kroku, który model ma. Jeden GLB na krok, skala spieczona, tekstury małe, bez animacji pakowanej w plik „na zapas”. Instancjonowanie ma sens dla powtarzalnej siatki węzłów pola, nie dla pojedynczego wspornika.
 
 Pomiar, którego w repozytorium nie ma: czas klatki na Quest 3 i rozmiar paczki po `npm run build`. Testy Vitest tego nie zastępują.
+
+## 7. Mowa
+
+Głos lekcji to systemowy syntezator przeglądarki. ElevenLabs, inny serwis głosowy i wybór lektora w interfejsie **nie są podpięte**.
+
+### Co działa teraz
+
+`speakCurrent` w `src/store/session.ts` bierze `step.narration[path]` i oddaje go do `speakPolish` (`src/lib/speech.ts`).
+
+| Ustawienie | Wartość |
+|---|---|
+| API | `window.speechSynthesis`, `SpeechSynthesisUtterance` |
+| Język | `pl-PL` |
+| Tempo | `rate` 1,02 |
+| Wysokość | `pitch` 1 |
+| Lektor | pierwszy głos z listy przeglądarki, którego `lang` zaczyna się od `pl`; gdy takiego nie ma, głos o nazwie zawierającej „polsk” albo „poland”; gdy i tego nie ma, przeglądarka czyta wypowiedź swoim domyślnym głosem przy `lang = pl-PL` |
+
+Nowy krok przerywa poprzednie zdanie (`speechSynthesis.cancel`). Koniec albo błąd ustawia `speechEnded`. Puste zdanie i wyciszenie też od razu kończą mowę, bez odtwarzania.
+
+Wyciszenie jest jednym przełącznikiem: na stronie startowej, na karcie HTML i na panelu VR („Wycisz” / „Włącz głos”). Osobnego suwaka tempa i listy głosów nie ma. `primeVoices` na starcie aplikacji tylko budzi listę głosów systemu, żeby polski lektor zdążył się pojawić przed pierwszym zdaniem.
+
+Na Quest głos jest głosem Meta Browsera. Zestaw polskich głosów zależy od systemu gogli, nie od repozytorium.
+
+### ElevenLabs i zmiana głosu
+
+Żeby lektor był wybrany z listy albo szedł z ElevenLabs, trzeba wymienić środek `speakPolish`. Sesja może zostać: nadal podaje tekst ścieżki A, B albo C i czeka na koniec.
+
+| Kierunek | Co dochodzi |
+|---|---|
+| Inny głos systemowy | lista `speechSynthesis.getVoices()` w HUD i zapis wybranego `voiceURI`. Działa offline, jakość zostaje jakością przeglądarki. Na Quest lista bywa krótka |
+| ElevenLabs | serwer (albo funkcja hostingu) trzyma klucz API. Przeglądarka wysyła tekst, dostaje audio i gra je przez `Audio`. Klucz nie wchodzi do pakietu frontu, bo strona na Quest i na LAN jest publiczna w sieci |
+| Zapas | gdy sieć albo limit ElevenLabs padnie, `speakPolish` wraca do Web Speech API, żeby lekcja nie zamilkła |
+| Koszt i czas | każde zdanie kroku to żądanie i opóźnienie przed mową. Długie narracje ścieżki C są najdroższe. Cache po tekście i ścieżce ucina powtórkę tego samego kroku |
+
+Id głosu ElevenLabs byłby jednym ustawieniem sali, wspólnym dla kursu. Osobny głos na lekcję wymagałby pola w YAML, którego scena dziś nie ma. Polskie głosy w katalogu ElevenLabs trzeba wybrać i sprawdzić na słuchawkach; sam klucz konta ich do programu nie dodaje.

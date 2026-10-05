@@ -12,7 +12,7 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 | Plik | Dla kogo | Treść |
 |---|---|---|
-| [projekt.md](projekt.md) | całość | architektura, zawartość, YAML i Word, modele CAD, testy, optymalizacja |
+| [projekt.md](projekt.md) | całość | architektura, zawartość, YAML i Word, modele CAD i ich interakcja, mowa (bez ElevenLabs), testy, optymalizacja |
 | [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
 | [lekcje/README.md](lekcje/README.md) | **redakcja lekcji** | `RR-rozdział-LL-lekcja-teoria.yaml` czyta sala; obok jest `…-cwiczenia.yaml` |
 | [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
