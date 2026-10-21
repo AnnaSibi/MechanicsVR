@@ -107,6 +107,9 @@ export function World() {
           active={p.id.endsWith('-handle') || touched.includes(p.id)}
         />
       ))}
+      {scene.sumGhost !== false && !scene.parallelogram && !scene.crossProduct && !scene.parallelepiped && (
+        <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
+      )}
       {scene.vectors.map((v) => (
         <VectorArrow
           key={v.id}
@@ -117,9 +120,6 @@ export function World() {
           integerSnap={Boolean(scene.integerSnap)}
         />
       ))}
-      {scene.sumGhost !== false && !scene.parallelogram && !scene.crossProduct && !scene.parallelepiped && (
-        <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
-      )}
       {scene.parallelepiped && !scene.solids && (
         <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />
       )}
@@ -248,6 +248,7 @@ function SumGhost({
       pose={{ from: a.from, to }}
       dim={dim}
       active={false}
+      tipLift={0.02}
     />
   )
 }

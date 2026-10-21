@@ -96,12 +96,15 @@ export function VectorArrow({
   dim,
   active,
   integerSnap = false,
+  tipLift = 0.08,
 }: {
   spec: VectorSpec
   pose: Pose
   dim: 2 | 3
   active: boolean
   integerSnap?: boolean
+  /** Przesunięcie grota ku kamerze w R², żeby nie chował się w duchu sumy ani w pierścieniu. */
+  tipLift?: number
 }) {
   const touch = useSession((s) => s.touch)
   const updateVectorPose = useSession((s) => s.updateVectorPose)
@@ -133,7 +136,7 @@ export function VectorArrow({
   const shaftLen = Math.max(0.06, len - head)
   const shaftCenter = from.clone().addScaledVector(unit, shaftLen / 2)
   const coneCenter = from.clone().addScaledVector(unit, shaftLen + CONE_H / 2)
-  if (dim === 2) coneCenter.z += 0.07
+  if (dim === 2) coneCenter.z += tipLift
   const handle = from.clone().addScaledVector(unit, shaftLen * 0.45)
 
   const plane = useMemo(() => new DragPlane(), [])
@@ -346,6 +349,7 @@ export function VectorArrow({
             <mesh
               position={coneCenter.toArray()}
               quaternion={quat}
+              renderOrder={4}
               pointerEventsType={denyGrab}
               onPointerDown={(e) => start(spec.constraint === 'scale' || spec.constraint === 'orbit' || spec.constraint === 'tip' ? 'tip' : 'body', e)}
             >
