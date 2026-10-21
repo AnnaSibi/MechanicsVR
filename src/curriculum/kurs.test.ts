@@ -11,6 +11,20 @@ describe('kroki z docs/kurs', () => {
     expect(steps[1]?.goal).toEqual({ type: 'touch', id: 'origin' })
     expect(steps[1]?.narration.A).toMatch(/Dotknij/)
     expect(steps[1]?.narration.A).not.toBe(steps[1]?.narration.C)
+    expect(steps[1]?.narration.B).toMatch(/dwuwymiarowego układu współrzędnych/)
+    const para = steps.find((s) => s.id === '1.4.02b')
+    const b = para?.scene.vectors.find((v) => v.id === 'b')
+    expect(b?.from).toEqual([0, 0, 0])
+    expect(b?.to).toEqual([1, 2, 0])
+    const practice = steps.filter((s) => s.section === 'Ćwiczenia')
+    expect(practice.map((s) => s.goal.type)).toEqual([
+      'touch', 'quiz', 'quiz',
+      'touch', 'quiz', 'quiz',
+      'snap', 'quiz', 'quiz',
+      'snap', 'quiz', 'quiz',
+      'touch', 'quiz', 'quiz',
+      'snap', 'quiz', 'quiz',
+    ])
   })
 
   it('skrót narracji kopiuje ten sam tekst na A, B i C', () => {

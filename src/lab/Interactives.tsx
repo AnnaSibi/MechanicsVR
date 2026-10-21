@@ -254,16 +254,17 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
 }
 
 export function SnapRing({ spec, dim }: { spec: SnapSpec; dim: 2 | 3 }) {
-  const r = spec.radius ?? 0.7
+  const ring = 0.26
+  const z = spec.position[2] - 0.06
   return (
-    <group position={spec.position}>
-      <mesh>
-        <sphereGeometry args={[r * 0.55, 18, 18]} />
-        <meshStandardMaterial color="#66f0ff" emissive="#66f0ff" emissiveIntensity={0.55} transparent opacity={0.22} />
+    <group position={[spec.position[0], spec.position[1], z]}>
+      <mesh rotation={dim === 2 ? [0, 0, 0] : [Math.PI / 2, 0, 0]} renderOrder={-2}>
+        <ringGeometry args={[ring - 0.01, ring + 0.014, 72]} />
+        <meshBasicMaterial color="#b7f3ff" transparent opacity={0.42} side={DoubleSide} depthWrite={false} />
       </mesh>
-      <mesh rotation={dim === 2 ? [0, 0, 0] : [Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[r * 0.72, 0.035, 10, 48]} />
-        <meshStandardMaterial color="#66f0ff" emissive="#66f0ff" emissiveIntensity={0.9} transparent opacity={0.95} />
+      <mesh rotation={dim === 2 ? [0, 0, 0] : [Math.PI / 2, 0, 0]} renderOrder={-2}>
+        <ringGeometry args={[0.035, 0.055, 24]} />
+        <meshBasicMaterial color="#e7fbff" transparent opacity={0.28} side={DoubleSide} depthWrite={false} />
       </mesh>
     </group>
   )

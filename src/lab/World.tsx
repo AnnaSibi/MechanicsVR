@@ -93,6 +93,12 @@ export function World() {
         dim={scene.dim}
         gridTone={envGridTone(vrEnv)}
       />
+      {pair && (
+        <ParallelogramFill spec={pair} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : pair.color} />
+      )}
+      {scene.snaps.map((z) => (
+        <SnapRing key={z.id} spec={z} dim={scene.dim} />
+      ))}
       {scene.points.map((p) => (
         <PointSphere
           key={p.id}
@@ -111,14 +117,8 @@ export function World() {
           integerSnap={Boolean(scene.integerSnap)}
         />
       ))}
-      {scene.snaps.map((z) => (
-        <SnapRing key={z.id} spec={z} dim={scene.dim} />
-      ))}
       {scene.sumGhost !== false && !scene.parallelogram && !scene.crossProduct && !scene.parallelepiped && (
         <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
-      )}
-      {pair && (
-        <ParallelogramFill spec={pair} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : pair.color} />
       )}
       {scene.parallelepiped && !scene.solids && (
         <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />

@@ -133,6 +133,7 @@ export function VectorArrow({
   const shaftLen = Math.max(0.06, len - head)
   const shaftCenter = from.clone().addScaledVector(unit, shaftLen / 2)
   const coneCenter = from.clone().addScaledVector(unit, shaftLen + CONE_H / 2)
+  if (dim === 2) coneCenter.z += 0.07
   const handle = from.clone().addScaledVector(unit, shaftLen * 0.45)
 
   const plane = useMemo(() => new DragPlane(), [])

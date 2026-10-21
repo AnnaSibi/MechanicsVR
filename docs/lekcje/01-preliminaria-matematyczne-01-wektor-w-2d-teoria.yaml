@@ -40,7 +40,7 @@ kroki:
     mode: goal
     narration:
       A: Zacznij od tego punktu. To O — miejsce, od którego liczymy wszystko na planszy. Dotknij go.
-      B: To jest początek układu, punkt O. Stąd liczymy wszystkie współrzędne. Dotknij go.
+      B: Witaj na wirtualnej lekcji algebry wektorowej. Na wstępie zagłębimy się w tajemnice dwuwymiarowego układu współrzędnych, oznaczanego jako R².
       C: Witaj w wirtualnym laboratorium. Ten punkt to początek układu współrzędnych, oznaczany literą O (origin). Dotknij go, aby wyruszyć ku R².
     hint: Dotknij złotej sfery w środku — to początek układu.
     scene:
@@ -68,7 +68,7 @@ kroki:
     mode: explore
     narration:
       A: To O — miejsce, od którego liczymy wszystko na planszy.
-      B: To jest początek układu, punkt O. Stąd liczymy wszystkie współrzędne.
+      B: Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów w tej przestrzeni.
       C: Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów w tej przestrzeni.
     scene:
       dim: 2
@@ -94,7 +94,7 @@ kroki:
     mode: explore
     narration:
       A: Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
-      B: Oś X jest pozioma i biegnie w obie strony — leżą na niej liczby rzeczywiste.
+      B: Przez punkt O przechodzi oś X. Jest to pozioma oś układu współrzędnych.
       C: Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
     scene:
       dim: 2
@@ -148,7 +148,7 @@ kroki:
     mode: explore
     narration:
       A: Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
-      B: Oś X jest pozioma i biegnie w obie strony — leżą na niej liczby rzeczywiste.
+      B: Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
       C: Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
     scene:
       dim: 2
@@ -174,7 +174,7 @@ kroki:
     mode: explore
     narration:
       A: Oś Y stoi pionowo, prosto do osi X. Razem robią kratkę planszy.
-      B: Oś Y stoi prostopadle do osi X. Razem tworzą płaszczyznę R².
+      B: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
       C: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
     scene:
       dim: 2
@@ -227,7 +227,7 @@ kroki:
     mode: explore
     narration:
       A: "Każde pole planszy ma dwie liczby: najpierw w bok, potem w górę albo w dół."
-      B: Każdy punkt na płaszczyźnie zapisujemy parą liczb (x, y).
+      B: Położenie dowolnego punktu w układzie zdefiniowane jest przez dwie liczby, współrzędną poziomą iks i pionową igrek.
       C: W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych x i y.
     scene:
       dim: 2
@@ -253,7 +253,7 @@ kroki:
     mode: goal
     narration:
       A: Najpierw idź w bok. Wybierz pole, które ma pierwszą liczbę równą 2.
-      B: Pierwsza liczba pary to x. Wybierz punkt o współrzędnej x = 2.
+      B: Pierwsza liczba to współrzędna na osi X, np. x równe dwa. Wybierz odpowiadający temu punkt.
       C: Pierwsza współrzędna to x. Wybierz punkt leżący na prostej x = 2.
     hint: Szukamy punktu leżącego na pionowej prostej x = 2.
     wrongText: To nie jest punkt o współrzędnej x = 2. Spróbuj ponownie.
@@ -314,7 +314,7 @@ kroki:
     mode: goal
     narration:
       A: Wskaż pole (−2, −1). Ujemne liczby leżą na lewo i w dół od O.
-      B: Każdy punkt na płaszczyźnie zapisujemy parą liczb (x, y). Dotknij punktu (−2, −1).
+      B: Druga liczba to współrzędna na osi Y. Dotknij punkt o współrzędnych minus dwa i minus jeden.
       C: W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych x i y. Np. x minus dwa i y minus jeden. Dotknij odpowiadający temu punkt.
     hint: "Trzeci oktant płaszczyzny: x ujemne, y ujemne."
     wrongText: To nie jest poprawny punkt.
@@ -544,7 +544,7 @@ kroki:
     mode: goal
     narration:
       A: Połącz O z tym polem. Ta strzałka jest przyklejona do startu — to wektor zaczepiony. Dotknij go.
-      B: "Strzałka z O do (2, 3) to wektor zaczepiony: ma ustalony początek. Zapisujemy go a = (2, 3). Dotknij go."
+      B: Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.
       C: Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.
     scene:
       dim: 2
@@ -714,7 +714,7 @@ kroki:
     mode: explore
     narration:
       A: Długość kroku liczymy z dwóch przyprostokątnych. Dla a = (3, 4) trójkąt 3–4–5 daje długość 5. Tu a = (2, 3).
-      B: Długość wektora liczymy ze wzoru |a| = √(ax² + ay²).
+      B: Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa. |a| = √(ax² + ay²).
       C: Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa.
     scene:
       dim: 2
@@ -777,7 +777,7 @@ kroki:
     mode: goal
     narration:
       A: Wektorem ślizgowym nazywamy krok, który możemy wykonywać tylko wzdłuż określonej linii. Przesuń go wzdłuż tej linii.
-      B: "Wektor ślizgowy (przesuwny) można przesuwać wzdłuż linii prostej. Przykład: wektor przyspieszenia. Przesuń go wzdłuż linii działania."
+      B: Wektor przesuwny, zwany również z języka angielskiego ślizgowy, można przesuwać wzdłuż linii prostej. Przesuń wektor wzdłuż zaznaczonej prostej zwanej linią działania.
       C: Wektor ślizgowy, lub inaczej przesuwny, to taki wektor, który możemy swobodnie przesuwać wzdłuż linii prostej. Przesuń go wzdłuż linii działania.
     hint: Chwyć trzon strzałki. Wolno jej jechać wyłącznie po różowej prostej — do świecącego pierścienia.
     scene:
@@ -828,7 +828,7 @@ kroki:
     mode: goal
     narration:
       A: Tę samą strzałkę wolno przesunąć na inne pole. Długość i kierunek zostają — to wektor swobodny. Przesuń go.
-      B: Wektor swobodny wolno przesunąć w inne miejsce. Długość, kierunek i zwrot zostają bez zmian. Przesuń go.
+      B: Wektor swobodny można dowolnie przemieszczać w przestrzeni przy stałej długości, kierunku i zwrocie. Złap wektor i przesuń go w zaznaczone miejsce.
       C: Wektor swobodny to taki, który możemy swobodnie przemieszczać w przestrzeni, ale jego długość, kierunek i zwrot pozostają niezmienne. Złap wektor i przesuń go w przestrzeni.
     hint: Chwyć i przenieś strzałkę równolegle — kierunek zostaje zamrożony.
     scene:
@@ -878,7 +878,7 @@ kroki:
     mode: explore
     narration:
       A: Gratuluję, poznałeś definicję wektora i potrafisz rozróżnić wektor zaczepiony, ślizgowy i swobodny. Przejdziemy teraz do podstawowych operacji na wektorach — skalowania i sumowania.
-      B: "Gratulacje — znasz definicję wektora i rozróżniasz zaczepiony, ślizgowy i swobodny. Dalej: skalowanie i sumowanie."
+      B: Gratulacje — znasz definicję wektora i rozróżniasz wektory zaczepiony, przesuwny i swobodny. Dalej omówimy skalowanie i sumowanie wektorów.
       C: "Gratulacje — znasz definicję wektora i rozróżniasz zaczepiony, ślizgowy i swobodny. Dalej: skalowanie i sumowanie."
     scene:
       dim: 2
@@ -992,7 +992,7 @@ kroki:
     mode: goal
     narration:
       A: Suwak w plus wydłuża krok, nie zmieniając strony. Ustaw λ = 2.
-      B: Mnożenie przez liczbę λ zmienia długość wektora, a zwrot zostaje. Ustaw λ = 2.
+      B: Skalowanie wektora to zmiana jego długości, ale przy zachowaniu jego kierunku i zwrotu. Dokonujemy go, mnożąc jego współrzędne przez tę samą liczbę. Chwyć grot i rozciągnij wektor. Ustaw λ = 2.
       C: Skalowaniem nazywamy mnożenie wektora przez skalar. Zmienia ono normę wektora, ale zachowuje jego kierunek. Ustaw λ = 2.
     hint: Chwyć grot cyjanowej strzałki i wyciągnij ją do świecącego pierścienia (λ ≈ 2).
     scene:
@@ -1120,7 +1120,7 @@ kroki:
     mode: goal
     narration:
       A: Krok wstecz o tej samej długości to wektor przeciwny. Ustaw λ = −1.
-      B: Wektor przeciwny to (−1)·a, czyli −a. Ma tę samą długość i kierunek, a zwrot przeciwny.
+      B: Wektor przeciwny to wektor przeskalowany o wartość minus jeden.
       C: Wektor przeskalowany przez wartość minus jeden nazywamy wektorem przeciwnym do wektora początkowego.
     scene:
       dim: 2
@@ -1183,7 +1183,7 @@ kroki:
     mode: explore
     narration:
       A: "Suwak umie wydłużyć, skrócić albo odwrócić krok. Dalej: dokładanie kroków."
-      B: "W tym rozdziale nauczyliśmy się skalowania wektora. Dalej: dodawanie i odejmowanie."
+      B: W tym rozdziale nauczyliśmy się skalowania wektora. Dalej czeka nas dodawanie i odejmowanie wektorów.
       C: "W tym rozdziale nauczyliśmy się skalowania dwuwymiarowego wektora. Dalej: dodawanie i odejmowanie."
     scene:
       dim: 2
@@ -1270,7 +1270,7 @@ kroki:
     mode: goal
     narration:
       A: Dołóż drugi krok na koniec pierwszego. Razem dają jeden duży krok — sumę. Przeciągnij b na koniec a.
-      B: "Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi. Graficznie widać to w metodzie trójkąta: początek b kładziemy na końcu a."
+      B: "Dodając wektory, sumujemy osobno ich poziome i pionowe składowe. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem. Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi X i Y. Graficznie widać to w metodzie trójkąta: początek wektora b zaczepiamy na końcu wektora a."
       C: Rachunkowo dodawanie polega na dodaniu odpowiednich składowych, a graficznie korzystamy z metody trójkąta. Chwyć wektor b i przeciągnij go na koniec wektora a.
     hint: Chwyć jasną kulkę na wektorze b i dociągnij ogon do grotu a (świecący pierścień). Zielona strzałka pokazuje sumę.
     scene:
@@ -1331,7 +1331,7 @@ kroki:
     mode: explore
     narration:
       A: Z dwóch kroków złóż ramkę. Przekątna ramki to ta sama suma.
-      B: Ta sama suma jest przekątną równoległoboku zbudowanego na wektorach a i b.
+      B: Ta sama suma jest też przekątną równoległoboku zbudowanego na wektorach a i b.
       C: Ta sama suma jest przekątną równoległoboku zbudowanego na wektorach a i b — druga metoda graficzna obok trójkąta. Dla a = (2, 1) i b = (1, 2) otrzymujemy a + b = (3, 3).
     scene:
       dim: 2
@@ -1361,39 +1361,55 @@ kroki:
           label: a
         - id: b
           from:
-            - 2
-            - 1
+            - 0
+            - 0
             - 0
           to:
-            - 3
-            - 3
+            - 1
+            - 2
             - 0
           color: "#66f0ff"
           label: b
+        - id: b-shift
+          from:
+            - 2
+            - 1
+            - 0.04
+          to:
+            - 3
+            - 3
+            - 0.04
+          color: "#66f0ff"
+          opacity: 0.9
+        - id: a-shift
+          from:
+            - 1
+            - 2
+            - 0.04
+          to:
+            - 3
+            - 3
+            - 0.04
+          color: "#ffd166"
+          dashed: true
+          opacity: 0.55
         - id: sum
           from:
             - 0
             - 0
-            - 0
+            - 0.08
           to:
             - 3
             - 3
-            - 0
+            - 0.08
           color: "#5dff8a"
           label: a+b
-        - id: para
-          from:
-            - 1
-            - 2
-            - 0
-          to:
-            - 3
-            - 3
-            - 0
-          color: "#ffd166"
-          dashed: true
-          opacity: 0.5
       snaps: []
+      parallelogram:
+        aId: a
+        bId: b
+        color: "#9ad7ff"
+      sumGhost: false
       formula: a + b = (2+1, 1+2) = (3, 3)
     goal:
       type: continue
@@ -1463,7 +1479,7 @@ kroki:
     mode: goal
     narration:
       A: Wektor zerowy ma pokrywające się początek i koniec. Dotknij O.
-      B: Wektor zerowy ma pokrywający się początek i koniec. Jego długość wynosi zero i nie wyznacza żadnego kierunku. Dotknij O.
+      B: Wektor zerowy ma pokrywający się początek i koniec. Jego długość wynosi zero i nie wyznacza żadnego kierunku. Dotknij wektor zerowy.
       C: Wektor zerowy ma pokrywające się początek i koniec. Dotknij początek układu reprezentujący wektor zerowy.
     scene:
       dim: 2
@@ -1491,7 +1507,7 @@ kroki:
     mode: goal
     narration:
       A: Żeby odjąć b, odwróć ten krok i dołóż go na koniec a.
-      B: "Różnica wektorów to suma z wektorem przeciwnym: a − b = a + (−b)."
+      B: Odejmowanie wektorów jest równoważne dodaniu wektora przeciwnego.
       C: Odjęcie wektora jest równoważne dodaniu wektora przeciwnego.
     scene:
       dim: 2
@@ -1551,7 +1567,7 @@ kroki:
     mode: goal
     narration:
       A: Wskaż a − b — duży krok po odwróceniu b.
-      B: Wskaż wektor a − b.
+      B: Zlokalizuj i dotknij wektor będący różnicą wektorów a i b.
       C: Zlokalizuj i dotknij wektora będącego różnicą a i b.
     wrongText: To nie jest wektor różnicy. Szukamy przekątnej od O do końca −b.
     scene:
@@ -1626,7 +1642,7 @@ kroki:
     mode: explore
     narration:
       A: "Koniec planszy. Dalej: pokój z trzecią osią. Brawo!"
-      B: Na tym kończymy R². W kolejnym module — przestrzeń R³ i wersory. Gratulacje!
+      B: Na tym kończymy wprowadzenie do R² i podstaw wektorów. W kolejnym module — układ trójwymiarowy i wersory. Gratulacje!
       C: Na tym kończymy wprowadzenie do R² i podstaw wektorów. W kolejnym module — układ trójwymiarowy i wersory. Gratulacje!
     scene:
       dim: 2

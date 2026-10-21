@@ -7,18 +7,21 @@ import { WorldLabel } from './WorldLabel'
 
 function Tick({ axis, i, range }: { axis: 'x' | 'y' | 'z'; i: number; range: number }) {
   if (i === 0 || Math.abs(i) > range) return null
-  const pos: [number, number, number] =
-    axis === 'x' ? [i, 0, 0] : axis === 'y' ? [0, i, 0] : [0, 0, i]
   const color = AXIS[axis]
+  const pos: [number, number, number] =
+    axis === 'x' ? [i, 0, 0.03] : axis === 'y' ? [0, i, 0.04] : [0.03, 0, i]
   const size: [number, number, number] =
-    axis === 'x' ? [0.045, 0.18, 0.045] : axis === 'y' ? [0.18, 0.045, 0.045] : [0.18, 0.045, 0.045]
+    axis === 'x' ? [0.035, 0.16, 0.035] : axis === 'y' ? [0.28, 0.032, 0.032] : [0.16, 0.032, 0.032]
+  const mark: [number, number, number] = axis === 'y' ? [-0.1, 0, 0] : [0, 0, 0]
+  const label: [number, number, number] =
+    axis === 'y' ? [-0.42, 0, 0] : axis === 'z' ? [0.34, 0, 0] : [0, -0.28, 0]
   return (
     <group position={pos}>
-      <mesh>
+      <mesh position={mark}>
         <boxGeometry args={size} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} />
       </mesh>
-      <WorldLabel position={[0, -0.22, 0]} color={color} fontSize={0.14}>
+      <WorldLabel position={label} color={color} fontSize={0.14}>
         {String(i)}
       </WorldLabel>
     </group>
