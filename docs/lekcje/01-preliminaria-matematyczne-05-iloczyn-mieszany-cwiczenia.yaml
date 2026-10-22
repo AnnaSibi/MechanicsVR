@@ -196,6 +196,7 @@ kroki:
         aId: a
         bId: b
         cId: c
+      hideReadouts: true
     goal:
       type: touch
       id: c
@@ -266,6 +267,7 @@ kroki:
         title: Objętość
         text: Oblicz [a, b, c] = a · (b × c).
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: 1 · 2 · 3 przy krawędziach wzdłuż osi.
     expectedText: "6"
     goal:
@@ -339,6 +341,7 @@ kroki:
         title: Płaskie
         text: "[a, b, c] przy c w płaszczyźnie a, b."
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: Płaskie pudełko nie ma wysokości.
     expectedText: "0"
     goal:
@@ -418,6 +421,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -488,6 +492,7 @@ kroki:
         title: Znak
         text: Użyj antysymetrii iloczynu mieszanego.
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: Zamiana dwóch argumentów odwraca orientację.
     expectedText: −4
     goal:
@@ -562,6 +567,7 @@ kroki:
         title: Czworościan
         text: Objętość czworościanu to jedna szósta |[a, b, c]|.
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: Najpierw połowa graniastosłupa, potem jeszcze jedna trzecia.
     expectedText: "1"
     goal:
@@ -642,6 +648,7 @@ kroki:
       snaps: []
       sumGhost: false
       rightHand: true
+      hideReadouts: true
     goal:
       type: touch
       id: k
@@ -711,6 +718,7 @@ kroki:
         title: Kolejność cykliczna
         text: Cykliczne przestawienie zachowuje znak.
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: Przesunięcie w kółko zostawia orientację.
     expectedText: "5"
     goal:
@@ -783,6 +791,7 @@ kroki:
         id: board
         title: Zero w iloczynie
         text: Podstaw wektor zerowy do iloczynu skalarnego.
+      hideReadouts: true
     wrongText: Skalar z wektorem zerowym jest zerem.
     expectedText: "0"
     goal:
@@ -866,6 +875,7 @@ kroki:
         aId: a
         bId: b
         color: "#9ad7ff"
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -935,6 +945,7 @@ kroki:
         title: Współpłaszczyznowość
         text: Warunek współpłaszczyznowości a, b, c.
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: Objętość zero oznacza brak wysokości.
     expectedText: a · (b × c) = 0
     goal:
@@ -1012,6 +1023,7 @@ kroki:
         bId: j
         cId: k
       rightHand: true
+      hideReadouts: true
     wrongText: Wersory osi w kolejności prawej dłoni dają jeden.
     expectedText: "1"
     goal:
@@ -1091,6 +1103,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -1163,6 +1176,7 @@ kroki:
         aId: i
         bId: k
         cId: j
+      hideReadouts: true
     wrongText: Lewa kolejność daje minus jeden.
     expectedText: −1
     goal:
@@ -1236,6 +1250,7 @@ kroki:
         title: Liczba
         text: a · (b × c) jest skalarem. Wskaż typ.
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: Na końcu stoi iloczyn skalarny, więc zostaje liczba.
     expectedText: liczba
     goal:
@@ -1318,6 +1333,7 @@ kroki:
           radius: 0.55
       sumGhost: false
       parallelepiped: *a1
+      hideReadouts: true
     goal:
       type: snap
       objectId: a
@@ -1389,6 +1405,7 @@ kroki:
         title: Wysokość
         text: "|[a, b, c]| = pole podstawy razy wysokość. Wskaż objętość."
       parallelepiped: *a1
+      hideReadouts: true
     wrongText: Objętość to pole podstawy razy wysokość.
     expectedText: "8"
     goal:
@@ -1473,6 +1490,7 @@ kroki:
         id: board
         title: Podwojenie krawędzi
         text: Skalar wolno wyjąć z iloczynu mieszanego.
+      hideReadouts: true
     wrongText: Jedna krawędź dwa razy dłuższa podwaja objętość.
     expectedText: "6"
     goal:

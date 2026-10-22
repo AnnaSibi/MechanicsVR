@@ -165,6 +165,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -222,6 +223,7 @@ kroki:
         id: board
         title: Kąt prosty
         text: a · b przy kącie 90°. Wskaż wartość.
+      hideReadouts: true
     wrongText: Przy kącie prostym iloczyn skalarny znika.
     expectedText: "0"
     goal:
@@ -283,6 +285,7 @@ kroki:
         id: board
         title: Liczby
         text: a · b = a_x b_x + a_y b_y. Wskaż (1, 2) · (3, 4).
+      hideReadouts: true
     wrongText: Pomnóż składowe parami i dodaj.
     expectedText: "11"
     goal:
@@ -360,6 +363,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: zgodny
@@ -418,6 +422,7 @@ kroki:
         id: board
         title: Zgodny zwrot
         text: sgn(a · b) przy θ = 0 i a, b ≠ 0.
+      hideReadouts: true
     wrongText: Ostry kąt daje dodatni iloczyn.
     expectedText: dodatni
     goal:
@@ -479,6 +484,7 @@ kroki:
         id: board
         title: Przeciwny zwrot
         text: sgn(a · b) przy θ = 180°.
+      hideReadouts: true
     wrongText: Kąt rozwarty daje ujemny iloczyn.
     expectedText: ujemny
     goal:
@@ -569,6 +575,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -626,6 +633,7 @@ kroki:
         id: board
         title: Wzór z cosinusem
         text: Oblicz 2 · 3 · cos 60°.
+      hideReadouts: true
     wrongText: Dwa razy trzy razy jedna druga.
     expectedText: "3"
     goal:
@@ -687,6 +695,7 @@ kroki:
         id: board
         title: Rzut
         text: Rzut (3, 4) na i = (1, 0). Wskaż a · i.
+      hideReadouts: true
     wrongText: Na oś x zostaje pierwsza składowa.
     expectedText: "3"
     goal:
@@ -764,6 +773,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: j
@@ -821,6 +831,7 @@ kroki:
         id: board
         title: Wersory osi
         text: i · j dla prostopadłych wersorów. Wskaż wartość.
+      hideReadouts: true
     wrongText: Osie x i y są prostopadłe.
     expectedText: "0"
     goal:
@@ -871,6 +882,7 @@ kroki:
         id: board
         title: Kwadrat długości
         text: Oblicz a · a.
+      hideReadouts: true
     wrongText: Iloczyn strzałki przez siebie samą to kwadrat długości.
     expectedText: "5"
     goal:
@@ -948,6 +960,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -1005,6 +1018,7 @@ kroki:
         id: board
         title: Zero i niezerowy
         text: Oblicz iloczyn tych dwóch wektorów.
+      hideReadouts: true
     wrongText: Jedna stoi w poziomie, druga w pionie.
     expectedText: "0"
     goal:
@@ -1078,6 +1092,7 @@ kroki:
         id: board
         title: Skalowanie
         text: Wyciągnij stałą przed iloczyn.
+      hideReadouts: true
     wrongText: Liczbę wolno wyjąć przed kropkę.
     expectedText: "8"
     goal:
@@ -1155,6 +1170,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -1213,6 +1229,7 @@ kroki:
         id: board
         title: Kąt ostry
         text: θ przy a · b > 0.
+      hideReadouts: true
     wrongText: Dodatni cosinus oznacza kąt mniejszy niż prosty.
     expectedText: ostry
     goal:
@@ -1275,6 +1292,7 @@ kroki:
         id: board
         title: Jednostki pracy
         text: sgn(F · dr) przy zgodnych zwrotach.
+      hideReadouts: true
     wrongText: Zgodne zwroty dają dodatnią pracę.
     expectedText: dodatni
     goal:

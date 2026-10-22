@@ -131,6 +131,7 @@ kroki:
       vectors: []
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -191,6 +192,7 @@ kroki:
         id: board
         title: Składowe w przestrzeni
         text: Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P.
+      hideReadouts: true
     wrongText: Odejmij współrzędne początku od końca, także na z.
     expectedText: (3, 2, 0)
     goal:
@@ -241,6 +243,7 @@ kroki:
         id: board
         title: Długość 1-2-2
         text: Oblicz |(1, 2, 2)|.
+      hideReadouts: true
     wrongText: Suma kwadratów składowych wynosi 9.
     expectedText: "3"
     goal:
@@ -316,6 +319,7 @@ kroki:
           color: "#66f0ff"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: k
@@ -384,6 +388,7 @@ kroki:
         id: board
         title: Wersor osi
         text: Który wektor jest równy k?
+      hideReadouts: true
     wrongText: Wersor ma długość 1 i leży na osi.
     expectedText: (0, 0, 1)
     goal:
@@ -434,6 +439,7 @@ kroki:
         id: board
         title: Rozkład
         text: Zapisz 2i − k.
+      hideReadouts: true
     wrongText: i to x, j to y, k to z.
     expectedText: (2, 0, −1)
     goal:
@@ -502,6 +508,7 @@ kroki:
           anchor: tail
           radius: 0.6
       sumGhost: true
+      hideReadouts: true
     goal:
       type: snap
       objectId: b
@@ -560,6 +567,7 @@ kroki:
         id: board
         title: Suma w R3
         text: Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1).
+      hideReadouts: true
     wrongText: Dodaj trzy składowe osobno.
     expectedText: (1, 1, 1)
     goal:
@@ -610,6 +618,7 @@ kroki:
         id: board
         title: Długość wersora
         text: Oblicz |i|.
+      hideReadouts: true
     wrongText: Wersor ma długość jeden.
     expectedText: "1"
     goal:
@@ -656,6 +665,7 @@ kroki:
           label: a
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: origin
@@ -713,6 +723,7 @@ kroki:
         id: board
         title: Wektor zerowy
         text: Wskaż 0.
+      hideReadouts: true
     wrongText: Jedna niezerowa składowa już daje długość dodatnią.
     expectedText: (0, 0, 0)
     goal:
@@ -786,6 +797,7 @@ kroki:
         title: Prawa ręka
         text: Która baza jest prawoskrętna w kolejności i, j, k?
       rightHand: true
+      hideReadouts: true
     wrongText: Kciuk, palec i dłoń zamykają x, y, z.
     expectedText: x, y, z
     goal:
@@ -842,6 +854,7 @@ kroki:
           anchor: tip
           radius: 0.55
       sumGhost: false
+      hideReadouts: true
     goal:
       type: snap
       objectId: a
@@ -889,6 +902,7 @@ kroki:
         id: board
         title: Normalizacja
         text: Oblicz a/|a| dla a = (0, 3, 0).
+      hideReadouts: true
     wrongText: Podziel każdą składową przez długość.
     expectedText: (0, 1, 0)
     goal:
@@ -950,6 +964,7 @@ kroki:
         id: board
         title: Różnica
         text: Oblicz (2, 2, 2) − (2, 0, 1).
+      hideReadouts: true
     wrongText: Na x zostaje zero, na y dwa, na z jeden.
     expectedText: (0, 2, 1)
     goal:
@@ -1027,6 +1042,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -1084,6 +1100,7 @@ kroki:
         id: board
         title: Przeciwny
         text: Wskaż −a dla a = (1, −2, 3).
+      hideReadouts: true
     wrongText: Zmień znak przy każdej składowej.
     expectedText: (−1, 2, −3)
     goal:
@@ -1134,6 +1151,7 @@ kroki:
         id: board
         title: Długość kwadratu
         text: Oblicz |(0, 1, 2)|.
+      hideReadouts: true
     wrongText: Długość to pierwiastek z sumy kwadratów.
     expectedText: √5
     goal:

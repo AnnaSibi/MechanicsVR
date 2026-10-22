@@ -170,6 +170,7 @@ kroki:
           color: "#9ecbff"
       vectors: []
       snaps: []
+      hideReadouts: true
   - section: Ćwiczenia
     mode: goal
     id: 1.e.02
@@ -215,6 +216,7 @@ kroki:
         id: board
         title: Współrzędne
         text: Trzy w prawo i jeden w górę. Która para?
+      hideReadouts: true
   - id: 1.e.03
     section: Ćwiczenia
     title: Składowe
@@ -269,6 +271,7 @@ kroki:
         id: board
         title: Składowe
         text: Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
+      hideReadouts: true
     wrongText: Odejmij współrzędne początku od końca.
     expectedText: (3, 4)
     goal:
@@ -348,6 +351,7 @@ kroki:
             - 0
           color: "#9aa7c2"
       snaps: []
+      hideReadouts: true
   - id: 1.e.05
     section: Ćwiczenia
     title: Wspólne składowe
@@ -402,6 +406,7 @@ kroki:
         id: board
         title: Wspólne składowe
         text: Wektor swobodny (1, 3) przesunięty równolegle. Co jest niezmiennikiem?
+      hideReadouts: true
     wrongText: Liczysz koniec minus początek, nie miejsce na kartce.
     expectedText: (1, 3)
     goal:
@@ -452,6 +457,7 @@ kroki:
         id: board
         title: Długość
         text: Oblicz |(3, 4)|.
+      hideReadouts: true
     wrongText: Trójkąt 3-4-5. Długość wynosi 5.
     expectedText: "5"
     goal:
@@ -522,6 +528,7 @@ kroki:
           forObject: b
           anchor: tail
           radius: 0.6
+      hideReadouts: true
   - id: 1.e.08
     section: Ćwiczenia
     title: Suma
@@ -573,6 +580,7 @@ kroki:
         id: board
         title: Suma
         text: Oblicz (1, 0) + (0, 2).
+      hideReadouts: true
     wrongText: Dodaj x do x oraz y do y.
     expectedText: (1, 2)
     goal:
@@ -634,6 +642,7 @@ kroki:
         id: board
         title: Trójkąt
         text: "Metoda trójkąta: (2, 0) + (0, 2). Wskaż sumę."
+      hideReadouts: true
     wrongText: Ustaw drugą strzałkę na grocie pierwszej.
     expectedText: (2, 2)
     goal:
@@ -704,6 +713,7 @@ kroki:
           forObject: neg-b
           anchor: tail
           radius: 0.6
+      hideReadouts: true
   - id: 1.e.11
     section: Ćwiczenia
     title: Różnica
@@ -755,6 +765,7 @@ kroki:
         id: board
         title: Różnica
         text: Oblicz (4, 1) − (1, 1).
+      hideReadouts: true
     wrongText: Odejmij składowe po kolei.
     expectedText: (3, 0)
     goal:
@@ -816,6 +827,7 @@ kroki:
         id: board
         title: Skalar ujemny
         text: Oblicz −1 · (2, 0).
+      hideReadouts: true
     wrongText: Każdą składową pomnóż przez −1.
     expectedText: (−2, 0)
     goal:
@@ -897,6 +909,7 @@ kroki:
             - 0
           color: "#9aa7c2"
       snaps: []
+      hideReadouts: true
   - id: 1.e.14
     section: Ćwiczenia
     title: Równoległe
@@ -982,6 +995,7 @@ kroki:
         id: board
         title: Równoległe
         text: Który wektor jest równoległy do (2, 0)?
+      hideReadouts: true
     wrongText: Szukaj strzałki wzdłuż tej samej prostej.
     expectedText: (4, 0)
     goal:
@@ -1077,6 +1091,7 @@ kroki:
         id: board
         title: Prostopadłe
         text: Który wektor spełnia a · (2, 0) = 0?
+      hideReadouts: true
     wrongText: Prostopadła do osi x stoi w pionie.
     expectedText: (0, 3)
     goal:
@@ -1152,6 +1167,7 @@ kroki:
           forObject: odwrot
           anchor: tip
           radius: 0.45
+      hideReadouts: true
   - id: 1.e.17
     section: Ćwiczenia
     title: Wektor zerowy
@@ -1225,6 +1241,7 @@ kroki:
         id: board
         title: Wektor zerowy
         text: Który wektor jest wektorem zerowym?
+      hideReadouts: true
     wrongText: Długość zero mają tylko obie składowe równe zero.
     expectedText: (0, 0)
     goal:
@@ -1286,6 +1303,7 @@ kroki:
         id: board
         title: Długość po skalowaniu
         text: "|(2a)| przy |a| = 3. Wskaż wynik."
+      hideReadouts: true
     wrongText: Długość mnożysz przez wartość bezwzględną λ.
     expectedText: "6"
     goal:

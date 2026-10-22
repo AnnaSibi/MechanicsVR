@@ -43,6 +43,7 @@ kroki:
         id: board
         title: Skalar
         text: Masa jest skalarem. Wskaż opis.
+      hideReadouts: true
     wrongText: Masa nie wskazuje kierunku.
     expectedText: liczba bez zwrotu
     goal:
@@ -93,6 +94,7 @@ kroki:
         id: board
         title: Wektor
         text: Siła jest wektorem. Wskaż rysunek.
+      hideReadouts: true
     wrongText: Siła wskazuje, w którą stronę pcha.
     expectedText: strzałka
     goal:
@@ -143,6 +145,7 @@ kroki:
         id: T
         pick: false
         opacity: 0.45
+      hideReadouts: true
     wrongText: "Dwa wskaźniki: ścianka i kierunek składowej."
     expectedText: rząd drugi
     goal:
@@ -200,6 +203,7 @@ kroki:
         id: board
         title: Masa a siła
         text: Wskaż skalar wśród pary masa i siła.
+      hideReadouts: true
     wrongText: Szukaj liczby, nie grota.
     expectedText: liczba 5 kg
     goal:
@@ -240,6 +244,7 @@ kroki:
         title: Linia a rząd
         text: Ilustracja tensora rzędu drugiego. Wskaż nazwę.
       cube: *a1
+      hideReadouts: true
     wrongText: Dziewięć liczb nie składa się w jedną strzałkę.
     expectedText: tensor rzędu drugiego
     goal:
@@ -291,6 +296,7 @@ kroki:
         title: Siła nie jest sześcianem
         text: Siła jest wektorem, naprężenie tensorem. Wskaż zdanie.
       cube: *a1
+      hideReadouts: true
     wrongText: Jedna strzałka ma trzy składowe, nie dziewięć.
     expectedText: siła jest rzędu pierwszego
     goal:
@@ -337,6 +343,7 @@ kroki:
         id: board
         title: Jednostka masy
         text: Wskaż jednostkę SI masy.
+      hideReadouts: true
     wrongText: Niuton jest jednostką siły.
     expectedText: kg
     goal:
@@ -387,6 +394,7 @@ kroki:
         id: board
         title: Składowe wektora
         text: dim R³ = 3. Wskaż liczbę składowych.
+      hideReadouts: true
     wrongText: Trzy osie, trzy liczby.
     expectedText: "3"
     goal:
@@ -429,6 +437,7 @@ kroki:
         title: Składowe tensora
         text: Macierz 3×3. Wskaż liczbę pól.
       cube: *a1
+      hideReadouts: true
     wrongText: Trzy ścianki razy trzy kierunki.
     expectedText: "9"
     goal:
@@ -475,6 +484,7 @@ kroki:
         id: board
         title: Temperatura
         text: "T jest polem skalarnym w jednym punkcie: skalarem. Wskaż typ."
+      hideReadouts: true
     wrongText: Brak zwrotu, jest liczba.
     expectedText: skalar
     goal:
@@ -551,6 +561,7 @@ kroki:
         aId: a
         bId: b
         color: "#9ad7ff"
+      hideReadouts: true
     wrongText: Kręcenie rysujesz strzałką.
     expectedText: wektor
     goal:
@@ -609,6 +620,7 @@ kroki:
         title: Para pojęć
         text: Kolejność według rzędu. Wskaż ją.
       cube: *a1
+      hideReadouts: true
     wrongText: Najpierw liczba, potem strzałka, potem tabelka.
     expectedText: skalar, wektor, tensor
     goal:

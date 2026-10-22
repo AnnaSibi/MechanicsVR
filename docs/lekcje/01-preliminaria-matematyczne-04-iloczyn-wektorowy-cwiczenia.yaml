@@ -179,6 +179,7 @@ kroki:
         bId: b
         color: "#9ad7ff"
       rightHand: true
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -238,6 +239,7 @@ kroki:
         title: Pole
         text: "|a × b| przy |a| = 2, |b| = 3, θ = 90°."
       parallelogram: *a1
+      hideReadouts: true
     wrongText: Przy kącie prostym sinus wynosi jeden.
     expectedText: "6"
     goal:
@@ -299,6 +301,7 @@ kroki:
         id: board
         title: Równoległe
         text: a × b przy sin θ = 0.
+      hideReadouts: true
     wrongText: Ramka z dwóch równoległych strzałek nie ma pola.
     expectedText: wektor zerowy
     goal:
@@ -376,6 +379,7 @@ kroki:
           color: "#d7c4a8"
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -447,6 +451,7 @@ kroki:
         text: Zwrot a × b dla ramki w płaszczyźnie xy.
       parallelogram: *a1
       rightHand: true
+      hideReadouts: true
     wrongText: Strzałka wyniku wystaje z ramki.
     expectedText: wzdłuż osi z
     goal:
@@ -531,6 +536,7 @@ kroki:
         title: Antysymetria
         text: Użyj antysymetrii iloczynu wektorowego.
       parallelogram: *a1
+      hideReadouts: true
     wrongText: Zamiana kolejności odwraca zwrot.
     expectedText: −(a × b)
     goal:
@@ -625,6 +631,7 @@ kroki:
         bId: j
         color: "#9ad7ff"
       rightHand: true
+      hideReadouts: true
     goal:
       type: touch
       id: k
@@ -697,6 +704,7 @@ kroki:
         aId: i
         bId: j
         color: "#9ad7ff"
+      hideReadouts: true
     wrongText: Osie x i y dają oś z.
     expectedText: (0, 0, 1)
     goal:
@@ -759,6 +767,7 @@ kroki:
         title: Sinus
         text: Oblicz |a × b|.
       parallelogram: *a1
+      hideReadouts: true
     wrongText: Pole to iloczyn długości i sinusa kąta.
     expectedText: "4"
     goal:
@@ -806,6 +815,7 @@ kroki:
           label: a
       snaps: []
       sumGhost: false
+      hideReadouts: true
     goal:
       type: touch
       id: origin
@@ -852,6 +862,7 @@ kroki:
         id: board
         title: Z samym sobą
         text: Iloczyn wektorowy wektora przez siebie.
+      hideReadouts: true
     wrongText: Strzałka ze sobą nie rozpina ramki.
     expectedText: "0"
     goal:
@@ -937,6 +948,7 @@ kroki:
         title: Liczba przed strzałką
         text: Wyciągnij skalar przed iloczyn wektorowy.
       parallelogram: *a1
+      hideReadouts: true
     wrongText: Liczbę wolno wyjąć przed krzyżyk.
     expectedText: 2k
     goal:
@@ -1028,6 +1040,7 @@ kroki:
       sumGhost: false
       parallelogram: *a1
       rightHand: true
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -1098,6 +1111,7 @@ kroki:
         title: Prostopadłość wyniku
         text: Sprawdź a · (a × b).
       parallelogram: *a1
+      hideReadouts: true
     wrongText: Strzałka wystająca z ramki jest prostopadła do ramki.
     expectedText: "0"
     goal:
@@ -1159,6 +1173,7 @@ kroki:
         id: board
         title: Kolejność osi
         text: Zamień kolejność w i × j = k.
+      hideReadouts: true
     wrongText: Zamiana osi odwraca kciuk.
     expectedText: (0, 0, −1)
     goal:
@@ -1239,6 +1254,7 @@ kroki:
       snaps: []
       sumGhost: false
       parallelogram: *a1
+      hideReadouts: true
     goal:
       type: touch
       id: cel
@@ -1297,6 +1313,7 @@ kroki:
         title: Pole równoległoboku
         text: Oblicz |(2, 0, 0) × (0, 3, 0)|.
       parallelogram: *a1
+      hideReadouts: true
     wrongText: Boki 2 i 3 przy kącie prostym.
     expectedText: "6"
     goal:
@@ -1371,6 +1388,7 @@ kroki:
         title: Jednostka pola
         text: a × b jest wektorem. Wskaż typ.
       parallelogram: *a1
+      hideReadouts: true
     wrongText: Pole jest długością tej strzałki, a zwrot daje prawa dłoń.
     expectedText: wektor
     goal:

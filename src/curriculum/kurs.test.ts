@@ -60,6 +60,7 @@ kroki:
       expect(quizzes.length).toBeGreaterThanOrEqual(12)
       for (const quiz of quizzes) {
         expect(dummy(quiz.scene.vectors), quiz.id).toBe(false)
+        expect(quiz.scene.hideReadouts, quiz.id).toBe(true)
         const drawn = quiz.scene.vectors.length + quiz.scene.points.length + (quiz.scene.cube ? 1 : 0)
         expect(drawn, quiz.id).toBeGreaterThan(0)
       }
