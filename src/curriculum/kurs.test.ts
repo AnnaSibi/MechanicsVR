@@ -12,8 +12,13 @@ describe('kroki z docs/kurs', () => {
     expect(steps[0]?.goal).toEqual({ type: 'none' })
     expect(steps[1]?.goal).toEqual({ type: 'touch', id: 'origin' })
     expect(steps[1]?.narration.A).toMatch(/Dotknij/)
+    expect(steps[1]?.narration.A).toMatch(/punkt, od którego mierzymy/)
     expect(steps[1]?.narration.A).not.toBe(steps[1]?.narration.C)
     expect(steps[1]?.narration.B).toMatch(/dwuwymiarowego układu współrzędnych/)
+    expect(steps[1]?.narration.C).toMatch(/wirtualnym laboratorium/)
+    const skladowe = steps.find((s) => s.section === 'Ćwiczenia' && s.title === 'Składowe')
+    expect(skladowe?.narration.A).toMatch(/zaczyna się w \(1, 2\)/)
+    expect(skladowe?.narration.C).toMatch(/x_Q − x_P/)
     const para = steps.find((s) => s.id === '1.4.02b')
     const b = para?.scene.vectors.find((v) => v.id === 'b')
     expect(b?.from).toEqual([0, 0, 0])
@@ -113,5 +118,22 @@ kroki:
     }
     expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('cel'))))).toBeLessThan(1e-9)
     expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('wys'))))).toBeGreaterThan(1)
+  })
+
+  it('moduł 2 czyta narrację z dokumentacji, a każdy quiz ma własne zdania', () => {
+    const steps = getModule(2).steps
+    expect(steps.find((s) => s.id === '2.1.01')?.narration.B).toMatch(/trzeciej współrzędnej/)
+    expect(steps.find((s) => s.id === '2.2.03')?.narration.B).toMatch(/dualna zorientowana płaszczyzna/)
+    expect(steps.find((s) => s.id === '2.6.06')?.narration.C).not.toMatch(/Tekst objaśniający/)
+    const quizzes = steps.filter((s) => /^2\.c\.\d+$/.test(s.id))
+    expect(quizzes).toHaveLength(12)
+    for (const quiz of quizzes) {
+      expect(quiz.narration.A.trim(), quiz.id).not.toBe('')
+      expect(quiz.narration.B.trim(), quiz.id).not.toBe('')
+      expect(quiz.narration.C.trim(), quiz.id).not.toBe('')
+      expect(quiz.narration.A, quiz.id).not.toBe(quiz.narration.B)
+    }
+    expect(quizzes[0]?.narration.A).toMatch(/od \(1, 0, 2\) do \(4, 2, 2\)/)
+    expect(quizzes[0]?.narration.B).toMatch(/Q − P/)
   })
 })

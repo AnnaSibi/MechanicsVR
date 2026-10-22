@@ -39,7 +39,7 @@ kroki:
     title: Dotknij początku układu
     mode: goal
     narration:
-      A: Zacznij od tego punktu. To O — miejsce, od którego liczymy wszystko na planszy. Dotknij go.
+      A: Zacznij od tego punktu. To O — punkt, od którego mierzymy wszystko na planszy. Dotknij go.
       B: Witaj na wirtualnej lekcji algebry wektorowej. Na wstępie zagłębimy się w tajemnice dwuwymiarowego układu współrzędnych, oznaczanego jako R².
       C: Witaj w wirtualnym laboratorium. Ten punkt to początek układu współrzędnych, oznaczany literą O (origin). Dotknij go, aby wyruszyć ku R².
     hint: Dotknij złotej sfery w środku — to początek układu.
@@ -67,7 +67,7 @@ kroki:
     title: Początek O
     mode: explore
     narration:
-      A: To O — miejsce, od którego liczymy wszystko na planszy.
+      A: To O — punkt, od którego mierzymy wszystko na planszy.
       B: Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów w tej przestrzeni.
       C: Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów w tej przestrzeni.
     scene:
@@ -93,7 +93,7 @@ kroki:
     title: Oś X
     mode: explore
     narration:
-      A: Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
+      A: Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne. Odległość od O to wartość bezwzględna liczby.
       B: Przez punkt O przechodzi oś X. Jest to pozioma oś układu współrzędnych.
       C: Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
     scene:
@@ -147,7 +147,7 @@ kroki:
     title: Podziałka osi X
     mode: explore
     narration:
-      A: Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
+      A: Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne. Odległość od O to wartość bezwzględna liczby.
       B: Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
       C: Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
     scene:
@@ -173,7 +173,7 @@ kroki:
     title: Oś Y
     mode: explore
     narration:
-      A: Oś Y stoi pionowo, prosto do osi X. Razem robią kratkę planszy.
+      A: Oś Y stoi pionowo, prostopadle do osi X. Razem tworzą kratkę planszy.
       B: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
       C: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
     scene:
@@ -226,7 +226,7 @@ kroki:
     title: Współrzędne punktu
     mode: explore
     narration:
-      A: "Każde pole planszy ma dwie liczby: najpierw w bok, potem w górę albo w dół."
+      A: "Każde pole planszy ma dwie liczby: najpierw w bok (oś X), potem w górę albo w dół (oś Y)."
       B: Położenie dowolnego punktu w układzie zdefiniowane jest przez dwie liczby, współrzędną poziomą iks i pionową igrek.
       C: W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych x i y.
     scene:
@@ -485,7 +485,7 @@ kroki:
     title: Zlokalizuj punkt (2, 3)
     mode: goal
     narration:
-      A: Zlokalizuj pole o liczbach dwa i trzy.
+      A: Zlokalizuj pole, które ma liczby dwa i trzy.
       B: Zlokalizuj punkt o współrzędnych dwa i trzy.
       C: Zlokalizuj punkt o współrzędnych dwa i trzy.
     wrongText: To nie jest poprawny punkt.
@@ -543,7 +543,7 @@ kroki:
     title: Wektor zaczepiony
     mode: goal
     narration:
-      A: Połącz O z tym polem. Ta strzałka jest przyklejona do startu — to wektor zaczepiony. Dotknij go.
+      A: Połącz O z tym polem. Ta strzałka zaczyna się w konkretnym punkcie i jest do niego przyklejona — to wektor zaczepiony. Dotknij go.
       B: Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.
       C: Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.
     scene:
@@ -652,7 +652,7 @@ kroki:
     title: Składowa X
     mode: goal
     narration:
-      A: Dotknij poziomej części kroku — tej w bok.
+      A: Dotknij poziomej części kroku — tej, która idzie w bok.
       B: Dotknij poziomej składowej o długości |x|.
       C: Dotknij poziomej składowej wektora o długości |x|.
     scene:
@@ -713,7 +713,7 @@ kroki:
     title: Moduł wektora
     mode: explore
     narration:
-      A: Długość kroku liczymy z dwóch przyprostokątnych. Dla a = (3, 4) trójkąt 3–4–5 daje długość 5. Tu a = (2, 3).
+      A: Długość kroku liczymy z dwóch przyprostokątnych (twierdzenie Pitagorasa). Dla kroków 3 i 4 długość wynosi 5. Tu mamy 2 i 3.
       B: Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa. |a| = √(ax² + ay²).
       C: Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa.
     scene:
@@ -776,7 +776,7 @@ kroki:
     title: Wektor ślizgowy
     mode: goal
     narration:
-      A: Wektorem ślizgowym nazywamy krok, który możemy wykonywać tylko wzdłuż określonej linii. Przesuń go wzdłuż tej linii.
+      A: Wektor ślizgowy to krok, który możemy przesuwać tylko wzdłuż jednej prostej linii. Przesuń go po tej linii.
       B: Wektor przesuwny, zwany również z języka angielskiego ślizgowy, można przesuwać wzdłuż linii prostej. Przesuń wektor wzdłuż zaznaczonej prostej zwanej linią działania.
       C: Wektor ślizgowy, lub inaczej przesuwny, to taki wektor, który możemy swobodnie przesuwać wzdłuż linii prostej. Przesuń go wzdłuż linii działania.
     hint: Chwyć trzon strzałki. Wolno jej jechać wyłącznie po różowej prostej — do świecącego pierścienia.
@@ -827,7 +827,7 @@ kroki:
     title: Wektor swobodny
     mode: goal
     narration:
-      A: Tę samą strzałkę wolno przesunąć na inne pole. Długość i kierunek zostają — to wektor swobodny. Przesuń go.
+      A: Tę samą strzałkę wolno przenieść na inne pole. Długość, kierunek i zwrot zostają takie same — to wektor swobodny. Przesuń go.
       B: Wektor swobodny można dowolnie przemieszczać w przestrzeni przy stałej długości, kierunku i zwrocie. Złap wektor i przesuń go w zaznaczone miejsce.
       C: Wektor swobodny to taki, który możemy swobodnie przemieszczać w przestrzeni, ale jego długość, kierunek i zwrot pozostają niezmienne. Złap wektor i przesuń go w przestrzeni.
     hint: Chwyć i przenieś strzałkę równolegle — kierunek zostaje zamrożony.

@@ -413,7 +413,9 @@ function Bivector({
   const side = Math.sqrt(Math.max(dir.length(), 0.2))
   const m = new Matrix4().makeBasis(x, y, n)
   const q = new Quaternion().setFromRotationMatrix(m)
-  const pos = from.clone().add(dir)
+  // Płaszczyzna siedzi na końcu trzonu. Grot zostaje przed nią.
+  const neck = Math.max(0.04, dir.length() - CONE_H)
+  const pos = from.clone().addScaledVector(n, neck)
   return (
     <mesh
       position={pos.toArray()}

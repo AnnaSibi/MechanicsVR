@@ -14,8 +14,8 @@ kroki:
     title: Z R² do R³
     mode: explore
     narration:
-      A: Dotąd chodziliśmy po kartce. Teraz dokładamy trzecią oś — do przodu i do tyłu. Tak powstaje przestrzeń R³.
-      B: Dwie współrzędne opisują płaszczyznę. Żeby wejść w przestrzeń, potrzebujemy trzeciej osi — tak powstaje R³.
+      A: Dotąd chodziliśmy po kartce. Teraz dokładamy trzecią oś — do przodu i do tyłu. Tak powstaje przestrzeń, w której każdy punkt ma trzy liczby.
+      B: W układzie R² położenie punktu opisują dwie współrzędne. Aby opisać przestrzeń, potrzebujemy trzeciej osi i trzeciej współrzędnej. Taki układ oznaczamy jako R³.
       C: W układzie R² położenie punktu opisują dwie współrzędne. Aby opisać przestrzeń, potrzebujemy trzeciej osi i trzeciej współrzędnej. Taki układ oznaczamy jako R³.
     scene:
       dim: 3
@@ -40,8 +40,8 @@ kroki:
     title: Powstanie osi Z
     mode: explore
     narration:
-      A: "Oś Z wystaje z kartki i stoi prosto do X i do Y. Układ jest prawoskrętny: palce od X do Y, kciuk pokazuje plus Z."
-      B: Oś Z jest prostopadła do osi X i do osi Y. Układ jest prawoskrętny.
+      A: Oś Z wystaje z kartki i stoi prosto do X i do Y. Palce prawej ręki od X do Y, kciuk pokazuje plus Z. Tak zapamiętujemy kierunek.
+      B: "Przez punkt O przechodzi trzecia oś, oznaczana literą Z. Jest ona prostopadła zarówno do osi X, jak i do osi Y. Trzy osie tworzą prostokątny układ współrzędnych w przestrzeni. Zwróć uwagę: oś Z może być skierowana w dwóch przeciwnych kierunkach. Wybór kierunku osi Z determinuje tzw. skrętność układu. W matematyce klasycznej i w naszej symulacji standardem jest układ prawoskrętny (gdy palce prawej dłoni wskazują od X do Y, kciuk pokazuje dodatnią oś Z)."
       C: "Przez punkt O przechodzi trzecia oś, oznaczana literą Z. Jest ona prostopadła zarówno do osi X, jak i do osi Y. Trzy osie tworzą prostokątny układ współrzędnych w przestrzeni. Zwróć uwagę: oś Z może być skierowana w dwóch przeciwnych kierunkach. Określa to skrętność układu. W tej symulacji korzystamy z układu prawoskrętnego. Łatwo jest go zapamiętać dzięki regule prawej dłoni: ustaw prawą dłoń tak, aby zgięte palce obracały się od osi X w kierunku osi Y. Wyprostowany kciuk wskaże dodatni kierunek osi Z."
     scene:
       dim: 3
@@ -68,7 +68,7 @@ kroki:
     mode: goal
     narration:
       A: Oś Z wystaje z kartki i stoi prosto do X i do Y. Dotknij osi Z.
-      B: Oś Z jest prostopadła do osi X i do osi Y. Dotknij jej.
+      B: Dotknij osi Z.
       C: Dotknij osi Z. Jest prostopadła zarówno do osi X, jak i do osi Y.
     wrongText: To nie jest oś Z. Szukamy niebieskiej osi, prostopadłej do X i Y.
     scene:
@@ -95,8 +95,8 @@ kroki:
     title: Współrzędne punktu P
     mode: explore
     narration:
-      A: "Punkt w pokoju ma trzy liczby: w bok, w górę, w głąb. Tu P = (2, 1, 3)."
-      B: Punkt w przestrzeni zapisujemy trójką liczb (x, y, z). Tu P = (2, 1, 3).
+      A: "Punkt w pokoju ma trzy liczby: najpierw w bok, potem w górę, na końcu w głąb. Tu P = (2, 1, 3)."
+      B: "Położenie punktu w R³ opisujemy trzema liczbami zapisanymi w ustalonej kolejności: x, y, z. Punkt P=(2,1,3) ma współrzędną x równą 2, współrzędną y równą 1 i współrzędną z równą 3."
       C: "Położenie punktu w R³ opisujemy trzema liczbami zapisanymi w ustalonej kolejności: x, y, z. Punkt P=(2,1,3) ma współrzędną x równą 2, współrzędną y równą 1 i współrzędną z równą 3."
     scene:
       dim: 3
@@ -166,7 +166,7 @@ kroki:
     mode: goal
     narration:
       A: "Punkt w pokoju ma trzy liczby: w bok, w górę, w głąb. Wskaż P = (2, 1, 3)."
-      B: Punkt w przestrzeni zapisujemy trójką liczb (x, y, z). Wskaż punkt P = (2, 1, 3).
+      B: Wskaż punkt o współrzędnych P=(2,1,3).
       C: "Położenie punktu w R³ opisujemy trzema liczbami w ustalonej kolejności: x, y, z. Wskaż punkt o współrzędnych P = (2, 1, 3)."
     wrongText: To nie jest P. Sprawdź znaki wszystkich trzech współrzędnych.
     scene:
@@ -224,7 +224,7 @@ kroki:
     mode: explore
     narration:
       A: Liczby mogą być na minusie. Tu Q = (−1, 2, −2).
-      B: Współrzędne mogą być ujemne. Tu Q = (−1, 2, −2).
+      B: Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q=(-1,2,-2) leży po ujemnej stronie osi X, po dodatniej stronie osi Y i po ujemnej stronie osi Z.
       C: Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q=(−1,2,−2) leży po ujemnej stronie osi X, po dodatniej stronie osi Y i po ujemnej stronie osi Z.
     scene:
       dim: 3
@@ -258,7 +258,7 @@ kroki:
     mode: goal
     narration:
       A: Liczby mogą być na minusie. Wskaż Q = (−1, 2, −2).
-      B: Współrzędne mogą być ujemne. Wskaż punkt Q = (−1, 2, −2).
+      B: Wskaż punkt o współrzędnych Q=(-1,2,-2).
       C: Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q = (−1, 2, −2) leży po ujemnej stronie osi X, po dodatniej Y i po ujemnej Z. Wskaż Q.
     wrongText: To nie jest Q.
     scene:
@@ -316,7 +316,7 @@ kroki:
     mode: goal
     narration:
       A: Przenieś pionek na pole R = (1, −2, 2).
-      B: Przenieś punkt do położenia R = (1, −2, 2).
+      B: Przenieś punkt do położenia R=(1,-2,2).
       C: Przenieś punkt do położenia R = (1, −2, 2).
     hint: Chwyć ruchomy punkt i dociągnij go do półprzezroczystego celu.
     scene:
@@ -364,7 +364,7 @@ kroki:
     mode: explore
     narration:
       A: W pokoju każdy punkt ma trzy liczby. Prawa dłoń pokazuje, w którą stronę sterczy plus Z.
-      B: "W R³ każdy punkt jest trójką liczb (x, y, z). Układ jest prawoskrętny: palce od X do Y, kciuk pokazuje plus Z."
+      B: "W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Skrętność układu jest kluczowa: w matematyce i fizyce obowiązuje układ prawoskrętny. Unity domyślnie używa układu lewoskrętnego (konwencja Microsoft/DirectX). Różnica ta ujawni się później przy znaku iloczynu wektorowego i mieszanego – dlatego już teraz świadomie pracujemy w układzie prawoskrętnym."
       C: "W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Skrętność układu jest kluczowa: w matematyce i fizyce obowiązuje układ prawoskrętny. Różnica względem układów lewoskrętnych ujawni się później przy znaku iloczynu wektorowego i mieszanego."
     scene:
       dim: 3
@@ -412,7 +412,7 @@ kroki:
     title: Sześć stopni swobody
     mode: goal
     narration:
-      A: Ta strzałka może latać i kręcić się. Przenieś ją we wskazane miejsce.
+      A: Ta strzałka może się obracać i latać w dowolne miejsce. Przenieś ją tam, gdzie zaznaczono.
       B: Zaczynamy od wektora, który może się dowolnie obracać i przemieszczać. Umieść go we wskazanym miejscu.
       C: Dowolny obiekt w przestrzeni ma 6 stopni swobody, czyli może się poruszać góra/dół, lewo/prawo, przód/tył oraz obracać wokół każdej z trzech osi. Zaczynamy od wektora, który może się dowolnie obracać i przemieszczać. Umieść wektor we wskazanym miejscu.
     hint: Chwyć strzałkę i przenieś jej ogon do świecącego celu.
@@ -462,7 +462,7 @@ kroki:
     mode: goal
     narration:
       A: Tę samą strzałkę wolno przenieść w inne miejsce pokoju. Długość i strona zostają. Przesuń ją.
-      B: Wektor swobodny wolno przesunąć w inne miejsce. Długość, kierunek i zwrot zostają bez zmian.
+      B: "Bryła sztywna w przestrzeni ma 6 stopni swobody: 3 przesunięcia i 3 obroty. Podobnie wektora, który może się obracać w dowolnym kierunku i przesuwać wzdłuż 3 osi. Nakładamy na nasz wektor pierwszy więz: ustalamy zwrot wektora w przestrzeni. To tak, jakbyśmy odebrali bryle możliwość obrotu — zostają jej tylko trzy translacyjne stopnie swobody. Od tej chwili obiekt nie może się już obracać; może się tylko przesuwać równolegle (przy każdym przesunięciu równoległym linia działania będzie inna, ale zawsze równoległa)."
       C: "Nakładamy pierwsze ograniczenie: ustalamy stały kierunek i zwrot wektora w przestrzeni. Od tej chwili strzałka nie może się już obracać; może się tylko przesuwać równolegle. Umieść wektor we wskazanym miejscu."
     scene:
       dim: 3
@@ -510,8 +510,8 @@ kroki:
     title: Wektor swobodny i biwektor
     mode: goal
     narration:
-      A: Przy strzałce widać kartkę w poprzek. Pole kartki to długość strzałki. Dotknij kartki.
-      B: Po ustaleniu kierunku powstał wektor swobodny. Towarzyszy mu płaszczyzna prostopadła do wektora, o polu równym jego długości. Dotknij tej płaszczyzny.
+      A: Przy strzałce widać kartkę ustawioną w poprzek. Wielkość kartki równa jest długości strzałki. Dotknij kartki.
+      B: Po ustaleniu kierunku powstał wektor swobodny. W ℝ³ towarzyszy mu dualna zorientowana płaszczyzna – biwektor. Wektor swobodny ma 3 stopnie swobody translacji, czyli można go przenieść równolegle w dowolne miejsce. Długość i zwrot są już ustalone i zmienia się tylko położenie wektora.
       C: Po ustaleniu kierunku powstał wektor swobodny. Towarzyszy mu płaszczyzna nazywana biwektorem. Jest ona zorientowana prostopadle do wektora, a jej powierzchnia równa jest jego długości. Aby przejść dalej, dotknij biwektora.
     scene:
       dim: 3
@@ -551,7 +551,7 @@ kroki:
     mode: goal
     narration:
       A: Przenieś strzałkę. Kartka jedzie razem z nią, ale nie kręci się. Dociągnij do celu.
-      B: Poruszaj wektorem. Płaszczyzna jedzie razem z nim; kierunek zostaje. Przenieś wektor do zaznaczonego miejsca.
+      B: Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna — biwektor. Orientacja wektora i biwektora pozostają stałe; zmienia się tylko położenie. To właśnie te 3 translacyjne stopnie swobody, które wektorowi jeszcze zostały po nałożeniu pierwszego więzu.
       C: Poruszaj wektorem w przestrzeni. Razem z nim podróżuje biwektor. Zwróć uwagę, że ich orientacje pozostają stałe; zmienia się tylko położenie. To właśnie te 3 stopnie swobody, które wektorowi jeszcze zostały po nałożeniu pierwszego więzu. Przenieś cały wektor do zaznaczonego miejsca.
     scene:
       dim: 3
@@ -600,7 +600,7 @@ kroki:
     mode: explore
     narration:
       A: Składowe to koniec minus start. Dla v = (1, 2, 2) długość wychodzi 3.
-      B: Składowe wektora to różnica współrzędnych końca i początku. Długość liczymy ze wzoru |v| = √(vx² + vy² + vz²). Dla v = (1, 2, 2) wychodzi 3.
+      B: Współrzędne wektora otrzymujemy, odejmując współrzędne początku od współrzędnych końca. Dla A=(-1,0,0) i B=(0,2,2) otrzymujemy v=(1,2,2). Te trzy liczby nie zależą od tego, gdzie wektor jest zaczepiony – opisują jego orientację w przestrzeni.
       C: Współrzędne wektora otrzymujemy, odejmując współrzędne początku od współrzędnych końca. Dla A=(−1,0,0) i B=(0,2,2) otrzymujemy v=(1,2,2). Te trzy liczby nie zależą od tego, gdzie wektor jest zaczepiony — opisują jego orientację w przestrzeni.
     scene:
       dim: 3
@@ -763,7 +763,7 @@ kroki:
     mode: explore
     narration:
       A: Dla v = (1, 2, 2) długość wychodzi 3 — trzy liczby pod pierwiastkiem.
-      B: Długość liczymy ze wzoru |v| = √(vx² + vy² + vz²). Dla v = (1, 2, 2) wychodzi 3.
+      B: "Długość wektora v=(1,2,2) obliczamy z twierdzenia Pitagorasa w przestrzeni: |v| = √(1²+2²+2²) = √9 = 3."
       C: "Długość wektora v=(1,2,2) obliczamy z twierdzenia Pitagorasa w przestrzeni: |v| = √(1²+2²+2²) = √9 = 3."
     scene:
       dim: 3
@@ -801,7 +801,7 @@ kroki:
     mode: goal
     narration:
       A: Różowa linia to tor strzałki. Przenieś strzałkę razem z torem, potem dotknij linii.
-      B: Linia działania to prosta, na której leży wektor. Przenieś wektor razem z linią, a następnie dotknij linii.
+      B: "Linia działania to nieskończona prosta, wzdłuż której leży wektor — wyznaczona przez jego zwrot oraz miejsce, w którym aktualnie się znajduje. Wektor ślizgowy będzie mógł poruszać się tylko po tej prostej. Wektor swobodny przy każdym przesunięciu równoległym dostaje nową, równoległą linię działania. Wektor zaczepiony ma linię działania przechodzącą przez swój ustalony punkt, ale nie wolno mu się po niej ślizgać. Uwaga: linia działania to konkretna prosta w przestrzeni; nie mylimy jej z samym zwrotem wektora."
       C: Linia działania to prosta, na której leży wektor. Każde przesunięcie wektora swobodnego oznacza w przestrzeni inną prostą. Chwyć trzon i swobodnie przenieś wektor razem z jego linią działania, a następnie dotknij linii. Wektor ślizgowy będzie mógł poruszać się tylko po tej prostej.
     hint: Przesuń wektor, potem dotknij różowej prostej.
     scene:
@@ -841,8 +841,8 @@ kroki:
     title: Wektor ślizgowy
     mode: goal
     narration:
-      A: Teraz strzałka ślizga się tylko po linii. Przesuń ją wzdłuż toru.
-      B: "Nakładamy kolejne ograniczenie: ustalona linia działania. Zostaje jeden stopień swobody — ruch wzdłuż prostej. To wektor ślizgowy. Przesuń go wzdłuż linii."
+      A: Teraz strzałka może jechać tylko wzdłuż jednej prostej linii. Przesuń ją po tej linii.
+      B: "Nakładamy drugi więz: ustalamy konkretną linię działania wektora. Z trzech translacyjnych stopni swobody, które miał wektor swobodny, zabieramy możliwość przesunięć schodzących z tej prostej. Zostaje tylko jeden stopień swobody — ruch wzdłuż linii działania. To tak, jak nałożenie na bryłę prowadnicy: może się ślizgać wyłącznie po jednej, już wybranej prostej. W ten sposób powstał wektor przesuwny. Przesuń go wzdłuż prostej do zaznaczonego miejsca"
       C: Nakładamy kolejne ograniczenie ruchu wektora — ustalamy konkretną linię działania. Z trzech stopni swobody, które miał wektor swobodny, zabieramy możliwość zejścia z tej prostej. Zostaje tylko jeden stopień swobody — ruch wzdłuż linii działania. W ten sposób powstał wektor ślizgowy. Przesuń go wzdłuż prostej i upuść w dowolnym miejscu.
     scene:
       dim: 3
@@ -892,7 +892,7 @@ kroki:
     mode: goal
     narration:
       A: Strzałka z A do B jest przyklejona do startu. Umieść jej początek w punkcie A.
-      B: Wektor zaczepiony ma ustalony początek. Umieść jego początek w punkcie A.
+      B: "Ostatni więź, jaki możemy nałożyć na wektor, to ustalenie punktu zaczepienia. Odbieramy mu pozostały stopień swobody: nie wolno już nawet ślizgać się po prostej. Linia działania przechodzi przez wybrany punkt, a początek wektora zostaje w tym punkcie unieruchomiony. To odpowiednik bryły całkowicie unieruchomionej — zero stopni swobody ruchu. Powstał wektor zaczepiony. Umieść jego początek w punkcie A."
       C: "Ostatnie ograniczenie, jakie możemy nałożyć na wektor, to ustalenie konkretnego punktu zaczepienia. Odbieramy mu pozostały stopień swobody: nie wolno już nawet ślizgać się po prostej. Powstał wektor zaczepiony. Umieść jego początek w punkcie A."
     scene:
       dim: 3
@@ -948,7 +948,7 @@ kroki:
     mode: explore
     narration:
       A: Dwa kroki są równe, gdy robią to samo — nieważne skąd. Dla wygody często startujemy z O.
-      B: Dwa wektory swobodne są równe, gdy mają tę samą długość, kierunek i zwrot. Miejsce zaczepienia nie ma znaczenia. Dla wygody często zaczepiamy wektor w O.
+      B: "W praktyce obliczeniowej i w naszej symulacji przyjmujemy wygodną umowę: dla wektorów zaczepionych jako punkt zaczepienia wybieramy początek układu współrzędnych O. Wektor zaczepiony w O ma początek w punkcie (0,0,0), a jego koniec wskazuje punkt o współrzędnych równych składowym wektora. Dzięki temu współrzędne wektora i współrzędne punktu końcowego się pokrywają — zapis jest prostszy, a rysunek czytelniejszy. Pamiętajcie: to umowa o wygodzie, a nie zmiana definicji. Wektor zaczepiony nadal ma ustalony punkt; po prostu najczęściej tym punktem będzie O."
       C: "W praktyce często przyjmujemy wygodną umowę: dla wektorów zaczepionych jako punkt zaczepienia wybieramy początek układu współrzędnych O. Dzięki temu składowe wektora pokrywają się ze współrzędnymi punktu końcowego, zapis jest prostszy, a rysunek czytelniejszy. Pamiętajcie: to umowa o wygodzie, a nie zmiana definicji."
     scene:
       dim: 3
@@ -986,7 +986,7 @@ kroki:
     mode: explore
     narration:
       A: "Trzy rodzaje strzałek: przyklejona do startu, ślizgająca się po linii i wolna do przenoszenia. Długość może być ta sama — różni się, co wolno z nimi zrobić."
-      B: "Rodzaje wektorów różnią się więzami. Swobodny: wolno przenosić równolegle. Ślizgowy: tylko po linii. Zaczepiony: ustalony początek. Współrzędne mogą być te same."
+      B: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy — tak jak bryle sztywnej po nałożeniu kolejnych więzów. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Nie ma jednej stałej linii działania — przy każdym przesunięciu równoległym pojawia się nowa, równoległa prosta. W ℝ³ towarzyszy mu dualny biwektor. Wektor ślizgowy: ustalona jest linia działania. Wolno mu się tylko ślizgać wzdłuż tej jednej prostej. Wektor zaczepiony: ustalony jest punkt zaczepienia. Nie wolno go ani przesuwać, ani ślizgać. Linia działania przechodzi przez ten punkt, ale wektor jest do niego przywiązany. Dla wygody często wybieramy jako ten punkt początek układu O. Współrzędne i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić."
       C: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Wektor ślizgowy: ustalona jest linia działania. Wektor zaczepiony: ustalony jest punkt zaczepienia. Współrzędne i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić."
     scene:
       dim: 3
@@ -1406,7 +1406,7 @@ kroki:
     title: Wersor i
     mode: goal
     narration:
-      A: Dotknij czerwonego klocka — to i, krok długości 1 w prawo.
+      A: Dotknij czerwonego klocka. To i — krok długości 1 w prawo.
       B: Dotknij wersora î. Ma długość jeden i dodatni zwrot osi X.
       C: Dotknij czerwonej cegiełki – wersora i = (1, 0, 0). Wskazuje on dodatni kierunek osi X i ma długość 1.
     scene:
@@ -2278,7 +2278,7 @@ kroki:
     title: Normalizacja
     mode: goal
     narration:
-      A: Skróć strzałkę do długości 1. Suwak mówi, ile razy jedna jest drugą.
+      A: Skróć strzałkę tak, żeby miała długość 1. Zostaje ten sam kierunek, tylko krótsza.
       B: Pomnóż a przez 1/|a| = 1/3, aby długość stała się 1. Skróć a do długości 1.
       C: Pomnóż wektor a przez 1/|a| = 1/3, aby jego długość stała się równa 1. Współrzędne nowego wektora to składowe a podzielone przez długość. Skróć a do długości 1.
     hint: Chwyć grot i skróć strzałkę do długości 1 (λ = 1/3).

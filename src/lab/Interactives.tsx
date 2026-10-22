@@ -1,6 +1,6 @@
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Color, DoubleSide, Ray, Raycaster, Vector2, type Group } from 'three'
+import { Color, DoubleSide, Ray, Raycaster, Vector2, Vector3, type Group } from 'three'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec } from '../curriculum/types'
 import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
@@ -371,11 +371,56 @@ export function TensorGrid({
   )
 }
 
+const VERSOR = { i: '#ff5a5a', j: '#5dff8a', k: '#5aa7ff' } as const
+
+function UnitArrow({ from, to, color, opacity }: { from: Vector3; to: Vector3; color: string; opacity: number }) {
+  const dir = to.clone().sub(from)
+  const len = dir.length()
+  const unit = dir.clone().normalize()
+  const quat = lookAlong(dir)
+  const head = Math.min(0.28, len * 0.34)
+  const shaftLen = Math.max(0.05, len - head)
+  const shaftCenter = from.clone().addScaledVector(unit, shaftLen / 2)
+  const coneCenter = from.clone().addScaledVector(unit, shaftLen + head / 2)
+  return (
+    <group>
+      <mesh position={shaftCenter.toArray()} quaternion={quat}>
+        <cylinderGeometry args={[0.045, 0.045, shaftLen, 12]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.28} transparent opacity={opacity} />
+      </mesh>
+      <mesh position={coneCenter.toArray()} quaternion={quat}>
+        <coneGeometry args={[0.11, head, 16]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.4} transparent opacity={opacity} />
+      </mesh>
+    </group>
+  )
+}
+
+function versorChain(count: number, axis: 0 | 1 | 2, origin: Vector3, color: string) {
+  const arrows: { from: Vector3; to: Vector3; color: string }[] = []
+  const sign = count < 0 ? -1 : 1
+  const n = Math.abs(Math.round(count))
+  for (let i = 0; i < n; i++) {
+    const from = origin.clone()
+    from.setComponent(axis, origin.getComponent(axis) + i * sign)
+    const to = from.clone()
+    to.setComponent(axis, from.getComponent(axis) + sign)
+    arrows.push({ from, to, color })
+  }
+  origin.setComponent(axis, origin.getComponent(axis) + n * sign)
+  return arrows
+}
+
 export function UnitBricks({ spec }: { spec: BrickSpec }) {
-  const bricks: { pos: Vec3; color: string }[] = []
-  for (let i = 0; i < spec.i; i++) bricks.push({ pos: [i + 0.5, 0.12, 0], color: '#ff5a5a' })
-  for (let j = 0; j < spec.j; j++) bricks.push({ pos: [spec.i, j + 0.5, 0], color: '#5dff8a' })
-  for (let k = 0; k < spec.k; k++) bricks.push({ pos: [spec.i, spec.j, k + 0.5], color: '#5aa7ff' })
+  const arrows = useMemo(() => {
+    const origin = new Vector3()
+    return [
+      ...versorChain(spec.i, 0, origin, VERSOR.i),
+      ...versorChain(spec.j, 1, origin, VERSOR.j),
+      ...versorChain(spec.k, 2, origin, VERSOR.k),
+    ]
+  }, [spec.i, spec.j, spec.k])
+  const opacity = spec.merge ? 0.55 : 0.95
   const t0 = useRef<number | null>(null)
   const group = useRef<Group>(null)
   useFrame(({ clock }) => {
@@ -388,17 +433,8 @@ export function UnitBricks({ spec }: { spec: BrickSpec }) {
   })
   return (
     <group ref={group}>
-      {bricks.map((b, idx) => (
-        <mesh key={idx} position={b.pos}>
-          <boxGeometry args={[0.9, 0.9, 0.9]} />
-          <meshStandardMaterial
-            color={b.color}
-            emissive={b.color}
-            emissiveIntensity={0.25}
-            transparent
-            opacity={spec.merge ? 0.35 : 0.85}
-          />
-        </mesh>
+      {arrows.map((arrow, idx) => (
+        <UnitArrow key={idx} from={arrow.from} to={arrow.to} color={arrow.color} opacity={opacity} />
       ))}
     </group>
   )
