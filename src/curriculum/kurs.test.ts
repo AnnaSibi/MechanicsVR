@@ -136,4 +136,24 @@ kroki:
     expect(quizzes[0]?.narration.A).toMatch(/od \(1, 0, 2\) do \(4, 2, 2\)/)
     expect(quizzes[0]?.narration.B).toMatch(/Q − P/)
   })
+
+  it('moduły 3–5 czytają narrację z dokumentacji, a każdy quiz ma własne zdania', () => {
+    const filled = (id: ModuleId, prefix: string) => {
+      const quizzes = getModule(id).steps.filter((step) => new RegExp(`^${prefix}\\.c\\.\\d+$`).test(step.id))
+      expect(quizzes, `moduł ${id}`).toHaveLength(12)
+      for (const quiz of quizzes) {
+        expect(quiz.narration.A.trim(), quiz.id).not.toBe('')
+        expect(quiz.narration.B.trim(), quiz.id).not.toBe('')
+        expect(quiz.narration.C.trim(), quiz.id).not.toBe('')
+      }
+      return quizzes
+    }
+
+    expect(getModule(3).steps.find((s) => s.id === '3.2.05')?.narration.C).toMatch(/część antysymetryczna/)
+    expect(filled(3, '3')[0]?.narration.A).toMatch(/kąt prosty/)
+    expect(getModule(4).steps.find((s) => s.id === '4.1.01')?.narration.A).toMatch(/skosie kratki/)
+    expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)
+    expect(getModule(5).steps.find((s) => s.id === '5.2.01')?.narration.A).toMatch(/dnem pudełka/)
+    expect(filled(5, '5')[0]?.narration.A).toMatch(/Jaka jest objętość/)
+  })
 })

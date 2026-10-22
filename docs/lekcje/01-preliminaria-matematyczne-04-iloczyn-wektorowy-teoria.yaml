@@ -14,7 +14,7 @@ kroki:
     title: Macierz a⊗b
     mode: explore
     narration:
-      A: W poprzednim module braliśmy trzy okienka na skos kratki. Teraz patrzymy na resztę. Kolejność strzałek ma znaczenie — zaraz zamienimy je miejscami.
+      A: W poprzednim module braliśmy trzy okienka na skosie kratki. Teraz patrzymy na resztę. Kolejność strzałek ma znaczenie — zaraz zamienimy je miejscami.
       B: W poprzednim module braliśmy trzy komórki na przekątnej tabeli dziewięciu iloczynów. Teraz reszta tabeli. Kolejność wektorów ma znaczenie. Sprawdźmy, co się zmieni, gdy zamienimy a i b miejscami.
       C: W poprzednim module poznaliśmy macierz iloczynu tensorowego a⊗b. Jej główna przekątna prowadziła nas do iloczynu skalarnego. Teraz przyjrzymy się elementom poza przekątną. Zauważ, że w iloczynie a⊗b kolejność wektorów ma znaczenie. Sprawdźmy więc, co zmieni się, gdy zamienimy a i b miejscami.
     scene:
@@ -68,7 +68,7 @@ kroki:
     title: Część antysymetryczna
     mode: goal
     narration:
-      A: Po zamianie kratka wygląda inaczej. Odejmij jedną od drugiej — zostaje to, co zależy od kolejności. Włącz obliczenia.
+      A: Po zamianie kratka wygląda inaczej. Odejmij jedną od drugiej — zostaje tylko to, co zależy od kolejności strzałek. Włącz obliczenia.
       B: Po zamianie porównaj obie tabele. Odejmując jedną od drugiej, usuwamy część wspólną i zostawiamy to, co zależy od kolejności. Włącz obliczenia.
       C: Po zamianie otrzymujemy b⊗a. Porównajmy oba wyniki. Odejmując b⊗a od a⊗b, usuwamy część wspólną i pozostawiamy tę część, która zależy od kolejności wektorów. Włącz obliczenia i obserwuj ich wykonanie.
     hint: Włącz przełącznik antysymetrii przy tablicy macierzy.
@@ -123,7 +123,7 @@ kroki:
     title: Wynik a⊗b − b⊗a
     mode: explore
     narration:
-      A: Skos zgasł. Okienka po dwóch stronach skosu są takie same, tylko z minusem. To lustrzane odbicie.
+      A: Skos zgasł. Okienka po dwóch stronach skosu są takie same co do wartości, ale mają przeciwny znak. To lustrzane odbicie.
       B: Przekątna zniknęła. Pozostałe komórki są swoim przeciwnym odbiciem względem przekątnej.
       C: Spójrz na nową macierz. Jej przekątna zniknęła, a pozostałe elementy są swoim przeciwnym lustrzanym odbiciem względem przekątnej — to właśnie nazywamy antysymetrią.
     scene:
@@ -178,7 +178,7 @@ kroki:
     title: Płaszczyzna rozpięta na a i b
     mode: explore
     narration:
-      A: Dwie strzałki rozpinają ramkę. Szukamy trzeciej strzałki, która wystaje prosto z ramki.
+      A: Dwie strzałki rozpinają ramkę (płaszczyznę). Szukamy trzeciej strzałki, która wystaje prosto z tej ramki.
       B: Dwa wektory rozpinają płaszczyznę i równoległobok. Szukamy strzałki prostopadłej do obu.
       C: Ta macierz jest związana z płaszczyzną rozpiętą przez a i b. Płaszczyzna jest zorientowana — ma przód i tył. Jest biwektorem a∧b.
     scene:
@@ -458,7 +458,7 @@ kroki:
     title: Orientacja biwektora
     mode: goal
     narration:
-      A: Zamień kolejność. Strzałka odwraca się na drugą stronę ramki.
+      A: Zamień kolejność strzałek. Wystająca strzałka odwraca się na drugą stronę ramki.
       B: Zamień kolejność czynników. Wektor obraca się o sto osiemdziesiąt stopni, bo b×a = −(a×b).
       C: "Zamień kolejność a×b na b×a. Wektor zmienia zwrot, płaszczyzna zmienia orientację. Antysymetria: b×a = −(a×b)."
     hint: Włącz przełącznik a×b ↔ b×a.
@@ -513,7 +513,7 @@ kroki:
     title: Trzy składowe płaszczyzny
     mode: explore
     narration:
-      A: "Ramka rzuca trzy cienie: na trzy ściany pokoju. Każdy cień to jedna liczba wystającej strzałki."
+      A: Ramka rzuca trzy cienie na trzy ściany pokoju. Każdy cień odpowiada jednej liczbie wystającej strzałki.
       B: Równoległobok rzuca trzy cienie na ściany YZ, XZ i XY. Każdy cień to jedna składowa a×b.
       C: "Tak jak wektory dzieliliśmy na składowe w kierunkach osi, tak samo możemy podzielić równoległobok. Osie układu wyznaczają trzy płaszczyzny: czerwoną YZ, zieloną XZ i niebieską XY. Na każdą z nich równoległobok rzuca cień — te cienie nazywamy rzutami."
     scene:
@@ -625,7 +625,7 @@ kroki:
     title: Składowa X z cienia YZ
     mode: explore
     narration:
-      A: Cień na ścianie yz daje pierwszą liczbę wystającej strzałki. Tu wychodzi 4.
+      A: Cień na ścianie YZ daje pierwszą liczbę wystającej strzałki. Tu wychodzi 4.
       B: Pierwsza składowa to ay bz minus az by. Dla a = (1, 2, 0) i b = (0, 1, 2) wychodzi 4.
       C: Zaczniemy od ściany YZ. Macierz budujemy ze składowych Y i Z obu wektorów. Obliczamy iloczyny wyrazów na przekątnych i je od siebie odejmujemy — tak liczymy wyznacznik. Jego wartość równa jest zorientowanemu polu powierzchni tego rzutu.
     scene:
@@ -685,7 +685,7 @@ kroki:
     title: Składowa Y z cienia XZ
     mode: explore
     narration:
-      A: Cień na ścianie xz daje drugą liczbę. Tu wychodzi minus 2.
+      A: Cień na ścianie XZ daje drugą liczbę. Tu wychodzi minus 2.
       B: Druga składowa to az bx minus ax bz. Tu wychodzi −2.
       C: Teraz ściana XZ. Tym razem bierzemy składowe X i Z obu wektorów. Znowu wymnażamy liczby na przekątnych i je odejmujemy. Mamy drugi wyznacznik, czyli zorientowane pole drugiego rzutu.
     scene:

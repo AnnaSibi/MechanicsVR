@@ -336,7 +336,7 @@ kroki:
     narration:
       A: Z dwóch strzałek powstaje kratka dziewięciu okienek. W każdym okienku mnożymy jedną liczbę z pierwszej strzałki przez jedną z drugiej.
       B: Komórka w i-tym wierszu i j-tej kolumnie to iloczyn a_i b_j. Każda para składowych ma swoje miejsce.
-      C: Wiesz już jak pomnożyć wektor przez liczbę, ale czy da się pomnożyć dwa wektory? Można to zrobić na kilka sposobów, a najpełniejszym z nich jest iloczyn tensorowy a⊗b. Jego wynikiem jest macierz 3×3 — zamiast jednej liczby, otrzymujemy całą tablicę dziewięciu liczb.
+      C: Wiesz już jak pomnożyć wektor przez liczbę. Dwa wektory można pomnożyć na kilka sposobów. Najpełniejszym jest iloczyn zewnętrzny (tensorowy) a⊗b. Jego wynikiem jest macierz 3×3 — cała tablica dziewięciu liczb, która opisuje pełną relację między składowymi obu wektorów.
     scene:
       dim: 3
       axisRange: 4
@@ -390,7 +390,7 @@ kroki:
     narration:
       A: W każdym okienku kratki mnożymy jedną liczbę z pierwszej strzałki przez jedną z drugiej.
       B: Komórka w i-tym wierszu i j-tej kolumnie to iloczyn a_i b_j. Każda para składowych ma swoje miejsce.
-      C: Macierz wypełnia się zgodnie z regułą (a⊗b)ij = aibj — element w i-tym wierszu i j-tej kolumnie jest równy aibj. Każda jej komórka to iloczyn jednej składowej wektora a przez jedną składową wektora b.
+      C: Iloczyn zewnętrzny a⊗b wypełnia macierz według reguły (a⊗b)ij = ai bj. Każda komórka to iloczyn jednej składowej a przez jedną składową b. To najogólniejszy iloczyn dwóch wektorów — z niego wyprowadzimy później zarówno iloczyn skalarny, jak i wektorowy.
     scene:
       dim: 3
       axisRange: 4
@@ -557,7 +557,7 @@ kroki:
     narration:
       A: Kratka dziewięciu okienek pokazuje wszystkie pary liczb z obu strzałek.
       B: Tabela dziewięciu iloczynów pokazuje pełną relację dwóch wektorów — wszystkie pary składowych.
-      C: Iloczyn tensorowy a⊗b pokazuje pełną relację dwóch wektorów — wszystkie pary składowych.
+      C: Iloczyn zewnętrzny a⊗b pokazuje pełną relację dwóch wektorów — wszystkie pary składowych. Część symetryczna tej macierzy prowadzi do iloczynu skalarnego, a część antysymetryczna do iloczynu wektorowego.
     scene:
       dim: 3
       axisRange: 4

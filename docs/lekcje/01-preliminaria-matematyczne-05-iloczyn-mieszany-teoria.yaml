@@ -148,7 +148,7 @@ kroki:
     title: Zbuduj podstawę
     mode: explore
     narration:
-      A: Dwie strzałki rozpinają ramkę — dno pudełka.
+      A: Dwie strzałki rozpinają ramkę, która jest dnem pudełka.
       B: Na wektorach a i b rozpięty jest równoległobok — podstawa bryły.
       C: Na wektorach a i b rozpięty jest równoległobok.
     scene:
@@ -210,7 +210,7 @@ kroki:
     title: Wektor pola a×b
     mode: explore
     narration:
-      A: Strzałka wystająca z ramki ma długość równą polu dna. Tu długość wynosi 3.
+      A: Strzałka wystająca z ramki ma długość równą polu dna. Tu ta długość wynosi 3.
       B: Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to pole równoległoboku.
       C: Wiesz już, że zorientowane pole tego równoległoboku jest wyrażone przez iloczyn wektorowy a×b. Jego wynikiem jest wektor o długości równej geometrycznemu polu równoległoboku i zwrocie odpowiadającemu jego orientacji.
     scene:
@@ -284,7 +284,7 @@ kroki:
     title: Zbuduj równoległościan
     mode: goal
     narration:
-      A: "Przenieś kopię ramki na koniec trzeciej strzałki. Powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12."
+      A: "Przenieś kopię ramki na koniec trzeciej strzałki. W ten sposób powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12."
       B: Przenieś kopię podstawy na drugi koniec wektora c. Powstaje równoległościan. Objętość liczy się na żywo.
       C: Przenieś kopię podstawy na drugi koniec wektora c. W ten sposób powstaje równoległościan. Gdy c jest prostopadły do podstawy, jest to graniastosłup prosty, a długość c jest jego wysokością.
     hint: Chwyć zieloną kopię ramki albo słup i przesuń wzdłuż c aż do grotu.
@@ -444,7 +444,7 @@ kroki:
     title: c nachylone
     mode: explore
     narration:
-      A: Pociągnij grot. Pudełko puchnie albo spłaszcza się — liczba zmienia się od razu. Teraz trzecia strzałka jest pochyła.
+      A: Pociągnij grot. Pudełko powiększa się albo spłaszcza — liczba zmienia się od razu. Teraz trzecia strzałka jest nachylona.
       B: Porusz wektorami i patrz, jak zmienia się bryła. Objętość liczy się na żywo. Teraz c nie jest prostopadłe do podstawy.
       C: "Dla pochyłych wektorów iloczyn mieszany nadal oznacza objętość: pole podstawy razy rzut c na kierunek a×b. Porusz wektorami; V liczy się na żywo."
     scene:
@@ -512,7 +512,7 @@ kroki:
     title: Zbuduj podstawę
     mode: explore
     narration:
-      A: Znowu ramka z dwóch strzałek. Wystająca strzałka ma długość 5.
+      A: Znowu budujemy ramkę z dwóch strzałek. Wystająca strzałka ma długość 5.
       B: Znowu podstawa — równoległobok na a i b. Jego pole nadal wyraża a×b.
       C: Znowu zacznij od podstawy — równoległoboku rozpiętego na wektorach a i b. Jego zorientowane pole nadal jest wyrażone przez iloczyn wektorowy a×b.
     scene:
@@ -587,7 +587,7 @@ kroki:
     title: Narysuj wysokość
     mode: goal
     narration:
-      A: Trzecia strzałka jest pochyła, więc wysokość to cień na wystającą strzałkę. Narysuj ten cień na dno.
+      A: Trzecia strzałka jest nachylona, więc wysokość to jej cień na wystającą strzałkę. Narysuj ten cień na dno.
       B: c nie jest już wysokością, tylko nachyloną krawędzią. Rzut c na a×b to wysokość. Narysuj ją na podstawę.
       C: Wektor c nie jest już wysokością tej bryły, ale jej nachyloną krawędzią boczną. Dlatego korzystamy z iloczynu skalarnego i otrzymujemy rzut wektora c na kierunek a×b, czyli prostopadły do podstawy. Narysuj wysokość biegnącą z końca c prostopadle na podstawę.
     hint: Chwyć punkt h albo biały słup i przesuń prostopadle na podstawę — do świecącego pierścienia.
@@ -685,7 +685,7 @@ kroki:
     title: V = (a×b)·c
     mode: explore
     narration:
-      A: "Ta sama liczba: pole ramki razy wysokość-cień. Tu pudełko ma 15."
+      A: "Ta sama liczba: pole ramki razy wysokość (cień). Tu pudełko ma objętość 15."
       B: Iloczyn skalarny łączy pole podstawy z rzutem c. Dostajemy zorientowaną objętość. Tu V = 15.
       C: Iloczyn skalarny łączy zorientowane pole podstawy z rzutem wektora c na kierunek normalny. Otrzymujemy S, czyli zorientowaną objętość równoległościanu. Jej wartość bezwzględna jest geometryczną objętością bryły.
     scene:
