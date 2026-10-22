@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { cross, dot, sub } from '../lib/vec'
 import { getModule } from './index'
 import { parseKursDocument } from './parseKurs'
+import type { ModuleId, VectorSpec } from './types'
 
 describe('kroki z docs/kurs', () => {
   it('moduł 1 zaczyna się od aktywacji i dotknięcia O', () => {
@@ -47,5 +49,68 @@ kroki:
     expect(step?.narration).toEqual({ A: 'Wspólne zdanie.', B: 'Wspólne zdanie.', C: 'Wspólne zdanie.' })
     expect(step?.mode).toBe('explore')
     expect(step?.scene.points).toEqual([])
+  })
+
+  it('quizy preliminariów rysują wektory z pytania', () => {
+    const dummy = (vectors: VectorSpec[]) =>
+      vectors.some((vector) => Math.abs(vector.to[0] - 1.8) < 1e-6 && Math.abs(vector.to[1] - 0.9) < 1e-6)
+
+    for (const id of [1, 2, 3, 4, 5, 29] as const satisfies readonly ModuleId[]) {
+      const quizzes = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia' && step.goal.type === 'quiz')
+      expect(quizzes.length).toBeGreaterThanOrEqual(12)
+      for (const quiz of quizzes) {
+        expect(dummy(quiz.scene.vectors), quiz.id).toBe(false)
+        const drawn = quiz.scene.vectors.length + quiz.scene.points.length + (quiz.scene.cube ? 1 : 0)
+        expect(drawn, quiz.id).toBeGreaterThan(0)
+      }
+    }
+
+    for (const id of [2, 3, 4, 5] as const) {
+      const practice = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia')
+      expect(practice, `moduł ${id}`).toHaveLength(18)
+      const types = practice.map((step) => step.goal.type)
+      for (let i = 0; i < types.length; i += 3) {
+        expect(types[i], `moduł ${id}, krok ${i}`).not.toBe('quiz')
+        expect(types[i + 1]).toBe('quiz')
+        expect(types[i + 2]).toBe('quiz')
+      }
+      for (const step of practice) {
+        if (step.goal.type !== 'touch') continue
+        if (step.goal.id === 'origin') continue
+        const target = step.goal.id
+        const vector = step.scene.vectors.find((item) => item.id === target)
+        const point = step.scene.points.find((item) => item.id === target)
+        expect(vector ?? point, step.id).toBeTruthy()
+        expect((vector ?? point)?.label, step.id).toBeUndefined()
+      }
+    }
+
+    expect(getModule(2).steps.find((step) => step.id === '2.c.02')?.scene.vectors[0]?.to).toEqual([1, 2, 2])
+    expect(getModule(3).steps.find((step) => step.id === '3.c.02')?.scene.vectors.map((vector) => vector.to)).toEqual([
+      [1, 2, 0],
+      [3, 4, 0],
+    ])
+    expect(getModule(4).steps.find((step) => step.id === '4.c.11')?.scene.vectors.map((vector) => vector.to)).toEqual([
+      [2, 0, 0],
+      [0, 3, 0],
+    ])
+    expect(getModule(4).steps.find((step) => step.id === '4.c.05')?.scene.parallelogram).toMatchObject({ aId: 'i', bId: 'j' })
+
+    const box = getModule(5).steps.find((step) => step.id === '5.c.01')!
+    const [a, b, c] = box.scene.vectors.map((vector) => sub(vector.to, vector.from))
+    expect(dot(a, cross(b, c))).toBeCloseTo(6)
+    expect(getModule(5).steps.find((step) => step.id === '5.c.08')?.scene.parallelepiped).toMatchObject({
+      aId: 'i',
+      bId: 'j',
+      cId: 'k',
+    })
+
+    const flat = getModule(5).steps.find((step) => step.id === '5.i.04')!
+    const edge = (name: string) => {
+      const vector = flat.scene.vectors.find((item) => item.id === name)!
+      return sub(vector.to, vector.from)
+    }
+    expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('cel'))))).toBeLessThan(1e-9)
+    expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('wys'))))).toBeGreaterThan(1)
   })
 })

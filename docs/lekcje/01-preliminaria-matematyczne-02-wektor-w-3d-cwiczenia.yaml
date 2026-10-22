@@ -82,17 +82,72 @@ cwiczenia:
     cel: { type: touch-any, ids: indeksy n oraz −n po tasowaniu }
     narracja: Wskaż wektor prostopadły do półprzezroczystej płaszczyzny. Dopuszczalny jest też wektor przeciwny.
 kroki:
-  - id: "2.c.01"
-    section: "Ćwiczenia"
-    title: "Składowe w przestrzeni"
+  - id: 2.i.01
+    section: Ćwiczenia
+    title: Punkt (1, 0, 2)
     mode: goal
     narration:
-      A: "Strzałka od (1, 0, 2) do (4, 2, 2). Jakie ma składowe?"
-      B: "Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P."
+      A: "Znajdź kropkę: jeden w prawo i dwa w głąb."
+      B: Dotknij punkt P = (1, 0, 2).
+      C: Wskaż punkt o wektorze wodzącym (1, 0, 2).
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: cel
+          position:
+            - 1
+            - 0
+            - 2
+          color: "#9ecbff"
+        - id: z1
+          position:
+            - 2
+            - 1
+            - 0
+          color: "#9ecbff"
+        - id: z2
+          position:
+            - 0
+            - 2
+            - 1
+          color: "#9ecbff"
+        - id: z3
+          position:
+            - -1
+            - 0
+            - 2
+          color: "#9ecbff"
+      vectors: []
+      snaps: []
+      sumGhost: false
+    goal:
+      type: touch
+      id: cel
+    hint: Oś X w prawo, oś Z w głąb.
+    wrongText: Porównaj kropkę z podziałką X i Z.
+    expectedText: (1, 0, 2)
+  - id: 2.c.01
+    section: Ćwiczenia
+    title: Składowe w przestrzeni
+    mode: goal
+    narration:
+      A: Strzałka od (1, 0, 2) do (4, 2, 2). Jakie ma składowe?
+      B: Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P.
       C: "Trzy składowe: odejmij x, y i z. Wskaż wynik."
     scene:
       dim: 3
-      axisRange: 4
+      axisRange: 5
       showX: true
       showY: true
       showZ: true
@@ -103,36 +158,57 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
-      points: []
+      points:
+        - id: P
+          position:
+            - 1
+            - 0
+            - 2
+          color: "#ffd166"
+          label: P
+        - id: Q
+          position:
+            - 4
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: Q
       vectors:
         - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+          from:
+            - 1
+            - 0
+            - 2
+          to:
+            - 4
+            - 2
+            - 2
           color: "#66f0ff"
-          label: "v"
+          label: v
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Składowe w przestrzeni"
-        text: "Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P."
-    wrongText: "Odejmij współrzędne początku od końca, także na z."
-    expectedText: "(3, 2, 0)"
+        title: Składowe w przestrzeni
+        text: Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P.
+    wrongText: Odejmij współrzędne początku od końca, także na z.
+    expectedText: (3, 2, 0)
     goal:
       type: quiz
       options:
-        - "(3, 2, 0)"
-        - "(5, 2, 4)"
-        - "(4, 2, 2)"
-        - "(1, 0, 2)"
+        - (3, 2, 0)
+        - (5, 2, 4)
+        - (4, 2, 2)
+        - (1, 0, 2)
       correct: 0
-  - id: "2.c.02"
-    section: "Ćwiczenia"
-    title: "Długość 1-2-2"
+  - id: 2.c.02
+    section: Ćwiczenia
+    title: Długość 1-2-2
     mode: goal
     narration:
-      A: "Jak długa jest strzałka (1, 2, 2)?"
-      B: "Oblicz |(1, 2, 2)|."
-      C: "√(1+4+4) = 3. Wskaż długość."
+      A: Jak długa jest strzałka (1, 2, 2)?
+      B: Oblicz |(1, 2, 2)|.
+      C: √(1+4+4) = 3. Wskaż długość.
     scene:
       dim: 3
       axisRange: 4
@@ -148,34 +224,112 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
           color: "#66f0ff"
-          label: "v"
+          label: a
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Długość 1-2-2"
-        text: "Oblicz |(1, 2, 2)|."
-    wrongText: "Suma kwadratów składowych wynosi 9."
+        title: Długość 1-2-2
+        text: Oblicz |(1, 2, 2)|.
+    wrongText: Suma kwadratów składowych wynosi 9.
     expectedText: "3"
     goal:
       type: quiz
       options:
         - "3"
         - "5"
-        - "√5"
+        - √5
         - "2"
       correct: 0
-  - id: "2.c.03"
-    section: "Ćwiczenia"
-    title: "Wersor osi"
+  - id: 2.i.02
+    section: Ćwiczenia
+    title: Wersor k
     mode: goal
     narration:
-      A: "Która strzałka jest wersorem osi z?"
-      B: "Który wektor jest równy k?"
-      C: "k = (0, 0, 1), |k| = 1. Wskaż go."
+      A: Która strzałka idzie wzdłuż niebieskiej osi Z?
+      B: Wskaż wektor k, wersor osi Z.
+      C: Wskaż k = (0, 0, 1).
+    scene:
+      dim: 3
+      axisRange: 3
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#66f0ff"
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#66f0ff"
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#66f0ff"
+        - id: d
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#66f0ff"
+      snaps: []
+      sumGhost: false
+    goal:
+      type: touch
+      id: k
+    hint: Leży na osi Z i ma długość 1.
+    wrongText: k jest równoległy do osi Z.
+    expectedText: k
+  - id: 2.c.03
+    section: Ćwiczenia
+    title: Wersor osi
+    mode: goal
+    narration:
+      A: Która strzałka jest wersorem osi z?
+      B: Który wektor jest równy k?
+      C: k = (0, 0, 1), |k| = 1. Wskaż go.
     scene:
       dim: 3
       axisRange: 4
@@ -191,34 +345,63 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
-          color: "#66f0ff"
-          label: "v"
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: i
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Wersor osi"
-        text: "Który wektor jest równy k?"
-    wrongText: "Wersor ma długość 1 i leży na osi."
-    expectedText: "(0, 0, 1)"
+        title: Wersor osi
+        text: Który wektor jest równy k?
+    wrongText: Wersor ma długość 1 i leży na osi.
+    expectedText: (0, 0, 1)
     goal:
       type: quiz
       options:
-        - "(0, 0, 1)"
-        - "(0, 1, 0)"
-        - "(1, 0, 0)"
-        - "(1, 1, 1)"
+        - (0, 0, 1)
+        - (0, 1, 0)
+        - (1, 0, 0)
+        - (1, 1, 1)
       correct: 0
-  - id: "2.c.04"
-    section: "Ćwiczenia"
-    title: "Rozkład"
+  - id: 2.c.04
+    section: Ćwiczenia
+    title: Rozkład
     mode: goal
     narration:
-      A: "Strzałka 2 w prawo i 1 w tył. Jakie ma składowe?"
-      B: "Zapisz 2i − k."
-      C: "2i − k = (2, 0, −1). Wskaż współrzędne."
+      A: Strzałka 2 w prawo i 1 w tył. Jakie ma składowe?
+      B: Zapisz 2i − k.
+      C: 2i − k = (2, 0, −1). Wskaż współrzędne.
     scene:
       dim: 3
       axisRange: 4
@@ -234,34 +417,42 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - -1
           color: "#66f0ff"
-          label: "v"
+          label: 2i − k
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Rozkład"
-        text: "Zapisz 2i − k."
-    wrongText: "i to x, j to y, k to z."
-    expectedText: "(2, 0, −1)"
+        title: Rozkład
+        text: Zapisz 2i − k.
+    wrongText: i to x, j to y, k to z.
+    expectedText: (2, 0, −1)
     goal:
       type: quiz
       options:
-        - "(2, 0, −1)"
-        - "(2, −1, 0)"
-        - "(0, 2, −1)"
-        - "(2, 1, 0)"
+        - (2, 0, −1)
+        - (2, −1, 0)
+        - (0, 2, −1)
+        - (2, 1, 0)
       correct: 0
-  - id: "2.c.05"
-    section: "Ćwiczenia"
-    title: "Suma w R3"
+  - id: 2.i.03
+    section: Ćwiczenia
+    title: Złóż sumę
     mode: goal
     narration:
-      A: "Dodaj (1, 0, 0) i (0, 1, 1). Co wychodzi?"
-      B: "Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1)."
-      C: "(1, 0, 0) + (0, 1, 1). Wskaż sumę."
+      A: Dołóż niebieską strzałkę na koniec złotej. Razem dochodzą do (1, 1, 1).
+      B: Przeciągnij b tak, aby jego początek znalazł się na końcu i. Suma to (1, 1,
+        1).
+      C: "Metoda trójkąta: zaczep ogon b = (0, 1, 1) na grocie i."
     scene:
       dim: 3
       axisRange: 4
@@ -277,34 +468,116 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: i
+          pick: false
+        - id: b
+          from:
+            - -2
+            - -1
+            - 0
+          to:
+            - -2
+            - 0
+            - 1
           color: "#66f0ff"
-          label: "v"
+          label: b
+          constraint: free
+      snaps:
+        - id: ogon-b
+          position:
+            - 1
+            - 0
+            - 0
+          forObject: b
+          anchor: tail
+          radius: 0.6
+      sumGhost: true
+    goal:
+      type: snap
+      objectId: b
+      zoneId: ogon-b
+    hint: Dociągnij ogon b do pierścienia na grocie i.
+    wrongText: Początek b ma stanąć w (1, 0, 0).
+    expectedText: (1, 1, 1)
+  - id: 2.c.05
+    section: Ćwiczenia
+    title: Suma w R3
+    mode: goal
+    narration:
+      A: Dodaj (1, 0, 0) i (0, 1, 1). Co wychodzi?
+      B: Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1).
+      C: (1, 0, 0) + (0, 1, 1). Wskaż sumę.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: i
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 1
+          color: "#66f0ff"
+          label: b
       snaps: []
+      sumGhost: true
       board:
         id: board
-        title: "Suma w R3"
-        text: "Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1)."
-    wrongText: "Dodaj trzy składowe osobno."
-    expectedText: "(1, 1, 1)"
+        title: Suma w R3
+        text: Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1).
+    wrongText: Dodaj trzy składowe osobno.
+    expectedText: (1, 1, 1)
     goal:
       type: quiz
       options:
-        - "(1, 1, 1)"
-        - "(1, 0, 1)"
-        - "(0, 1, 1)"
-        - "(2, 1, 1)"
+        - (1, 1, 1)
+        - (1, 0, 1)
+        - (0, 1, 1)
+        - (2, 1, 1)
       correct: 0
-  - id: "2.c.06"
-    section: "Ćwiczenia"
-    title: "Długość wersora"
+  - id: 2.c.06
+    section: Ćwiczenia
+    title: Długość wersora
     mode: goal
     narration:
-      A: "Jaką długość ma wersor i?"
-      B: "Oblicz |i|."
-      C: "Wersor z definicji jest unormowany. Wskaż |i|."
+      A: Jaką długość ma wersor i?
+      B: Oblicz |i|.
+      C: Wersor z definicji jest unormowany. Wskaż |i|.
     scene:
       dim: 3
       axisRange: 4
@@ -320,17 +593,24 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
-          color: "#66f0ff"
-          label: "v"
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: i
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Długość wersora"
-        text: "Oblicz |i|."
-    wrongText: "Wersor ma długość jeden."
+        title: Długość wersora
+        text: Oblicz |i|.
+    wrongText: Wersor ma długość jeden.
     expectedText: "1"
     goal:
       type: quiz
@@ -338,16 +618,16 @@ kroki:
         - "1"
         - "0"
         - "3"
-        - "√3"
+        - √3
       correct: 0
-  - id: "2.c.07"
-    section: "Ćwiczenia"
-    title: "Wektor zerowy"
+  - id: 2.i.04
+    section: Ćwiczenia
+    title: Wektor zerowy
     mode: goal
     narration:
-      A: "Który zapis jest wektorem zerowym w R³?"
-      B: "Wskaż 0."
-      C: "Wszystkie trzy składowe są zerem. Wskaż wektor."
+      A: Wektor zerowy siedzi w złotym początku. Dotknij O.
+      B: Wektor zerowy ma początek i koniec w jednym punkcie. Dotknij O.
+      C: Dotknij początek układu. To reprezentacja wektora zerowego.
     scene:
       dim: 3
       axisRange: 4
@@ -363,33 +643,93 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
           color: "#66f0ff"
-          label: "v"
+          label: a
       snaps: []
+      sumGhost: false
+    goal:
+      type: touch
+      id: origin
+    hint: Złota kula w przecięciu osi.
+    wrongText: Szukamy punktu O, nie strzałki.
+    expectedText: O
+  - id: 2.c.07
+    section: Ćwiczenia
+    title: Wektor zerowy
+    mode: goal
+    narration:
+      A: Który zapis jest wektorem zerowym w R³?
+      B: Wskaż 0.
+      C: Wszystkie trzy składowe są zerem. Wskaż wektor.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: zero
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 0
+          color: "#ffd166"
+          label: "0"
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#d7c4a8"
+          label: k
+      snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Wektor zerowy"
-        text: "Wskaż 0."
-    wrongText: "Jedna niezerowa składowa już daje długość dodatnią."
-    expectedText: "(0, 0, 0)"
+        title: Wektor zerowy
+        text: Wskaż 0.
+    wrongText: Jedna niezerowa składowa już daje długość dodatnią.
+    expectedText: (0, 0, 0)
     goal:
       type: quiz
       options:
-        - "(0, 0, 0)"
-        - "(0, 0, 1)"
-        - "(1, 0, 0)"
-        - "(0, 1, 0)"
+        - (0, 0, 0)
+        - (0, 0, 1)
+        - (1, 0, 0)
+        - (0, 1, 0)
       correct: 0
-  - id: "2.c.08"
-    section: "Ćwiczenia"
-    title: "Prawa ręka"
+  - id: 2.c.08
+    section: Ćwiczenia
+    title: Prawa ręka
     mode: goal
     narration:
-      A: "Osie x, y, z ustawione prawą ręką. Która trójka jest w tej kolejności?"
-      B: "Która baza jest prawoskrętna w kolejności i, j, k?"
+      A: Osie x, y, z ustawione prawą ręką. Która trójka jest w tej kolejności?
+      B: Która baza jest prawoskrętna w kolejności i, j, k?
       C: "Układ prawoskrętny: i, j, k. Wskaż kolejność osi."
     scene:
       dim: 3
@@ -406,33 +746,116 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
-          color: "#66f0ff"
-          label: "v"
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: i
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Prawa ręka"
-        text: "Która baza jest prawoskrętna w kolejności i, j, k?"
-    wrongText: "Kciuk, palec i dłoń zamykają x, y, z."
-    expectedText: "x, y, z"
+        title: Prawa ręka
+        text: Która baza jest prawoskrętna w kolejności i, j, k?
+      rightHand: true
+    wrongText: Kciuk, palec i dłoń zamykają x, y, z.
+    expectedText: x, y, z
     goal:
       type: quiz
       options:
-        - "x, y, z"
-        - "x, z, y"
-        - "y, x, z"
-        - "z, y, x"
+        - x, y, z
+        - x, z, y
+        - y, x, z
+        - z, y, x
       correct: 0
-  - id: "2.c.09"
-    section: "Ćwiczenia"
-    title: "Normalizacja"
+  - id: 2.i.05
+    section: Ćwiczenia
+    title: Skróć do jedynki
     mode: goal
     narration:
-      A: "Strzałka (0, 3, 0). Jaki jest jej wersor?"
-      B: "Oblicz a/|a| dla a = (0, 3, 0)."
+      A: Złap grot i skróć strzałkę, aż sięgnie pierścienia na wysokości 1.
+      B: Przeciągnij grot a = (0, 3, 0) do (0, 1, 0). To a/|a|.
+      C: "Znormalizuj a = (0, 3, 0): ustaw grot w (0, 1, 0)."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 3
+            - 0
+          color: "#66f0ff"
+          label: a
+          constraint: scale
+          grabAnchor: tip
+      snaps:
+        - id: grot
+          position:
+            - 0
+            - 1
+            - 0
+          forObject: a
+          anchor: tip
+          radius: 0.55
+      sumGhost: false
+    goal:
+      type: snap
+      objectId: a
+      zoneId: grot
+    hint: Grot ma stanąć na osi Y w punkcie 1.
+    wrongText: Wersor ma długość 1.
+    expectedText: (0, 1, 0)
+  - id: 2.c.09
+    section: Ćwiczenia
+    title: Normalizacja
+    mode: goal
+    narration:
+      A: Strzałka (0, 3, 0). Jaki jest jej wersor?
+      B: Oblicz a/|a| dla a = (0, 3, 0).
       C: "|a| = 3, więc â = a/3. Wskaż wersor."
     scene:
       dim: 3
@@ -449,34 +872,41 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 3
+            - 0
           color: "#66f0ff"
-          label: "v"
+          label: a
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Normalizacja"
-        text: "Oblicz a/|a| dla a = (0, 3, 0)."
-    wrongText: "Podziel każdą składową przez długość."
-    expectedText: "(0, 1, 0)"
+        title: Normalizacja
+        text: Oblicz a/|a| dla a = (0, 3, 0).
+    wrongText: Podziel każdą składową przez długość.
+    expectedText: (0, 1, 0)
     goal:
       type: quiz
       options:
-        - "(0, 1, 0)"
-        - "(0, 3, 0)"
-        - "(0, 0, 1)"
-        - "(1, 0, 0)"
+        - (0, 1, 0)
+        - (0, 3, 0)
+        - (0, 0, 1)
+        - (1, 0, 0)
       correct: 0
-  - id: "2.c.10"
-    section: "Ćwiczenia"
-    title: "Różnica"
+  - id: 2.c.10
+    section: Ćwiczenia
+    title: Różnica
     mode: goal
     narration:
-      A: "Od (2, 2, 2) odejmij (2, 0, 1). Co zostaje?"
-      B: "Oblicz (2, 2, 2) − (2, 0, 1)."
-      C: "Odejmij składowe. Wskaż wynik."
+      A: Od (2, 2, 2) odejmij (2, 0, 1). Co zostaje?
+      B: Oblicz (2, 2, 2) − (2, 0, 1).
+      C: Odejmij składowe. Wskaż wynik.
     scene:
       dim: 3
       axisRange: 4
@@ -492,34 +922,52 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 1
           color: "#66f0ff"
-          label: "v"
+          label: b
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Różnica"
-        text: "Oblicz (2, 2, 2) − (2, 0, 1)."
-    wrongText: "Na x zostaje zero, na y dwa, na z jeden."
-    expectedText: "(0, 2, 1)"
+        title: Różnica
+        text: Oblicz (2, 2, 2) − (2, 0, 1).
+    wrongText: Na x zostaje zero, na y dwa, na z jeden.
+    expectedText: (0, 2, 1)
     goal:
       type: quiz
       options:
-        - "(0, 2, 1)"
-        - "(0, 2, 3)"
-        - "(4, 2, 3)"
-        - "(2, 2, 1)"
+        - (0, 2, 1)
+        - (0, 2, 3)
+        - (4, 2, 3)
+        - (2, 2, 1)
       correct: 0
-  - id: "2.c.11"
-    section: "Ćwiczenia"
-    title: "Przeciwny"
+  - id: 2.i.06
+    section: Ćwiczenia
+    title: Wektor przeciwny
     mode: goal
     narration:
-      A: "Strzałka (1, −2, 3). Jaki wektor ma przeciwny zwrot?"
-      B: "Wskaż −a dla a = (1, −2, 3)."
-      C: "−a zmienia znak każdej składowej. Wskaż wynik."
+      A: Złota strzałka to a. Wskaż strzałkę w drugą stronę, o tej samej długości.
+      B: Wskaż −a dla a = (1, −2, 3).
+      C: Wskaż wektor przeciwny (−1, 2, −3).
     scene:
       dim: 3
       axisRange: 4
@@ -535,34 +983,64 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - 3
+          color: "#ffd166"
+          label: a
+          pick: false
+        - id: cel
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - -3
           color: "#66f0ff"
-          label: "v"
+        - id: z1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 3
+          color: "#d7c4a8"
+        - id: z2
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - -2
+            - -3
+          color: "#d7c4a8"
       snaps: []
-      board:
-        id: board
-        title: "Przeciwny"
-        text: "Wskaż −a dla a = (1, −2, 3)."
-    wrongText: "Zmień znak przy każdej składowej."
-    expectedText: "(−1, 2, −3)"
+      sumGhost: false
     goal:
-      type: quiz
-      options:
-        - "(−1, 2, −3)"
-        - "(1, 2, 3)"
-        - "(−1, −2, −3)"
-        - "(1, −2, 3)"
-      correct: 0
-  - id: "2.c.12"
-    section: "Ćwiczenia"
-    title: "Długość kwadratu"
+      type: touch
+      id: cel
+    hint: Ten sam kierunek, przeciwny zwrot.
+    wrongText: Zmień znak każdej składowej a.
+    expectedText: (−1, 2, −3)
+  - id: 2.c.11
+    section: Ćwiczenia
+    title: Przeciwny
     mode: goal
     narration:
-      A: "Suma kwadratów składowych (0, 1, 2) wynosi 5. Jaka jest długość?"
-      B: "Oblicz |(0, 1, 2)|."
-      C: "√5. Wskaż długość."
+      A: Strzałka (1, −2, 3). Jaki wektor ma przeciwny zwrot?
+      B: Wskaż −a dla a = (1, −2, 3).
+      C: −a zmienia znak każdej składowej. Wskaż wynik.
     scene:
       dim: 3
       axisRange: 4
@@ -578,23 +1056,91 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: v
-          from: [0, 0, 0]
-          to: [1.8, 0.9, 0.4]
-          color: "#66f0ff"
-          label: "v"
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - 3
+          color: "#ffd166"
+          label: a
+        - id: minus
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - -3
+          color: "#ff8b8b"
+          label: −a
       snaps: []
+      sumGhost: false
       board:
         id: board
-        title: "Długość kwadratu"
-        text: "Oblicz |(0, 1, 2)|."
-    wrongText: "Długość to pierwiastek z sumy kwadratów."
-    expectedText: "√5"
+        title: Przeciwny
+        text: Wskaż −a dla a = (1, −2, 3).
+    wrongText: Zmień znak przy każdej składowej.
+    expectedText: (−1, 2, −3)
     goal:
       type: quiz
       options:
-        - "√5"
+        - (−1, 2, −3)
+        - (1, 2, 3)
+        - (−1, −2, −3)
+        - (1, −2, 3)
+      correct: 0
+  - id: 2.c.12
+    section: Ćwiczenia
+    title: Długość kwadratu
+    mode: goal
+    narration:
+      A: Suma kwadratów składowych (0, 1, 2) wynosi 5. Jaka jest długość?
+      B: Oblicz |(0, 1, 2)|.
+      C: √5. Wskaż długość.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 2
+          color: "#66f0ff"
+          label: a
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Długość kwadratu
+        text: Oblicz |(0, 1, 2)|.
+    wrongText: Długość to pierwiastek z sumy kwadratów.
+    expectedText: √5
+    goal:
+      type: quiz
+      options:
+        - √5
         - "5"
         - "3"
-        - "√3"
+        - √3
       correct: 0

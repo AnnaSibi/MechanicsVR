@@ -111,970 +111,1188 @@ cwiczenia:
     narracja: "Wskaż wektor {nazwa}. Zielony to a, niebieski to b."
     po_bledzie: To inna kombinacja. Porównaj z a i b.
 kroki:
-- section: Ćwiczenia
-  mode: goal
-  id: 1.e.01
-  title: Punkt (−2, −1)
-  narration:
-    A: Wskaż pole (−2, −1). Ujemne liczby są na lewo i w dół od O.
-    B: Dotknij punkt o współrzędnych (−2, −1).
-    C: Wskaż punkt (x, y) = (−2, −1).
-  hint: Dwie kratki w lewo i jedna w dół.
-  wrongText: To inny punkt. Policz kratki od O.
-  goal:
-    type: touch
-    id: cel
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points:
-    - id: cel
-      position:
-      - -2
-      - -1
-      - 0
-      color: '#9ecbff'
-    - id: p2
-      position:
-      - 2
-      - 1
-      - 0
-      color: '#9ecbff'
-    - id: p0
-      position:
-      - 0
-      - 2
-      - 0
-      color: '#9ecbff'
-    - id: p3
-      position:
-      - -1
-      - 2
-      - 0
-      color: '#9ecbff'
-    - id: p4
-      position:
-      - 3
-      - -1
-      - 0
-      color: '#9ecbff'
-    vectors: []
-    snaps: []
-- section: Ćwiczenia
-  mode: goal
-  id: 1.e.02
-  title: Para współrzędnych
-  narration:
-    A: Punkt jest trzy kroki w prawo i jeden w górę. Jak go zapiszesz?
-    B: Która para opisuje punkt trzy w prawo i jeden w górę?
-    C: Wskaż (x, y) punktu leżącego w (3, 1).
-  wrongText: Najpierw x, potem y.
-  expectedText: (3, 1)
-  goal:
-    type: quiz
-    options:
-    - (3, 1)
-    - (1, 3)
-    - (−3, 1)
-    - (3, −1)
-    correct: 0
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points:
-    - id: p
-      position:
-      - 3
-      - 1
-      - 0
-      color: '#9ecbff'
-    vectors: []
-    snaps: []
-    board:
-      id: board
-      title: Współrzędne
-      text: Trzy w prawo i jeden w górę. Która para?
-- id: 1.e.03
-  section: Ćwiczenia
-  title: Składowe
-  mode: goal
-  narration:
-    A: Strzałka zaczyna się w (1, 2) i kończy w (4, 6). Jakie ma składowe?
-    B: Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
-    C: W R² składowe to (x_Q − x_P, y_Q − y_P). Wskaż wynik.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Składowe
-      text: Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
-  wrongText: Odejmij współrzędne początku od końca.
-  expectedText: (3, 4)
-  goal:
-    type: quiz
-    options:
-    - (3, 4)
-    - (5, 8)
-    - (4, 6)
-    - (1, 2)
-    correct: 0
-- section: Ćwiczenia
-  mode: goal
-  id: 1.e.04
-  title: Wektor (2, 1)
-  narration:
-    A: Która strzałka robi dwa kroki w bok i jeden w górę?
-    B: Wskaż wektor o składowych (2, 1).
-    C: Wskaż wektor (2, 1) zaczepiony w początku układu.
-  hint: Dwie kratki w prawo, jedna w górę.
-  wrongText: 'Porównaj grot z kratkami: szukamy (2, 1).'
-  goal:
-    type: touch
-    id: cel
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: cel
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 2
-      - 1
-      - 0
-      color: '#66f0ff'
-    - id: pion
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 0
-      - 2
-      - 0
-      color: '#ffd166'
-    - id: skos
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - -1
-      - 1
-      - 0
-      color: '#ff6b6b'
-    - id: dol
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 2
-      - -1
-      - 0
-      color: '#9aa7c2'
-    snaps: []
-- id: 1.e.05
-  section: Ćwiczenia
-  title: Wspólne składowe
-  mode: goal
-  narration:
-    A: Ta sama strzałka (1, 3) narysowana w innym miejscu planszy. Co się nie zmienia?
-    B: Wektor swobodny (1, 3) przesunięty równolegle. Co jest niezmiennikiem?
-    C: Składowe nie zależą od punktu zaczepienia wektora swobodnego. Wskaż je.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Wspólne składowe
-      text: Wektor swobodny (1, 3) przesunięty równolegle. Co jest niezmiennikiem?
-  wrongText: Liczysz koniec minus początek, nie miejsce na kartce.
-  expectedText: (1, 3)
-  goal:
-    type: quiz
-    options:
-    - (1, 3)
-    - (0, 0)
-    - (3, 1)
-    - (1, 0)
-    correct: 0
-- id: 1.e.06
-  section: Ćwiczenia
-  title: Długość
-  mode: goal
-  narration:
-    A: Jak długa jest strzałka (3, 4)?
-    B: Oblicz |(3, 4)|.
-    C: '|(3, 4)| = √(3² + 4²). Wskaż wartość.'
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Długość
-      text: Oblicz |(3, 4)|.
-  wrongText: Trójkąt 3-4-5. Długość wynosi 5.
-  expectedText: '5'
-  goal:
-    type: quiz
-    options:
-    - '5'
-    - '7'
-    - '12'
-    - '1'
-    correct: 0
-- section: Ćwiczenia
-  mode: goal
-  id: 1.e.07
-  title: Złóż sumę
-  narration:
-    A: Dołóż niebieską strzałkę na koniec złotej. Razem idą do (2, 2).
-    B: Przeciągnij b tak, aby jego początek znalazł się na końcu a. Suma to (2, 2).
-    C: 'Metoda trójkąta: zaczep ogon b na grocie a = (2, 0).'
-  hint: Chwyć b i dociągnij ogon do cienkiego pierścienia na grocie a.
-  goal:
-    type: snap
-    objectId: b
-    zoneId: ogon-b
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: a
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 2
-      - 0
-      - 0
-      color: '#ffd166'
-      label: a
-    - id: b
-      from:
-      - -2
-      - -1
-      - 0
-      to:
-      - -2
-      - 1
-      - 0
-      color: '#66f0ff'
-      label: b
-      constraint: free
-    snaps:
-    - id: ogon-b
-      position:
-      - 2
-      - 0
-      - 0
-      forObject: b
-      anchor: tail
-      radius: 0.6
-- id: 1.e.08
-  section: Ćwiczenia
-  title: Suma
-  mode: goal
-  narration:
-    A: Jedna strzałka to krok w prawo, druga dwa kroki w górę. Dokąd prowadzi suma?
-    B: Oblicz (1, 0) + (0, 2).
-    C: Suma wektorów dodaje składowe osobno. Wskaż wynik.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Suma
-      text: Oblicz (1, 0) + (0, 2).
-  wrongText: Dodaj x do x oraz y do y.
-  expectedText: (1, 2)
-  goal:
-    type: quiz
-    options:
-    - (1, 2)
-    - (1, 0)
-    - (0, 2)
-    - (2, 1)
-    correct: 0
-- id: 1.e.09
-  section: Ćwiczenia
-  title: Trójkąt
-  mode: goal
-  narration:
-    A: Najpierw (2, 0), potem (0, 2). Jaki jest wypadkowy krok?
-    B: 'Metoda trójkąta: (2, 0) + (0, 2). Wskaż sumę.'
-    C: Grot sumy domyka trójkąt. Wskaż wektor wypadkowy.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Trójkąt
-      text: 'Metoda trójkąta: (2, 0) + (0, 2). Wskaż sumę.'
-  wrongText: Ustaw drugą strzałkę na grocie pierwszej.
-  expectedText: (2, 2)
-  goal:
-    type: quiz
-    options:
-    - (2, 2)
-    - (2, 0)
-    - (0, 0)
-    - (0, 4)
-    correct: 0
-- section: Ćwiczenia
-  mode: goal
-  id: 1.e.10
-  title: Złóż różnicę
-  narration:
-    A: Czerwona strzałka to krok wstecz. Dołóż ją na koniec złotej.
-    B: Przeciągnij −b na koniec a. Dostaniesz różnicę a − b.
-    C: a − b = a + (−b). Zaczep ogon −b na grocie a.
-  hint: Ogon czerwonej strzałki ma trafić w pierścień na grocie a.
-  goal:
-    type: snap
-    objectId: neg-b
-    zoneId: ogon-neg
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: a
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 3
-      - 1
-      - 0
-      color: '#ffd166'
-      label: a
-    - id: neg-b
-      from:
-      - -2
-      - 1
-      - 0
-      to:
-      - -3
-      - 0
-      - 0
-      color: '#ff6b6b'
-      label: −b
-      constraint: free
-    snaps:
-    - id: ogon-neg
-      position:
-      - 3
-      - 1
-      - 0
-      forObject: neg-b
-      anchor: tail
-      radius: 0.6
-- id: 1.e.11
-  section: Ćwiczenia
-  title: Różnica
-  mode: goal
-  narration:
-    A: Od (4, 1) odejmij (1, 1). Co zostaje?
-    B: Oblicz (4, 1) − (1, 1).
-    C: Różnica a − b = (a_x − b_x, a_y − b_y). Wskaż wynik.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Różnica
-      text: Oblicz (4, 1) − (1, 1).
-  wrongText: Odejmij składowe po kolei.
-  expectedText: (3, 0)
-  goal:
-    type: quiz
-    options:
-    - (3, 0)
-    - (5, 2)
-    - (4, 1)
-    - (3, 2)
-    correct: 0
-- id: 1.e.12
-  section: Ćwiczenia
-  title: Skalar ujemny
-  mode: goal
-  narration:
-    A: Strzałka (2, 0) pomnożona przez −1. Dokąd wskazuje?
-    B: Oblicz −1 · (2, 0).
-    C: λ = −1 odwraca zwrot i zostawia długość. Wskaż λa.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Skalar ujemny
-      text: Oblicz −1 · (2, 0).
-  wrongText: Każdą składową pomnóż przez −1.
-  expectedText: (−2, 0)
-  goal:
-    type: quiz
-    options:
-    - (−2, 0)
-    - (2, 0)
-    - (0, −2)
-    - (−1, 0)
-    correct: 0
-- section: Ćwiczenia
-  mode: goal
-  id: 1.e.13
-  title: Strzałka równoległa
-  narration:
-    A: Złota strzałka idzie w prawo. Dotknij drugą, która idzie tak samo.
-    B: Złoty wektor to (2, 0). Dotknij wektor do niego równoległy.
-    C: Równoległy wektor jest liczbową krotnością (2, 0). Wskaż go.
-  hint: Szukaj strzałki wzdłuż poziomego kierunku, przesuniętej w górę.
-  wrongText: Ta strzałka skręca. Równoległa zostaje w poziomie.
-  goal:
-    type: touch
-    id: cel
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: wzor
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 2
-      - 0
-      - 0
-      color: '#ffd166'
-      label: a
-      pick: false
-    - id: cel
-      from:
-      - 0
-      - 1.2
-      - 0
-      to:
-      - 2
-      - 1.2
-      - 0
-      color: '#66f0ff'
-    - id: pion
-      from:
-      - -1.5
-      - -1
-      - 0
-      to:
-      - -1.5
-      - 1
-      - 0
-      color: '#ff6b6b'
-    - id: skos
-      from:
-      - 1
-      - -1.5
-      - 0
-      to:
-      - 2
-      - -0.5
-      - 0
-      color: '#9aa7c2'
-    snaps: []
-- id: 1.e.14
-  section: Ćwiczenia
-  title: Równoległe
-  mode: goal
-  narration:
-    A: Która strzałka jest równoległa do (2, 0)?
-    B: Który wektor jest równoległy do (2, 0)?
-    C: 'Równoległość: jeden wektor jest liczbową krotnością drugiego. Wskaż go.'
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Równoległe
-      text: Który wektor jest równoległy do (2, 0)?
-  wrongText: Szukaj strzałki wzdłuż tej samej prostej.
-  expectedText: (4, 0)
-  goal:
-    type: quiz
-    options:
-    - (4, 0)
-    - (0, 2)
-    - (1, 1)
-    - (0, −1)
-    correct: 0
-- id: 1.e.15
-  section: Ćwiczenia
-  title: Prostopadłe
-  mode: goal
-  narration:
-    A: Która strzałka jest prostopadła do (2, 0)?
-    B: Który wektor spełnia a · (2, 0) = 0?
-    C: Iloczyn skalarny z (2, 0) znika, gdy składowa x jest zerem. Wskaż wektor.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Prostopadłe
-      text: Który wektor spełnia a · (2, 0) = 0?
-  wrongText: Prostopadła do osi x stoi w pionie.
-  expectedText: (0, 3)
-  goal:
-    type: quiz
-    options:
-    - (0, 3)
-    - (1, 0)
-    - (4, 0)
-    - (2, 1)
-    correct: 0
-- section: Ćwiczenia
-  mode: goal
-  id: 1.e.16
-  title: Wektor przeciwny
-  narration:
-    A: 'Odwróć krok: ta sama długość, druga strona. Dociągnij grot do pierścienia.'
-    B: Przeciągnij grot tak, aby otrzymać wektor przeciwny, λ = −1.
-    C: Ustaw grot w (−2, 0). To (−1) · (2, 0).
-  hint: Chwyć grot i przeciągnij go przez O na lewą stronę osi X.
-  goal:
-    type: snap
-    objectId: odwrot
-    zoneId: grot-minus
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: wzor
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 2
-      - 0
-      - 0
-      color: '#9aa7c2'
-      label: a
-      dashed: true
-      opacity: 0.45
-      pick: false
-    - id: odwrot
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 2
-      - 0
-      - 0
-      color: '#ff6b6b'
-      label: λa
-      constraint: scale
-      grabAnchor: tip
-      lineOfAction: true
-    snaps:
-    - id: grot-minus
-      position:
-      - -2
-      - 0
-      - 0
-      forObject: odwrot
-      anchor: tip
-      radius: 0.45
-- id: 1.e.17
-  section: Ćwiczenia
-  title: Wektor zerowy
-  mode: goal
-  narration:
-    A: Która strzałka ma długość zero?
-    B: Który wektor jest wektorem zerowym?
-    C: 0 ma obie składowe równe zero. Wskaż go.
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Wektor zerowy
-      text: Który wektor jest wektorem zerowym?
-  wrongText: Długość zero mają tylko obie składowe równe zero.
-  expectedText: (0, 0)
-  goal:
-    type: quiz
-    options:
-    - (0, 0)
-    - (1, 0)
-    - (0, 1)
-    - (1, 1)
-    correct: 0
-- id: 1.e.18
-  section: Ćwiczenia
-  title: Długość po skalowaniu
-  mode: goal
-  narration:
-    A: Strzałka ma długość 3. Rozciągasz ją dwa razy. Jaka jest nowa długość?
-    B: '|(2a)| przy |a| = 3. Wskaż wynik.'
-    C: '|λa| = |λ| |a|. Dla λ = 2 i |a| = 3 wskaż długość.'
-  scene:
-    dim: 2
-    axisRange: 4
-    showX: true
-    showY: true
-    showZ: false
-    ticksX: true
-    ticksY: true
-    ticksZ: false
-    origin: true
-    originId: origin
-    originLabel: O
-    xyPlane: true
-    points: []
-    vectors:
-    - id: v
-      from:
-      - 0
-      - 0
-      - 0
-      to:
-      - 1.8
-      - 0.9
-      - 0
-      color: '#66f0ff'
-      label: v
-    snaps: []
-    board:
-      id: board
-      title: Długość po skalowaniu
-      text: '|(2a)| przy |a| = 3. Wskaż wynik.'
-  wrongText: Długość mnożysz przez wartość bezwzględną λ.
-  expectedText: '6'
-  goal:
-    type: quiz
-    options:
-    - '6'
-    - '5'
-    - '3'
-    - '9'
-    correct: 0
+  - section: Ćwiczenia
+    mode: goal
+    id: 1.e.01
+    title: Punkt (−2, −1)
+    narration:
+      A: Wskaż pole (−2, −1). Ujemne liczby są na lewo i w dół od O.
+      B: Dotknij punkt o współrzędnych (−2, −1).
+      C: Wskaż punkt (x, y) = (−2, −1).
+    hint: Dwie kratki w lewo i jedna w dół.
+    wrongText: To inny punkt. Policz kratki od O.
+    goal:
+      type: touch
+      id: cel
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: cel
+          position:
+            - -2
+            - -1
+            - 0
+          color: "#9ecbff"
+        - id: p2
+          position:
+            - 2
+            - 1
+            - 0
+          color: "#9ecbff"
+        - id: p0
+          position:
+            - 0
+            - 2
+            - 0
+          color: "#9ecbff"
+        - id: p3
+          position:
+            - -1
+            - 2
+            - 0
+          color: "#9ecbff"
+        - id: p4
+          position:
+            - 3
+            - -1
+            - 0
+          color: "#9ecbff"
+      vectors: []
+      snaps: []
+  - section: Ćwiczenia
+    mode: goal
+    id: 1.e.02
+    title: Para współrzędnych
+    narration:
+      A: Punkt jest trzy kroki w prawo i jeden w górę. Jak go zapiszesz?
+      B: Która para opisuje punkt trzy w prawo i jeden w górę?
+      C: Wskaż (x, y) punktu leżącego w (3, 1).
+    wrongText: Najpierw x, potem y.
+    expectedText: (3, 1)
+    goal:
+      type: quiz
+      options:
+        - (3, 1)
+        - (1, 3)
+        - (−3, 1)
+        - (3, −1)
+      correct: 0
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: p
+          position:
+            - 3
+            - 1
+            - 0
+          color: "#9ecbff"
+      vectors: []
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Współrzędne
+        text: Trzy w prawo i jeden w górę. Która para?
+  - id: 1.e.03
+    section: Ćwiczenia
+    title: Składowe
+    mode: goal
+    narration:
+      A: Strzałka zaczyna się w (1, 2) i kończy w (4, 6). Jakie ma składowe?
+      B: Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
+      C: W R² składowe to (x_Q − x_P, y_Q − y_P). Wskaż wynik.
+    scene:
+      dim: 2
+      axisRange: 7
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points:
+        - id: P
+          position:
+            - 1
+            - 2
+            - 0
+          color: "#ffd166"
+          label: P
+        - id: Q
+          position:
+            - 4
+            - 6
+            - 0
+          color: "#66f0ff"
+          label: Q
+      vectors:
+        - id: v
+          from:
+            - 1
+            - 2
+            - 0
+          to:
+            - 4
+            - 6
+            - 0
+          color: "#66f0ff"
+          label: v
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Składowe
+        text: Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
+    wrongText: Odejmij współrzędne początku od końca.
+    expectedText: (3, 4)
+    goal:
+      type: quiz
+      options:
+        - (3, 4)
+        - (5, 8)
+        - (4, 6)
+        - (1, 2)
+      correct: 0
+  - section: Ćwiczenia
+    mode: goal
+    id: 1.e.04
+    title: Wektor (2, 1)
+    narration:
+      A: Która strzałka robi dwa kroki w bok i jeden w górę?
+      B: Wskaż wektor o składowych (2, 1).
+      C: Wskaż wektor (2, 1) zaczepiony w początku układu.
+    hint: Dwie kratki w prawo, jedna w górę.
+    wrongText: "Porównaj grot z kratkami: szukamy (2, 1)."
+    goal:
+      type: touch
+      id: cel
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: cel
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 0
+          color: "#66f0ff"
+        - id: pion
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#ffd166"
+        - id: skos
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 1
+            - 0
+          color: "#ff6b6b"
+        - id: dol
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - -1
+            - 0
+          color: "#9aa7c2"
+      snaps: []
+  - id: 1.e.05
+    section: Ćwiczenia
+    title: Wspólne składowe
+    mode: goal
+    narration:
+      A: Ta sama strzałka (1, 3) narysowana w innym miejscu planszy. Co się nie
+        zmienia?
+      B: Wektor swobodny (1, 3) przesunięty równolegle. Co jest niezmiennikiem?
+      C: Składowe nie zależą od punktu zaczepienia wektora swobodnego. Wskaż je.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: wzor
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 3
+            - 0
+          color: "#ffd166"
+          label: (1, 3)
+          dashed: true
+          opacity: 0.55
+        - id: v
+          from:
+            - 1
+            - -1
+            - 0
+          to:
+            - 2
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: v
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Wspólne składowe
+        text: Wektor swobodny (1, 3) przesunięty równolegle. Co jest niezmiennikiem?
+    wrongText: Liczysz koniec minus początek, nie miejsce na kartce.
+    expectedText: (1, 3)
+    goal:
+      type: quiz
+      options:
+        - (1, 3)
+        - (0, 0)
+        - (3, 1)
+        - (1, 0)
+      correct: 0
+  - id: 1.e.06
+    section: Ćwiczenia
+    title: Długość
+    mode: goal
+    narration:
+      A: Jak długa jest strzałka (3, 4)?
+      B: Oblicz |(3, 4)|.
+      C: "|(3, 4)| = √(3² + 4²). Wskaż wartość."
+    scene:
+      dim: 2
+      axisRange: 5
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 4
+            - 0
+          color: "#66f0ff"
+          label: a
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Długość
+        text: Oblicz |(3, 4)|.
+    wrongText: Trójkąt 3-4-5. Długość wynosi 5.
+    expectedText: "5"
+    goal:
+      type: quiz
+      options:
+        - "5"
+        - "7"
+        - "12"
+        - "1"
+      correct: 0
+  - section: Ćwiczenia
+    mode: goal
+    id: 1.e.07
+    title: Złóż sumę
+    narration:
+      A: Dołóż niebieską strzałkę na koniec złotej. Razem idą do (2, 2).
+      B: Przeciągnij b tak, aby jego początek znalazł się na końcu a. Suma to (2, 2).
+      C: "Metoda trójkąta: zaczep ogon b na grocie a = (2, 0)."
+    hint: Chwyć b i dociągnij ogon do cienkiego pierścienia na grocie a.
+    goal:
+      type: snap
+      objectId: b
+      zoneId: ogon-b
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - -2
+            - -1
+            - 0
+          to:
+            - -2
+            - 1
+            - 0
+          color: "#66f0ff"
+          label: b
+          constraint: free
+      snaps:
+        - id: ogon-b
+          position:
+            - 2
+            - 0
+            - 0
+          forObject: b
+          anchor: tail
+          radius: 0.6
+  - id: 1.e.08
+    section: Ćwiczenia
+    title: Suma
+    mode: goal
+    narration:
+      A: Jedna strzałka to krok w prawo, druga dwa kroki w górę. Dokąd prowadzi suma?
+      B: Oblicz (1, 0) + (0, 2).
+      C: Suma wektorów dodaje składowe osobno. Wskaż wynik.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+      snaps: []
+      sumGhost: true
+      board:
+        id: board
+        title: Suma
+        text: Oblicz (1, 0) + (0, 2).
+    wrongText: Dodaj x do x oraz y do y.
+    expectedText: (1, 2)
+    goal:
+      type: quiz
+      options:
+        - (1, 2)
+        - (1, 0)
+        - (0, 2)
+        - (2, 1)
+      correct: 0
+  - id: 1.e.09
+    section: Ćwiczenia
+    title: Trójkąt
+    mode: goal
+    narration:
+      A: Najpierw (2, 0), potem (0, 2). Jaki jest wypadkowy krok?
+      B: "Metoda trójkąta: (2, 0) + (0, 2). Wskaż sumę."
+      C: Grot sumy domyka trójkąt. Wskaż wektor wypadkowy.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+      snaps: []
+      sumGhost: true
+      board:
+        id: board
+        title: Trójkąt
+        text: "Metoda trójkąta: (2, 0) + (0, 2). Wskaż sumę."
+    wrongText: Ustaw drugą strzałkę na grocie pierwszej.
+    expectedText: (2, 2)
+    goal:
+      type: quiz
+      options:
+        - (2, 2)
+        - (2, 0)
+        - (0, 0)
+        - (0, 4)
+      correct: 0
+  - section: Ćwiczenia
+    mode: goal
+    id: 1.e.10
+    title: Złóż różnicę
+    narration:
+      A: Czerwona strzałka to krok wstecz. Dołóż ją na koniec złotej.
+      B: Przeciągnij −b na koniec a. Dostaniesz różnicę a − b.
+      C: a − b = a + (−b). Zaczep ogon −b na grocie a.
+    hint: Ogon czerwonej strzałki ma trafić w pierścień na grocie a.
+    goal:
+      type: snap
+      objectId: neg-b
+      zoneId: ogon-neg
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 1
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: neg-b
+          from:
+            - -2
+            - 1
+            - 0
+          to:
+            - -3
+            - 0
+            - 0
+          color: "#ff6b6b"
+          label: −b
+          constraint: free
+      snaps:
+        - id: ogon-neg
+          position:
+            - 3
+            - 1
+            - 0
+          forObject: neg-b
+          anchor: tail
+          radius: 0.6
+  - id: 1.e.11
+    section: Ćwiczenia
+    title: Różnica
+    mode: goal
+    narration:
+      A: Od (4, 1) odejmij (1, 1). Co zostaje?
+      B: Oblicz (4, 1) − (1, 1).
+      C: Różnica a − b = (a_x − b_x, a_y − b_y). Wskaż wynik.
+    scene:
+      dim: 2
+      axisRange: 5
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 4
+            - 1
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#66f0ff"
+          label: b
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Różnica
+        text: Oblicz (4, 1) − (1, 1).
+    wrongText: Odejmij składowe po kolei.
+    expectedText: (3, 0)
+    goal:
+      type: quiz
+      options:
+        - (3, 0)
+        - (5, 2)
+        - (4, 1)
+        - (3, 2)
+      correct: 0
+  - id: 1.e.12
+    section: Ćwiczenia
+    title: Skalar ujemny
+    mode: goal
+    narration:
+      A: Strzałka (2, 0) pomnożona przez −1. Dokąd wskazuje?
+      B: Oblicz −1 · (2, 0).
+      C: λ = −1 odwraca zwrot i zostawia długość. Wskaż λa.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: minus
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -2
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: −a
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Skalar ujemny
+        text: Oblicz −1 · (2, 0).
+    wrongText: Każdą składową pomnóż przez −1.
+    expectedText: (−2, 0)
+    goal:
+      type: quiz
+      options:
+        - (−2, 0)
+        - (2, 0)
+        - (0, −2)
+        - (−1, 0)
+      correct: 0
+  - section: Ćwiczenia
+    mode: goal
+    id: 1.e.13
+    title: Strzałka równoległa
+    narration:
+      A: Złota strzałka idzie w prawo. Dotknij drugą, która idzie tak samo.
+      B: Złoty wektor to (2, 0). Dotknij wektor do niego równoległy.
+      C: Równoległy wektor jest liczbową krotnością (2, 0). Wskaż go.
+    hint: Szukaj strzałki wzdłuż poziomego kierunku, przesuniętej w górę.
+    wrongText: Ta strzałka skręca. Równoległa zostaje w poziomie.
+    goal:
+      type: touch
+      id: cel
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: wzor
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+          pick: false
+        - id: cel
+          from:
+            - 0
+            - 1.2
+            - 0
+          to:
+            - 2
+            - 1.2
+            - 0
+          color: "#66f0ff"
+        - id: pion
+          from:
+            - -1.5
+            - -1
+            - 0
+          to:
+            - -1.5
+            - 1
+            - 0
+          color: "#ff6b6b"
+        - id: skos
+          from:
+            - 1
+            - -1.5
+            - 0
+          to:
+            - 2
+            - -0.5
+            - 0
+          color: "#9aa7c2"
+      snaps: []
+  - id: 1.e.14
+    section: Ćwiczenia
+    title: Równoległe
+    mode: goal
+    narration:
+      A: Która strzałka jest równoległa do (2, 0)?
+      B: Który wektor jest równoległy do (2, 0)?
+      C: "Równoległość: jeden wektor jest liczbową krotnością drugiego. Wskaż go."
+    scene:
+      dim: 2
+      axisRange: 5
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: (2, 0)
+          pick: false
+        - id: k1
+          from:
+            - 0
+            - 0.7
+            - 0
+          to:
+            - 4
+            - 0.7
+            - 0
+          color: "#66f0ff"
+          label: (4, 0)
+        - id: k2
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#d7c4a8"
+          label: (0, 2)
+        - id: k3
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#d7c4a8"
+          label: (1, 1)
+        - id: k4
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - -1
+            - 0
+          color: "#d7c4a8"
+          label: (0, −1)
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Równoległe
+        text: Który wektor jest równoległy do (2, 0)?
+    wrongText: Szukaj strzałki wzdłuż tej samej prostej.
+    expectedText: (4, 0)
+    goal:
+      type: quiz
+      options:
+        - (4, 0)
+        - (0, 2)
+        - (1, 1)
+        - (0, −1)
+      correct: 0
+  - id: 1.e.15
+    section: Ćwiczenia
+    title: Prostopadłe
+    mode: goal
+    narration:
+      A: Która strzałka jest prostopadła do (2, 0)?
+      B: Który wektor spełnia a · (2, 0) = 0?
+      C: Iloczyn skalarny z (2, 0) znika, gdy składowa x jest zerem. Wskaż wektor.
+    scene:
+      dim: 2
+      axisRange: 5
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: (2, 0)
+          pick: false
+        - id: k1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 3
+            - 0
+          color: "#66f0ff"
+          label: (0, 3)
+        - id: k2
+          from:
+            - 0
+            - -0.7
+            - 0
+          to:
+            - 1
+            - -0.7
+            - 0
+          color: "#d7c4a8"
+          label: (1, 0)
+        - id: k3
+          from:
+            - 0
+            - 0.7
+            - 0
+          to:
+            - 4
+            - 0.7
+            - 0
+          color: "#d7c4a8"
+          label: (4, 0)
+        - id: k4
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 0
+          color: "#d7c4a8"
+          label: (2, 1)
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Prostopadłe
+        text: Który wektor spełnia a · (2, 0) = 0?
+    wrongText: Prostopadła do osi x stoi w pionie.
+    expectedText: (0, 3)
+    goal:
+      type: quiz
+      options:
+        - (0, 3)
+        - (1, 0)
+        - (4, 0)
+        - (2, 1)
+      correct: 0
+  - section: Ćwiczenia
+    mode: goal
+    id: 1.e.16
+    title: Wektor przeciwny
+    narration:
+      A: "Odwróć krok: ta sama długość, druga strona. Dociągnij grot do pierścienia."
+      B: Przeciągnij grot tak, aby otrzymać wektor przeciwny, λ = −1.
+      C: Ustaw grot w (−2, 0). To (−1) · (2, 0).
+    hint: Chwyć grot i przeciągnij go przez O na lewą stronę osi X.
+    goal:
+      type: snap
+      objectId: odwrot
+      zoneId: grot-minus
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: wzor
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#9aa7c2"
+          label: a
+          dashed: true
+          opacity: 0.45
+          pick: false
+        - id: odwrot
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ff6b6b"
+          label: λa
+          constraint: scale
+          grabAnchor: tip
+          lineOfAction: true
+      snaps:
+        - id: grot-minus
+          position:
+            - -2
+            - 0
+            - 0
+          forObject: odwrot
+          anchor: tip
+          radius: 0.45
+  - id: 1.e.17
+    section: Ćwiczenia
+    title: Wektor zerowy
+    mode: goal
+    narration:
+      A: Która strzałka ma długość zero?
+      B: Który wektor jest wektorem zerowym?
+      C: 0 ma obie składowe równe zero. Wskaż go.
+    scene:
+      dim: 2
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: zero
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 0
+          color: "#ffd166"
+          label: "0"
+        - id: k1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#d7c4a8"
+          label: (1, 0)
+        - id: k2
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#d7c4a8"
+          label: (0, 1)
+        - id: k3
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#d7c4a8"
+          label: (1, 1)
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Wektor zerowy
+        text: Który wektor jest wektorem zerowym?
+    wrongText: Długość zero mają tylko obie składowe równe zero.
+    expectedText: (0, 0)
+    goal:
+      type: quiz
+      options:
+        - (0, 0)
+        - (1, 0)
+        - (0, 1)
+        - (1, 1)
+      correct: 0
+  - id: 1.e.18
+    section: Ćwiczenia
+    title: Długość po skalowaniu
+    mode: goal
+    narration:
+      A: Strzałka ma długość 3. Rozciągasz ją dwa razy. Jaka jest nowa długość?
+      B: "|(2a)| przy |a| = 3. Wskaż wynik."
+      C: "|λa| = |λ| |a|. Dla λ = 2 i |a| = 3 wskaż długość."
+    scene:
+      dim: 2
+      axisRange: 7
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: dwa
+          from:
+            - 0
+            - 0.7
+            - 0
+          to:
+            - 6
+            - 0.7
+            - 0
+          color: "#66f0ff"
+          label: 2a
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Długość po skalowaniu
+        text: "|(2a)| przy |a| = 3. Wskaż wynik."
+    wrongText: Długość mnożysz przez wartość bezwzględną λ.
+    expectedText: "6"
+    goal:
+      type: quiz
+      options:
+        - "6"
+        - "5"
+        - "3"
+        - "9"
+      correct: 0

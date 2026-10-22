@@ -203,6 +203,29 @@ function qDot(path: PathId, rng: Rng): Step {
   )
 }
 
+/** Strzałki z treści pytania o typ wyrażenia, na układzie współrzędnych. */
+function classifyScene(path: PathId, expr: string) {
+  const title = path === 'A' ? 'Zadanie' : 'Wyrażenie'
+  const a = arrow('a', [2, 0, 0], C_A, { label: 'a' })
+  const bPlane = arrow('b', [0, 2, 0], C_B, { label: 'b' })
+  const b = arrow('b', [0, 1, 1], C_B, { label: 'b' })
+  const c = arrow('c', [0, 0, 2], C_C, { label: 'c' })
+  const quiet = { formula: expr, formulaTitle: title, sumGhost: false as const }
+  if (path === 'A') {
+    if (expr.startsWith('strzałka a plus')) {
+      return r2({ vectors: [a, bPlane], sumGhost: true, formula: expr, formulaTitle: title })
+    }
+    return r2({ vectors: [a], ...quiet })
+  }
+  if (expr === 'a + b') return r3({ vectors: [a, b], sumGhost: true, formula: expr, formulaTitle: title })
+  if (expr === 'a · b' || expr === '(a · b) a') return r3({ vectors: [a, b], ...quiet })
+  if (expr === 'a · b · c') return r3({ vectors: [a, b, c], ...quiet })
+  if (expr === '(a · b) × c') return r3({ vectors: [a, b, c], ...quiet })
+  if (expr === 'a × b') return r3({ vectors: [a, b], parallelogram: { aId: 'a', bId: 'b' }, ...quiet })
+  if (expr === '(a × b) × c') return r3({ vectors: [a, b, c], parallelogram: { aId: 'a', bId: 'b' }, ...quiet })
+  return r3({ vectors: [a, b, c], parallelepiped: { aId: 'a', bId: 'b', cId: 'c' }, ...quiet })
+}
+
 function qClassify(path: PathId, rng: Rng): Step {
   if (path === 'A') {
     const cards = [
@@ -217,7 +240,7 @@ function qClassify(path: PathId, rng: Rng): Step {
       'Pytanie 7 — co to jest',
       c.expr,
       `Co otrzymasz, gdy zrobisz: ${c.expr}?`,
-      r2({ formula: c.expr, formulaTitle: 'Zadanie' }),
+      classifyScene(path, c.expr),
       { type: 'quiz', options: kinds, correct: kinds.indexOf(c.kind) },
       { expectedText: c.kind, wrongText: `To jest: ${c.kind}.`, exerciseIndex: 6 },
     )
@@ -236,7 +259,7 @@ function qClassify(path: PathId, rng: Rng): Step {
       'Pytanie 7 — klasyfikacja',
       c.expr,
       `Sklasyfikuj wyrażenie ${c.expr}.`,
-      r2({ formula: c.expr, formulaTitle: 'Wyrażenie' }),
+      classifyScene(path, c.expr),
       { type: 'quiz', options: kinds, correct: kinds.indexOf(c.kind) },
       { expectedText: c.kind, wrongText: `${c.expr} to ${c.kind}.`, exerciseIndex: 6 },
     )
@@ -255,7 +278,7 @@ function qClassify(path: PathId, rng: Rng): Step {
     'Pytanie 7 — typ wyrażenia',
     c.expr,
     `Sklasyfikuj ${c.expr}.`,
-    r3({ formula: c.expr, formulaTitle: 'Wyrażenie' }),
+    classifyScene(path, c.expr),
     { type: 'quiz', options: kinds, correct: kinds.indexOf(c.kind) },
     { expectedText: c.kind, wrongText: `${c.expr} to ${c.kind}.`, exerciseIndex: 6 },
   )
