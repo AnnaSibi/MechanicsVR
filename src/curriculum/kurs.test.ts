@@ -168,10 +168,17 @@ kroki:
     expect(s2.goal).toMatchObject({ type: 'quiz', correct: 0 })
     const s3 = mixed.find((step) => step.id === '5.2.01')!
     expect(s3.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'axb'])
+    const axb = s3.scene.vectors.find((vector) => vector.id === 'axb')!
+    expect(axb.color).toBe('#ffb020')
+    expect([axb.to[0] - axb.from[0], axb.to[1] - axb.from[1], axb.to[2] - axb.from[2]]).toEqual([0, 3, 0])
+    expect(axb.from[0]).not.toBe(0)
     expect(s3.narration.B).toMatch(/Wskaż a×b/)
     expect(s3.goal).toMatchObject({ type: 'quiz', correct: 0 })
     const s4 = mixed.find((step) => step.id === '5.2.02')!
-    expect(s4.scene.vectors.find((vector) => vector.id === 'axb')?.bivector).toBe(true)
+    const axbCard = s4.scene.vectors.find((vector) => vector.id === 'axb')!
+    expect(axbCard.bivector).toBe(true)
+    expect(axbCard.color).toBe('#ffb020')
+    expect(axbCard.from[0]).toBe(axb.from[0])
     expect(s4.goal).toEqual({ type: 'touch-all', ids: ['axb', 'bivector-axb'], ordered: true })
     expect(s4.narration.B).toMatch(/biwektor/)
     const s5 = mixed.find((step) => step.id === '5.2.03')!

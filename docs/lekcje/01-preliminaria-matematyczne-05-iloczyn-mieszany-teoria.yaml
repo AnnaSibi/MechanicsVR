@@ -203,14 +203,14 @@ kroki:
           label: b
         - id: axb
           from:
-            - 0
+            - 0.55
             - 0
             - 0
           to:
-            - 0
+            - 0.55
             - 3
             - 0
-          color: "#5dff8a"
+          color: "#ffb020"
           label: a×b
       snaps: []
       parallelogram:
@@ -289,14 +289,14 @@ kroki:
           label: c
         - id: axb
           from:
-            - 0
+            - 0.55
             - 0
             - 0
           to:
-            - 0
+            - 0.55
             - 3
             - 0
-          color: "#5dff8a"
+          color: "#ffb020"
           label: a×b
           bivector: true
       snaps: []
