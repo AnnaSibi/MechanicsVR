@@ -797,12 +797,12 @@ kroki:
       vectors:
         - id: sliding
           from:
-            - -0.5
-            - -0.25
+            - -2
+            - -1
             - 0
           to:
-            - 2
-            - 1
+            - 0
+            - 0
             - 0
           color: "#ff4dcd"
           label: "a‖"
@@ -811,8 +811,8 @@ kroki:
       snaps:
         - id: slide-zone
           position:
-            - 1.2
-            - 0.6
+            - 2
+            - 1
             - 0
           forObject: sliding
           anchor: tail

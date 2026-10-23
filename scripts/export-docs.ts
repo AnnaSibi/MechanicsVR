@@ -43,6 +43,12 @@ function constraintLabel(c: VectorSpec['constraint']): string | null {
       return 'przenieś całą strzałkę'
     case 'line':
       return 'ślizg wzdłuż linii działania'
+    case 'carry':
+      return 'chwyć koniec: przesunięcie równoległe'
+    case 'spin':
+      return 'chwyć środek: obrót'
+    case 'pivot':
+      return 'koniec przesuwa, środek obraca'
     default:
       return null
   }

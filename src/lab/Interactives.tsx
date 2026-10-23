@@ -12,8 +12,10 @@ type PointDragSpec = Pick<PointSpec, 'axis' | 'axisOrigin'>
 
 export function usePointDrag(id: string, spec: PointDragSpec) {
   const updatePoint = useSession((s) => s.updatePoint)
+  const checkSnap = useSession((s) => s.checkSnap)
   const setDragging = useSession((s) => s.setDragging)
   const dim = useSession((s) => s.steps[s.stepIndex]?.scene.dim ?? 3)
+  const integerSnap = useSession((s) => Boolean(s.steps[s.stepIndex]?.scene.integerSnap))
   const snaps = useSession((s) => s.steps[s.stepIndex]?.scene.snaps ?? [])
   const pos = useSession((s) => s.pointPos[id])
   const { camera, gl } = useThree()
@@ -27,6 +29,7 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
   const specRef = useRef(spec)
   const snapsRef = useRef(snaps)
   const dimRef = useRef(dim)
+  const integerRef = useRef(integerSnap)
 
   useEffect(() => {
     specRef.current = spec
@@ -37,6 +40,9 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
   useEffect(() => {
     dimRef.current = dim
   }, [dim])
+  useEffect(() => {
+    integerRef.current = integerSnap
+  }, [integerSnap])
   useEffect(() => {
     if (pos) posRef.current = pos
   }, [pos])
@@ -52,15 +58,25 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
     const origin = specRef.current.axisOrigin ?? [0, 0, 0]
     let next: Vec3 = dimRef.current === 2 ? [world[0], world[1], 0] : world
     if (axis) next = clampOnAxis(next, origin, axis, -0.03, 1.06)
-    const zone = snapsRef.current.find((z) => z.forObject === id)
-    if (zone) {
+    if (integerRef.current) {
+      next = [Math.round(next[0]), Math.round(next[1]), dimRef.current === 2 ? 0 : Math.round(next[2])]
+    }
+    let hit: (typeof snapsRef.current)[number] | null = null
+    let best = Infinity
+    for (const zone of snapsRef.current) {
+      if (zone.forObject !== id) continue
       const d = dist(next, zone.position)
       const r = zone.radius ?? 0.7
-      if (magnet === 'hard' && d <= r) next = zone.position
-      else if (magnet === 'soft' && d <= Math.min(0.42, r * 0.55)) next = zone.position
+      const reach = magnet === 'hard' ? r : Math.min(0.42, r * 0.55)
+      if (d <= reach && d < best) {
+        hit = zone
+        best = d
+      }
     }
+    if (hit) next = hit.position
     posRef.current = next
     updatePoint(id, next)
+    if (magnet === 'hard' && hit) checkSnap(id, hit.id)
   }
 
   function applyRay(ray: Ray, magnet: 'soft' | 'hard') {
@@ -250,6 +266,18 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
           </WorldLabel>
         )}
       </mesh>
+      {spec.drop && Math.abs(position[1]) > 0.04 && (
+        <mesh position={[position[0], position[1] / 2, position[2]]}>
+          <cylinderGeometry args={[0.012, 0.012, Math.abs(position[1]), 8]} />
+          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} transparent opacity={0.75} />
+        </mesh>
+      )}
+      {spec.drop && (
+        <mesh position={[position[0], 0.012, position[2]]} rotation={[Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.08, 0.12, 24]} />
+          <meshBasicMaterial color={color} transparent opacity={0.85} side={DoubleSide} depthWrite={false} />
+        </mesh>
+      )}
     </group>
   )
 }
@@ -441,16 +469,69 @@ export function UnitBricks({ spec }: { spec: BrickSpec }) {
   )
 }
 
-export function RightHandHint() {
+const SKIN = '#f4c7a4'
+
+function Bone({
+  from,
+  to,
+  radius,
+}: {
+  from: [number, number, number]
+  to: [number, number, number]
+  radius: number
+}) {
+  const a = new Vector3(...from)
+  const b = new Vector3(...to)
+  const dir = b.clone().sub(a)
+  const len = Math.max(dir.length(), 0.08)
+  const mid = a.clone().add(b).multiplyScalar(0.5)
   return (
-    <group position={[3.2, 1.2, 3.2]}>
-      <mesh>
-        <sphereGeometry args={[0.08, 12, 12]} />
-        <meshStandardMaterial color="#fff" />
+    <mesh position={mid.toArray()} quaternion={lookAlong(dir)}>
+      <capsuleGeometry args={[radius, Math.max(0.04, len - radius * 1.5), 6, 12]} />
+      <meshStandardMaterial color={SKIN} roughness={0.4} metalness={0.02} />
+    </mesh>
+  )
+}
+
+/** Prawa dłoń: palce od +X ku +Y, kciuk wzdłuż +Z. */
+export function RightHandHint() {
+  const fingers = [
+    { z: -0.36, curl: 0.85, r: 0.09 },
+    { z: -0.12, curl: 0.98, r: 0.095 },
+    { z: 0.12, curl: 0.9, r: 0.09 },
+    { z: 0.34, curl: 0.72, r: 0.078 },
+  ]
+  return (
+    <group position={[0.85, 0.38, 0.55]} rotation={[-0.18, 0.42, -0.06]} scale={1.2}>
+      <mesh position={[0.05, 0.02, 0]} scale={[0.58, 0.2, 0.46]}>
+        <sphereGeometry args={[1, 32, 20]} />
+        <meshStandardMaterial color={SKIN} roughness={0.48} metalness={0.02} />
       </mesh>
-      <WorldLabel position={[0, 0.22, 0]} fontSize={0.14} color="#f8fafc">
-        prawoskrętny
-      </WorldLabel>
+      <mesh position={[-0.55, -0.02, 0]} scale={[0.28, 0.16, 0.28]}>
+        <sphereGeometry args={[1, 24, 16]} />
+        <meshStandardMaterial color={SKIN} roughness={0.48} />
+      </mesh>
+      {fingers.map((f) => (
+        <group key={f.z}>
+          <mesh position={[0.62, 0.1, f.z]}>
+            <sphereGeometry args={[f.r * 1.05, 16, 12]} />
+            <meshStandardMaterial color={SKIN} roughness={0.45} />
+          </mesh>
+          <Bone from={[0.7, 0.1, f.z]} to={[1.28, 0.22, f.z]} radius={f.r} />
+          <Bone from={[1.28, 0.22, f.z]} to={[1.58, 0.22 + f.curl * 0.72, f.z]} radius={f.r * 0.84} />
+          <Bone from={[1.58, 0.22 + f.curl * 0.72, f.z]} to={[1.4, 0.22 + f.curl * 0.72 + 0.48, f.z]} radius={f.r * 0.7} />
+          <mesh position={[1.4, 0.22 + f.curl * 0.72 + 0.48, f.z]}>
+            <sphereGeometry args={[f.r * 0.72, 12, 10]} />
+            <meshStandardMaterial color={SKIN} roughness={0.4} />
+          </mesh>
+        </group>
+      ))}
+      <Bone from={[0.0, 0.0, 0.36]} to={[0.18, 0.14, 0.92]} radius={0.105} />
+      <Bone from={[0.18, 0.14, 0.92]} to={[0.12, 0.28, 1.38]} radius={0.085} />
+      <mesh position={[0.12, 0.28, 1.38]}>
+        <sphereGeometry args={[0.09, 12, 10]} />
+        <meshStandardMaterial color={SKIN} roughness={0.4} />
+      </mesh>
     </group>
   )
 }

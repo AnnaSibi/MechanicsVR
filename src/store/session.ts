@@ -742,10 +742,11 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   checkSnap: (objectId, zoneId) => {
-    const goal = get().step().goal
-    if (goal.type === 'snap' && goal.objectId === objectId && goal.zoneId === zoneId) {
-      succeed(get, set)
-    }
+    const step = get().step()
+    const goal = step.goal
+    if (goal.type !== 'snap' || goal.objectId !== objectId) return
+    if (goal.zoneId === zoneId) succeed(get, set)
+    else fail(get, set, step.wrongText ?? 'To inny punkt.')
   },
 
   setAntisymOn: (antisymOn) => {

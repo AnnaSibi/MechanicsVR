@@ -96,9 +96,9 @@ export function World() {
       {pair && (
         <ParallelogramFill spec={pair} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : pair.color} />
       )}
-      {scene.snaps.map((z) => (
-        <SnapRing key={z.id} spec={z} dim={scene.dim} />
-      ))}
+      {scene.snaps.map((z) =>
+        z.marker === false ? null : <SnapRing key={z.id} spec={z} dim={scene.dim} />,
+      )}
       {scene.points.map((p) => (
         <PointSphere
           key={p.id}

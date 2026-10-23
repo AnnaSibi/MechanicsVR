@@ -61,9 +61,25 @@ export type PointSpec = {
   /** Ślizg po prostej (np. kopia podstawy wzdłuż c). */
   axis?: Vec3
   axisOrigin?: Vec3
+  /** Pionowa kreska do siatki podłogi, żeby widać było całkowite (x, z). */
+  drop?: boolean
 }
 
-export type VectorConstraint = 'none' | 'line' | 'free' | 'scale' | 'full' | 'orbit' | 'place' | 'tip'
+export type VectorConstraint =
+  | 'none'
+  | 'line'
+  | 'free'
+  | 'scale'
+  | 'full'
+  | 'orbit'
+  | 'place'
+  | 'tip'
+  /** Tylko koniec: przesunięcie równoległe. */
+  | 'carry'
+  /** Tylko środek: obrót wokół początku, długość stała. */
+  | 'spin'
+  /** Koniec przesuwa równolegle, środek obraca. */
+  | 'pivot'
 
 export type VectorSpec = {
   id: string
@@ -90,6 +106,10 @@ export type SnapSpec = {
   forObject: string
   anchor?: 'tail' | 'tip'
   radius?: number
+  /** Id celu, jeśli strefa ma dokończyć krok pod inną nazwą niż własne id. */
+  countsAs?: string
+  /** false: strefa łapie obiekt, ale nie rysuje pierścienia. */
+  marker?: boolean
 }
 
 export type MatrixSpec = {

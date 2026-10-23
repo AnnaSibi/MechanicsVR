@@ -143,6 +143,7 @@ function ex15(rng: Rng) {
           ...pool.map((p, k) => arrow(`c${k}`, p, C_K, { label: `k${k + 1}` })),
         ],
         sumGhost: false,
+        hideReadouts: true,
       }),
       { type: 'touch', id: `c${hit}` },
       { wrongText: 'To inna kombinacja. Porównaj z a i b.' },

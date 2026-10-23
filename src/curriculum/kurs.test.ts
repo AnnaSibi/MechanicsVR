@@ -248,6 +248,37 @@ kroki:
       expect(labels).toContain('a′')
     }
 
+    const przestrzen = getModule(2).steps
+    expect(przestrzen.find((step) => step.id === '2.1.09')?.scene.rightHand).toBeUndefined()
+    expect(przestrzen.find((step) => step.id === '2.1.02')?.scene.rightHand).toBe(true)
+    const ustaw = przestrzen.find((step) => step.id === '2.1.08')!
+    expect(ustaw.scene.points.find((point) => point.id === 'R-handle')?.label).toBeUndefined()
+    expect(ustaw.scene.integerSnap).toBe(true)
+    expect(ustaw.scene.snaps.length).toBeGreaterThanOrEqual(4)
+    expect(ustaw.goal).toMatchObject({ type: 'snap', zoneId: 'R-ok' })
+    expect(przestrzen.find((step) => step.id === '2.2.01')?.scene.vectors[0]?.constraint).toBe('carry')
+    expect(przestrzen.find((step) => step.id === '2.2.02')?.scene.vectors[0]?.constraint).toBe('spin')
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/składowe/)
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/początku układu/)
+    const dlugosc = przestrzen.find((step) => step.id === '2.2.07')!
+    expect(dlugosc.goal).toEqual({ type: 'touch', id: 'v' })
+    expect(dlugosc.scene.vectors.length).toBeGreaterThanOrEqual(4)
+    expect(przestrzen.find((step) => step.id === '2.2.08')?.narration.B).not.toMatch(/nieskończon/)
+    expect(przestrzen.find((step) => step.id === '2.2.08')?.scene.vectors[0]?.constraint).toBe('pivot')
+    expect(przestrzen.find((step) => step.id === '2.2.08')?.goal).toEqual({ type: 'touch', id: 'line-free' })
+    const slizg = przestrzen.find((step) => step.id === '2.2.09')!
+    expect(slizg.narration.B).toMatch(/początek układu/)
+    expect(slizg.scene.snaps[0]?.position).toEqual([0, 0, 0])
+    const typy = przestrzen.find((step) => step.id === '2.2.12')!
+    expect(typy.scene.vectors.map((vector) => vector.constraint)).toEqual([undefined, 'line', 'free'])
+    for (const id of ['2.3.04', '2.3.05', '2.3.06', '2.5.01', '2.5.02', '2.5.03', '2.5.08']) {
+      expect(przestrzen.find((step) => step.id === id)?.scene.hideReadouts, id).toBe(true)
+    }
+    expect(przestrzen.find((step) => step.id === '2.3.05')?.narration.B).not.toMatch(/\(1,\s*3,\s*2\)/)
+    const q = przestrzen.find((step) => step.id === '2.1.06')!.scene.points[0]!
+    expect(q.position).toEqual([-1, 2, -2])
+    expect(q.drop).toBe(true)
+
     for (const step of steps.filter((item) => item.section === 'Ćwiczenia')) {
       const napis = [step.narration.A, step.narration.B, step.narration.C, step.scene.board?.text ?? ''].join(' ')
       expect(napis, step.id).not.toMatch(/iloczyn skalarny/i)
