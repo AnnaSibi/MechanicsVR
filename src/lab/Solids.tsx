@@ -74,7 +74,7 @@ export function ParallelogramFill({
   if (!a || !b) return null
   const fill = color ?? spec.color ?? '#ff8ad4'
   return (
-    <mesh geometry={geometry}>
+    <mesh geometry={geometry} raycast={() => null}>
       <meshStandardMaterial
         color={fill}
         emissive={fill}
@@ -129,7 +129,7 @@ export function ParallelepipedFill({
   return (
     <group>
       {faces.map((g, i) => (
-        <mesh key={i} geometry={g}>
+        <mesh key={i} geometry={g} raycast={() => null}>
           <meshStandardMaterial
             color={fill}
             emissive={fill}
