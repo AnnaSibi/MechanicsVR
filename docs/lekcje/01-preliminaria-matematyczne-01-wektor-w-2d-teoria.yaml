@@ -1571,6 +1571,8 @@ kroki:
           anchor: tail
           radius: 0.75
       formula: a − b = a + (−b)
+      hideReadouts: true
+      sumGhost: false
     goal:
       type: snap
       objectId: neg-b

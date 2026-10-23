@@ -757,6 +757,7 @@ kroki:
           anchor: tail
           radius: 0.6
       hideReadouts: true
+      sumGhost: false
   - id: 1.e.11
     section: Ćwiczenia
     title: Różnica

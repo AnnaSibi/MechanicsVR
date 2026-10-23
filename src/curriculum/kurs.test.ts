@@ -168,8 +168,11 @@ kroki:
     const b = odejmowanie?.scene.vectors.find((vector) => vector.id === 'b')
     expect(b?.to).toEqual([1, 2, 0])
     expect(b?.label).toBe('b')
+    expect(odejmowanie?.scene.hideReadouts).toBe(true)
+    expect(odejmowanie?.scene.sumGhost).toBe(false)
     const roznica = steps.find((step) => step.id === '1.e.10')
     expect(roznica?.scene.vectors.find((vector) => vector.id === 'b')?.to).toEqual([1, 1, 0])
+    expect(roznica?.scene.sumGhost).toBe(false)
 
     const wskaz = steps.find((step) => step.id === '1.4.06')!
     expect(wskaz.scene.vectors.find((vector) => vector.id === 'a')?.pick).toBe(false)
