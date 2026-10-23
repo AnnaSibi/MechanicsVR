@@ -805,7 +805,7 @@ kroki:
             - 1
             - 0
           color: "#ff4dcd"
-          label: ślizgowy
+          label: "a‖"
           constraint: line
           lineOfAction: true
       snaps:
@@ -856,7 +856,7 @@ kroki:
             - 1.2
             - 0
           color: "#66f0ff"
-          label: swobodny
+          label: "a′"
           constraint: free
       snaps:
         - id: free-zone
@@ -905,7 +905,7 @@ kroki:
             - 3
             - 0
           color: "#ffd166"
-          label: zaczepiony
+          label: "a•"
         - id: sliding
           from:
             - -2.2
@@ -916,7 +916,7 @@ kroki:
             - 0.5
             - 0
           color: "#ff4dcd"
-          label: ślizgowy
+          label: "a‖"
           lineOfAction: true
         - id: free
           from:
@@ -928,7 +928,7 @@ kroki:
             - -1.1
             - 0
           color: "#66f0ff"
-          label: swobodny
+          label: "a′"
       snaps: []
     goal:
       type: continue
@@ -1320,6 +1320,7 @@ kroki:
           forObject: b
           anchor: tail
           radius: 0.75
+      hideReadouts: true
       formula: a + b = (aₓ + bₓ, aᵧ + bᵧ)
     goal:
       type: snap
@@ -1410,6 +1411,7 @@ kroki:
         bId: b
         color: "#9ad7ff"
       sumGhost: false
+      hideReadouts: true
       formula: a + b = (2+1, 1+2) = (3, 3)
     goal:
       type: continue
@@ -1535,6 +1537,18 @@ kroki:
             - 0
           color: "#ffd166"
           label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+          pick: false
         - id: neg-b
           from:
             - 0
@@ -1597,6 +1611,7 @@ kroki:
           color: "#ffd166"
           label: a
           opacity: 0.55
+          pick: false
         - id: neg-b
           from:
             - 2
@@ -1609,15 +1624,16 @@ kroki:
           color: "#ff6b6b"
           label: −b
           opacity: 0.55
+          pick: false
         - id: diff
           from:
             - 0
             - 0
-            - 0
+            - 0.06
           to:
             - 1
             - -1
-            - 0
+            - 0.06
           color: "#5dff8a"
           label: a−b
         - id: decoy
@@ -1630,7 +1646,40 @@ kroki:
             - -2
             - 0
           color: "#9aa7c2"
-          label: a↓
+          label: c
+        - id: d2
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2.2
+            - 0.3
+            - 0
+          color: "#5aa7ff"
+          label: d
+        - id: d3
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1.6
+            - -1.8
+            - 0
+          color: "#ff4dcd"
+          label: e
+        - id: d4
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0.4
+            - 2.3
+            - 0
+          color: "#d7c4a8"
+          label: f
       snaps: []
       formula: a − b = (2−1, 1−2) = (1, −1)
     goal:
@@ -1693,6 +1742,7 @@ kroki:
           color: "#5dff8a"
           label: a+b
       snaps: []
+      hideReadouts: true
     goal:
       type: continue
     celebrate: true

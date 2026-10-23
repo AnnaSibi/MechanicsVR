@@ -176,9 +176,9 @@ kroki:
     id: 1.e.02
     title: Para współrzędnych
     narration:
-      A: Punkt jest trzy kroki w prawo i jeden w górę. Jak go zapiszesz?
-      B: Która para opisuje punkt trzy w prawo i jeden w górę?
-      C: Wskaż (x, y) punktu leżącego w (3, 1).
+      A: Punkt leży trzy kroki w prawo i jeden w górę od O. Którą parę liczb wybierzesz?
+      B: Która para opisuje punkt trzy jednostki w prawo i jedną w górę?
+      C: Najpierw odczytaj składową wzdłuż osi x, potem wzdłuż osi y. Wskaż parę tego punktu.
     wrongText: Najpierw x, potem y.
     expectedText: (3, 1)
     goal:
@@ -354,13 +354,12 @@ kroki:
       hideReadouts: true
   - id: 1.e.05
     section: Ćwiczenia
-    title: Wspólne składowe
+    title: Kąt prosty
     mode: goal
     narration:
-      A: Ta sama strzałka (1, 3) narysowana w innym miejscu planszy. Co się nie
-        zmienia?
-      B: Wektor swobodny (1, 3) przesunięty równolegle. Co jest niezmiennikiem?
-      C: Składowe nie zależą od punktu zaczepienia wektora swobodnego. Wskaż je.
+      A: Złota strzałka leży w poziomie. Która z pozostałych stoi do niej pod kątem prostym?
+      B: Który wektor jest prostopadły do (3, 0)?
+      C: Szukamy wektora, który z poziomym (3, 0) tworzy kąt prosty. Wskaż go.
     scene:
       dim: 2
       axisRange: 4
@@ -376,46 +375,78 @@ kroki:
       xyPlane: true
       points: []
       vectors:
-        - id: wzor
+        - id: a
           from:
             - 0
             - 0
             - 0
           to:
-            - 1
             - 3
             - 0
+            - 0
           color: "#ffd166"
-          label: (1, 3)
-          dashed: true
-          opacity: 0.55
-        - id: v
+          label: (3, 0)
+          pick: false
+        - id: k1
           from:
-            - 1
-            - -1
+            - 0
+            - 0
             - 0
           to:
-            - 2
+            - 0
             - 2
             - 0
           color: "#66f0ff"
-          label: v
+          label: (0, 2)
+        - id: k2
+          from:
+            - 0
+            - 0.6
+            - 0
+          to:
+            - 3
+            - 1.6
+            - 0
+          color: "#d7c4a8"
+          label: (3, 1)
+        - id: k3
+          from:
+            - 0
+            - -0.7
+            - 0
+          to:
+            - 1
+            - -0.7
+            - 0
+          color: "#9aa7c2"
+          label: (1, 0)
+        - id: k4
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -2
+            - 1
+            - 0
+          color: "#ff8b8b"
+          label: (−2, 1)
       snaps: []
       sumGhost: false
       board:
         id: board
-        title: Wspólne składowe
-        text: Wektor swobodny (1, 3) przesunięty równolegle. Co jest niezmiennikiem?
+        title: Kąt prosty
+        text: Który wektor jest prostopadły do (3, 0)?
       hideReadouts: true
-    wrongText: Liczysz koniec minus początek, nie miejsce na kartce.
-    expectedText: (1, 3)
+    wrongText: Kąt prosty rozpoznasz po strzałce pionowej względem złotej.
+    expectedText: (0, 2)
     goal:
       type: quiz
       options:
-        - (1, 3)
-        - (0, 0)
+        - (0, 2)
         - (3, 1)
         - (1, 0)
+        - (−2, 1)
       correct: 0
   - id: 1.e.06
     section: Ćwiczenia
@@ -692,6 +723,18 @@ kroki:
             - 0
           color: "#ffd166"
           label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#66f0ff"
+          label: b
+          pick: false
         - id: neg-b
           from:
             - -2
@@ -1012,8 +1055,8 @@ kroki:
     mode: goal
     narration:
       A: Która strzałka jest prostopadła do (2, 0)?
-      B: Który wektor spełnia a · (2, 0) = 0?
-      C: Iloczyn skalarny z (2, 0) znika, gdy składowa x jest zerem. Wskaż wektor.
+      B: Który wektor stoi pod kątem prostym do (2, 0)?
+      C: Wskaż wektor, który z poziomym (2, 0) tworzy kąt prosty.
     scene:
       dim: 2
       axisRange: 5
@@ -1090,7 +1133,7 @@ kroki:
       board:
         id: board
         title: Prostopadłe
-        text: Który wektor spełnia a · (2, 0) = 0?
+        text: Który wektor jest prostopadły do (2, 0)?
       hideReadouts: true
     wrongText: Prostopadła do osi x stoi w pionie.
     expectedText: (0, 3)

@@ -247,6 +247,11 @@ export function VectorArrow({
 
   const grabbable = Boolean(spec.constraint && spec.constraint !== 'none')
   const zero = len < 0.08
+  const labelSide = new Vector3(-unit.y, unit.x, 0)
+  if (labelSide.lengthSq() < 1e-8) labelSide.set(1, 0, 0)
+  labelSide.normalize()
+  const labelAt = (zero ? from.clone() : shaftCenter.clone()).addScaledVector(labelSide, 0.28)
+  if (dim === 2) labelAt.z += 0.04
   const magnetHot = nearSnap && grabbing != null
   const dragHandlers = {
     onPointerDown: (e: ThreeEvent<PointerEvent>) => start(spec.grabAnchor === 'tip' ? 'tip' : 'body', e),
@@ -383,9 +388,9 @@ export function VectorArrow({
       )}
       {spec.label && (
         <WorldLabel
-          position={to.clone().add(unit.clone().multiplyScalar(0.22)).add(new Vector3(0, 0.18, 0)).toArray()}
+          position={labelAt.toArray()}
           color={spec.color}
-          onClick={() => touch(spec.id)}
+          onClick={spec.pick === false ? undefined : () => touch(spec.id)}
         >
           {spec.label}
         </WorldLabel>

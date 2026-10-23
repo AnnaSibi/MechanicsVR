@@ -869,7 +869,7 @@ kroki:
             - 2
             - 2
           color: "#ff4dcd"
-          label: ślizgowy
+          label: "a‖"
           constraint: line
           lineOfAction: true
       snaps:
@@ -926,7 +926,7 @@ kroki:
             - 0
             - 0
           color: "#ffd166"
-          label: zaczepiony
+          label: "a•"
           constraint: line
           lineOfAction: true
       snaps:
@@ -1013,7 +1013,7 @@ kroki:
             - 2
             - 2
           color: "#ffd166"
-          label: zaczepiony
+          label: "a•"
         - id: sliding
           from:
             - -2.5
@@ -1024,7 +1024,7 @@ kroki:
             - 2
             - 2
           color: "#ff4dcd"
-          label: ślizgowy
+          label: "a‖"
           lineOfAction: true
         - id: free
           from:
@@ -1036,7 +1036,7 @@ kroki:
             - 0.5
             - 2
           color: "#66f0ff"
-          label: swobodny
+          label: "a′"
           bivector: true
       snaps: []
     goal:

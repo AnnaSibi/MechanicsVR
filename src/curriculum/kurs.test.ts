@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { buildModule1 } from '../exercises/module1'
+import { mulberry32 } from '../exercises/rng'
 import { cross, dot, sub } from '../lib/vec'
 import { getModule } from './index'
 import { parseKursDocument } from './parseKurs'
@@ -155,5 +157,64 @@ kroki:
     expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)
     expect(getModule(5).steps.find((s) => s.id === '5.2.01')?.narration.A).toMatch(/dnem pudełka/)
     expect(filled(5, '5')[0]?.narration.A).toMatch(/Jaka jest objętość/)
+  })
+
+  it('moduł 1 chowa iloczyn skalarny i rysuje wektor b przy odejmowaniu', () => {
+    const steps = getModule(1).steps
+    for (const id of ['1.4.02', '1.4.02b', '1.4.07']) {
+      expect(steps.find((step) => step.id === id)?.scene.hideReadouts, id).toBe(true)
+    }
+    const odejmowanie = steps.find((step) => step.id === '1.4.05')
+    const b = odejmowanie?.scene.vectors.find((vector) => vector.id === 'b')
+    expect(b?.to).toEqual([1, 2, 0])
+    expect(b?.label).toBe('b')
+    const roznica = steps.find((step) => step.id === '1.e.10')
+    expect(roznica?.scene.vectors.find((vector) => vector.id === 'b')?.to).toEqual([1, 1, 0])
+
+    const wskaz = steps.find((step) => step.id === '1.4.06')!
+    expect(wskaz.scene.vectors.find((vector) => vector.id === 'a')?.pick).toBe(false)
+    expect(wskaz.scene.vectors.find((vector) => vector.id === 'neg-b')?.pick).toBe(false)
+    expect(wskaz.scene.vectors.find((vector) => vector.id === 'diff')?.label).toBe('a−b')
+    const decoys = wskaz.scene.vectors.filter((vector) => vector.id !== 'diff' && vector.pick !== false)
+    expect(decoys.length).toBeGreaterThanOrEqual(3)
+
+    const para = steps.find((step) => step.id === '1.e.02')!
+    expect(para.narration.C).not.toMatch(/\(3,\s*1\)/)
+    expect(para.narration.A).toMatch(/trzy kroki w prawo/)
+
+    const prosty = steps.find((step) => step.id === '1.e.05')!
+    const pytanie = [prosty.narration.A, prosty.narration.B, prosty.narration.C, prosty.scene.board?.text ?? ''].join(' ')
+    expect(pytanie).toMatch(/prostopad/)
+    expect(pytanie).not.toMatch(/iloczyn skalarny/i)
+    expect(pytanie).not.toMatch(/·/)
+    expect(prosty.goal).toMatchObject({ type: 'quiz', correct: 0 })
+
+    const pozniej = steps.find((step) => step.id === '1.e.15')!
+    const tekst = [pozniej.narration.A, pozniej.narration.B, pozniej.narration.C, pozniej.scene.board?.text ?? ''].join(' ')
+    expect(tekst).toMatch(/prostopad/)
+    expect(tekst).not.toMatch(/iloczyn skalarny/i)
+    expect(tekst).not.toMatch(/·/)
+
+    for (const id of [1, 2] as const) {
+      const labels = getModule(id).steps.flatMap((step) => step.scene.vectors.map((vector) => vector.label))
+      expect(labels, `moduł ${id}`).not.toContain('zaczepiony')
+      expect(labels, `moduł ${id}`).not.toContain('ślizgowy')
+      expect(labels, `moduł ${id}`).not.toContain('swobodny')
+      expect(labels).toContain('a•')
+      expect(labels).toContain('a‖')
+      expect(labels).toContain('a′')
+    }
+
+    for (const step of steps.filter((item) => item.section === 'Ćwiczenia')) {
+      const napis = [step.narration.A, step.narration.B, step.narration.C, step.scene.board?.text ?? ''].join(' ')
+      expect(napis, step.id).not.toMatch(/iloczyn skalarny/i)
+    }
+    for (let seed = 1; seed <= 6; seed++) {
+      for (const step of buildModule1(mulberry32(seed)).steps) {
+        const napis = `${step.title} ${step.narration.A} ${step.narration.B} ${step.narration.C}`
+        expect(napis, `${step.id}@${seed}`).not.toMatch(/iloczyn skalarny/i)
+        expect(napis, `${step.id}@${seed}`).not.toMatch(/a ·/)
+      }
+    }
   })
 })
