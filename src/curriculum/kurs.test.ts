@@ -156,6 +156,39 @@ kroki:
     expect(getModule(4).steps.find((s) => s.id === '4.1.01')?.narration.A).toMatch(/skosie kratki/)
     expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)
     expect(getModule(5).steps.find((s) => s.id === '5.2.01')?.narration.A).toMatch(/dnem pudełka/)
+    const mixed = getModule(5).steps
+    const s1 = mixed.find((step) => step.id === '5.1.01')!
+    expect(s1.scene.sumGhost).toBe(false)
+    expect(s1.scene.hideReadouts).toBe(true)
+    expect(s1.scene.formula).toBeUndefined()
+    expect(s1.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'c'])
+    const s2 = mixed.find((step) => step.id === '5.1.02')!
+    expect(s2.narration.B).toMatch(/zorientowana objętość/)
+    expect(s2.narration.B).toMatch(/Który zapis podaje/)
+    expect(s2.goal).toMatchObject({ type: 'quiz', correct: 0 })
+    const s3 = mixed.find((step) => step.id === '5.2.01')!
+    expect(s3.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'axb'])
+    expect(s3.narration.B).toMatch(/Wskaż a×b/)
+    expect(s3.goal).toMatchObject({ type: 'quiz', correct: 0 })
+    const s4 = mixed.find((step) => step.id === '5.2.02')!
+    expect(s4.scene.vectors.find((vector) => vector.id === 'axb')?.bivector).toBe(true)
+    expect(s4.goal).toEqual({ type: 'touch-all', ids: ['axb', 'bivector-axb'], ordered: true })
+    expect(s4.narration.B).toMatch(/biwektor/)
+    const s5 = mixed.find((step) => step.id === '5.2.03')!
+    expect(s5.scene.points.find((point) => point.id === 'lid-handle')?.marker).toBe('none')
+    expect(s5.narration.B).toMatch(/kopię podstawy/)
+    const s6 = mixed.find((step) => step.id === '5.2.04')!
+    expect(s6.narration.B).not.toMatch(/12/)
+    expect(s6.goal).toMatchObject({ type: 'quiz', correct: 0 })
+    expect(s6.scene.hideReadouts).toBe(true)
+    const s7 = mixed.find((step) => step.id === '5.3.01')!
+    expect(s7.goal).toEqual({ type: 'triple-volume', mode: 'half' })
+    expect(s7.scene.vectors.find((vector) => vector.id === 'c')?.constraint).toBe('orbit')
+    expect(s7.scene.parallelepiped).toBeTruthy()
+    expect(s7.narration.B).toMatch(/połow/)
+    const s8 = mixed.find((step) => step.id === '5.3.02')!
+    expect(s8.scene.vectors.map((vector) => vector.constraint)).toEqual(['tip', 'tip', 'tip'])
+    expect(s8.narration.B).toMatch(/długość i kierunek/)
     expect(filled(5, '5')[0]?.narration.A).toMatch(/Jaka jest objętość/)
   })
 

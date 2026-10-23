@@ -56,6 +56,8 @@ export type PointSpec = {
   label?: string
   color?: string
   ghost?: boolean
+  /** `none`: punkt zostaje w danych (chwyt, cel), bez kuli na scenie. */
+  marker?: 'none'
   /** Ślizg po prostej (np. kopia podstawy wzdłuż c). */
   axis?: Vec3
   axisOrigin?: Vec3

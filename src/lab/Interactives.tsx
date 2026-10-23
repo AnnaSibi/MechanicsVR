@@ -204,6 +204,7 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
   const color = spec.color ?? (active ? '#66f0ff' : '#d7e6ff')
   const { drag, handlers } = usePointDrag(spec.id, spec)
   const setGrabHover = useSession((s) => s.setGrabHover)
+  if (spec.marker === 'none') return null
   const radius = spec.ghost ? 0.22 : movable ? 0.38 : active ? 0.18 : 0.14
 
   return (

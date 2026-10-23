@@ -68,7 +68,8 @@ kroki:
           color: "#ff8ad4"
           label: c
       snaps: []
-      formula: "[a, b, c] = (a×b)·c"
+      sumGhost: false
+      hideReadouts: true
     goal:
       type: touch-all
       ids:
@@ -79,10 +80,10 @@ kroki:
   - id: 5.1.02
     section: 5.1 Wstęp do iloczynu mieszanego
     title: Równoległościan
-    mode: explore
+    mode: goal
     narration:
       A: Ta liczba mówi, jak duże jest pudełko na trzech strzałkach. Minus znaczy tylko „na drugą stronę”.
-      B: Ta liczba to zorientowana objętość równoległościanu. Geometryczna objętość jest jej wartością bezwzględną.
+      B: Ta liczba to zorientowana objętość równoległościanu. Geometryczna objętość jest jej wartością bezwzględną. Który zapis podaje wektory a, b i c?
       C: Trzy wektory wyznaczają równoległościan. Pole podstawy razy wysokość daje zorientowaną objętość S = (a×b)·c. Wartość bezwzględna to geometryczna objętość V.
     scene:
       dim: 3
@@ -140,16 +141,28 @@ kroki:
         aId: a
         bId: b
         cId: c
-      formula: a=(0,0,1), b=(3,0,0), c=(0,4,0)
+      hideReadouts: true
+      board:
+        id: board
+        title: Wektory
+        text: Który zapis podaje a, b i c?
+    wrongText: Porównaj każdą strzałkę z osiami.
+    expectedText: "(0, 0, 1), (3, 0, 0), (0, 4, 0)"
     goal:
-      type: continue
+      type: quiz
+      options:
+        - "(0, 0, 1), (3, 0, 0), (0, 4, 0)"
+        - "(0, 0, 1), (0, 4, 0), (3, 0, 0)"
+        - "(1, 0, 0), (0, 3, 0), (0, 0, 4)"
+        - "(0, 1, 0), (3, 0, 0), (0, 0, 4)"
+      correct: 0
   - id: 5.2.01
     section: 5.2 Równoległościan — kąty proste
     title: Zbuduj podstawę
-    mode: explore
+    mode: goal
     narration:
       A: Dwie strzałki rozpinają ramkę, która jest dnem pudełka.
-      B: Na wektorach a i b rozpięty jest równoległobok — podstawa bryły.
+      B: Na wektorach a i b rozpięty jest równoległobok — podstawa bryły. Wektor a×b stoi do niej prostopadle. Wskaż a×b.
       C: Na wektorach a i b rozpięty jest równoległobok.
     scene:
       dim: 3
@@ -188,30 +201,43 @@ kroki:
             - 0
           color: "#66f0ff"
           label: b
-        - id: c
+        - id: axb
           from:
             - 0
             - 0
             - 0
           to:
             - 0
-            - 4
+            - 3
             - 0
-          color: "#ff8ad4"
-          label: c
+          color: "#5dff8a"
+          label: a×b
       snaps: []
       parallelogram:
         aId: a
         bId: b
+      hideReadouts: true
+      board:
+        id: board
+        title: Iloczyn wektorowy
+        text: Wskaż a×b.
+    wrongText: a×b jest prostopadły do a i do b. Tu wskazuje oś Y.
+    expectedText: "(0, 3, 0)"
     goal:
-      type: continue
+      type: quiz
+      options:
+        - "(0, 3, 0)"
+        - "(0, 0, 3)"
+        - "(3, 0, 0)"
+        - "(0, −3, 0)"
+      correct: 0
   - id: 5.2.02
     section: 5.2 Równoległościan — kąty proste
     title: Wektor pola a×b
-    mode: explore
+    mode: goal
     narration:
       A: Strzałka wystająca z ramki ma długość równą polu dna. Tu ta długość wynosi 3.
-      B: Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to pole równoległoboku.
+      B: Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to pole równoległoboku. Najpierw dotknij a×b, potem jego biwektor.
       C: Wiesz już, że zorientowane pole tego równoległoboku jest wyrażone przez iloczyn wektorowy a×b. Jego wynikiem jest wektor o długości równej geometrycznemu polu równoległoboku i zwrocie odpowiadającemu jego orientacji.
     scene:
       dim: 3
@@ -270,15 +296,22 @@ kroki:
             - 0
             - 3
             - 0
-          color: "#ffd166"
+          color: "#5dff8a"
           label: a×b
+          bivector: true
       snaps: []
       parallelogram:
         aId: a
         bId: b
       formula: a×b = (0, 3, 0),  |a×b| = 3
+    hint: Najpierw strzałka a×b, potem płaszczyzna biwektora.
+    wrongText: Najpierw a×b, potem biwektor.
     goal:
-      type: continue
+      type: touch-all
+      ids:
+        - axb
+        - bivector-axb
+      ordered: true
   - id: 5.2.03
     section: 5.2 Równoległościan — kąty proste
     title: Zbuduj równoległościan
@@ -287,7 +320,7 @@ kroki:
       A: "Przenieś kopię ramki na koniec trzeciej strzałki. W ten sposób powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12."
       B: Przenieś kopię podstawy na drugi koniec wektora c. Powstaje równoległościan. Objętość liczy się na żywo.
       C: Przenieś kopię podstawy na drugi koniec wektora c. W ten sposób powstaje równoległościan. Gdy c jest prostopadły do podstawy, jest to graniastosłup prosty, a długość c jest jego wysokością.
-    hint: Chwyć zieloną kopię ramki albo słup i przesuń wzdłuż c aż do grotu.
+    hint: Chwyć zieloną ramkę i przesuń ją wzdłuż c aż do grotu.
     scene:
       dim: 3
       axisRange: 6
@@ -307,7 +340,7 @@ kroki:
             - 0
             - 0.12
             - 0
-          label: kopia podstawy
+          marker: none
           color: "#5dff8a"
           axis:
             - 0
@@ -374,10 +407,10 @@ kroki:
   - id: 5.2.04
     section: 5.2 Równoległościan — kąty proste
     title: V = (a×b)·c
-    mode: explore
+    mode: goal
     narration:
-      A: Pole dna razy wysokość to wielkość pudełka. Tu liczba wynosi 12. Minus znaczyłby tylko „na drugą stronę”.
-      B: Pole podstawy razy wysokość to zorientowana objętość. Geometryczna objętość jest wartością bezwzględną. Tu V = 12.
+      A: Pole dna razy wysokość to wielkość pudełka. Wskaż tę liczbę. Minus znaczyłby tylko „na drugą stronę”.
+      B: Pole podstawy razy wysokość to zorientowana objętość. Geometryczna objętość jest jej wartością bezwzględną. Wskaż wartość iloczynu mieszanego.
       C: Pole podstawy pomnożone przez wysokość daje objętość równoległościanu. Dlatego iloczyn mieszany (a×b)·c daje zorientowaną objętość bryły S. Jej wartość bezwzględna jest równa geometrycznej objętości równoległościanu.
     scene:
       dim: 3
@@ -436,17 +469,30 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
-      formula: S = (a×b)·c = 12,   V = |S| = 12
+      hideReadouts: true
+      board:
+        id: board
+        title: Iloczyn mieszany
+        text: Wskaż (a×b)·c.
+    wrongText: Pole podstawy razy wysokość. Tu podstawa ma pole 3, a wysokość 4.
+    expectedText: "12"
     goal:
-      type: continue
+      type: quiz
+      options:
+        - "12"
+        - "7"
+        - "3"
+        - "−12"
+      correct: 0
   - id: 5.3.01
     section: 5.3 Nachylone wektory
     title: c nachylone
-    mode: explore
+    mode: goal
     narration:
       A: Pociągnij grot. Pudełko powiększa się albo spłaszcza — liczba zmienia się od razu. Teraz trzecia strzałka jest nachylona.
-      B: Porusz wektorami i patrz, jak zmienia się bryła. Objętość liczy się na żywo. Teraz c nie jest prostopadłe do podstawy.
+      B: Objętość bryły jest podświetlona. Obróć wektor c tak, żeby ta objętość spadła o połowę.
       C: "Dla pochyłych wektorów iloczyn mieszany nadal oznacza objętość: pole podstawy razy rzut c na kierunek a×b. Porusz wektorami; V liczy się na żywo."
+    hint: Obróć grot c. Przejście następuje, gdy objętość jest około połowy wartości początkowej.
     scene:
       dim: 3
       axisRange: 6
@@ -495,6 +541,8 @@ kroki:
             - 0
           color: "#ff8ad4"
           label: c
+          constraint: orbit
+          grabAnchor: tip
       snaps: []
       parallelogram:
         aId: a
@@ -504,17 +552,18 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
-      formula: a=(2,0,1), b=(3,0,−1), c=(−1,3,0)
     goal:
-      type: continue
+      type: triple-volume
+      mode: half
   - id: 5.3.02
     section: 5.3 Nachylone wektory
-    title: Zbuduj podstawę
+    title: Długość i kierunek
     mode: explore
     narration:
       A: Znowu budujemy ramkę z dwóch strzałek. Wystająca strzałka ma długość 5.
-      B: Znowu podstawa — równoległobok na a i b. Jego pole nadal wyraża a×b.
+      B: Chwyć grot a, b albo c. Możesz zmienić długość i kierunek każdej z trzech strzałek. Bryła podąża za nimi.
       C: Znowu zacznij od podstawy — równoległoboku rozpiętego na wektorach a i b. Jego zorientowane pole nadal jest wyrażone przez iloczyn wektorowy a×b.
+    hint: Pociągnij grot. Długość i kierunek zmieniają się razem.
     scene:
       dim: 3
       axisRange: 6
@@ -541,6 +590,8 @@ kroki:
             - 1
           color: "#ffd166"
           label: a
+          constraint: tip
+          grabAnchor: tip
         - id: b
           from:
             - 0
@@ -552,6 +603,8 @@ kroki:
             - -1
           color: "#66f0ff"
           label: b
+          constraint: tip
+          grabAnchor: tip
         - id: c
           from:
             - 0
@@ -563,23 +616,17 @@ kroki:
             - 0
           color: "#ff8ad4"
           label: c
-          opacity: 0.4
-        - id: axb
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 0
-            - 5
-            - 0
-          color: "#ffd166"
-          label: a×b
+          constraint: tip
+          grabAnchor: tip
       snaps: []
       parallelogram:
         aId: a
         bId: b
-      formula: a×b = (0, 5, 0)
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      crossProduct: true
     goal:
       type: continue
   - id: 5.3.03
