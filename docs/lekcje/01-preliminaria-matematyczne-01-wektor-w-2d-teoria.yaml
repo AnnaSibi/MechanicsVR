@@ -314,7 +314,7 @@ kroki:
     mode: goal
     narration:
       A: Wskaż pole (−2, −1). Ujemne liczby leżą na lewo i w dół od O.
-      B: Druga liczba to współrzędna na osi Y. Dotknij punkt o współrzędnych minus dwa i minus jeden.
+      B: "Kolejność jest ustalona: pierwsza liczba to x = −2, druga to y = −1. Dotknij ten punkt."
       C: W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych x i y. Np. x minus dwa i y minus jeden. Dotknij odpowiadający temu punkt.
     hint: "Trzeci oktant płaszczyzny: x ujemne, y ujemne."
     wrongText: To nie jest poprawny punkt.
@@ -714,9 +714,9 @@ kroki:
     title: Moduł wektora
     mode: explore
     narration:
-      A: Długość kroku liczymy ze składowych aₓ i aᵧ (twierdzenie Pitagorasa). Tu aₓ = 2 i aᵧ = 3.
-      B: "Długość liczymy ze składowych: |a| = √(aₓ² + aᵧ²). Przy starcie w O składowe są równe współrzędnym końca, więc do wzoru wchodzą 2 i 3."
-      C: Moduł liczymy ze składowych aₓ i aᵧ. Przy zaczepieniu w O są one równe współrzędnym punktu końcowego.
+      A: "Długość liczymy ze składowych. Złota ma aₓ = 2 i aᵧ = 3. Błękitna ma te same składowe, więc tę samą długość, ale startuje w P i jej koniec Q = (3, 2) to inne miejsce."
+      B: "Długość liczymy ze składowych: |a| = √(aₓ² + aᵧ²). Złota strzałka startuje w O, więc jej składowe są równe współrzędnym końca B. Błękitna ma te same składowe (2, 3), więc |v| = |a|, a współrzędne jej końca Q to (3, 2)."
+      C: "Moduł zależy tylko od składowych. Równość składowych i współrzędnych końca zachodzi dla strzałki z O: a = B − O. Dla v = Q − P składowe to (2, 3), więc |v| = |a| = √13, a punkt Q leży w (3, 2)."
     scene:
       dim: 2
       axisRange: 4
@@ -730,7 +730,28 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: true
-      points: []
+      points:
+        - id: B
+          position:
+            - 2
+            - 3
+            - 0
+          label: B (2, 3)
+          color: "#ffd166"
+        - id: P
+          position:
+            - 1
+            - -1
+            - 0
+          label: P (1, −1)
+          color: "#66f0ff"
+        - id: Q
+          position:
+            - 3
+            - 2
+            - 0
+          label: Q (3, 2)
+          color: "#66f0ff"
       vectors:
         - id: hooked
           from:
@@ -743,6 +764,19 @@ kroki:
             - 0
           color: "#ffd166"
           label: a
+        - id: v
+          from:
+            - 1
+            - -1
+            - 0
+          to:
+            - 3
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: v
+          opacity: 0.85
+          pick: false
         - id: comp-y
           from:
             - 2
@@ -768,7 +802,7 @@ kroki:
           label: aₓ
           opacity: 0.7
       snaps: []
-      formula: "|a| = √(aₓ² + aᵧ²) = √(2² + 3²) = √13"
+      formula: "|a| = √(aₓ² + aᵧ²) = √13 = |v|.  v = Q − P = (2, 3), Q = (3, 2)"
       formulaTitle: Twierdzenie Pitagorasa
     goal:
       type: continue
@@ -778,8 +812,8 @@ kroki:
     mode: goal
     narration:
       A: Wektor ślizgowy to krok, który możemy przesuwać tylko wzdłuż jednej prostej linii. Przesuń go po tej linii.
-      B: Wektor przesuwny, zwany również z języka angielskiego ślizgowy, można przesuwać wzdłuż linii prostej. Przesuń wektor wzdłuż zaznaczonej prostej zwanej linią działania.
-      C: Wektor ślizgowy, lub inaczej przesuwny, to taki wektor, który możemy swobodnie przesuwać wzdłuż linii prostej. Przesuń go wzdłuż linii działania.
+      B: "Wektor przesuwny, po angielsku sliding, nazywamy też ślizgowym. Wolno go przesuwać tylko wzdłuż jednej prostej, czyli linii działania. Długość, kierunek i zwrot zostają. Przesuń a(ℓ) po tej prostej."
+      C: "Wektor ślizgowy, inaczej przesuwny, ma ustaloną prostą działania. Wolno zmieniać tylko położenie wzdłuż tej prostej. Przesuń a(ℓ)."
     hint: Chwyć trzon strzałki. Wolno jej jechać wyłącznie po różowej prostej — do świecącego pierścienia.
     scene:
       dim: 2
@@ -806,7 +840,7 @@ kroki:
             - 0
             - 0
           color: "#ff4dcd"
-          label: "a‖"
+          label: "a(ℓ)"
           constraint: line
           lineOfAction: true
       snaps:
@@ -829,8 +863,8 @@ kroki:
     mode: goal
     narration:
       A: Tę samą strzałkę wolno przenieść na inne pole. Długość, kierunek i zwrot zostają takie same — to wektor swobodny. Przesuń go.
-      B: Wektor swobodny można dowolnie przemieszczać w przestrzeni przy stałej długości, kierunku i zwrocie. Złap wektor i przesuń go w zaznaczone miejsce.
-      C: Wektor swobodny to taki, który możemy swobodnie przemieszczać w przestrzeni, ale jego długość, kierunek i zwrot pozostają niezmienne. Złap wektor i przesuń go w przestrzeni.
+      B: "To ta sama strzałka co a(ℓ), o składowych (2, 1). Wektor swobodny wolno przenieść równolegle: długość, kierunek i zwrot zostają. Złap a i przesuń go do pierścienia."
+      C: "Wektor swobodny przenosimy równolegle po płaszczyźnie. Długość, kierunek i zwrot są ustalone; zmienia się tylko położenie. Składowe zostają (2, 1). Złap a i przesuń go."
     hint: Chwyć i przenieś strzałkę równolegle — kierunek zostaje zamrożony.
     scene:
       dim: 2
@@ -853,11 +887,11 @@ kroki:
             - -1.2
             - 0
           to:
-            - 1.6
-            - 1.2
+            - 2.4
+            - -0.2
             - 0
           color: "#66f0ff"
-          label: "a′"
+          label: a
           constraint: free
       snaps:
         - id: free-zone
@@ -878,9 +912,9 @@ kroki:
     title: Koniec 1.2
     mode: explore
     narration:
-      A: Gratuluję, poznałeś definicję wektora i potrafisz rozróżnić wektor zaczepiony, ślizgowy i swobodny. Przejdziemy teraz do podstawowych operacji na wektorach — skalowania i sumowania.
-      B: Gratulacje — znasz definicję wektora i rozróżniasz wektory zaczepiony, przesuwny i swobodny. Dalej omówimy skalowanie i sumowanie wektorów.
-      C: "Gratulacje — znasz definicję wektora i rozróżniasz zaczepiony, ślizgowy i swobodny. Dalej: skalowanie i sumowanie."
+      A: "a(p) zostaje przy punkcie, a(ℓ) jedzie po prostej, a przenosisz równolegle. Tu wszystkie trzy mają tę samą długość. Dalej: wydłużanie i dokładanie kroków."
+      B: "a(p) ma ustalony punkt zaczepienia, a(ℓ) ustaloną prostą, a przenosisz równolegle. Na tej scenie składowe wszystkich trzech to (2, 3). Dalej: mnożenie przez skalar i suma."
+      C: "Więzy rozróżniają typy: a(p) jest zaczepione w punkcie, a(ℓ) ślizga się po prostej, a jest swobodne. Na tej scenie składowe wszystkich trzech to (2, 3), więc typ nie wynika ze składowych. Dalej: mnożenie przez skalar i suma."
     scene:
       dim: 2
       axisRange: 4
@@ -906,30 +940,30 @@ kroki:
             - 3
             - 0
           color: "#ffd166"
-          label: "a•"
+          label: "a(p)"
         - id: sliding
           from:
-            - -2.2
-            - -0.4
+            - -2
+            - -1
             - 0
           to:
-            - -0.4
-            - 0.5
+            - 0
+            - 2
             - 0
           color: "#ff4dcd"
-          label: "a‖"
+          label: "a(ℓ)"
           lineOfAction: true
         - id: free
           from:
-            - 1.4
-            - -2.2
+            - 1
+            - -2
             - 0
           to:
-            - 2.8
-            - -1.1
+            - 3
+            - 1
             - 0
           color: "#66f0ff"
-          label: "a′"
+          label: a
       snaps: []
     goal:
       type: continue
@@ -992,9 +1026,9 @@ kroki:
     title: Skalowanie λ > 0
     mode: goal
     narration:
-      A: Suwak w plus wydłuża krok, nie zmieniając strony. Ustaw λ = 2.
-      B: Skalowanie wektora to zmiana jego długości, ale przy zachowaniu jego kierunku i zwrotu. Dokonujemy go, mnożąc jego współrzędne przez tę samą liczbę. Chwyć grot i rozciągnij wektor. Ustaw λ = 2.
-      C: Skalowaniem nazywamy mnożenie wektora przez skalar. Zmienia ono normę wektora, ale zachowuje jego kierunek. Ustaw λ = 2.
+      A: "Suwak powyżej 1 wydłuża krok i nie zmienia strony. Między 0 a 1 krok się skraca. Ustaw λ = 2."
+      B: "Dla λ > 0 mnożymy każdą składową przez λ. Kierunek i zwrot zostają, a długość staje się λ|a|. Przy λ = 1 długość się nie zmienia. Ustaw λ = 2."
+      C: "Mnożenie przez skalar λ > 0 mnoży każdą składową przez λ. Kierunek i zwrot zostają, |λa| = λ|a|. Długość rośnie tylko dla λ > 1. Ustaw λ = 2."
     hint: Chwyć grot cyjanowej strzałki i wyciągnij ją do świecącego pierścienia (λ ≈ 2).
     scene:
       dim: 2
@@ -1045,7 +1079,7 @@ kroki:
           forObject: scaled-a
           anchor: tip
           radius: 0.55
-      formula: λ > 0  →  ten sam zwrot, inna długość
+      formula: "λ > 0 → ten sam kierunek i zwrot, |λa| = λ|a|"
       lambdaControl: true
     goal:
       type: snap
@@ -1121,8 +1155,8 @@ kroki:
     mode: goal
     narration:
       A: Krok wstecz o tej samej długości to wektor przeciwny. Ustaw λ = −1.
-      B: Wektor przeciwny to wektor przeskalowany o wartość minus jeden.
-      C: Wektor przeskalowany przez wartość minus jeden nazywamy wektorem przeciwnym do wektora początkowego.
+      B: Wektor przeciwny to wektor pomnożony przez −1. Ma tę samą długość i ten sam kierunek, a zwrot przeciwny.
+      C: "Wektor przeciwny do a to (−1)·a. Składowe zmieniają znak, długość i kierunek zostają, zwrot się odwraca."
     scene:
       dim: 2
       axisRange: 4
@@ -1482,8 +1516,8 @@ kroki:
     mode: goal
     narration:
       A: Wektor zerowy ma pokrywające się początek i koniec. Dotknij O.
-      B: Wektor zerowy ma pokrywający się początek i koniec. Jego długość wynosi zero i nie wyznacza żadnego kierunku. Dotknij wektor zerowy.
-      C: Wektor zerowy ma pokrywające się początek i koniec. Dotknij początek układu reprezentujący wektor zerowy.
+      B: "Wektor zerowy ma początek i koniec w tym samym punkcie. Jego składowe to (0, 0), długość wynosi zero i nie wyznacza kierunku ani zwrotu. Dotknij O."
+      C: "Wektor zerowy zaczepiony w O ma początek i koniec w O. Jego składowe to (0, 0). Punkt O nie jest tym wektorem; jest miejscem, w którym początek i koniec się pokrywają. Dotknij O."
     scene:
       dim: 2
       axisRange: 4
@@ -1500,7 +1534,8 @@ kroki:
       points: []
       vectors: []
       snaps: []
-      formula: 0 = (0, 0)
+      formula: "składowe 0 = (0, 0)"
+      formulaTitle: Wektor zerowy
     goal:
       type: touch
       id: origin

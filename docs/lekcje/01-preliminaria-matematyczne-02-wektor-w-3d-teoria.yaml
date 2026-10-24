@@ -397,8 +397,8 @@ kroki:
     mode: explore
     narration:
       A: W pokoju każdy punkt ma trzy liczby. Plus Z sterczy w tę stronę, którą wskazuje układ prawoskrętny.
-      B: "W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Skrętność układu jest kluczowa: w matematyce i fizyce obowiązuje układ prawoskrętny. Unity domyślnie używa układu lewoskrętnego (konwencja Microsoft/DirectX). Różnica ta ujawni się później przy znaku iloczynu wektorowego i mieszanego – dlatego już teraz świadomie pracujemy w układzie prawoskrętnym."
-      C: "W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Skrętność układu jest kluczowa: w matematyce i fizyce obowiązuje układ prawoskrętny. Różnica względem układów lewoskrętnych ujawni się później przy znaku iloczynu wektorowego i mieszanego."
+      B: "W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Standardem w matematyce i fizyce jest układ prawoskrętny. W układzie lewoskrętnym wzór na iloczyn wektorowy ze składowych daje wektor przeciwny do reguły prawej dłoni, a iloczyn mieszany zmienia znak. Dalej liczymy w układzie prawoskrętnym."
+      C: "W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. W matematyce i fizyce obowiązuje układ prawoskrętny. W układzie lewoskrętnym ten sam wzór na składowe daje przeciwny iloczyn wektorowy i zmienia znak iloczynu mieszanego."
     scene:
       dim: 3
       axisRange: 4
@@ -441,12 +441,12 @@ kroki:
     celebrate: true
   - id: 2.2.01
     section: 2.2 Typy wektorów
-    title: Sześć stopni swobody
+    title: Swoboda strzałki
     mode: goal
     narration:
       A: Chwyć biały koniec strzałki i dociągnij jej początek do świecącego pierścienia.
       B: Zaczynamy od wektora, który można przenieść. Chwyć koniec strzałki i zaczep jej początek we wskazanym punkcie.
-      C: Dowolny obiekt w przestrzeni ma 6 stopni swobody, czyli może się poruszać góra/dół, lewo/prawo, przód/tył oraz obracać wokół każdej z trzech osi. Chwyć koniec strzałki i zaczep jej początek we wskazanym punkcie.
+      C: "Bryła sztywna ma sześć stopni swobody: trzy przesunięcia i trzy obroty. Strzałka wektora nie ma skręcenia wokół własnej osi. Zostają trzy przesunięcia i dwa stopnie swobody grotu na sferze, razem pięć. Chwyć koniec i zaczep początek we wskazanym punkcie."
     hint: Chwyć biały koniec. Początek strzałki ma trafić w pierścień.
     scene:
       dim: 3
@@ -495,7 +495,7 @@ kroki:
     narration:
       A: Złap biały punkt na środku strzałki i obróć ją, aż wskaże to samo co jasny wzór.
       B: "Wektor z poprzedniego kroku obracasz, łapiąc za środkowy punkt. Długość zostaje, początek stoi w miejscu, zmienia się kierunek. Ustaw strzałkę tak jak jasny wzór."
-      C: "Kierunek zmieniasz chwytem za środek strzałki. Początek zostaje, długość zostaje, obraca się tylko zwrot w przestrzeni. Doprowadź wektor do jasnego wzoru."
+      C: "Chwyt za środek obraca wektor wokół ustalonego początku. Długość zostaje. Obrót o kąt, który nie jest wielokrotnością pełnego obrotu, zmienia kierunek, czyli prostą grotu. Wyjątkiem jest pół obrotu: prosta zostaje, a zwrot się odwraca. Doprowadź wektor do jasnego wzoru."
     scene:
       dim: 3
       axisRange: 4
@@ -555,9 +555,9 @@ kroki:
     title: Wektor swobodny i biwektor
     mode: goal
     narration:
-      A: Przy strzałce widać kartkę ustawioną w poprzek. Wielkość kartki równa jest długości strzałki. Dotknij kartki.
-      B: Po ustaleniu kierunku powstał wektor swobodny. W ℝ³ towarzyszy mu dualna zorientowana płaszczyzna – biwektor. Wektor swobodny ma 3 stopnie swobody translacji, czyli można go przenieść równolegle w dowolne miejsce. Długość i zwrot są już ustalone i zmienia się tylko położenie wektora.
-      C: Po ustaleniu kierunku powstał wektor swobodny. Towarzyszy mu płaszczyzna nazywana biwektorem. Jest ona zorientowana prostopadle do wektora, a jej powierzchnia równa jest jego długości. Aby przejść dalej, dotknij biwektora.
+      A: "Kartka stoi w poprzek tej jednej strzałki. Jej pole ustawiliśmy na długość |v|. To jeszcze nie jest iloczyn dwóch wektorów. Dotknij kartki."
+      B: "Kierunek, zwrot i długość są ustalone. Został wektor swobodny: wolno go przenieść równolegle, zostają 3 przesunięcia. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miarę rysujemy jako liczbę |v|. To nie jest |a×b|."
+      C: "Wektor swobodny ma ustalone długość, kierunek i zwrot. Towarzysząca mu płaszczyzna jest dualna do tego jednego wektora i prostopadła do niego. Jej miarę przyjmujemy równą |v|. Nie jest to |a×b|, czyli pole równoległoboku rozpiętego przez dwa wektory. Dotknij tej płaszczyzny."
     scene:
       dim: 3
       axisRange: 4
@@ -586,7 +586,8 @@ kroki:
           label: v
           bivector: true
       snaps: []
-      formula: pole biwektora = |v| = 3
+      formula: "miara kartki = |v| = 3. To nie jest |a×b|"
+      formulaTitle: Obraz jednego wektora
     goal:
       type: touch
       id: bivector-free
@@ -596,8 +597,8 @@ kroki:
     mode: goal
     narration:
       A: Przenieś strzałkę. Kartka jedzie razem z nią, ale nie kręci się. Dociągnij do celu.
-      B: Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna — biwektor. Orientacja wektora i biwektora pozostają stałe; zmienia się tylko położenie. To właśnie te 3 translacyjne stopnie swobody, które wektorowi jeszcze zostały po nałożeniu pierwszego więzu.
-      C: Poruszaj wektorem w przestrzeni. Razem z nim podróżuje biwektor. Zwróć uwagę, że ich orientacje pozostają stałe; zmienia się tylko położenie. To właśnie te 3 stopnie swobody, które wektorowi jeszcze zostały po nałożeniu pierwszego więzu. Przenieś cały wektor do zaznaczonego miejsca.
+      B: Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna — biwektor. Orientacja wektora i biwektora pozostają stałe; zmienia się tylko położenie. To właśnie te 3 translacyjne stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku.
+      C: Poruszaj wektorem w przestrzeni. Razem z nim podróżuje biwektor. Zwróć uwagę, że ich orientacje pozostają stałe; zmienia się tylko położenie. To właśnie te 3 stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku. Przenieś cały wektor do zaznaczonego miejsca.
     scene:
       dim: 3
       axisRange: 4
@@ -641,7 +642,7 @@ kroki:
       zoneId: carry-zone
   - id: 2.2.05
     section: 2.2 Typy wektorów
-    title: Współrzędne wektora
+    title: Składowe wektora
     mode: explore
     narration:
       A: "Składowe v = (1, 2, 2) to koniec minus początek. Punkt B leży w (0, 2, 2). Start nie jest w O, więc to dwie różne trójki."
@@ -893,7 +894,7 @@ kroki:
     mode: goal
     narration:
       A: Biały koniec przesuwa strzałkę równolegle. Biały środek ją obraca. Żeby iść dalej, dotknij różowej prostej.
-      B: "Linia działania to prosta, wzdłuż której leży wektor — wyznaczona przez jego zwrot oraz miejsce, w którym aktualnie się znajduje. Koniec strzałki przesuwa ją równolegle, środek ją obraca. Krok kończy samo dotknięcie tej prostej."
+      B: "Linia działania to prosta wyznaczona przez kierunek wektora i dowolny jego punkt. Zwrot mówi, w którą stronę tej prostej idzie strzałka, ale prostej nie zmienia. Koniec strzałki przesuwa ją równolegle, środek ją obraca. Krok kończy samo dotknięcie tej prostej."
       C: "Linia działania to prosta, na której leży wektor. Chwyt za koniec przesuwa wektor równolegle, chwyt za środek obraca go. Dotknij prostej, aby przejść dalej."
     hint: "Koniec przesuwa, środek obraca. Zakończenie: dotknij różowej prostej."
     scene:
@@ -933,9 +934,9 @@ kroki:
     title: Wektor ślizgowy
     mode: goal
     narration:
-      A: Przesuń różową prostą tak, żeby przeszła przez środek układu.
-      B: "Wektor ślizgowy zostaje na jednej prostej. Najpierw ustaw tę prostą: przesuń ją równolegle, aż przejdzie przez początek układu O."
-      C: "Linia działania wektora ślizgowego jest jedną, ustaloną prostą. Przesuń ją tak, aby przeszła przez środek układu."
+      A: "Przesuń strzałkę równolegle, aż różowa prosta przejdzie przez środek. Od tej chwili wolno jej jechać tylko po tej prostej."
+      B: "Kierunek jest już ustalony. Teraz wybierasz prostą: przesuń strzałkę równolegle, aż linia działania przejdzie przez początek układu O. Potem wektor ślizgowy ma jeden stopień swobody, ruch wzdłuż tej prostej."
+      C: "Linia działania nie jest jeszcze wybrana. Przesuń wektor równolegle, aż prosta przejdzie przez O. Od tej chwili jest ustalona i zostaje jeden stopień swobody: przesunięcie wzdłuż niej."
     hint: Przesuwaj strzałkę równolegle, aż różowa prosta wpadnie w początek układu.
     scene:
       dim: 3
@@ -962,7 +963,7 @@ kroki:
             - 2
             - 2
           color: "#ff4dcd"
-          label: "a‖"
+          label: "a(ℓ)"
           constraint: free
           lineOfAction: true
       snaps:
@@ -1099,7 +1100,7 @@ kroki:
             - 0
             - 0
           color: "#ffd166"
-          label: "a•"
+          label: "a(p)"
           constraint: line
           lineOfAction: true
       snaps:
@@ -1166,9 +1167,9 @@ kroki:
     title: Porównanie typów
     mode: explore
     narration:
-      A: "Trzy rodzaje strzałek: przyklejona do startu, ślizgająca się po linii i wolna do przenoszenia. Długość może być ta sama — różni się, co wolno z nimi zrobić."
-      B: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy — tak jak bryle sztywnej po nałożeniu kolejnych więzów. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Nie ma jednej stałej linii działania — przy każdym przesunięciu równoległym pojawia się nowa, równoległa prosta. W ℝ³ towarzyszy mu dualny biwektor. Wektor ślizgowy: ustalona jest linia działania. Wolno mu się tylko ślizgać wzdłuż tej jednej prostej. Wektor zaczepiony: ustalony jest punkt zaczepienia. Nie wolno go ani przesuwać, ani ślizgać. Linia działania przechodzi przez ten punkt, ale wektor jest do niego przywiązany. Dla wygody często wybieramy jako ten punkt początek układu O. Składowe i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić. Sprawdź to na scenie: a′ przenosisz równolegle, a‖ ślizga się po swojej prostej, a• zostaje na miejscu."
-      C: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Wektor ślizgowy: ustalona jest linia działania. Wektor zaczepiony: ustalony jest punkt zaczepienia. Składowe i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić."
+      A: "a(p) zostaje przy punkcie, a(ℓ) jedzie po prostej, a przenosisz równolegle. Tu długość wszystkich trzech jest ta sama. Różni się tylko to, co wolno z nimi zrobić."
+      B: "Rodzaje wektorów różnią się więzami. Wektor swobodny a: ustalone są długość, kierunek i zwrot; wolno go przenieść równolegle i nie ma jednej stałej prostej. Kartka przy nim jest obrazem tego jednego wektora, nie iloczynem dwóch. Wektor ślizgowy a(ℓ) jedzie tylko wzdłuż ustalonej prostej. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Składowe równają się współrzędnym końca tylko wtedy, gdy początek leży w O. Na tej scenie składowe wszystkich trzech to (1, 2, 2)."
+      C: "Wektor swobodny a ma ustalone długość, kierunek i zwrot; wolno go przenieść równolegle. Wektor ślizgowy a(ℓ) ma ustaloną prostą działania. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Na tej scenie składowe wszystkich trzech to (1, 2, 2), więc i długość jest ta sama. Różnica leży w więzach."
     scene:
       dim: 3
       axisRange: 4
@@ -1194,7 +1195,7 @@ kroki:
             - 2
             - 2
           color: "#ffd166"
-          label: "a•"
+          label: "a(p)"
         - id: sliding
           from:
             - -2
@@ -1205,7 +1206,7 @@ kroki:
             - 2
             - 2
           color: "#ff4dcd"
-          label: "a‖"
+          label: "a(ℓ)"
           constraint: line
           lineOfAction: true
         - id: free
@@ -1218,7 +1219,7 @@ kroki:
             - 0
             - 2
           color: "#66f0ff"
-          label: "a′"
+          label: a
           constraint: free
           bivector: true
       snaps: []
@@ -1280,9 +1281,9 @@ kroki:
     title: Dodawanie — wykonanie
     mode: goal
     narration:
-      A: Dołóż b na koniec a. Osie dodajesz osobno. Kolejność nie szkodzi. Przesuń początek b na koniec a.
+      A: "Dołóż b na koniec a. Składowe na każdej osi dodajesz osobno. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a."
       B: Sumę liczymy składowymi, każdą oś osobno. W metodzie trójkąta kładziemy początek b na końcu a. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a.
-      C: Zaczynamy od wektorów a=(2,1,1) oraz b=(−1,2,1). Podobnie jak w układzie dwuwymiarowym, żeby dodać je do siebie, sumujemy osobno ich współrzędne w kierunku każdej z osi. Zobacz jak to wygląda w przestrzeni. Przesuń wektor b, tak żeby jego początek znalazł się na końcu wektora a.
+      C: "Zaczynamy od składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Sumę liczymy osobno na każdej osi, tak jak na płaszczyźnie. Przesuń początek b na koniec a."
     scene:
       dim: 3
       axisRange: 4
@@ -1403,7 +1404,7 @@ kroki:
     narration:
       A: "Odwróć b i dołóż. Wynik: (3, −1, 0). Zamiana kolejności odwraca wynik. Przesuń −b na koniec a."
       B: "Różnica to suma z wektorem przeciwnym: a − b = a + (−b). Dostajemy a − b = (3, −1, 0). Odejmowanie czuje kolejność. Przesuń −b na koniec a."
-      C: Wróćmy do wektorów a=(2,1,1) oraz b=(−1,2,1). Żeby odjąć wektor b od wektora a, musimy dodać do niego wektor przeciwny −b. Przesuń wektor −b tak, żeby jego początek znalazł się na końcu wektora a.
+      C: "Wróćmy do składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Różnica a − b to suma a + (−b). Przesuń początek −b na koniec a."
     scene:
       dim: 3
       axisRange: 4
@@ -1462,7 +1463,7 @@ kroki:
     narration:
       A: "Wynik odejmowania: (3, −1, 0). Zamiana kolejności odwraca strzałkę."
       B: Wektor a−b prowadzi od początku a do końca przesuniętego −b. Otrzymujemy a−b = (3, −1, 0). Odejmowanie czuje kolejność.
-      C: Wektor wynikowy a−b prowadzi od początku wektora a do końca przesuniętego wektora przeciwnego −b. Otrzymujemy a−b=(2+1,1−2,1−1)=(3,−1,0). Odejmowanie wektorów nie jest przemienne. Zmieniając ich kolejność, otrzymujemy przeciwny zwrot wektora wynikowego.
+      C: "Wektor a−b prowadzi od początku a do końca przesuniętego −b. Składowe: (2−(−1), 1−2, 1−1) = (3, −1, 0). Odejmowanie nie jest przemienne: b − a = −(a − b)."
     scene:
       dim: 3
       axisRange: 4
@@ -1873,9 +1874,9 @@ kroki:
     title: Rozkład na wersory
     mode: explore
     narration:
-      A: "Ten sam wektor: trzy liczby (2, 1, 3) albo klocki — dwa czerwone, jeden zielony, trzy niebieskie."
-      B: "Ten sam wektor: a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂. Pierwszy zapis mówi ile w każdym kierunku, drugi — z jakich klocków."
-      C: "Każdy wektor w R³ można zapisać na dwa równoważne sposoby: przez trzy składowe a = (2, 1, 3) oraz jako kombinację liniową wersorów a = 2i + 1j + 3k. Pierwszy zapis mówi „ile w każdym kierunku”, drugi pokazuje, z jakich cegiełek-wersorów wektor jest zbudowany. Oba opisy niosą dokładnie tę samą informację."
+      A: "Ten sam wektor: składowe (2, 1, 3) albo klocki — dwa czerwone, jeden zielony, trzy niebieskie."
+      B: "Ten sam wektor: składowe a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂. Pierwszy zapis podaje składowe wzdłuż osi, drugi — współczynniki przy wersorach."
+      C: "Każdy wektor w R³ zapisujemy na dwa równoważne sposoby: składowymi a = (2, 1, 3) albo kombinacją wersorów a = 2i + j + 3k. Oba opisy niosą tę samą informację. Te składowe są współrzędnymi końca wtedy i tylko wtedy, gdy początek leży w O. Na tej scenie początek jest w O."
     scene:
       dim: 3
       axisRange: 4
@@ -1917,9 +1918,9 @@ kroki:
     title: Dodawanie współczynników
     mode: explore
     narration:
-      A: Dodawanie w pokoju to dokładanie klocków tego samego koloru. Czerwone do czerwonych, zielone do zielonych, niebieskie do niebieskich.
-      B: W R³ dodajemy osobno współrzędne. Geometrycznie składamy przemieszczenia. Każdy wektor to kombinacja wersorów osi.
-      C: W R³ dodawanie przebiega przez dodanie odpowiadających sobie współrzędnych. Ponieważ każdy wektor jest kombinacją liniową wersorów (a = aₓ i + aᵧ j + a_z k), dodawanie wektorów to po prostu dodawanie współczynników przy tych samych wersorach. Geometrycznie składamy przemieszczenia w przestrzeni.
+      A: "To samo dodawanie co składanie strzałek. Dokładasz klocki tego samego koloru: czerwone do czerwonych, zielone do zielonych, niebieskie do niebieskich."
+      B: "To samo dodawanie co w metodzie trójkąta: osobno składowe wzdłuż każdej osi. Teraz widać je jako współczynniki przy wersorach i, j, k."
+      C: "To ten sam rachunek co przy składaniu strzałek. Dodajemy odpowiadające sobie składowe, czyli współczynniki przy tych samych wersorach. Wektor zapisujemy jako a = aₓ i + aᵧ j + a_z k."
     scene:
       dim: 3
       axisRange: 4
@@ -2029,7 +2030,7 @@ kroki:
     narration:
       A: "Suma to jeden duży krok: jeden czerwony, trzy zielone, dwa niebieskie."
       B: Wektor a+b prowadzi od początku a do końca przesuniętego b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a+b=(1,3,2). Dodałeś klocki osobno.
-      C: Wektor a+b prowadzi od początku a do końca przesuniętego b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a+b=(1,3,2), czyli 1·i + 3·j + 2·k. Zauważ, że dodaliśmy osobno klocki czerwone, zielone i niebieskie. To to samo dodawanie, które widzieliśmy wcześniej jako przekątną równoległoboku.
+      C: Wektor a+b prowadzi od początku a do końca przesuniętego b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a+b=(1,3,2), czyli 1·i + 3·j + 2·k. Zauważ, że dodaliśmy osobno klocki czerwone, zielone i niebieskie. To to samo dodawanie składowych co w metodzie trójkąta.
     scene:
       dim: 3
       axisRange: 4
@@ -2154,7 +2155,7 @@ kroki:
     narration:
       A: Krok w przód i taki sam wstecz — wracasz na start. To wektor zerowy.
       B: "Suma wektora i wektora przeciwnego to wektor zerowy: b + (−b) = 0."
-      C: Kombinacja liniowa wersorów wektora oraz wektora do niego przeciwnego sumuje się do zera.
+      C: "b + (−b) = 0. Współczynniki przy tych samych wersorach sumują się do zera."
     scene:
       dim: 3
       axisRange: 4
@@ -2203,7 +2204,7 @@ kroki:
     narration:
       A: Żeby odjąć, odwróć drugi krok i dołóż. Przenieś −b na koniec a.
       B: Odejmowanie to suma z wektorem przeciwnym. Przenieś początek −b na koniec a.
-      C: Podobnie odejmowanie jest złożeniem wersorów wektora a od przeciwieństwa b. Przenieś początek wektora przeciwnego −b na koniec wektora a.
+      C: "Odejmowanie to dodanie wektora przeciwnego: a − b = a + (−b). Przesuń początek −b na koniec a."
     scene:
       dim: 3
       axisRange: 4
@@ -2262,7 +2263,7 @@ kroki:
     narration:
       A: "Wynik: trzy czerwone i jeden zielony wstecz. Zamiana kolejności odwraca strzałkę."
       B: Wektor a−b prowadzi od początku a do końca przesuniętego −b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a−b=(3,−1,0).
-      C: Wektor a−b prowadzi od początku a do końca przesuniętego wektora przeciwnego −b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a−b=(3,−1,0), czyli 3·i − j. Współczynniki przy tych samych wektorach odejmujemy osobno.
+      C: "Wektor a−b prowadzi od początku a do końca przesuniętego −b. Dla składowych a = (2, 1, 1) i b = (−1, 2, 1) wychodzi a−b = (3, −1, 0), czyli 3i − j. Odejmujemy współczynniki przy tych samych wersorach."
     scene:
       dim: 3
       axisRange: 4
@@ -2320,9 +2321,9 @@ kroki:
     title: Łączność dodawania
     mode: explore
     narration:
-      A: Trzy strzałki można składać w dowolnej kolejności. Wynik ten sam.
-      B: "Dodawanie wektorów jest łączne: (a+b)+c = a+(b+c). Kolejność dodawania nie zmienia sumy."
-      C: Dodawanie wektorów jest łączne, czyli kolejność ich dodawania nie wpływa na wynik. (a+b)+c = a+(b+c) = (a+c)+b.
+      A: "Najpierw sklejasz dwie pierwsze strzałki albo dwie ostatnie. Wynik ten sam."
+      B: "Dodawanie wektorów jest łączne: (a+b)+c = a+(b+c). Zmiana nawiasów nie zmienia sumy."
+      C: "Dodawanie jest łączne: (a+b)+c = a+(b+c). Jest też przemienne, dlatego (a+b)+c = (a+c)+b."
     scene:
       dim: 3
       axisRange: 4
@@ -2392,9 +2393,9 @@ kroki:
     title: Wersor dowolnego wektora
     mode: explore
     narration:
-      A: Podziel strzałkę przez jej długość — zostaje sama strona świata, długość 1.
-      B: "Wersor â ma długość jeden i ten sam zwrot co a: â = a/|a|. Normalizacja zostawia czysty kierunek."
-      C: Dla każdego niezerowego wektora możemy wyznaczyć wersor o tym samym kierunku i zwrocie. Wersor to „uniwersalna strzałka” o długości dokładnie 1, skierowana tak samo jak oryginalny wektor. Normalizacja odfiltrowuje długość i pozostawia czystą informację o kierunku i zwrocie.
+      A: "Podziel strzałkę przez jej długość. Zostaje ta sama prosta i ta sama strona, a długość wynosi 1."
+      B: "Wersor â ma długość jeden oraz ten sam kierunek i zwrot co a: â = a/|a|. Dzielimy przez |a|, więc długość staje się 1, a pierwotna długość znika z wyniku."
+      C: Dla każdego niezerowego wektora możemy wyznaczyć wersor o tym samym kierunku i zwrocie. Wersor to „uniwersalna strzałka” o długości dokładnie 1, skierowana tak samo jak oryginalny wektor. Normalizacja zastępuje długość jedynką i zostawia kierunek oraz zwrot.
     scene:
       dim: 3
       axisRange: 4
@@ -2468,9 +2469,9 @@ kroki:
     title: Normalizacja
     mode: goal
     narration:
-      A: Skróć strzałkę tak, żeby miała długość 1. Zostaje ten sam kierunek, tylko krótsza.
+      A: "Skróć strzałkę tak, żeby miała długość 1. Zostaje ta sama prosta i ta sama strona."
       B: Pomnóż a przez 1/|a| = 1/3, aby długość stała się 1. Skróć a do długości 1.
-      C: Pomnóż wektor a przez 1/|a| = 1/3, aby jego długość stała się równa 1. Współrzędne nowego wektora to składowe a podzielone przez długość. Skróć a do długości 1.
+      C: "Pomnóż a przez 1/|a| = 1/3. Składowe â to składowe a podzielone przez |a|. Długość staje się 1, kierunek i zwrot zostają. Skróć a do długości 1."
     hint: Chwyć grot i skróć strzałkę do długości 1 (λ = 1/3).
     scene:
       dim: 3
@@ -2532,8 +2533,8 @@ kroki:
     title: Wynik normalizacji
     mode: explore
     narration:
-      A: "Zostaje sama strona świata: (⅓, ⅔, ⅔). Długość 1."
-      B: Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Ten sam zwrot co a, długość 1.
+      A: "Zostają składowe (1/3, 2/3, 2/3). Ta sama prosta, ta sama strona, długość 1."
+      B: "Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Ten sam kierunek i zwrot co a, długość 1."
       C: "Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Wektor â ma ten sam kierunek i zwrot co a, ale długość 1. Możemy go zapisać na dwa równoważne sposoby: przez składowe oraz jako kombinację wersorów osi. To uniwersalny klocek w kierunku wektora a."
     scene:
       dim: 3
@@ -2584,7 +2585,7 @@ kroki:
     narration:
       A: Kropki nie da się podzielić — nie ma strony świata. Wektora zerowego nie skracamy do 1.
       B: "Wektora zerowego nie można znormalizować: |0| = 0, a dzielić przez zero nie wolno."
-      C: Wektora zerowego nie można znormalizować, ponieważ jego długość wynosi 0. Dzielenie przez zero nie ma sensu – wektor zerowy nie wyznacza żadnego kierunku.
+      C: "Wektora zerowego nie można znormalizować: |0| = 0, a dzielenie przez zero nie jest określone. Wektor zerowy nie wyznacza kierunku ani zwrotu."
     scene:
       dim: 3
       axisRange: 4

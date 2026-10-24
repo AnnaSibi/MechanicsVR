@@ -245,9 +245,11 @@ kroki:
       expect(labels, `moduł ${id}`).not.toContain('zaczepiony')
       expect(labels, `moduł ${id}`).not.toContain('ślizgowy')
       expect(labels, `moduł ${id}`).not.toContain('swobodny')
-      expect(labels).toContain('a•')
-      expect(labels).toContain('a‖')
-      expect(labels).toContain('a′')
+      expect(labels).toContain('a(p)')
+      expect(labels).toContain('a(ℓ)')
+      expect(labels).not.toContain('a•')
+      expect(labels).not.toContain('a‖')
+      expect(labels).not.toContain('a′')
     }
 
     const przestrzen = getModule(2).steps
@@ -260,12 +262,25 @@ kroki:
     expect(ustaw.goal).toMatchObject({ type: 'snap', zoneId: 'R-ok' })
     expect(przestrzen.find((step) => step.id === '2.2.01')?.scene.vectors[0]?.constraint).toBe('carry')
     expect(przestrzen.find((step) => step.id === '2.2.02')?.scene.vectors[0]?.constraint).toBe('spin')
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.title).toBe('Składowe wektora')
+    expect(przestrzen.find((step) => step.id === '2.2.03')?.narration.C).toMatch(/a×b/)
+    expect(przestrzen.find((step) => step.id === '2.2.12')?.scene.vectors.map((vector) => vector.label)).toEqual(['a(p)', 'a(ℓ)', 'a'])
     expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/składowe/)
     expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/początku układu/)
     expect(przestrzen.find((step) => step.id === '2.2.05')?.scene.formula).toMatch(/B − A/)
     const wPlaszczyznie = getModule(1).steps
+    const modul = wPlaszczyznie.find((step) => step.id === '1.2.07')!
+    expect(modul.scene.vectors.find((vector) => vector.id === 'v')?.from).toEqual([1, -1, 0])
+    expect(modul.scene.vectors.find((vector) => vector.id === 'v')?.to).toEqual([3, 2, 0])
     expect(wPlaszczyznie.find((step) => step.id === '1.2.04')?.scene.formula).toBe('a = B − O = (2, 3)')
     expect(wPlaszczyznie.find((step) => step.id === '1.2.05')?.scene.vectors.map((vector) => vector.label)).toEqual(['a', 'aᵧ', 'aₓ'])
+    const skok = (vector: { from: number[]; to: number[] }) => vector.to.map((value, index) => value - vector.from[index])
+    const teSame = wPlaszczyznie.find((step) => step.id === '1.2.10')!
+    expect(teSame.scene.vectors.map((vector) => vector.label)).toEqual(['a(p)', 'a(ℓ)', 'a'])
+    expect(teSame.scene.vectors.map(skok)).toEqual([[2, 3, 0], [2, 3, 0], [2, 3, 0]])
+    expect(skok(wPlaszczyznie.find((step) => step.id === '1.2.09')!.scene.vectors[0]!)).toEqual(
+      skok(wPlaszczyznie.find((step) => step.id === '1.2.08')!.scene.vectors[0]!),
+    )
     const wZerze = przestrzen.find((step) => step.id === '2.2.11')!
     expect(wZerze.scene.formula).toBe('v = B − O = (1, 2, 2)')
     expect(wZerze.narration.B).toMatch(/składowe/)
@@ -281,6 +296,11 @@ kroki:
     expect(slizg.scene.snaps[0]?.position).toEqual([0, 0, 0])
     const typy = przestrzen.find((step) => step.id === '2.2.12')!
     expect(typy.scene.vectors.map((vector) => vector.constraint)).toEqual([undefined, 'line', 'free'])
+    expect(typy.scene.vectors.map((vector) => vector.to.map((value, index) => value - vector.from[index]))).toEqual([
+      [1, 2, 2],
+      [1, 2, 2],
+      [1, 2, 2],
+    ])
     for (const id of ['2.3.04', '2.3.05', '2.3.06', '2.5.01', '2.5.02', '2.5.03', '2.5.08']) {
       expect(przestrzen.find((step) => step.id === id)?.scene.hideReadouts, id).toBe(true)
     }
