@@ -222,7 +222,7 @@ kroki:
     title: Składowe
     mode: goal
     narration:
-      A: Strzałka zaczyna się w (1, 2) i kończy w (4, 6). Jakie ma składowe?
+      A: "P = (1, 2) i Q = (4, 6) to miejsca. Składowe to Q − P. Wskaż je."
       B: Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
       C: W R² składowe to (x_Q − x_P, y_Q − y_P). Wskaż wynik.
     scene:
@@ -245,14 +245,14 @@ kroki:
             - 2
             - 0
           color: "#ffd166"
-          label: P
+          label: P (1, 2)
         - id: Q
           position:
             - 4
             - 6
             - 0
           color: "#66f0ff"
-          label: Q
+          label: Q (4, 6)
       vectors:
         - id: v
           from:

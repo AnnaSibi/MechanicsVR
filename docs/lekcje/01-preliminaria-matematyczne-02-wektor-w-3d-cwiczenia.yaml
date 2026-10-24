@@ -143,9 +143,9 @@ kroki:
     title: Składowe w przestrzeni
     mode: goal
     narration:
-      A: Strzałka od (1, 0, 2) do (4, 2, 2). Jakie ma składowe?
+      A: "P = (1, 0, 2) i Q = (4, 2, 2) to miejsca. Składowe to Q − P. Wskaż je."
       B: Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P.
-      C: "Trzy składowe: odejmij x, y i z. Wskaż wynik."
+      C: "Składowe to Q − P, każda oś osobno. Współrzędne punktu Q zostają (4, 2, 2)."
     scene:
       dim: 3
       axisRange: 5
@@ -166,14 +166,14 @@ kroki:
             - 0
             - 2
           color: "#ffd166"
-          label: P
+          label: P (1, 0, 2)
         - id: Q
           position:
             - 4
             - 2
             - 2
           color: "#66f0ff"
-          label: Q
+          label: Q (4, 2, 2)
       vectors:
         - id: v
           from:
@@ -406,7 +406,7 @@ kroki:
     narration:
       A: Strzałka 2 w prawo i 1 w tył. Jakie ma składowe?
       B: Zapisz 2i − k.
-      C: 2i − k = (2, 0, −1). Wskaż współrzędne.
+      C: 2i − k = (2, 0, −1). Wskaż składowe.
     scene:
       dim: 3
       axisRange: 4

@@ -543,9 +543,9 @@ kroki:
     title: Wektor zaczepiony
     mode: goal
     narration:
-      A: Połącz O z tym polem. Ta strzałka zaczyna się w konkretnym punkcie i jest do niego przyklejona — to wektor zaczepiony. Dotknij go.
-      B: Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.
-      C: Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.
+      A: Strzałka startuje w O i kończy w B = (2, 3). Jest przyklejona do O — to wektor zaczepiony. Składowe a są równe współrzędnym B, bo początek ma same zera. Dotknij strzałkę.
+      B: "Punkt B = (2, 3) to miejsce końca. Składowe wektora a = B − O wynoszą (2, 3). Liczby są te same, bo początek leży w O. Dotknij wektor."
+      C: "Współrzędne punktu B to (2, 3). Składowe a = B − O to też (2, 3), bo początek jest w O. Gdyby start leżał gdzie indziej, składowe byłyby różnicą koniec minus początek. Dotknij wektor."
     scene:
       dim: 2
       axisRange: 4
@@ -565,7 +565,7 @@ kroki:
             - 2
             - 3
             - 0
-          label: (2, 3)
+          label: B (2, 3)
       vectors:
         - id: hooked
           from:
@@ -580,8 +580,8 @@ kroki:
           label: a
           constraint: none
       snaps: []
-      formula: a = (2, 3)
-      formulaTitle: Wektor zaczepiony w O
+      formula: a = B − O = (2, 3)
+      formulaTitle: Składowe przy starcie w O
     goal:
       type: touch
       id: hooked
@@ -590,9 +590,9 @@ kroki:
     title: Składowa Y
     mode: goal
     narration:
-      A: Wektor traktujemy jak krok po planszy. Opisuje go kierunek, czyli linia, po której się poruszamy, zwrot, który mówi, w którą stronę po linii idziemy oraz długość kroku. Możemy go podzielić na składowe, które mówią o ruchu w poziomie i pionie, np. 2 w prawo i 3 w górę. Dotknij pionowej składowej wektora o długości |y|.
-      B: Wektor w 2D jest zbiorem punktów między punktem zaczepienia a końcem. Najczęściej przedstawiamy go jako strzałkę i opisujemy dwiema liczbami — składowymi x oraz y. Dotknij pionowej składowej o długości |y|.
-      C: Wektor to uporządkowana para punktów opisująca przemieszczenie lub wielkość skierowaną. Charakteryzują go kierunek, czyli prosta, w której wektor się zawiera, zwrot oraz moduł. Definiujemy go przez dwie liczby — przesunięcia między punktem początkowym a końcowym względem osi x oraz y. Dotknij pionowej składowej wektora o długości |y|.
+      A: "Krok dzieli się na składowe: aₓ = 2 w prawo i aᵧ = 3 w górę. Zgadzają się ze współrzędnymi końca B, bo start jest w O. Dotknij pionowej składowej aᵧ."
+      B: "Składowe aₓ i aᵧ to koniec minus początek, tu (2, 3). Współrzędne punktu B są takie same tylko dlatego, że początek leży w O. Dotknij pionowej składowej aᵧ."
+      C: "Składowe to przesunięcia wzdłuż osi: aₓ = 2, aᵧ = 3. Równają się współrzędnym końca, ponieważ początek wektora leży w O. Dotknij składowej aᵧ."
     scene:
       dim: 2
       axisRange: 4
@@ -630,7 +630,7 @@ kroki:
             - 3
             - 0
           color: "#5dff8a"
-          label: y
+          label: aᵧ
         - id: comp-x
           from:
             - 0
@@ -641,9 +641,10 @@ kroki:
             - 0
             - 0
           color: "#ff5a5a"
-          label: x
+          label: aₓ
       snaps: []
       formula: a = (aₓ, aᵧ) = (2, 3)
+      formulaTitle: Składowe wektora
     goal:
       type: touch
       id: comp-y
@@ -652,9 +653,9 @@ kroki:
     title: Składowa X
     mode: goal
     narration:
-      A: Dotknij poziomej części kroku — tej, która idzie w bok.
-      B: Dotknij poziomej składowej o długości |x|.
-      C: Dotknij poziomej składowej wektora o długości |x|.
+      A: Dotknij poziomej składowej aₓ — tej, która idzie w bok.
+      B: Dotknij poziomej składowej aₓ.
+      C: Dotknij poziomej składowej aₓ.
     scene:
       dim: 2
       axisRange: 4
@@ -692,7 +693,7 @@ kroki:
             - 3
             - 0
           color: "#5dff8a"
-          label: y
+          label: aᵧ
         - id: comp-x
           from:
             - 0
@@ -703,7 +704,7 @@ kroki:
             - 0
             - 0
           color: "#ff5a5a"
-          label: x
+          label: aₓ
       snaps: []
     goal:
       type: touch
@@ -713,9 +714,9 @@ kroki:
     title: Moduł wektora
     mode: explore
     narration:
-      A: Długość kroku liczymy z dwóch przyprostokątnych (twierdzenie Pitagorasa). Dla kroków 3 i 4 długość wynosi 5. Tu mamy 2 i 3.
-      B: Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa. |a| = √(ax² + ay²).
-      C: Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa.
+      A: Długość kroku liczymy ze składowych aₓ i aᵧ (twierdzenie Pitagorasa). Tu aₓ = 2 i aᵧ = 3.
+      B: "Długość liczymy ze składowych: |a| = √(aₓ² + aᵧ²). Przy starcie w O składowe są równe współrzędnym końca, więc do wzoru wchodzą 2 i 3."
+      C: Moduł liczymy ze składowych aₓ i aᵧ. Przy zaczepieniu w O są one równe współrzędnym punktu końcowego.
     scene:
       dim: 2
       axisRange: 4
@@ -752,7 +753,7 @@ kroki:
             - 3
             - 0
           color: "#5dff8a"
-          label: y
+          label: aᵧ
           opacity: 0.7
         - id: comp-x
           from:
@@ -764,10 +765,10 @@ kroki:
             - 0
             - 0
           color: "#ff5a5a"
-          label: x
+          label: aₓ
           opacity: 0.7
       snaps: []
-      formula: "|a| = √(2² + 3²) = √13"
+      formula: "|a| = √(aₓ² + aᵧ²) = √(2² + 3²) = √13"
       formulaTitle: Twierdzenie Pitagorasa
     goal:
       type: continue

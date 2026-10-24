@@ -644,9 +644,9 @@ kroki:
     title: Współrzędne wektora
     mode: explore
     narration:
-      A: Składowe to koniec minus początek. Tu (1, 2, 2). To nie jest położenie końca, bo start nie leży w O.
-      B: "Składowe wektora to różnica: współrzędne końca minus współrzędne początku. Dla początku A = (−1, 0, 0) i końca B = (0, 2, 2) składowe wynoszą (1, 2, 2). Składowe opisują sam krok, nie miejsce końca. Współrzędne końca pokrywają się ze składowymi tylko wtedy, gdy wektor jest zaczepiony w początku układu."
-      C: "Składowe wektora liczymy jako koniec minus początek. Dla A = (−1, 0, 0) i B = (0, 2, 2) składowe to (1, 2, 2). Nie myl ich ze współrzędnymi punktu B. Te dwie trójki liczb są równe wyłącznie wtedy, gdy początek wektora leży w O."
+      A: "Składowe v = (1, 2, 2) to koniec minus początek. Punkt B leży w (0, 2, 2). Start nie jest w O, więc to dwie różne trójki."
+      B: "Składowe wektora to różnica: współrzędne końca minus współrzędne początku. Punkt B = (0, 2, 2), początek A = (−1, 0, 0), więc v = B − A = (1, 2, 2). Te składowe opisują krok. Współrzędne punktu B opisują miejsce. Te trójki pokrywają się tylko wtedy, gdy początek leży w początku układu."
+      C: "Składowe vₓ, vᵧ, v_z liczymy jako koniec minus początek. Dla A = (−1, 0, 0) i B = (0, 2, 2) składowe to (1, 2, 2), a współrzędne punktu B zostają (0, 2, 2). Obie trójki są równe wyłącznie wtedy, gdy początek wektora leży w O."
     scene:
       dim: 3
       axisRange: 4
@@ -666,14 +666,14 @@ kroki:
             - -1
             - 0
             - 0
-          label: A
+          label: A (−1, 0, 0)
           color: "#ffd166"
         - id: Bpt
           position:
             - 0
             - 2
             - 2
-          label: B
+          label: B (0, 2, 2)
           color: "#ffd166"
       vectors:
         - id: vAB
@@ -697,7 +697,7 @@ kroki:
             - 0
             - 0
           color: "#ff5a5a"
-          label: "1"
+          label: vₓ
           opacity: 0.8
         - id: cy
           from:
@@ -709,7 +709,7 @@ kroki:
             - 2
             - 0
           color: "#5dff8a"
-          label: "2"
+          label: vᵧ
           opacity: 0.8
         - id: cz
           from:
@@ -721,10 +721,11 @@ kroki:
             - 2
             - 2
           color: "#5aa7ff"
-          label: "2"
+          label: v_z
           opacity: 0.8
       snaps: []
-      formula: v = B − A = (1, 2, 2)
+      formula: "B = (0, 2, 2),  v = B − A = (1, 2, 2)"
+      formulaTitle: Składowe i współrzędne punktu
     goal:
       type: continue
   - id: 2.2.06
@@ -1119,9 +1120,9 @@ kroki:
     title: Zaczepienie w O
     mode: explore
     narration:
-      A: Dwa kroki są równe, gdy robią to samo — nieważne skąd. Dla wygody często startujemy z O.
-      B: "W praktyce obliczeniowej i w naszej symulacji przyjmujemy wygodną umowę: dla wektorów zaczepionych jako punkt zaczepienia wybieramy początek układu współrzędnych O. Wektor zaczepiony w O ma początek w punkcie (0,0,0), a jego koniec wskazuje punkt o współrzędnych równych składowym wektora. Dzięki temu współrzędne wektora i współrzędne punktu końcowego się pokrywają — zapis jest prostszy, a rysunek czytelniejszy. Pamiętajcie: to umowa o wygodzie, a nie zmiana definicji. Wektor zaczepiony nadal ma ustalony punkt; po prostu najczęściej tym punktem będzie O."
-      C: "W praktyce często przyjmujemy wygodną umowę: dla wektorów zaczepionych jako punkt zaczepienia wybieramy początek układu współrzędnych O. Dzięki temu składowe wektora pokrywają się ze współrzędnymi punktu końcowego, zapis jest prostszy, a rysunek czytelniejszy. Pamiętajcie: to umowa o wygodzie, a nie zmiana definicji."
+      A: "Start w O. Składowe v i współrzędne punktu B to ta sama trójka (1, 2, 2), bo początek ma same zera."
+      B: "Umowa wygodna: wektor zaczepiony często startuje w O. Wtedy v = B − O, więc składowe vₓ, vᵧ, v_z równają się współrzędnym punktu B. Definicja zostaje ta sama: składowe to zawsze koniec minus początek. Przy starcie w początku układu początek ma same zera, stąd równość liczb."
+      C: "Dla wektora zaczepionego w O zachodzi v = B − O, więc składowe pokrywają się ze współrzędnymi punktu końcowego. To równość liczb przy tej umowie. Składowe nadal liczymy jako koniec minus początek."
     scene:
       dim: 3
       axisRange: 4
@@ -1135,7 +1136,14 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
-      points: []
+      points:
+        - id: B
+          position:
+            - 1
+            - 2
+            - 2
+          label: B (1, 2, 2)
+          color: "#ffd166"
       vectors:
         - id: hooked
           from:
@@ -1147,9 +1155,10 @@ kroki:
             - 2
             - 2
           color: "#ffd166"
-          label: v w O
+          label: v
       snaps: []
-      formula: "umowa: początek w O"
+      formula: v = B − O = (1, 2, 2)
+      formulaTitle: Składowe równe współrzędnym B
     goal:
       type: continue
   - id: 2.2.12
@@ -1158,8 +1167,8 @@ kroki:
     mode: explore
     narration:
       A: "Trzy rodzaje strzałek: przyklejona do startu, ślizgająca się po linii i wolna do przenoszenia. Długość może być ta sama — różni się, co wolno z nimi zrobić."
-      B: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy — tak jak bryle sztywnej po nałożeniu kolejnych więzów. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Nie ma jednej stałej linii działania — przy każdym przesunięciu równoległym pojawia się nowa, równoległa prosta. W ℝ³ towarzyszy mu dualny biwektor. Wektor ślizgowy: ustalona jest linia działania. Wolno mu się tylko ślizgać wzdłuż tej jednej prostej. Wektor zaczepiony: ustalony jest punkt zaczepienia. Nie wolno go ani przesuwać, ani ślizgać. Linia działania przechodzi przez ten punkt, ale wektor jest do niego przywiązany. Dla wygody często wybieramy jako ten punkt początek układu O. Współrzędne i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić. Sprawdź to na scenie: a′ przenosisz równolegle, a‖ ślizga się po swojej prostej, a• zostaje na miejscu."
-      C: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Wektor ślizgowy: ustalona jest linia działania. Wektor zaczepiony: ustalony jest punkt zaczepienia. Współrzędne i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić."
+      B: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy — tak jak bryle sztywnej po nałożeniu kolejnych więzów. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Nie ma jednej stałej linii działania — przy każdym przesunięciu równoległym pojawia się nowa, równoległa prosta. W ℝ³ towarzyszy mu dualny biwektor. Wektor ślizgowy: ustalona jest linia działania. Wolno mu się tylko ślizgać wzdłuż tej jednej prostej. Wektor zaczepiony: ustalony jest punkt zaczepienia. Nie wolno go ani przesuwać, ani ślizgać. Linia działania przechodzi przez ten punkt, ale wektor jest do niego przywiązany. Dla wygody często wybieramy jako ten punkt początek układu O. Składowe i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić. Sprawdź to na scenie: a′ przenosisz równolegle, a‖ ślizga się po swojej prostej, a• zostaje na miejscu."
+      C: "Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Wektor ślizgowy: ustalona jest linia działania. Wektor zaczepiony: ustalony jest punkt zaczepienia. Składowe i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić."
     scene:
       dim: 3
       axisRange: 4

@@ -19,7 +19,8 @@ describe('kroki z docs/kurs', () => {
     expect(steps[1]?.narration.B).toMatch(/dwuwymiarowego układu współrzędnych/)
     expect(steps[1]?.narration.C).toMatch(/wirtualnym laboratorium/)
     const skladowe = steps.find((s) => s.section === 'Ćwiczenia' && s.title === 'Składowe')
-    expect(skladowe?.narration.A).toMatch(/zaczyna się w \(1, 2\)/)
+    expect(skladowe?.narration.A).toMatch(/Q − P/)
+    expect(skladowe?.narration.A).toMatch(/miejsca/)
     expect(skladowe?.narration.C).toMatch(/x_Q − x_P/)
     const para = steps.find((s) => s.id === '1.4.02b')
     const b = para?.scene.vectors.find((v) => v.id === 'b')
@@ -135,7 +136,8 @@ kroki:
       expect(quiz.narration.C.trim(), quiz.id).not.toBe('')
       expect(quiz.narration.A, quiz.id).not.toBe(quiz.narration.B)
     }
-    expect(quizzes[0]?.narration.A).toMatch(/od \(1, 0, 2\) do \(4, 2, 2\)/)
+    expect(quizzes[0]?.narration.A).toMatch(/P = \(1, 0, 2\)/)
+    expect(quizzes[0]?.narration.A).toMatch(/Q − P/)
     expect(quizzes[0]?.narration.B).toMatch(/Q − P/)
   })
 
@@ -260,6 +262,14 @@ kroki:
     expect(przestrzen.find((step) => step.id === '2.2.02')?.scene.vectors[0]?.constraint).toBe('spin')
     expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/składowe/)
     expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/początku układu/)
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.scene.formula).toMatch(/B − A/)
+    const wPlaszczyznie = getModule(1).steps
+    expect(wPlaszczyznie.find((step) => step.id === '1.2.04')?.scene.formula).toBe('a = B − O = (2, 3)')
+    expect(wPlaszczyznie.find((step) => step.id === '1.2.05')?.scene.vectors.map((vector) => vector.label)).toEqual(['a', 'aᵧ', 'aₓ'])
+    const wZerze = przestrzen.find((step) => step.id === '2.2.11')!
+    expect(wZerze.scene.formula).toBe('v = B − O = (1, 2, 2)')
+    expect(wZerze.narration.B).toMatch(/składowe/)
+    expect(wZerze.narration.B).toMatch(/współrzędnym punktu B/)
     const dlugosc = przestrzen.find((step) => step.id === '2.2.07')!
     expect(dlugosc.goal).toEqual({ type: 'touch', id: 'v' })
     expect(dlugosc.scene.vectors.length).toBeGreaterThanOrEqual(4)
