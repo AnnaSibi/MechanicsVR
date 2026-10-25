@@ -267,6 +267,7 @@ kroki:
     expect(ustaw.scene.snaps.length).toBeGreaterThanOrEqual(4)
     expect(ustaw.goal).toMatchObject({ type: 'snap', zoneId: 'R-ok' })
     expect(przestrzen.find((step) => step.id === '2.2.01')?.scene.vectors[0]?.constraint).toBe('carry')
+    expect(przestrzen.find((step) => step.id === '2.2.01')?.scene.snaps[0]?.anchor).toBe('tip')
     expect(przestrzen.find((step) => step.id === '2.2.02')?.scene.vectors[0]?.constraint).toBe('spin')
     expect(przestrzen.find((step) => step.id === '2.2.05')?.title).toBe('Składowe wektora')
     expect(przestrzen.find((step) => step.id === '2.2.03')?.narration.C).toMatch(/a×b/)
@@ -322,18 +323,29 @@ kroki:
     const wynikRoznicy = przestrzen.find((step) => step.id === '2.3.08')!
     expect(wynikRoznicy.narration.B).not.toMatch(/czuje kolejność/)
     expect(wynikRoznicy.narration.B).toMatch(/nie jest przemienne/)
-    const etykiety = przestrzen.find((step) => step.id === '2.4.05')!
-    expect(etykiety.scene.chips?.map((chip) => chip.label)).toEqual(['i', 'j', 'k'])
-    expect(etykiety.scene.points.map((point) => point.label)).toEqual(['i', 'j', 'k'])
-    expect(etykiety.goal).toEqual({ type: 'touch-all', ordered: true, ids: ['chip-i', 'chip-j', 'chip-k'] })
+    const punkt = przestrzen.find((step) => step.id === '2.4.05')!
+    expect(punkt.title).toMatch(/kombinacja/)
+    expect(punkt.goal).toEqual({ type: 'continue' })
+    expect(punkt.narration.B).toMatch(/kombinację liniową wersorów/)
+    expect(punkt.scene.formula).toBe('P = (2, 1, 3) = 2i + j + 3k')
+    expect(punkt.scene.bricks).toEqual({ i: 2, j: 1, k: 3 })
     const budowa = przestrzen.find((step) => step.id === '2.4.06')!
     expect(budowa.scene.vectors.find((vector) => vector.id === 'a')?.to).toEqual([2, 1, 3])
     expect(budowa.scene.bricks).toEqual({ i: 2, j: 1, k: 3 })
     const trojkat = przestrzen.find((step) => step.id === '2.5.02')!
-    expect(trojkat.scene.vectors.map((vector) => vector.id)).toEqual(['a-i', 'a-j', 'a-k', 'b-i', 'b-j', 'b-k', 'a', 'b'])
-    expect(trojkat.scene.vectors.find((vector) => vector.id === 'a-i')?.label).toBe('2i')
-    expect(trojkat.scene.vectors.find((vector) => vector.id === 'b-j')?.label).toBe('2j')
-    expect(trojkat.scene.vectors.filter((vector) => vector.id !== 'a' && vector.id !== 'b').every((vector) => vector.pick === false)).toBe(true)
+    expect(trojkat.scene.versorMovie).toEqual({ mode: 'sum', a: { i: 2, j: 1, k: 1 }, b: { i: -1, j: 2, k: 1 } })
+    expect(trojkat.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b'])
+    const schodki = przestrzen.find((step) => step.id === '2.5.01')!
+    expect(schodki.scene.vectors.map((vector) => vector.label)).toEqual(['2i', 'j', 'k', '−i', '2j', 'k', 'a', 'b'])
+    const odejmowanieWersorow = przestrzen.find((step) => step.id === '2.5.07')!
+    expect(odejmowanieWersorow.scene.versorMovie?.mode).toBe('diff')
+    const kolejnosc = przestrzen.find((step) => step.id === '2.5.08')!
+    expect(kolejnosc.scene.vectors.map((vector) => vector.label).filter(Boolean)).toEqual([
+      'a+b+c', 'a+c+b', 'b+a+c', 'b+c+a', 'c+a+b', 'c+b+a', 'suma',
+    ])
+    for (const id of ['abc-1', 'acb-1', 'bac-1', 'bca-1', 'cab-1', 'cba-1']) {
+      expect(kolejnosc.scene.vectors.find((vector) => vector.id === id)?.from, id).toEqual([0, 0, 0])
+    }
     expect(trojkat.narration.A).toMatch(/\(2, 1, 1\)/)
     expect(trojkat.narration.A).toMatch(/2i \+ j \+ k/)
     expect(trojkat.narration.A).toMatch(/−i \+ 2j \+ k/)

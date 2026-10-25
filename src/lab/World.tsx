@@ -7,7 +7,7 @@ import type { SceneSpec } from '../curriculum/types'
 import { add, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
-import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks } from './Interactives'
+import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks, VersorMovie } from './Interactives'
 import {
   ComponentChain,
   DemoOrbitB,
@@ -138,6 +138,7 @@ export function World() {
         <TensorGrid spec={scene.matrix} poses={poses} normalized={matrixNormalized || Boolean(scene.matrix.normalized)} />
       )}
       {scene.bricks && <UnitBricks spec={scene.bricks} />}
+      {scene.versorMovie && <VersorMovie spec={scene.versorMovie} />}
       {scene.rightHand && <RightHandHint />}
       {step.id === '3.5.02' && <PerpCircle />}
       {scene.demoOrbit && <DemoOrbitB poses={poses} />}

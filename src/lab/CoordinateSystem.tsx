@@ -169,6 +169,17 @@ export function CoordinateSystem({
       {ticksX && ticks.map((i) => <Tick key={`x${i}`} axis="x" i={i} range={range} />)}
       {ticksY && ticks.map((i) => <Tick key={`y${i}`} axis="y" i={i} range={range} />)}
       {ticksZ && ticks.map((i) => <Tick key={`z${i}`} axis="z" i={i} range={range} />)}
+      {origin && originActive && (
+        <mesh
+          onClick={(e) => {
+            e.stopPropagation()
+            touch('origin')
+          }}
+        >
+          <sphereGeometry args={[0.62, 16, 16]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
       {origin && (
         <mesh
           onClick={(e) => {

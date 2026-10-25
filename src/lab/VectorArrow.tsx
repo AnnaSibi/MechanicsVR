@@ -2,7 +2,7 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Matrix4, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
 import type { SnapSpec, VectorSpec } from '../curriculum/types'
-import { acceptDragHit, keepMinLength, snapIntegerTip } from '../lib/dragPose'
+import { acceptDragHit, keepMinLength, offsetOnPlane, snapIntegerTip } from '../lib/dragPose'
 import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { DragSpaceCatcher } from './Interactives'
@@ -100,7 +100,17 @@ function magnetize(pose: Pose, spec: VectorSpec, snaps: SnapSpec[]): { pose: Pos
   }
   if (!best) return { pose, zoneId: null }
   const zoneId = best.countsAs ?? best.id
-  if (best.anchor === 'tip') return { pose: { from: pose.from, to: best.position }, zoneId }
+  const rigid =
+    spec.constraint === 'carry' ||
+    spec.constraint === 'free' ||
+    spec.constraint === 'full' ||
+    spec.constraint === 'place' ||
+    spec.constraint === 'line'
+  if (best.anchor === 'tip') {
+    if (!rigid) return { pose: { from: pose.from, to: best.position }, zoneId }
+    const d = sub(pose.to, pose.from)
+    return { pose: { from: sub(best.position, d), to: best.position }, zoneId }
+  }
   const d = sub(pose.to, pose.from)
   return { pose: { from: best.position, to: add(best.position, d) }, zoneId }
 }
@@ -193,14 +203,48 @@ export function VectorArrow({
     updateVectorPose(spec.id, next)
   }
 
+  function aimSnapPlane(grab: 'body' | 'tip') {
+    const translating =
+      spec.constraint === 'carry' ||
+      spec.constraint === 'free' ||
+      spec.constraint === 'full' ||
+      spec.constraint === 'place'
+    if (dim !== 3 || !translating) return false
+    const zone = snaps.find((item) => item.forObject === spec.id && item.marker !== false) ?? snaps.find((item) => item.forObject === spec.id)
+    if (!zone) return false
+    const disp = sub(poseRef.current.to, poseRef.current.from)
+    const movesTip = grab === 'tip'
+    const target =
+      zone.anchor === 'tip'
+        ? movesTip
+          ? zone.position
+          : sub(zone.position, disp)
+        : movesTip
+          ? add(zone.position, disp)
+          : zone.position
+    const normal = new Vector3()
+    camera.getWorldDirection(normal)
+    plane.captureFacing(target, normal)
+    return true
+  }
+
   function start(kind: 'body' | 'tip', e: ThreeEvent<PointerEvent>) {
     if (!spec.constraint || spec.constraint === 'none') return
     e.stopPropagation()
     e.object.setPointerCapture(e.pointerId)
-    if (e.ray) plane.capture(e.ray, dim, [e.point.x, e.point.y, e.point.z])
+    const grab: 'body' | 'tip' =
+      spec.constraint === 'carry' || (spec.constraint === 'pivot' && kind === 'tip')
+        ? 'tip'
+        : spec.constraint === 'spin' || (spec.constraint === 'pivot' && kind === 'body')
+          ? 'body'
+          : kind === 'body' || spec.constraint === 'free' || spec.constraint === 'full' || spec.constraint === 'place' || spec.constraint === 'line'
+            ? 'body'
+            : 'tip'
+    const aimed = aimSnapPlane(grab)
+    if (!aimed && e.ray) plane.capture(e.ray, dim, [e.point.x, e.point.y, e.point.z])
     const world = worldFromEvent(e)
     if (!world) return
-    if (spec.constraint === 'carry' || (spec.constraint === 'pivot' && kind === 'tip')) {
+    if (grab === 'tip') {
       offsetRef.current = [0, 0, 0]
       grabbingRef.current = 'tip'
       setGrabbing('tip')
@@ -208,14 +252,12 @@ export function VectorArrow({
       offsetRef.current = [0, 0, 0]
       grabbingRef.current = 'body'
       setGrabbing('body')
-    } else if (kind === 'body' || spec.constraint === 'free' || spec.constraint === 'full' || spec.constraint === 'place' || spec.constraint === 'line') {
-      offsetRef.current = sub(poseRef.current.from, world)
+    } else {
+      const raw = sub(poseRef.current.from, world)
+      const n = plane.plane.normal
+      offsetRef.current = aimed ? offsetOnPlane(raw, [n.x, n.y, n.z]) : raw
       grabbingRef.current = 'body'
       setGrabbing('body')
-    } else {
-      offsetRef.current = [0, 0, 0]
-      grabbingRef.current = 'tip'
-      setGrabbing('tip')
     }
     setDragging(true)
   }
@@ -277,6 +319,7 @@ export function VectorArrow({
   })
 
   const grabbable = Boolean(spec.constraint && spec.constraint !== 'none')
+  const pass = spec.pick === false ? () => null : undefined
   const zero = len < 0.08
   const labelSide = new Vector3(-unit.y, unit.x, 0)
   if (labelSide.lengthSq() < 1e-8) labelSide.set(1, 0, 0)
@@ -284,6 +327,13 @@ export function VectorArrow({
   const labelAt = (zero ? from.clone() : shaftCenter.clone()).addScaledVector(labelSide, 0.28)
   if (dim === 2) labelAt.z += 0.04
   const magnetHot = nearSnap && grabbing != null
+  const tailAim =
+    grabbable &&
+    spec.constraint !== 'carry' &&
+    spec.constraint !== 'spin' &&
+    spec.constraint !== 'pivot' &&
+    snaps.some((zone) => zone.forObject === spec.id && zone.anchor !== 'tip')
+  const handleAt = spec.constraint === 'spin' || spec.constraint === 'pivot' ? shaftCenter : tailAim ? from : handle
   const dragHandlers = {
     onPointerDown: (e: ThreeEvent<PointerEvent>) => {
       if (spec.constraint === 'carry') return
@@ -343,7 +393,7 @@ export function VectorArrow({
       ) : (
         <group
           pointerEventsType={denyGrab}
-          raycast={spec.pick === false ? () => null : undefined}
+          raycast={pass}
           {...dragHandlers}
           onClick={(e) => {
             if (grabbing || spec.pick === false) return
@@ -359,11 +409,11 @@ export function VectorArrow({
             setGrabHover(false)
           }}
         >
-          <mesh position={shaftCenter.toArray()} quaternion={quat} renderOrder={2}>
+          <mesh position={shaftCenter.toArray()} quaternion={quat} renderOrder={2} raycast={pass}>
             <cylinderGeometry args={[active ? 0.42 : 0.34, active ? 0.42 : 0.34, shaftLen + 0.28, 10]} />
             <meshBasicMaterial transparent opacity={grabbable || active ? 0.08 : 0} color={spec.color} depthWrite={false} />
           </mesh>
-          <mesh ref={shaft} position={shaftCenter.toArray()} quaternion={quat}>
+          <mesh ref={shaft} position={shaftCenter.toArray()} quaternion={quat} raycast={pass}>
             <cylinderGeometry args={[0.055, 0.055, shaftLen, 14]} />
             <meshStandardMaterial
               color={spec.color}
@@ -381,6 +431,7 @@ export function VectorArrow({
               renderOrder={4}
               pointerEventsType={denyGrab}
               ref={cone}
+              raycast={pass}
               onPointerDown={(e) => {
                 if (spec.constraint === 'spin') return
                 if (spec.constraint === 'carry' || spec.constraint === 'pivot') start('tip', e)
@@ -397,13 +448,15 @@ export function VectorArrow({
               />
             </mesh>
           )}
-          <mesh position={from.toArray()}>
-            <sphereGeometry args={[0.1, 16, 16]} />
-            <meshStandardMaterial color={spec.color} emissive={spec.color} emissiveIntensity={0.4} />
-          </mesh>
+          {!tailAim && (
+            <mesh position={from.toArray()} raycast={pass}>
+              <sphereGeometry args={[0.1, 16, 16]} />
+              <meshStandardMaterial color={spec.color} emissive={spec.color} emissiveIntensity={0.4} />
+            </mesh>
+          )}
           {grabbable && spec.constraint !== 'carry' && (
-            <mesh position={(spec.constraint === 'spin' || spec.constraint === 'pivot' ? shaftCenter : handle).toArray()}>
-              <sphereGeometry args={[spec.constraint === 'spin' || spec.constraint === 'pivot' ? 0.16 : magnetHot ? 0.16 : 0.12, 16, 16]} />
+            <mesh position={handleAt.toArray()}>
+              <sphereGeometry args={[spec.constraint === 'spin' || spec.constraint === 'pivot' || tailAim ? 0.16 : magnetHot ? 0.16 : 0.12, 16, 16]} />
               <meshStandardMaterial
                 color="#ffffff"
                 emissive={magnetHot ? '#66f0ff' : spec.color}

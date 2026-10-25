@@ -136,6 +136,13 @@ export type BrickSpec = {
   merge?: boolean
 }
 
+/** Animacja dokładania wersorów a i b (suma) albo odejmowania ich oś po osi. */
+export type VersorMovieSpec = {
+  mode: 'sum' | 'diff'
+  a: { i: number; j: number; k: number }
+  b: { i: number; j: number; k: number }
+}
+
 export type SceneSpec = {
   dim: 2 | 3
   axisRange: number
@@ -158,6 +165,7 @@ export type SceneSpec = {
   lambdaControl?: boolean
   angleControl?: boolean
   bricks?: BrickSpec
+  versorMovie?: VersorMovieSpec
   rightHand?: boolean
   parallelogram?: PairRef
   parallelepiped?: TripleRef

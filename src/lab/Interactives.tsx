@@ -1,7 +1,8 @@
+import { Billboard } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Color, DoubleSide, Ray, Raycaster, Vector2, Vector3, type Group } from 'three'
-import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec } from '../curriculum/types'
+import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec, VersorMovieSpec } from '../curriculum/types'
 import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { DragPlane, slideRayOnAxis } from './dragPlane'
@@ -283,20 +284,27 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
 }
 
 export function SnapRing({ spec, dim }: { spec: SnapSpec; dim: 2 | 3 }) {
-  const ring = 0.26
-  const z = spec.position[2] - 0.06
-  return (
-    <group position={[spec.position[0], spec.position[1], z]}>
-      <mesh rotation={dim === 2 ? [0, 0, 0] : [Math.PI / 2, 0, 0]} renderOrder={-2}>
-        <ringGeometry args={[ring - 0.01, ring + 0.014, 72]} />
-        <meshBasicMaterial color="#b7f3ff" transparent opacity={0.42} side={DoubleSide} depthWrite={false} />
+  const ring = Math.max(0.42, (spec.radius ?? 0.7) * 0.85)
+  const rings = (
+    <>
+      <mesh renderOrder={-2}>
+        <ringGeometry args={[ring - 0.045, ring + 0.045, 72]} />
+        <meshBasicMaterial color="#b7f3ff" transparent opacity={0.72} side={DoubleSide} depthWrite={false} />
       </mesh>
-      <mesh rotation={dim === 2 ? [0, 0, 0] : [Math.PI / 2, 0, 0]} renderOrder={-2}>
-        <ringGeometry args={[0.035, 0.055, 24]} />
-        <meshBasicMaterial color="#e7fbff" transparent opacity={0.28} side={DoubleSide} depthWrite={false} />
+      <mesh renderOrder={-2}>
+        <ringGeometry args={[ring * 0.08, ring * 0.16, 24]} />
+        <meshBasicMaterial color="#e7fbff" transparent opacity={0.5} side={DoubleSide} depthWrite={false} />
       </mesh>
-    </group>
+    </>
   )
+  if (dim === 3) {
+    return (
+      <Billboard position={spec.position} follow>
+        {rings}
+      </Billboard>
+    )
+  }
+  return <group position={spec.position}>{rings}</group>
 }
 
 export function TensorGrid({
@@ -460,6 +468,88 @@ function versorChain(count: number, axis: 0 | 1 | 2, origin: Vector3, color: str
   }
   origin.setComponent(axis, origin.getComponent(axis) + n * sign)
   return arrows
+}
+
+type MovieArrow = {
+  from: Vector3
+  to: Vector3
+  color: string
+  label?: string
+  appear: number
+  vanish?: number
+}
+
+function stamp(arrows: { from: Vector3; to: Vector3; color: string; label: string }[], appear: number, vanish?: number): MovieArrow[] {
+  return arrows.map((arrow) => ({ ...arrow, appear, vanish }))
+}
+
+export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
+  const { arrows, loop } = useMemo(() => {
+    const made: MovieArrow[] = []
+    const dt = 0.34
+    if (spec.mode === 'sum') {
+      const origin = new Vector3()
+      let t = 0.2
+      const push = (count: number, axis: 0 | 1 | 2, color: string, label: string) => {
+        const built = versorChain(count, axis, origin, color, label)
+        for (const arrow of built) {
+          made.push({ ...arrow, appear: t })
+          t += dt
+        }
+      }
+      push(spec.a.i, 0, VERSOR.i, 'i')
+      push(spec.a.j, 1, VERSOR.j, 'j')
+      push(spec.a.k, 2, VERSOR.k, 'k')
+      push(spec.b.i, 0, VERSOR.i, 'i')
+      push(spec.b.j, 1, VERSOR.j, 'j')
+      push(spec.b.k, 2, VERSOR.k, 'k')
+      made.push({ from: new Vector3(), to: origin.clone(), color: '#ffd166', label: 'a+b', appear: t + 0.15 })
+      return { arrows: made, loop: t + 2.4 }
+    }
+
+    const result = new Vector3()
+    let t = 0.15
+    const axes = [
+      { axis: 0 as const, a: spec.a.i, b: spec.b.i, color: VERSOR.i, label: 'i', side: new Vector3(0, 0.7, 0) },
+      { axis: 1 as const, a: spec.a.j, b: spec.b.j, color: VERSOR.j, label: 'j', side: new Vector3(0.7, 0, 0) },
+      { axis: 2 as const, a: spec.a.k, b: spec.b.k, color: VERSOR.k, label: 'k', side: new Vector3(0.7, 0, 0) },
+    ]
+    for (const axis of axes) {
+      const show = t
+      const hide = t + 1.15
+      const aOrigin = result.clone().add(axis.side)
+      const bOrigin = result.clone().sub(axis.side)
+      made.push(...stamp(versorChain(axis.a, axis.axis, aOrigin, axis.color, axis.label), show, hide))
+      made.push(...stamp(versorChain(axis.b, axis.axis, bOrigin, axis.color, axis.label), show, hide))
+      const diff = axis.a - axis.b
+      const built = versorChain(diff, axis.axis, result, axis.color, axis.label)
+      for (const arrow of built) {
+        made.push({ ...arrow, appear: hide })
+      }
+      t = hide + 0.35
+    }
+    made.push({ from: new Vector3(), to: result.clone(), color: '#ffd166', label: 'a−b', appear: t })
+    return { arrows: made, loop: t + 2.6 }
+  }, [spec.mode, spec.a.i, spec.a.j, spec.a.k, spec.b.i, spec.b.j, spec.b.k])
+
+  const t0 = useRef<number | null>(null)
+  const group = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    if (t0.current == null) t0.current = clock.elapsedTime
+    const time = (clock.elapsedTime - t0.current) % loop
+    if (!group.current) return
+    group.current.children.forEach((child, idx) => {
+      const arrow = arrows[idx]
+      child.visible = Boolean(arrow && time >= arrow.appear && (arrow.vanish == null || time < arrow.vanish))
+    })
+  })
+  return (
+    <group ref={group}>
+      {arrows.map((arrow, idx) => (
+        <UnitArrow key={idx} from={arrow.from} to={arrow.to} color={arrow.color} opacity={0.95} label={arrow.label} />
+      ))}
+    </group>
+  )
 }
 
 export function UnitBricks({ spec }: { spec: BrickSpec }) {

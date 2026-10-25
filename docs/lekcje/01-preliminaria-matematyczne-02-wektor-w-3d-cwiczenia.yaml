@@ -455,10 +455,9 @@ kroki:
     title: Złóż sumę
     mode: goal
     narration:
-      A: Dołóż niebieską strzałkę na koniec złotej. Razem dochodzą do (1, 1, 1).
-      B: Przeciągnij b tak, aby jego początek znalazł się na końcu i. Suma to (1, 1,
-        1).
-      C: "Metoda trójkąta: zaczep ogon b = (0, 1, 1) na grocie i."
+      A: "Złota strzałka to i = (1, 0, 0). Niebieska to b = (0, 1, 1). Przesuń początek niebieskiej na grot złotej."
+      B: "Złóż i = (1, 0, 0) oraz b = (0, 1, 1). Przeciągnij początek niebieskiej strzałki na koniec złotej."
+      C: "Metoda trójkąta: początek b = (0, 1, 1) stawiasz na końcu i = (1, 0, 0). Suma ma wtedy składowe (1, 1, 1)."
     scene:
       dim: 3
       axisRange: 4
@@ -513,7 +512,7 @@ kroki:
       type: snap
       objectId: b
       zoneId: ogon-b
-    hint: Dociągnij ogon b do pierścienia na grocie i.
+    hint: Początek niebieskiej strzałki ma stanąć na grocie złotej.
     wrongText: Początek b ma stanąć w (1, 0, 0).
     expectedText: (1, 1, 1)
   - id: 2.c.05
@@ -521,9 +520,9 @@ kroki:
     title: Suma w R3
     mode: goal
     narration:
-      A: Dodaj (1, 0, 0) i (0, 1, 1). Co wychodzi?
-      B: Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1).
-      C: (1, 0, 0) + (0, 1, 1). Wskaż sumę.
+      A: "Złota strzałka to (1, 0, 0), niebieska to (0, 1, 1). Która trójka jest ich sumą?"
+      B: "Dodaj składowe złotej (1, 0, 0) i niebieskiej (0, 1, 1). Niebieska to j + k, złota to i."
+      C: "Na każdej osi osobno: (1+0, 0+1, 0+1). Wskaż sumę."
     scene:
       dim: 3
       axisRange: 4
@@ -566,7 +565,7 @@ kroki:
       board:
         id: board
         title: Suma w R3
-        text: Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1).
+        text: Dodaj (1, 0, 0) i (0, 1, 1). Która trójka jest sumą?
       hideReadouts: true
     wrongText: Dodaj trzy składowe osobno.
     expectedText: (1, 1, 1)
@@ -663,6 +662,7 @@ kroki:
             - 1
           color: "#66f0ff"
           label: a
+          pick: false
       snaps: []
       sumGhost: false
       hideReadouts: true
@@ -980,9 +980,9 @@ kroki:
     title: Wektor przeciwny
     mode: goal
     narration:
-      A: Złota strzałka to a. Wskaż strzałkę w drugą stronę, o tej samej długości.
-      B: Wskaż −a dla a = (1, −2, 3).
-      C: Wskaż wektor przeciwny (−1, 2, −3).
+      A: "Złota strzałka to a = (1, −2, 3). Wskaż strzałkę o tej samej długości i przeciwnym zwrocie. Żadna nie jest podpisana."
+      B: "a = (1, −2, 3) jest złote i bez napisu. Wskaż −a: ta sama długość, przeciwny zwrot."
+      C: "Wektor przeciwny zmienia znak każdej składowej. Wskaż (−1, 2, −3). Dłuższa strzałka w tę samą stronę nie jest odpowiedzią."
     scene:
       dim: 3
       axisRange: 4
@@ -1008,7 +1008,6 @@ kroki:
             - -2
             - 3
           color: "#ffd166"
-          label: a
           pick: false
         - id: cel
           from:
@@ -1040,6 +1039,46 @@ kroki:
             - -2
             - -3
           color: "#d7c4a8"
+        - id: z3
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - -3
+          color: "#e7d5ff"
+        - id: z4
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 3
+          color: "#f0c38a"
+        - id: z5
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - -4
+            - 6
+          color: "#9ad7c8"
+        - id: z6
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -2
+            - 4
+            - -6
+          color: "#f0a3c2"
       snaps: []
       sumGhost: false
       hideReadouts: true
@@ -1054,9 +1093,9 @@ kroki:
     title: Przeciwny
     mode: goal
     narration:
-      A: Strzałka (1, −2, 3). Jaki wektor ma przeciwny zwrot?
-      B: Wskaż −a dla a = (1, −2, 3).
-      C: −a zmienia znak każdej składowej. Wskaż wynik.
+      A: "Złota strzałka ma składowe (1, −2, 3). Która trójka ma przeciwny zwrot i tę samą długość?"
+      B: "a = (1, −2, 3). Wskaż wektor przeciwny. Napisy a i −a zostały zdjęte, na scenie jest kilka strzałek."
+      C: "−a zmienia znak każdej składowej a = (1, −2, 3). Wskaż (−1, 2, −3)."
     scene:
       dim: 3
       axisRange: 4
@@ -1082,7 +1121,6 @@ kroki:
             - -2
             - 3
           color: "#ffd166"
-          label: a
         - id: minus
           from:
             - 0
@@ -1093,7 +1131,66 @@ kroki:
             - 2
             - -3
           color: "#ff8b8b"
-          label: −a
+        - id: z1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 3
+          color: "#d7c4a8"
+        - id: z2
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - -2
+            - -3
+          color: "#d7c4a8"
+        - id: z3
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - -3
+          color: "#e7d5ff"
+        - id: z4
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 3
+          color: "#f0c38a"
+        - id: z5
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - -4
+            - 6
+          color: "#9ad7c8"
+        - id: z6
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -2
+            - 4
+            - -6
+          color: "#f0a3c2"
       snaps: []
       sumGhost: false
       board:
@@ -1110,6 +1207,9 @@ kroki:
         - (1, 2, 3)
         - (−1, −2, −3)
         - (1, −2, 3)
+        - (1, −2, −3)
+        - (−1, 2, 3)
+        - (−2, 4, −6)
       correct: 0
   - id: 2.c.12
     section: Ćwiczenia

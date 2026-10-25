@@ -444,10 +444,10 @@ kroki:
     title: Swoboda strzałki
     mode: goal
     narration:
-      A: Chwyć biały koniec strzałki i dociągnij jej początek do świecącego pierścienia.
-      B: Zaczynamy od wektora, który można przenieść. Chwyć koniec strzałki i zaczep jej początek we wskazanym punkcie.
-      C: "Bryła sztywna ma sześć stopni swobody: trzy przesunięcia i trzy obroty. Strzałka wektora nie ma skręcenia wokół własnej osi. Zostają trzy przesunięcia i dwa stopnie swobody grotu na sferze, razem pięć. Chwyć koniec i zaczep początek we wskazanym punkcie."
-    hint: Chwyć biały koniec. Początek strzałki ma trafić w pierścień.
+      A: Chwyć biały grot i wprowadź go w środek świecącego okręgu. Cała strzałka jedzie razem z grotem.
+      B: Strzałkę można przenieść w całości, bez obrotu. Chwyć biały grot i nakieruj go na oznaczony okrąg.
+      C: "Przesunięcie nie zmienia długości ani kierunku strzałki. Chwyć grot i wprowadź go w środek okręgu."
+    hint: Biały grot ma trafić w środek okręgu.
     scene:
       dim: 3
       axisRange: 4
@@ -482,8 +482,8 @@ kroki:
             - 1
             - 1
           forObject: full
-          anchor: tail
-          radius: 0.5
+          anchor: tip
+          radius: 1.05
     goal:
       type: snap
       objectId: full
@@ -555,9 +555,9 @@ kroki:
     title: Wektor swobodny i biwektor
     mode: goal
     narration:
-      A: "Kartka stoi w poprzek tej jednej strzałki. Jej pole ustawiliśmy na długość |v|. To jeszcze nie jest iloczyn dwóch wektorów. Dotknij kartki."
-      B: "Kierunek, zwrot i długość są ustalone. Został wektor swobodny: wolno go przenieść równolegle, zostają 3 przesunięcia. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miarę rysujemy jako liczbę |v|. To nie jest |a×b|."
-      C: "Wektor swobodny ma ustalone długość, kierunek i zwrot. Towarzysząca mu płaszczyzna jest dualna do tego jednego wektora i prostopadła do niego. Jej miarę przyjmujemy równą |v|. Nie jest to |a×b|, czyli pole równoległoboku rozpiętego przez dwa wektory. Dotknij tej płaszczyzny."
+      A: "Kartka stoi w poprzek tej jednej strzałki. Jej pole jest równe długości |v|. To jeszcze nie jest iloczyn dwóch wektorów. Dotknij kartki."
+      B: "Długość, kierunek i zwrot są już ustalone. Zostaje przesuwanie strzałki równolegle: trzy przesunięcia. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miara to |v|. To nie jest pole |a×b|."
+      C: "Wektor swobodny ma ustalone długość, kierunek i zwrot. Płaszczyzna przy nim jest prostopadła do tego jednego wektora, a jej miara wynosi |v|. Nie jest to |a×b|, czyli pole równoległoboku dwóch wektorów. Dotknij tej płaszczyzny."
     scene:
       dim: 3
       axisRange: 4
@@ -645,9 +645,9 @@ kroki:
     title: Składowe wektora
     mode: explore
     narration:
-      A: "Składowe v = (1, 2, 2) to koniec minus początek. Punkt B leży w (0, 2, 2). Start nie jest w O, więc to dwie różne trójki."
-      B: "Składowe wektora to różnica: współrzędne końca minus współrzędne początku. Punkt B = (0, 2, 2), początek A = (−1, 0, 0), więc v = B − A = (1, 2, 2). Te składowe opisują krok. Współrzędne punktu B opisują miejsce. Te trójki pokrywają się tylko wtedy, gdy początek leży w początku układu."
-      C: "Składowe vₓ, vᵧ, v_z liczymy jako koniec minus początek. Dla A = (−1, 0, 0) i B = (0, 2, 2) składowe to (1, 2, 2), a współrzędne punktu B zostają (0, 2, 2). Obie trójki są równe wyłącznie wtedy, gdy początek wektora leży w O."
+      A: "Składowe v = (1, 2, 2) to koniec minus początek. Punkt B jest w (0, 2, 2). Start nie leży w O, więc to dwie różne trójki."
+      B: "Składowe wektora liczymy jako koniec minus początek. A = (−1, 0, 0), B = (0, 2, 2), więc v = B − A = (1, 2, 2). Te składowe opisują krok, a współrzędne punktu B opisują miejsce. Te trójki są równe tylko wtedy, gdy początek leży w początku układu."
+      C: "Składowe vₓ, vᵧ i v_z to koniec minus początek. Dla A = (−1, 0, 0) i B = (0, 2, 2) wychodzi v = (1, 2, 2), a punkt B zostaje w (0, 2, 2). Obie trójki pokrywają się wyłącznie wtedy, gdy początek wektora leży w O."
     scene:
       dim: 3
       axisRange: 4
@@ -1281,9 +1281,69 @@ kroki:
     title: Dodawanie — wykonanie
     mode: goal
     narration:
-      A: "Dołóż b na koniec a. Składowe na każdej osi dodajesz osobno. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a."
-      B: Składowe dodajemy osobno, oś po osi. W metodzie trójkąta kładziemy początek b na końcu a. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a.
-      C: "Zaczynamy od składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Sumę liczymy osobno na każdej osi, tak jak na płaszczyźnie. Przesuń początek b na koniec a."
+      A: "Dołóż b na koniec a. Na osi X, Y i Z dodajesz liczby osobno. Kolejność nie zmienia sumy. Przesuń początek b na koniec a."
+      B: Na każdej osi dodajemy składowe osobno, oś po osi. W trójkącie początek b kładziemy na końcu a. Suma nie zależy od kolejności. Przesuń początek b na koniec a.
+      C: "Wektory a = (2, 1, 1) i b = (−1, 2, 1) dodajemy, licząc każdą oś z osobna. W metodzie trójkąta początek b wędruje na koniec a. Przesuń początek b."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - -2
+            - -1
+            - 0
+          to:
+            - -3
+            - 1
+            - 1
+          color: "#66f0ff"
+          label: b
+          constraint: free
+      snaps:
+        - id: b-on-a
+          position:
+            - 2
+            - 1
+            - 1
+          forObject: b
+          anchor: tail
+          radius: 0.9
+      hideReadouts: true
+    goal:
+      type: snap
+      objectId: b
+      zoneId: b-on-a
+  - id: 2.3.06
+    section: 2.3 Działania
+    title: Wynik dodawania
+    mode: explore
+    narration:
+      A: "Dwie drogi, jeden przekątny krok. Złota i niebieska idą na dwa sposoby, a zielona suma jest ta sama. a+b = b+a."
+      B: "Równoległobok pokazuje obie kolejności. Jedna droga to a, potem b. Druga to b, potem a. Przekątna a+b = (1, 3, 2) jest wspólna, więc dodawanie jest przemienne."
+      C: "Na równoległoboku widać a+b i b+a. Obie łamane zaczynają się w O i kończą w tym samym punkcie (1, 3, 2). Dodawanie wektorów jest przemienne."
     scene:
       dim: 3
       axisRange: 4
@@ -1321,56 +1381,7 @@ kroki:
             - 1
           color: "#66f0ff"
           label: b
-          constraint: free
-      snaps:
-        - id: b-on-a
-          position:
-            - 2
-            - 1
-            - 1
-          forObject: b
-          anchor: tail
-          radius: 0.75
-      hideReadouts: true
-    goal:
-      type: snap
-      objectId: b
-      zoneId: b-on-a
-  - id: 2.3.06
-    section: 2.3 Działania
-    title: Wynik dodawania
-    mode: explore
-    narration:
-      A: Wynik prowadzi od startu pierwszej strzałki do końca drugiej. Tu (1, 3, 2). Kolejność nie szkodzi.
-      B: Wektor wynikowy a+b prowadzi od początku a do końca przesuniętego b. Otrzymujemy a+b = (1, 3, 2). Dodawanie jest przemienne.
-      C: Wektor wynikowy a+b prowadzi od początku wektora a do końca przesuniętego wektora b. Otrzymujemy a+b=(2−1,1+2,1+1)=(1,3,2). Zauważ, że to działanie jest przemienne.
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: true
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: false
-      points: []
-      vectors:
-        - id: a
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 2
-            - 1
-            - 1
-          color: "#ffd166"
-          label: a
-        - id: b
+        - id: b-after-a
           from:
             - 2
             - 1
@@ -1381,6 +1392,21 @@ kroki:
             - 2
           color: "#66f0ff"
           label: b
+          opacity: 0.9
+          pick: false
+        - id: a-after-b
+          from:
+            - -1
+            - 2
+            - 1
+          to:
+            - 1
+            - 3
+            - 2
+          color: "#ffd166"
+          label: a
+          opacity: 0.9
+          pick: false
         - id: sum
           from:
             - 0
@@ -1393,8 +1419,13 @@ kroki:
           color: "#5dff8a"
           label: a+b
       snaps: []
-      formula: a + b = (1, 3, 2)
+      parallelogram:
+        aId: a
+        bId: b
+        color: "#c9b6ff"
+      formula: a + b = b + a = (1, 3, 2)
       hideReadouts: true
+      sumGhost: false
     goal:
       type: continue
   - id: 2.3.07
@@ -1403,7 +1434,7 @@ kroki:
     mode: goal
     narration:
       A: "Odwróć b i dołóż. Wynik: (3, −1, 0). Zamiana kolejności odwraca wynik. Przesuń −b na koniec a."
-      B: "Różnica to suma z wektorem przeciwnym: a − b = a + (−b). Dostajemy a − b = (3, −1, 0). Odejmowanie nie jest przemienne. Przesuń −b na koniec a. Obok widać b i −b."
+      B: "Różnica to suma z wektorem przeciwnym: a − b = a + (−b). Cyjanowa strzałka to b, czerwona to −b. Przesuń −b na koniec a."
       C: "Wróćmy do składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Różnica a − b to suma a + (−b). Przesuń początek −b na koniec a."
     scene:
       dim: 3
@@ -1431,31 +1462,30 @@ kroki:
             - 1
           color: "#ffd166"
           label: a
-        - id: b
+        - id: neg-b
           from:
-            - 0
-            - 0
+            - -2
+            - -1
             - 0
           to:
             - -1
-            - 2
-            - 1
-          color: "#66f0ff"
-          label: b
-          opacity: 0.9
-          pick: false
-        - id: neg-b
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 1
-            - -2
+            - -3
             - -1
           color: "#ff6b6b"
           label: −b
           constraint: free
+        - id: b
+          from:
+            - 0.85
+            - -0.35
+            - 0.55
+          to:
+            - -0.15
+            - 1.65
+            - 1.55
+          color: "#66f0ff"
+          label: b
+          pick: false
       snaps:
         - id: negb-on-a
           position:
@@ -1464,8 +1494,9 @@ kroki:
             - 1
           forObject: neg-b
           anchor: tail
-          radius: 0.75
+          radius: 0.9
       hideReadouts: true
+      sumGhost: false
     goal:
       type: snap
       objectId: neg-b
@@ -1475,9 +1506,9 @@ kroki:
     title: Wynik odejmowania
     mode: explore
     narration:
-      A: "Wynik odejmowania: (3, −1, 0). Zamiana kolejności odwraca strzałkę."
-      B: "Wektor a−b prowadzi od początku a do końca przesuniętego −b. Otrzymujemy a−b = (3, −1, 0). Odejmowanie nie jest przemienne: zmiana kolejności odwraca wynik."
-      C: "Wektor a−b prowadzi od początku a do końca przesuniętego −b. Składowe: (2−(−1), 1−2, 1−1) = (3, −1, 0). Odejmowanie nie jest przemienne: b − a = −(a − b)."
+      A: "Zielona i pomarańczowa strzałka są tak samo długie i leżą na jednej prostej. Groty wskazują w przeciwne strony. Odejmowanie nie jest przemienne."
+      B: "Odejmowanie nie jest przemienne. Wektory a−b i b−a mają tę samą długość i ten sam kierunek, ale przeciwny zwrot. Na scenie widać to wprost: jedna strzałka jest odbiciem drugiej."
+      C: "a−b = (3, −1, 0), a b−a = (−3, 1, 0). Długości są równe, kierunek jest wspólny, zwrot jest przeciwny. Dlatego odejmowanie nie jest przemienne."
     scene:
       dim: 3
       axisRange: 4
@@ -1504,6 +1535,8 @@ kroki:
             - 1
           color: "#ffd166"
           label: a
+          opacity: 0.35
+          pick: false
         - id: neg-b
           from:
             - 2
@@ -1515,6 +1548,8 @@ kroki:
             - 0
           color: "#ff6b6b"
           label: −b
+          opacity: 0.35
+          pick: false
         - id: diff
           from:
             - 0
@@ -1535,11 +1570,11 @@ kroki:
             - -3
             - 1
             - 0
-          color: "#9aa7c2"
+          color: "#ff9f6b"
           label: b−a
-          opacity: 0.7
       snaps: []
-      formula: a − b = (3, −1, 0)  ≠  b − a
+      formula: "|a−b| = |b−a|, ten sam kierunek, przeciwny zwrot"
+      sumGhost: false
     goal:
       type: continue
   - id: 2.4.01
@@ -1790,14 +1825,12 @@ kroki:
       id: k
   - id: 2.4.05
     section: 2.4 Wersory osi
-    title: Przypisz etykiety i, j, k
-    mode: goal
+    title: Punkt jako kombinacja wersorów
+    mode: explore
     narration:
-      A: "Wybierz etykiety po kolei: i przy czerwonym, j przy zielonym, k przy niebieskim."
-      B: Przypisz etykiety do osi. Najpierw î przy czerwonej, potem ĵ przy zielonej, na końcu k̂ przy niebieskiej.
-      C: "Przypisz etykiety i, j i k do osi. Kolejność: czerwona oś X, zielona oś Y, niebieska oś Z."
-    hint: "Dotknij etykiet w kolejności: i, j, k."
-    wrongText: Najpierw i, potem j, na końcu k.
+      A: "Każdy punkt to trzy liczby przy wersorach. Tu P = (2, 1, 3) = 2i + j + 3k. Schodki prowadzą z O do P."
+      B: "Położenie dowolnego punktu w przestrzeni zapisujemy jako kombinację liniową wersorów. Dla P = (2, 1, 3) jest P = 2î + ĵ + 3k̂. Współrzędne punktu są współczynnikami tej kombinacji, gdy początek leży w O."
+      C: "Wektor wodzący OP punktu P = (2, 1, 3) to kombinacja liniowa OP = 2i + j + 3k. Te same liczby opisują miejsce punktu i skład wersorów od O do P."
     scene:
       dim: 3
       axisRange: 4
@@ -1812,76 +1845,34 @@ kroki:
       originLabel: O
       xyPlane: false
       points:
-        - id: chip-i
+        - id: P
           position:
-            - 1.45
-            - 0.42
-            - 0.15
-          label: i
-          color: "#ff5a5a"
-        - id: chip-j
-          position:
-            - 0.42
-            - 1.45
-            - 0.15
-          label: j
-          color: "#5dff8a"
-        - id: chip-k
-          position:
-            - 0.42
-            - 0.28
-            - 1.45
-          label: k
-          color: "#5aa7ff"
+            - 2
+            - 1
+            - 3
+          label: P
+          color: "#ffd166"
       vectors:
-        - id: i
+        - id: OP
           from:
             - 0
             - 0
             - 0
           to:
+            - 2
             - 1
-            - 0
-            - 0
-          color: "#ff5a5a"
-          pick: false
-        - id: j
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 0
-            - 1
-            - 0
-          color: "#5dff8a"
-          pick: false
-        - id: k
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 0
-            - 0
-            - 1
-          color: "#5aa7ff"
+            - 3
+          color: "#ffd166"
+          label: OP
           pick: false
       snaps: []
-      chips:
-        - id: chip-i
-          label: i
-        - id: chip-j
-          label: j
-        - id: chip-k
-          label: k
+      bricks:
+        i: 2
+        j: 1
+        k: 3
+      formula: P = (2, 1, 3) = 2i + j + 3k
     goal:
-      type: touch-all
-      ordered: true
-      ids:
-        - chip-i
-        - chip-j
-        - chip-k
+      type: continue
   - id: 2.4.06
     section: 2.4 Wersory osi
     title: Budowa z klocków-wersorów
@@ -1973,9 +1964,138 @@ kroki:
     title: Dodawanie współczynników
     mode: explore
     narration:
-      A: "To samo dodawanie co składanie strzałek. Dokładasz klocki tego samego koloru: czerwone do czerwonych, zielone do zielonych, niebieskie do niebieskich."
-      B: "To samo dodawanie co w metodzie trójkąta: osobno składowe wzdłuż każdej osi. Teraz widać je jako współczynniki przy wersorach i, j, k."
-      C: "To ten sam rachunek co przy składaniu strzałek. Dodajemy odpowiadające sobie składowe, czyli współczynniki przy tych samych wersorach. Wektor zapisujemy jako a = aₓ i + aᵧ j + a_z k."
+      A: "Schodki wersorów prowadzą do grotów a i b. Czerwone, zielone i niebieskie klocki to i, j, k."
+      B: "Wersory układają się w schodki od O do końca a i od O do końca b. a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k."
+      C: "Każdy wektor to schodki wersorów. Dla a są to 2i, j i k. Dla b są to −i, 2j i k. Te same liczby są składowymi i współczynnikami przy wersorach."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a-i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: 2i
+          opacity: 0.9
+          pick: false
+        - id: a-j
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+          opacity: 0.9
+          pick: false
+        - id: a-k
+          from:
+            - 2
+            - 1
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#5aa7ff"
+          label: k
+          opacity: 0.9
+          pick: false
+        - id: b-i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: −i
+          opacity: 0.9
+          pick: false
+        - id: b-j
+          from:
+            - -1
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 0
+          color: "#5dff8a"
+          label: 2j
+          opacity: 0.9
+          pick: false
+        - id: b-k
+          from:
+            - -1
+            - 2
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#5aa7ff"
+          label: k
+          opacity: 0.9
+          pick: false
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+      snaps: []
+      formula: "a = (2, 1, 1) = 2i + j + k,   b = (−1, 2, 1) = −i + 2j + k"
+      sumGhost: false
+      hideReadouts: true
+    goal:
+      type: continue
+  - id: 2.5.02
+    section: 2.5 Suma w R³
+    title: Metoda trójkąta
+    mode: goal
+    narration:
+      A: "a = (2, 1, 1) = 2i + j + k. b = (−1, 2, 1) = −i + 2j + k. Animacja dokłada wersory a, potem wersory b. Przesuń początek b na koniec a."
+      B: "Dwie reprezentacje: a = (2, 1, 1) oraz a = 2î + ĵ + k̂; b = (−1, 2, 1) oraz b = −î + 2ĵ + k̂. Animacja dokłada po kolei wersory a, a potem wersory b, aż powstanie suma. W metodzie trójkąta kładziemy początek b na końcu a. Przesuń początek b na koniec a."
+      C: "Wektor a zapisujemy jako a = (2, 1, 1) albo a = 2i + j + k. Wektor b: b = (−1, 2, 1) albo b = −i + 2j + k. Animacja składa wersory a i wersory b w wektor wynikowy. Przesuń początek b na koniec a."
     scene:
       dim: 3
       axisRange: 4
@@ -2004,6 +2124,138 @@ kroki:
           label: a
         - id: b
           from:
+            - -2
+            - -1
+            - 0
+          to:
+            - -3
+            - 1
+            - 1
+          color: "#66f0ff"
+          label: b
+          constraint: free
+      versorMovie:
+        mode: sum
+        a:
+          i: 2
+          j: 1
+          k: 1
+        b:
+          i: -1
+          j: 2
+          k: 1
+      sumGhost: false
+      snaps:
+        - id: tri
+          position:
+            - 2
+            - 1
+            - 1
+          forObject: b
+          anchor: tail
+          radius: 0.9
+      hideReadouts: true
+      formula: "a = (2, 1, 1) = 2i + j + k,   b = (−1, 2, 1) = −i + 2j + k"
+    goal:
+      type: snap
+      objectId: b
+      zoneId: tri
+  - id: 2.5.03
+    section: 2.5 Suma w R³
+    title: Wynik a + b
+    mode: explore
+    narration:
+      A: "Animacja dokłada wersory a, potem wersory b. a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k. Suma a + b = (1, 3, 2) = i + 3j + 2k."
+      B: "Najpierw pojawiają się wersory a, potem wersory b, aż powstaje suma. a = (2, 1, 1) = 2î + ĵ + k̂, b = (−1, 2, 1) = −î + 2ĵ + k̂, a + b = (1, 3, 2) = î + 3ĵ + 2k̂."
+      C: "Animacja składa wersory a = 2i + j + k i wersory b = −i + 2j + k. Wektor a+b = (1, 3, 2) = i + 3j + 2k prowadzi od początku a do końca przesuniętego b."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 2
+            - 1
+            - 1
+          to:
+            - 1
+            - 3
+            - 2
+          color: "#66f0ff"
+          label: b
+        - id: sum
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 3
+            - 2
+          color: "#5dff8a"
+          label: a+b
+      snaps: []
+      versorMovie:
+        mode: sum
+        a:
+          i: 2
+          j: 1
+          k: 1
+        b:
+          i: -1
+          j: 2
+          k: 1
+      formula: "a + b = (1, 3, 2) = i + 3j + 2k"
+      hideReadouts: true
+    goal:
+      type: continue
+  - id: 2.5.04
+    section: 2.5 Suma w R³
+    title: Dodanie wektora przeciwnego
+    mode: goal
+    narration:
+      A: Krok wstecz ma klocki z minusem. Przenieś początek −b na koniec b.
+      B: Wektor przeciwny −b ma przeciwne współczynniki. Przenieś początek −b na koniec b.
+      C: Wektor przeciwny −b ma przeciwne wartości współczynników przy wersorach. Przenieś początek −b na koniec b.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: b
+          from:
             - 0
             - 0
             - 0
@@ -2013,19 +2265,88 @@ kroki:
             - 1
           color: "#66f0ff"
           label: b
+        - id: neg-b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - -1
+          color: "#ff6b6b"
+          label: −b
+          constraint: free
+      snaps:
+        - id: opp
+          position:
+            - -1
+            - 2
+            - 1
+          forObject: neg-b
+          anchor: tail
+          radius: 0.9
+    goal:
+      type: snap
+      objectId: neg-b
+      zoneId: opp
+  - id: 2.5.05
+    section: 2.5 Suma w R³
+    title: Wektor zerowy jako suma
+    mode: explore
+    narration:
+      A: Krok w przód i taki sam wstecz — wracasz na start. To wektor zerowy.
+      B: "Suma wektora i wektora przeciwnego to wektor zerowy: b + (−b) = 0."
+      C: "b + (−b) = 0. Współczynniki przy tych samych wersorach sumują się do zera."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+        - id: neg-b
+          from:
+            - -1
+            - 2
+            - 1
+          to:
+            - 0
+            - 0
+            - 0
+          color: "#ff6b6b"
+          label: −b
       snaps: []
-      formula: a + b = (aₓ+bₓ)i + (aᵧ+bᵧ)j + (a_z+b_z)k
-      hideReadouts: true
+      formula: b + (−b) = 0
     goal:
       type: continue
-  - id: 2.5.02
+  - id: 2.5.06
     section: 2.5 Suma w R³
-    title: Metoda trójkąta
+    title: Odejmowanie
     mode: goal
     narration:
-      A: "a = (2, 1, 1) = 2i + j + k. b = (−1, 2, 1) = −i + 2j + k. Kolorowe odcinki to te składniki przy wersorach. Przesuń początek b na koniec a."
-      B: "Dwie reprezentacje: a = (2, 1, 1) oraz a = 2î + ĵ + k̂; b = (−1, 2, 1) oraz b = −î + 2ĵ + k̂. Kolorowe odcinki pokazują składniki 2î, ĵ, k̂ oraz −î, 2ĵ, k̂. W metodzie trójkąta kładziemy początek b na końcu a. Przesuń początek b na koniec a."
-      C: "Wektor a zapisujemy jako a = (2, 1, 1) albo a = 2i + j + k. Wektor b: b = (−1, 2, 1) albo b = −i + 2j + k. Kolorowe odcinki to składniki 2i, j, k oraz −i, 2j, k. Przesuń początek b na koniec a."
+      A: "Widać a, b i schodki ich wersorów. Żeby odjąć, przenieś −b na koniec a."
+      B: "Cyjanowe b oraz schodki 2i, j, k i −i, 2j, k. Odejmowanie to a + (−b). Przenieś początek −b na koniec a."
+      C: "a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k. Na scenie są oba wektory i ich wersory. Przesuń początek −b na koniec a."
     scene:
       dim: 3
       axisRange: 4
@@ -2090,7 +2411,7 @@ kroki:
             - 0
             - 0
           color: "#ff5a5a"
-          label: −i
+          label: "−i"
           opacity: 0.85
           pick: false
         - id: b-j
@@ -2119,17 +2440,6 @@ kroki:
           label: k
           opacity: 0.85
           pick: false
-        - id: a
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 2
-            - 1
-            - 1
-          color: "#ffd166"
-          label: a
         - id: b
           from:
             - 0
@@ -2141,45 +2451,7 @@ kroki:
             - 1
           color: "#66f0ff"
           label: b
-          constraint: free
-      snaps:
-        - id: tri
-          position:
-            - 2
-            - 1
-            - 1
-          forObject: b
-          anchor: tail
-          radius: 0.75
-      hideReadouts: true
-      formula: "a = (2, 1, 1) = 2i + j + k,   b = (−1, 2, 1) = −i + 2j + k"
-    goal:
-      type: snap
-      objectId: b
-      zoneId: tri
-  - id: 2.5.03
-    section: 2.5 Suma w R³
-    title: Wynik a + b
-    mode: explore
-    narration:
-      A: "a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k. Suma a + b = (1, 3, 2) = i + 3j + 2k."
-      B: "a = (2, 1, 1) = 2î + ĵ + k̂ oraz b = (−1, 2, 1) = −î + 2ĵ + k̂. Suma a + b = (1, 3, 2) = î + 3ĵ + 2k̂."
-      C: "a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k. Wektor a+b prowadzi od początku a do końca przesuniętego b i wynosi a + b = (1, 3, 2) = i + 3j + 2k."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: true
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: false
-      points: []
-      vectors:
+          pick: false
         - id: a
           from:
             - 0
@@ -2191,188 +2463,14 @@ kroki:
             - 1
           color: "#ffd166"
           label: a
-        - id: b
-          from:
-            - 2
-            - 1
-            - 1
-          to:
-            - 1
-            - 3
-            - 2
-          color: "#66f0ff"
-          label: b
-        - id: sum
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 1
-            - 3
-            - 2
-          color: "#5dff8a"
-          label: a+b
-      snaps: []
-      bricks:
-        i: 1
-        j: 3
-        k: 2
-        merge: true
-      formula: "a + b = (1, 3, 2) = i + 3j + 2k"
-      hideReadouts: true
-    goal:
-      type: continue
-  - id: 2.5.04
-    section: 2.5 Suma w R³
-    title: Dodanie wektora przeciwnego
-    mode: goal
-    narration:
-      A: Krok wstecz ma klocki z minusem. Przenieś początek −b na koniec b.
-      B: Wektor przeciwny −b ma przeciwne współczynniki. Przenieś początek −b na koniec b.
-      C: Wektor przeciwny −b ma przeciwne wartości współczynników przy wersorach. Przenieś początek −b na koniec b.
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: true
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: false
-      points: []
-      vectors:
-        - id: b
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - -1
-            - 2
-            - 1
-          color: "#66f0ff"
-          label: b
         - id: neg-b
           from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 1
             - -2
             - -1
-          color: "#ff6b6b"
-          label: −b
-          constraint: free
-      snaps:
-        - id: opp
-          position:
-            - -1
-            - 2
-            - 1
-          forObject: neg-b
-          anchor: tail
-          radius: 0.75
-    goal:
-      type: snap
-      objectId: neg-b
-      zoneId: opp
-  - id: 2.5.05
-    section: 2.5 Suma w R³
-    title: Wektor zerowy jako suma
-    mode: explore
-    narration:
-      A: Krok w przód i taki sam wstecz — wracasz na start. To wektor zerowy.
-      B: "Suma wektora i wektora przeciwnego to wektor zerowy: b + (−b) = 0."
-      C: "b + (−b) = 0. Współczynniki przy tych samych wersorach sumują się do zera."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: true
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: false
-      points: []
-      vectors:
-        - id: b
-          from:
-            - 0
-            - 0
             - 0
           to:
             - -1
-            - 2
-            - 1
-          color: "#66f0ff"
-          label: b
-        - id: neg-b
-          from:
-            - -1
-            - 2
-            - 1
-          to:
-            - 0
-            - 0
-            - 0
-          color: "#ff6b6b"
-          label: −b
-      snaps: []
-      formula: b + (−b) = 0
-    goal:
-      type: continue
-  - id: 2.5.06
-    section: 2.5 Suma w R³
-    title: Odejmowanie
-    mode: goal
-    narration:
-      A: Żeby odjąć, odwróć drugi krok i dołóż. Przenieś −b na koniec a.
-      B: Odejmowanie to suma z wektorem przeciwnym. Przenieś początek −b na koniec a.
-      C: "Odejmowanie to dodanie wektora przeciwnego: a − b = a + (−b). Przesuń początek −b na koniec a."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: true
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: false
-      points: []
-      vectors:
-        - id: a
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 2
-            - 1
-            - 1
-          color: "#ffd166"
-          label: a
-        - id: neg-b
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 1
-            - -2
+            - -3
             - -1
           color: "#ff6b6b"
           label: −b
@@ -2385,7 +2483,9 @@ kroki:
             - 1
           forObject: neg-b
           anchor: tail
-          radius: 0.75
+          radius: 0.9
+      hideReadouts: true
+      sumGhost: false
     goal:
       type: snap
       objectId: neg-b
@@ -2395,9 +2495,9 @@ kroki:
     title: Wynik a − b
     mode: explore
     narration:
-      A: "Wynik: trzy czerwone i jeden zielony wstecz. Zamiana kolejności odwraca strzałkę."
-      B: Wektor a−b prowadzi od początku a do końca przesuniętego −b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a−b=(3,−1,0).
-      C: "Wektor a−b prowadzi od początku a do końca przesuniętego −b. Dla składowych a = (2, 1, 1) i b = (−1, 2, 1) wychodzi a−b = (3, −1, 0), czyli 3i − j. Odejmujemy współczynniki przy tych samych wersorach."
+      A: "Animacja odejmuje wersory oś po osi: na X zostają trzy czerwone, na Y jeden zielony wstecz, na Z klocki się znoszą."
+      B: "Odejmujemy współczynniki przy tych samych wersorach. 2i − (−i) = 3i, j − 2j = −j, k − k = 0. Wynik a−b = (3, −1, 0) = 3i − j."
+      C: "Animacja zestawia wersory a i b na każdej osi, a potem zostawia różnicę. a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k, a−b = (3, −1, 0) = 3i − j."
     scene:
       dim: 3
       axisRange: 4
@@ -2447,7 +2547,19 @@ kroki:
           color: "#5dff8a"
           label: a−b
       snaps: []
-      formula: a − b = 3i − j
+      versorMovie:
+        mode: diff
+        a:
+          i: 2
+          j: 1
+          k: 1
+        b:
+          i: -1
+          j: 2
+          k: 1
+      formula: "a − b = (3, −1, 0) = 3i − j"
+      hideReadouts: true
+      sumGhost: false
     goal:
       type: continue
   - id: 2.5.08
@@ -2455,9 +2567,9 @@ kroki:
     title: Łączność dodawania
     mode: explore
     narration:
-      A: "Najpierw sklejasz dwie pierwsze strzałki albo dwie ostatnie. Wynik ten sam."
-      B: "Dodawanie wektorów jest łączne: (a+b)+c = a+(b+c). Zmiana nawiasów nie zmienia sumy."
-      C: "Dodawanie jest łączne: (a+b)+c = a+(b+c). Jest też przemienne, dlatego (a+b)+c = (a+c)+b."
+      A: "Sześć kolorowych dróg z O do tego samego punktu. Kolejność a, b i c nie zmienia sumy."
+      B: "Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Każda kończy się w (2, 2, 2)."
+      C: "Sześć permutacji a, b i c daje ten sam wektor (2, 2, 2). Dodawanie jest łączne i przemienne, dlatego nawiasy i kolejność nie zmieniają sumy."
     scene:
       dim: 3
       axisRange: 4
@@ -2473,7 +2585,7 @@ kroki:
       xyPlane: false
       points: []
       vectors:
-        - id: a
+        - id: abc-1
           from:
             - 0
             - 0
@@ -2483,19 +2595,96 @@ kroki:
             - 0
             - 0
           color: "#ff5a5a"
-          label: a
-        - id: b
+          opacity: 0.82
+          pick: false
+        - id: abc-2
           from:
             - 2
             - 0
+            - 0
+          to:
+            - 2
+            - 2
+            - 0
+          color: "#ff5a5a"
+          label: "a+b+c"
+          opacity: 0.82
+          pick: false
+        - id: abc-3
+          from:
+            - 2
+            - 2
+            - 0
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#ff5a5a"
+          opacity: 0.82
+          pick: false
+        - id: acb-1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          opacity: 0.82
+          pick: false
+        - id: acb-2
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 2
+          color: "#ffd166"
+          label: "a+c+b"
+          opacity: 0.82
+          pick: false
+        - id: acb-3
+          from:
+            - 2
+            - 0
+            - 2
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#ffd166"
+          opacity: 0.82
+          pick: false
+        - id: bac-1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#5dff8a"
+          opacity: 0.82
+          pick: false
+        - id: bac-2
+          from:
+            - 0
+            - 2
             - 0
           to:
             - 2
             - 2
             - 0
           color: "#5dff8a"
-          label: b
-        - id: c
+          label: "b+a+c"
+          opacity: 0.82
+          pick: false
+        - id: bac-3
           from:
             - 2
             - 2
@@ -2504,8 +2693,120 @@ kroki:
             - 2
             - 2
             - 2
-          color: "#5aa7ff"
-          label: c
+          color: "#5dff8a"
+          opacity: 0.82
+          pick: false
+        - id: bca-1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          opacity: 0.82
+          pick: false
+        - id: bca-2
+          from:
+            - 0
+            - 2
+            - 0
+          to:
+            - 0
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: "b+c+a"
+          opacity: 0.82
+          pick: false
+        - id: bca-3
+          from:
+            - 0
+            - 2
+            - 2
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#66f0ff"
+          opacity: 0.82
+          pick: false
+        - id: cab-1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 2
+          color: "#c9b6ff"
+          opacity: 0.82
+          pick: false
+        - id: cab-2
+          from:
+            - 0
+            - 0
+            - 2
+          to:
+            - 2
+            - 0
+            - 2
+          color: "#c9b6ff"
+          label: "c+a+b"
+          opacity: 0.82
+          pick: false
+        - id: cab-3
+          from:
+            - 2
+            - 0
+            - 2
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#c9b6ff"
+          opacity: 0.82
+          pick: false
+        - id: cba-1
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 2
+          color: "#ff9f6b"
+          opacity: 0.82
+          pick: false
+        - id: cba-2
+          from:
+            - 0
+            - 0
+            - 2
+          to:
+            - 0
+            - 2
+            - 2
+          color: "#ff9f6b"
+          label: "c+b+a"
+          opacity: 0.82
+          pick: false
+        - id: cba-3
+          from:
+            - 0
+            - 2
+            - 2
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#ff9f6b"
+          opacity: 0.82
+          pick: false
         - id: sum
           from:
             - 0
@@ -2515,10 +2816,12 @@ kroki:
             - 2
             - 2
             - 2
-          color: "#ffd166"
-          label: a+b+c
+          color: "#ffffff"
+          label: suma
+          pick: false
       snaps: []
-      formula: (a+b)+c = a+(b+c)
+      formula: "a+b+c = a+c+b = b+a+c = b+c+a = c+a+b = c+b+a = (2, 2, 2)"
+      sumGhost: false
       hideReadouts: true
     goal:
       type: continue
