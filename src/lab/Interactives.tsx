@@ -402,7 +402,19 @@ export function TensorGrid({
 
 const VERSOR = { i: '#ff5a5a', j: '#5dff8a', k: '#5aa7ff' } as const
 
-function UnitArrow({ from, to, color, opacity }: { from: Vector3; to: Vector3; color: string; opacity: number }) {
+function UnitArrow({
+  from,
+  to,
+  color,
+  opacity,
+  label,
+}: {
+  from: Vector3
+  to: Vector3
+  color: string
+  opacity: number
+  label?: string
+}) {
   const dir = to.clone().sub(from)
   const len = dir.length()
   const unit = dir.clone().normalize()
@@ -411,6 +423,10 @@ function UnitArrow({ from, to, color, opacity }: { from: Vector3; to: Vector3; c
   const shaftLen = Math.max(0.05, len - head)
   const shaftCenter = from.clone().addScaledVector(unit, shaftLen / 2)
   const coneCenter = from.clone().addScaledVector(unit, shaftLen + head / 2)
+  const labelAt = shaftCenter.clone()
+  if (Math.abs(unit.x) > 0.9) labelAt.y += 0.28
+  else if (Math.abs(unit.y) > 0.9) labelAt.x += 0.28
+  else labelAt.x += 0.28
   return (
     <group>
       <mesh position={shaftCenter.toArray()} quaternion={quat}>
@@ -421,20 +437,26 @@ function UnitArrow({ from, to, color, opacity }: { from: Vector3; to: Vector3; c
         <coneGeometry args={[0.11, head, 16]} />
         <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.4} transparent opacity={opacity} />
       </mesh>
+      {label && (
+        <WorldLabel position={labelAt.toArray()} color={color} fontSize={0.14}>
+          {label}
+        </WorldLabel>
+      )}
     </group>
   )
 }
 
-function versorChain(count: number, axis: 0 | 1 | 2, origin: Vector3, color: string) {
-  const arrows: { from: Vector3; to: Vector3; color: string }[] = []
+function versorChain(count: number, axis: 0 | 1 | 2, origin: Vector3, color: string, label: string) {
+  const arrows: { from: Vector3; to: Vector3; color: string; label: string }[] = []
   const sign = count < 0 ? -1 : 1
   const n = Math.abs(Math.round(count))
+  const text = sign < 0 ? `−${label}` : label
   for (let i = 0; i < n; i++) {
     const from = origin.clone()
     from.setComponent(axis, origin.getComponent(axis) + i * sign)
     const to = from.clone()
     to.setComponent(axis, from.getComponent(axis) + sign)
-    arrows.push({ from, to, color })
+    arrows.push({ from, to, color, label: text })
   }
   origin.setComponent(axis, origin.getComponent(axis) + n * sign)
   return arrows
@@ -444,9 +466,9 @@ export function UnitBricks({ spec }: { spec: BrickSpec }) {
   const arrows = useMemo(() => {
     const origin = new Vector3()
     return [
-      ...versorChain(spec.i, 0, origin, VERSOR.i),
-      ...versorChain(spec.j, 1, origin, VERSOR.j),
-      ...versorChain(spec.k, 2, origin, VERSOR.k),
+      ...versorChain(spec.i, 0, origin, VERSOR.i, 'i'),
+      ...versorChain(spec.j, 1, origin, VERSOR.j, 'j'),
+      ...versorChain(spec.k, 2, origin, VERSOR.k, 'k'),
     ]
   }, [spec.i, spec.j, spec.k])
   const opacity = spec.merge ? 0.55 : 0.95
@@ -463,7 +485,7 @@ export function UnitBricks({ spec }: { spec: BrickSpec }) {
   return (
     <group ref={group}>
       {arrows.map((arrow, idx) => (
-        <UnitArrow key={idx} from={arrow.from} to={arrow.to} color={arrow.color} opacity={opacity} />
+        <UnitArrow key={idx} from={arrow.from} to={arrow.to} color={arrow.color} opacity={opacity} label={arrow.label} />
       ))}
     </group>
   )
