@@ -1465,6 +1465,7 @@ kroki:
           forObject: neg-b
           anchor: tail
           radius: 0.75
+      hideReadouts: true
     goal:
       type: snap
       objectId: neg-b

@@ -318,6 +318,7 @@ kroki:
     expect(roznica3d.scene.vectors.find((vector) => vector.id === 'b')?.label).toBe('b')
     expect(roznica3d.scene.vectors.find((vector) => vector.id === 'neg-b')?.label).toBe('−b')
     expect(roznica3d.scene.vectors.find((vector) => vector.id === 'b')?.pick).toBe(false)
+    expect(roznica3d.scene.hideReadouts).toBe(true)
     const wynikRoznicy = przestrzen.find((step) => step.id === '2.3.08')!
     expect(wynikRoznicy.narration.B).not.toMatch(/czuje kolejność/)
     expect(wynikRoznicy.narration.B).toMatch(/nie jest przemienne/)
