@@ -1,8 +1,8 @@
 # Architektura techniczna MechanicsVR
 
-Wirtualne laboratorium algebry wektorowej w przeglądarce i na goglach (WebXR). Jeden kod, trzy ścieżki narracji, te same gesty.
+Wirtualne laboratorium mechaniki ogólnej w przeglądarce i na goglach (WebXR). Działający kod to preliminaria matematyczne (moduły 1–5): jeden kod, trzy ścieżki narracji, te same gesty. Statyka, kinematyka, dynamika i lekcje 6–7 preliminariów są w `docs/docx/` i nie mają modułów w `src/`.
 
-**Autorka:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+**Autor:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
 
 ## 1. Stos
 

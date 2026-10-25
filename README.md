@@ -1,18 +1,20 @@
 # MechanicsVR
 
-Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). W aplikacji działają preliminaria matematyczne: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany. Statyka (w tym kratownica, rama i zadania trójwymiarowe), kinematyka i dynamika oraz dwie dalsze lekcje preliminariów są w dokumentacji DOCX i nie mają modułów w kodzie.
 
-**Autorka:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+**Autor:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
 
 ## Anotacja
 
-Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorce.
+Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
 
 Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
 
 Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi oznaczenia z art. 50 rozporządzenia (UE) 2024/1689.
 
 ## Co jest w laboratorium
+
+Działająca aplikacja to preliminaria matematyczne, lekcje 1–5: pięć modułów poniżej (`src/curriculum`, `src/exercises`, `src/exam`). Lekcje 6–7 tego działu oraz statyka, kinematyka i dynamika nie są podpięte do sceny.
 
 - **Ścieżka A / B / C** — te same gesty i scena, inne słowa. A: dzieci (plansza, strzałka, klocek, ramka, pudełko; bez wzorów). B: student, TTS v4.0 słowo w słowo (w module 3 tabela dziewięciu iloczynów, bez słowa „tensor”). C: student+, język tomu (wersory, a⊗b i ślad, biwektor, Sarrus, iloczyn mieszany).
 - **Moduł 1** — układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, dodawanie metodą trójkąta.
@@ -22,9 +24,18 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 - **Moduł 5** — pudełko / iloczyn mieszany (a×b)·c, objętość, czworościan 1/6, det bez Sarrusa jako toku B.
 
 - **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
-- **Egzamin** — 10 pytań z całego kursu. Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
+- **Egzamin** — 10 pytań z preliminariów (moduły 1–5), nie ze statyki ani z dalszych działów. Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
 
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; prawy drążek krąży wokół początku układu (lewo/prawo, bliżej/dalej), lewy unosi i opuszcza widok, tak żeby osie zostawały na środku.
+
+## Tylko w dokumentacji
+
+Scenariusze kroków (Word: krok, obiekty na scenie, interakcja, tekst A/B/C) leżą w [`docs/docx/`](docs/docx/README.md). Nie ma ich w `src/curriculum`, `src/exercises` ani `src/exam`, więc nie wchodzą do sali, ćwiczeń ani egzaminu.
+
+- **Preliminaria matematyczne, lekcje 6–7** (lekcje 1–5 są w aplikacji): rzut wektora; rozkład w bazie.
+- **II. Statyka:** siły i linia działania; moment siły i para; równowaga; redukcja układu sił; belka i reakcje; most dwuprzęsłowy; kratownica (metoda węzłów); rama (cięcie w przegubach); redukcja w 3D; równowaga bryły 3D.
+- **III. Kinematyka:** kinematyka punktu; ruch krzywoliniowy; ciało sztywne; rzut ukośny; toczenie i ICR.
+- **IV. Dynamika:** zasady Newtona; pęd i popęd; praca i energia; moment pędu; zderzenia.
 
 ## Uruchomienie na swoim komputerze
 
@@ -95,6 +106,7 @@ Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, �
 Pełny opis techniczny, trzy ścieżki narracji (do korekty ze studentami), bank ćwiczeń i egzamin:
 
 - [docs/README.md](docs/README.md) — spis
+- [docs/docx/README.md](docs/docx/README.md) — scenariusze DOCX całego kursu; lekcje 1–5 preliminariów pokrywają się z aplikacją, reszta (lekcje 6–7, statyka, kinematyka, dynamika) jest tylko w tych plikach
 - [docs/lekcje-sciezki-i-interakcje.md](docs/lekcje-sciezki-i-interakcje.md) — A / B / C i gest przy każdym kroku lekcji
 - [docs/korekta-narracji.csv](docs/korekta-narracji.csv) — ten sam materiał do arkusza
 - [docs/cwiczenia.md](docs/cwiczenia.md) · [docs/egzamin.md](docs/egzamin.md)

@@ -466,11 +466,13 @@ function writeEgzamin(): void {
 }
 
 function writeIndex(stats: { steps: number; splitAb: number; splitBc: number }): void {
+  const attribution = ATTRIBUTION.replace(/^Autorka:/, 'Autor:')
+  const annotation = ANNOTATION.replaceAll('autorce', 'autorze')
   const text = `# Dokumentacja ${APP_NAME}
 
-Wirtualne laboratorium algebry wektorowej (WebXR). ${ATTRIBUTION}.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). W aplikacji i w eksporcie poniżej działają preliminaria matematyczne: pięć modułów algebry wektorowej (R², R³, iloczyn skalarny, wektorowy i mieszany). Lekcje 6–7 preliminariów oraz statyka, kinematyka i dynamika są scenariuszami DOCX i nie wchodzą do \`src/\`. ${attribution}.
 
-${ANNOTATION}
+${annotation}
 
 ## Spis dokumentów
 
@@ -481,15 +483,23 @@ ${ANNOTATION}
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | szablony 1.1–5.6 + przykładowy zestaw |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
+| [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
+| [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |
+| [docx/24-kratownica-metoda-wezlow.docx](docx/24-kratownica-metoda-wezlow.docx) | dydaktyka / wydruk | Statyka lekcja 7 · zadanie 5 (kratownica) |
+| [docx/25-rama-ciecie-w-przegubach.docx](docx/25-rama-ciecie-w-przegubach.docx) | dydaktyka / wydruk | Statyka lekcja 8 · zadanie 6 (rama) |
+| [docx/26-redukcja-w-3d.docx](docx/26-redukcja-w-3d.docx) | dydaktyka / wydruk | Statyka lekcja 9 · zadanie 4 (redukcja w 3D) |
+| [docx/27-rownowaga-bryly-3d.docx](docx/27-rownowaga-bryly-3d.docx) | dydaktyka / wydruk | Statyka lekcja 10 · zadanie 5 (równowaga bryły 3D) |
+| [most-zadanie-21.md](most-zadanie-21.md) | dydaktyka / korekta | karty kroków zadania 21 |
 
 ## Liczby (stan eksportu)
 
 - Kroków lekcji: **${stats.steps}**
 - Z różnym tekstem A i B: **${stats.splitAb}**
 - Z różnym tekstem B i C: **${stats.splitBc}**
-- Moduły: 5 (R², R³, skalarny, wektorowy, mieszany)
+- Moduły w aplikacji: 5 (R², R³, skalarny, wektorowy, mieszany)
 - Ćwiczenia: 5 na moduł 1–4, 6 na moduł 5
 - Egzamin: ${EXAM_LENGTH} pytań, trudność A łagodny / B standard / C wymagający
+- Poza tym eksportem: scenariusze DOCX (preliminaria, lekcje 6–7; statyka; kinematyka; dynamika) — [docx/README.md](docx/README.md)
 
 ## Regeneracja
 
