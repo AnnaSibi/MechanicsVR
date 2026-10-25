@@ -1,12 +1,12 @@
 # MechanicsVR
 
-Wirtualne laboratorium algebry wektorowej (WebXR). Aplikacja prowadzi przez ścieżkę dydaktyczną kursu: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala prowadzi 35 lekcji w pięciu działach: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Lekcje czyta z plików YAML.
 
-**Autorka:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
+**Autor:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
 
 ## Anotacja
 
-Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorce.
+Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
 
 Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
 
@@ -15,14 +15,13 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 ## Co jest w laboratorium
 
 - **Ścieżka A / B / C** — te same gesty i scena, inne słowa. A: młodzież (plansza, strzałka, klocek, ramka, pudełko; bez wzorów). B: student, TTS v4.0 słowo w słowo (w module 3 tabela dziewięciu iloczynów, bez słowa „tensor”). C: student+, język tomu (wersory, a⊗b i ślad, biwektor, Sarrus, iloczyn mieszany).
-- **Moduł 1** — układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, dodawanie metodą trójkąta.
-- **Moduł 2** — R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja.
-- **Moduł 3** — intensywność, tabela 3×3 / a⊗b, mapa kolorów, a·b jako ślad, kąt i rzut.
-- **Moduł 4** — strzałka wystająca z ramki / a×b, trzy cienie, własności; Sarrus na ścieżce C.
-- **Moduł 5** — pudełko / iloczyn mieszany (a×b)·c, objętość, czworościan 1/6, det bez Sarrusa jako toku B.
-
-- **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
-- **Egzamin** — 10 pytań z całego kursu. Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
+- **I. Preliminaria matematyczne** — wektor w 2D i w 3D, iloczyn skalarny, wektorowy i mieszany, skalar–wektor–tensor, pole skalarne i wektorowe, dywergencja i rotacja, rzut wektora, rozkład w bazie.
+- **Preliminaria fizyczne** — siła i dynamika Newtona, moment siły i ruch obrotowy, energia i praca, pęd, siła i energia, pole siłowe (grawitacja).
+- **II. Statyka** — stopnie swobody, reakcje i podpory, warunki równowagi, redukcja układu sił, belka, most dwuprzęsłowy, kratownice, rama, redukcja w 3D, równowaga w 3D.
+- **III. Kinematyka** — kinematyka punktu, ruch krzywoliniowy, ciało sztywne, rzut ukośny, toczenie i ICR.
+- **IV. Dynamika** — zasady Newtona, pęd i popęd, praca i energia, moment pędu, zderzenia.
+- **Ćwiczenia** — lekcje 1–5 losują bank 1.1–5.6. Matematyka, fizyka i statyka mają też kroki ćwiczeń w YAML. Kinematyka i dynamika są w sali jako teoria, bez przycisku Ćwiczenia.
+- **Egzamin** — 10 pytań z preliminariów wektorowych (punkt, kombinacje, iloczyny). Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
 
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; prawy drążek krąży wokół początku układu (lewo/prawo, bliżej/dalej), lewy unosi i opuszcza widok, tak żeby osie zostawały na środku.
 
@@ -42,7 +41,7 @@ Dev serwer działa na **HTTPS** (port `43141`), żeby Quest mógł odpalić WebX
 Na komputerze otwórz [https://127.0.0.1:43141](https://127.0.0.1:43141) i zaakceptuj certyfikat deweloperski.
 
 ```bash
-npm test      # testy algebry wektorowej
+npm test      # testy lekcji i algebry
 npm run build # produkcja
 ```
 
@@ -92,7 +91,7 @@ Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, �
 
 ## Dokumentacja
 
-Kurs ma pięć działów: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Moduły 1–5 powyżej to pierwsze lekcje matematyki. Reszta sali jest w YAML.
+Sala czyta te pięć działów z `docs/lekcje/*.yaml`.
 
 - [docs/projekt.md](docs/projekt.md) — architektura, zawartość, YAML i Word, modele CAD, testy, optymalizacja
 - [docs/README.md](docs/README.md) — spis
