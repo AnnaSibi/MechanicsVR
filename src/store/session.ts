@@ -229,7 +229,7 @@ function maybeAdvanceFromLive(
     if (!a || !b) return
     const ax = a.to[0] - a.from[0]
     const bx = b.to[0] - b.from[0]
-    if (Math.abs(ax * bx - goal.value) <= 0.25) succeed(get, set)
+    if (Math.abs(ax * bx - goal.value) <= 0.75) succeed(get, set)
     return
   }
   if (goal.type === 'dot-zero' || goal.type === 'orientation') {

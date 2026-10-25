@@ -495,10 +495,10 @@ kroki:
     title: Macierz na żywo
     mode: goal
     narration:
-      A: Porusz strzałkami. Kratka liczy się od razu. Ustaw tak, by okienko ax bx pokazało 6.
-      B: Ustaw wektory tak, żeby w klatce ax bx = 6.
-      C: Porusz wektorem a lub b. Zobacz, że macierz przelicza się na żywo — pokazuje na bieżąco jak zmienia się wzajemne położenie wektorów i relacja między nimi. Ustaw wektory tak, żeby w klatce aₓbₓ uzyskać wartość 6.
-    hint: Chwyć grot a lub b. Szukamy aₓ · bₓ = 6. Na starcie 2·3 = 6 — delikatnie wróć, jeśli zejdziesz z wartości.
+      A: Niebieska strzałka ma na osi X liczbę 2. Dociągnij złoty grot do pierścienia. Kratka ma pokazać 6.
+      B: "Składowa bₓ jest równa 2 i zostaje. Dociągnij grot a do pierścienia na osi X, w punkcie 3. Wtedy aₓ bₓ = 3 · 2 = 6."
+      C: "Macierz liczy się na żywo. Wektor b ma bₓ = 2 i nie zmienia kierunku. Wektor a skalujesz wzdłuż osi X. Cel to pierścień w (3, 0, 0): wtedy aₓ = 3 i aₓ bₓ = 6."
+    hint: "Chwyć grot złotej strzałki i dociągnij go do pierścienia. Leży na osi X, w trójce. bₓ = 2, więc iloczyn wynosi 6."
     scene:
       dim: 3
       axisRange: 4
@@ -520,9 +520,9 @@ kroki:
             - 0
             - 0
           to:
-            - 1
-            - 1
-            - 3
+            - 2
+            - 0
+            - 0
           color: "#ffd166"
           label: a
           constraint: scale
@@ -534,13 +534,19 @@ kroki:
             - 0
           to:
             - 2
-            - 2
             - 1
+            - 0
           color: "#66f0ff"
           label: b
-          constraint: scale
-          grabAnchor: tip
-      snaps: []
+      snaps:
+        - id: ax-6
+          position:
+            - 3
+            - 0
+            - 0
+          forObject: ta
+          anchor: tip
+          radius: 0.65
       matrix:
         visible: true
         aId: ta

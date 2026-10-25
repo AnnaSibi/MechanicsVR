@@ -12,6 +12,7 @@ import {
   type Vec3,
 } from '../lib/vec'
 import { buildPractice } from './index'
+import { lengthChoice } from './module1'
 import { fmtV } from './rng'
 import { startTip } from './helpers'
 
@@ -118,6 +119,27 @@ describe('poprawność merytoryczna ćwiczeń', () => {
         return almostEqual(produced, sub(r.to, r.from), 0.2)
       })
       expect(hits, `seed ${seed}`).toHaveLength(1)
+    }
+  })
+
+  it('w ćwiczeniu 1.2 punkty nie mają podpisów P i Q, a quiz podaje długość', () => {
+    for (const seed of seeds) {
+      const steps = buildPractice(1, seed).steps.filter((s) => s.id.startsWith('1.2'))
+      expect(steps.map((s) => s.id)).toEqual(['1.2a', '1.2b', '1.2c'])
+      const placed = steps[0]!
+      expect(placed.scene.points.length).toBeGreaterThanOrEqual(8)
+      for (const point of placed.scene.points) {
+        expect(point.label ?? '', `seed ${seed}`).not.toMatch(/^[PQ]$/)
+      }
+      expect(placed.scene.snaps.filter((s) => s.id.startsWith('zmyłka-'))).not.toHaveLength(0)
+      const quizStep = steps[2]!
+      const vector = quizStep.scene.vectors[0]!
+      const dx = vector.to[0] - vector.from[0]
+      const dy = vector.to[1] - vector.from[1]
+      expect(quizStep.goal.type).toBe('quiz')
+      if (quizStep.goal.type === 'quiz') {
+        expect(quizStep.goal.options[quizStep.goal.correct]).toBe(lengthChoice(dx, dy).answer)
+      }
     }
   })
 

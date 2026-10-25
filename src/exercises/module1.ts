@@ -1,6 +1,6 @@
 import { add, scale, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_K, r2, st } from './helpers'
-import { decoys, fmtV, ivec, notCollinear, pick, type Rng, shuffle, uniqueVecs } from './rng'
+import { decoys, fmtV, ivec, notCollinear, pick, quiz, type Rng, shuffle, uniqueVecs } from './rng'
 
 export function buildModule1(rng: Rng) {
   return assemble('m1', [ex11(rng), ex12(rng), ex13(rng), ex14(rng), ex15(rng)])
@@ -27,38 +27,91 @@ function ex11(rng: Rng) {
   ]
 }
 
+function samePoint(a: Vec3, b: Vec3) {
+  return a[0] === b[0] && a[1] === b[1]
+}
+
+/** Długość odcinka na kratce: liczba całkowita albo pierwiastek z sumy kwadratów. */
+export function lengthChoice(dx: number, dy: number): { answer: string; wrongs: string[] } {
+  const n2 = dx * dx + dy * dy
+  const root = Math.sqrt(n2)
+  const whole = Math.abs(root - Math.round(root)) < 1e-6
+  if (whole) {
+    const n = Math.round(root)
+    return {
+      answer: String(n),
+      wrongs: [String(n + 1), String(Math.max(0, n - 1)), String(n2), String(n + 2)],
+    }
+  }
+  return {
+    answer: `√${n2}`,
+    wrongs: [`√${n2 + 4}`, `√${Math.max(1, n2 - 3)}`, String(Math.max(1, Math.round(root))), String(n2)],
+  }
+}
+
+function tipAway(from: Vec3, avoid: Vec3, cloud: Vec3[]): Vec3 {
+  const offsets: Vec3[] = [
+    [2, 1, 0],
+    [-1, 2, 0],
+    [0, -2, 0],
+    [2, -1, 0],
+    [-2, 0, 0],
+    [1, 2, 0],
+  ]
+  for (const off of offsets) {
+    const tip = add(from, off)
+    const clear =
+      Math.hypot(tip[0] - avoid[0], tip[1] - avoid[1]) >= 0.55 &&
+      cloud.every((p) => Math.hypot(tip[0] - p[0], tip[1] - p[1]) >= 0.55)
+    if (clear) return tip
+  }
+  return add(from, [2.5, 2.5, 0])
+}
+
 function ex12(rng: Rng) {
   const P = ivec(rng, -3, 3, 2)
   let Q = ivec(rng, -3, 3, 2)
-  for (let i = 0; i < 24 && Q[0] === P[0] && Q[1] === P[1]; i++) Q = ivec(rng, -3, 3, 2)
-  if (Q[0] === P[0] && Q[1] === P[1]) Q = [P[0] === 0 ? 1 : 0, P[1] === 0 ? 1 : P[1], 0]
-  const points = [
-    { id: 'P', position: P, label: 'P' },
-    { id: 'Q', position: Q, label: 'Q' },
-  ]
-  const start: Vec3 = P[0] === 0 && P[1] === 0 ? [1, 1, 0] : [0, 0, 0]
-  let tip: Vec3 = add(P, [2, 1, 0])
-  if (Math.hypot(tip[0] - Q[0], tip[1] - Q[1]) < 0.55) tip = add(P, [-1, 2, 0])
-  if (Math.hypot(tip[0] - Q[0], tip[1] - Q[1]) < 0.55) tip = add(P, [0, -2, 0])
+  for (let i = 0; i < 24 && samePoint(Q, P); i++) Q = ivec(rng, -3, 3, 2)
+  if (samePoint(Q, P)) Q = [P[0] === 0 ? 1 : 0, P[1] === 0 ? 1 : P[1], 0]
+  const cloud = uniqueVecs(rng, 10, -3, 3, 2, [P, Q])
+  const points = cloud.map((p, i) => ({
+    id: `p${i}`,
+    position: p,
+    color: '#9ecbff',
+  }))
+  const snapsAt = (goalId: string, goalAt: Vec3, anchor: 'tail' | 'tip') =>
+    cloud.map((p, i) => ({
+      id: samePoint(p, goalAt) ? goalId : `zmyłka-${anchor}-${i}`,
+      position: p,
+      forObject: 'hooked',
+      anchor,
+      radius: 0.42,
+      marker: false as const,
+    }))
+  const start: Vec3 = [0, 0, 0]
+  const tip = tipAway(P, Q, cloud)
+  const choice = lengthChoice(Q[0] - P[0], Q[1] - P[1])
+  const asked = quiz(rng, choice.answer, choice.wrongs)
   return [
     st(
       '1.2a',
       'Ćwiczenie 1.2 — wektor zaczepiony',
-      'Początek w P',
-      `Ustaw początek wektora w punkcie P = ${fmtV(P, 2)}. Przeciągnij początek strzałki do świecącego pierścienia.`,
+      'Początek wektora',
+      `Wśród nieopisanych punktów ustaw początek wektora w miejscu o współrzędnych ${fmtV(P, 2)}.`,
       r2({
         points,
         vectors: [arrow('hooked', add(start, [2, 1, 0]), C_A, { from: start, label: 'v', constraint: 'place' })],
-        snaps: [{ id: 'at-P', position: P, forObject: 'hooked', anchor: 'tail', radius: 0.6 }],
+        snaps: snapsAt('at-P', P, 'tail'),
         integerSnap: true,
       }),
       { type: 'snap', objectId: 'hooked', zoneId: 'at-P' },
+      { wrongText: 'To inny punkt. Szukaj podanych współrzędnych.' },
     ),
     st(
       '1.2b',
       'Ćwiczenie 1.2 — wektor zaczepiony',
-      'Koniec w Q',
-      `Ustaw koniec wektora w punkcie Q = ${fmtV(Q, 2)}.`,
+      'Koniec wektora',
+      `Ustaw koniec wektora w nieopisanym punkcie o współrzędnych ${fmtV(Q, 2)}.`,
       r2({
         points,
         vectors: [
@@ -69,10 +122,23 @@ function ex12(rng: Rng) {
             grabAnchor: 'tip',
           }),
         ],
-        snaps: [{ id: 'at-Q', position: Q, forObject: 'hooked', anchor: 'tip', radius: 0.6 }],
+        snaps: snapsAt('at-Q', Q, 'tip'),
         integerSnap: true,
       }),
       { type: 'snap', objectId: 'hooked', zoneId: 'at-Q' },
+      { wrongText: 'To inny punkt. Szukaj podanych współrzędnych.' },
+    ),
+    st(
+      '1.2c',
+      'Ćwiczenie 1.2 — wektor zaczepiony',
+      'Długość wektora',
+      `Jaką długość ma wektor od ${fmtV(P, 2)} do ${fmtV(Q, 2)}?`,
+      r2({
+        points,
+        vectors: [arrow('hooked', Q, C_A, { from: P, label: 'v' })],
+      }),
+      { type: 'quiz', options: asked.options, correct: asked.correct },
+      { wrongText: 'To inna długość. Zsumuj kwadraty składowych i wyciągnij pierwiastek.' },
     ),
   ]
 }

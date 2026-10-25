@@ -154,6 +154,12 @@ kroki:
     }
 
     expect(getModule(3).steps.find((s) => s.id === '3.2.05')?.narration.C).toMatch(/część antysymetryczna/)
+    const naZywo = getModule(3).steps.find((s) => s.id === '3.2.04')!
+    const ax = naZywo.scene.vectors.find((v) => v.id === 'ta')!
+    const bx = naZywo.scene.vectors.find((v) => v.id === 'tb')!
+    expect((ax.to[0] - ax.from[0]) * (bx.to[0] - bx.from[0])).toBe(4)
+    expect(naZywo.scene.snaps[0]?.position).toEqual([3, 0, 0])
+    expect(naZywo.scene.snaps[0]?.position[0]! * (bx.to[0] - bx.from[0])).toBe(6)
     expect(filled(3, '3')[0]?.narration.A).toMatch(/kąt prosty/)
     expect(getModule(4).steps.find((s) => s.id === '4.1.01')?.narration.A).toMatch(/skosie kratki/)
     expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)

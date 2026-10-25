@@ -35,33 +35,47 @@ cwiczenia:
         scena:
           dim: 2
           integerSnap: true
-          points: [{ id: P, etykieta: P }, { id: Q, etykieta: Q }]
+          points: "10 punktów kratki, w tym P i Q, bez etykiet P i Q"
+          zmyłki: "niewidoczne strefy na każdym punkcie; zła strefa kończy się komunikatem"
           wektor:
             id: hooked
             kolor: "#5dff8a"
             constraint: place
             poczatek: "(1, 1), gdy P jest zerem; inaczej (0, 0)"
             koniec: poczatek + (2, 1)
-          snaps: [{ id: at-P, pozycja: P, obiekt: hooked, kotwica: tail, promien: 0.6 }]
+          snaps: [{ id: at-P, pozycja: P, obiekt: hooked, kotwica: tail, promien: 0.42, marker: false }]
         cel: { type: snap, objectId: hooked, zoneId: at-P }
-        narracja: "Ustaw początek wektora w punkcie P = {fmt(P, 2)}. Przeciągnij początek strzałki do świecącego pierścienia."
+        narracja: "Wśród nieopisanych punktów ustaw początek wektora w miejscu o współrzędnych {fmt(P, 2)}."
       - id: "1.2b"
         krok: Koniec w Q
         gest: snap
         scena:
           dim: 2
           integerSnap: true
-          points: te same P i Q
+          points: te same nieopisane punkty i zmyłki
           wektor:
             id: hooked
             from: P
             constraint: tip
             grabAnchor: tip
-            koniec: "P+(2, 1); gdy odległość do Q < 0.55, to P+(−1, 2); gdy nadal < 0.55, to P+(0, −2)"
-          snaps: [{ id: at-Q, pozycja: Q, obiekt: hooked, kotwica: tip, promien: 0.6 }]
+            koniec: "pierwsze z P+(2,1), P+(−1,2), P+(0,−2), P+(2,−1), P+(−2,0), P+(1,2), które jest co najmniej 0.55 od Q i od każdego punktu chmury; awaryjnie P+(2.5, 2.5)"
+          snaps: [{ id: at-Q, pozycja: Q, obiekt: hooked, kotwica: tip, promien: 0.42, marker: false }]
         cel: { type: snap, objectId: hooked, zoneId: at-Q }
-        narracja: "Ustaw koniec wektora w punkcie Q = {fmt(Q, 2)}."
-    uwaga: Pozycja startowa grota nie jest gen. Ma nie leżeć w pierścieniu, żeby krok nie był zaliczony od razu.
+        narracja: "Ustaw koniec wektora w nieopisanym punkcie o współrzędnych {fmt(Q, 2)}."
+      - id: "1.2c"
+        krok: Długość wektora
+        gest: quiz
+        scena:
+          dim: 2
+          points: te same nieopisane punkty
+          wektor: { id: hooked, from: P, to: Q, etykieta: v }
+        cel:
+          type: quiz
+          odpowiedz: "gdy |Q−P| jest całkowite: ta liczba; inaczej √(dx²+dy²)"
+          zmyłki: "sąsiednie liczby, suma kwadratów albo inny pierwiastek; bez powtórzenia odpowiedzi"
+        narracja: "Jaką długość ma wektor od {fmt(P, 2)} do {fmt(Q, 2)}?"
+        po_bledzie: To inna długość. Zsumuj kwadraty składowych i wyciągnij pierwiastek.
+    uwaga: Pozycja startowa grota nie jest gen. Ma nie leżeć w strefie snap, żeby krok nie był zaliczony od razu. Punkty nie mają etykiet P ani Q.
 
   - id: "1.3"
     tytul: Ćwiczenie 1.3 — długość

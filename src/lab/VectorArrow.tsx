@@ -470,9 +470,8 @@ function Bivector({
   const side = Math.sqrt(Math.max(dir.length(), 0.2))
   const m = new Matrix4().makeBasis(x, y, n)
   const q = new Quaternion().setFromRotationMatrix(m)
-  // Środek kartki na końcu trzonu. Grot zostaje przed płaszczyzną.
-  const neck = Math.max(0.04, dir.length() - CONE_H)
-  const pos = from.clone().addScaledVector(n, neck)
+  // Środek kartki na początku wektora. Strzałka wychodzi ze środka płaszczyzny.
+  const pos = from.clone()
   return (
     <mesh
       position={pos.toArray()}
@@ -487,6 +486,7 @@ function Bivector({
         color={color}
         transparent
         opacity={0.28}
+        depthWrite={false}
         side={DoubleSide}
         emissive={color}
         emissiveIntensity={0.2}
