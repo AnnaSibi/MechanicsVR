@@ -456,7 +456,21 @@ export function VectorArrow({
           )}
           {grabbable && spec.constraint !== 'carry' && (
             <mesh position={handleAt.toArray()}>
-              <sphereGeometry args={[spec.constraint === 'spin' || spec.constraint === 'pivot' || tailAim ? 0.16 : magnetHot ? 0.16 : 0.12, 16, 16]} />
+              <sphereGeometry
+                args={[
+                  spec.constraint === 'tip' || spec.constraint === 'scale' || spec.constraint === 'orbit'
+                    ? magnetHot
+                      ? 0.24
+                      : 0.2
+                    : spec.constraint === 'spin' || spec.constraint === 'pivot' || tailAim
+                      ? 0.16
+                      : magnetHot
+                        ? 0.16
+                        : 0.12,
+                  16,
+                  16,
+                ]}
+              />
               <meshStandardMaterial
                 color="#ffffff"
                 emissive={magnetHot ? '#66f0ff' : spec.color}
