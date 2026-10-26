@@ -165,7 +165,7 @@ kroki:
     for (const id of ['3.1.05', '3.1.06', '3.1.07'] as const) {
       expect(os.find((s) => s.id === id)?.goal.type, id).toBe('product-xx')
     }
-    expect(os.find((s) => s.id === '3.1.05')?.goal).toMatchObject({ row: 0, col: 2, value: 6 })
+    expect(os.find((s) => s.id === '3.1.05')?.goal).toMatchObject({ row: 0, col: 1, value: 6 })
     expect(os.find((s) => s.id === '3.1.06')?.goal).toMatchObject({ row: 1, col: 2, value: 6 })
     expect(os.find((s) => s.id === '3.1.07')?.goal).toMatchObject({ row: 0, col: 1, value: 6 })
     const nnz = (vector: { from: number[]; to: number[] }) =>
@@ -198,9 +198,10 @@ kroki:
     const kolumna = os.find((s) => s.id === '3.1.05')!
     const az = kolumna.scene.vectors.find((v) => v.id === 'ta')!
     const bz = kolumna.scene.vectors.find((v) => v.id === 'tb')!
-    expect(kolumna.scene.snaps[0]?.position).toEqual([-2, 0.5, 3])
-    expect((az.to[0] - az.from[0]) * kolumna.scene.snaps[0]!.position[2]!).toBe(6)
-    expect(bz.to).toEqual([-2, 0.5, 1])
+    expect(kolumna.scene.snaps[0]?.position).toEqual([1, 3, 0])
+    expect((az.to[0] - az.from[0]) * kolumna.scene.snaps[0]!.position[1]!).toBe(6)
+    expect(az.to[1]).toBe(-1)
+    expect(bz.to).toEqual([1, 1, 0])
     const wiersz = os.find((s) => s.id === '3.1.06')!
     expect(wiersz.scene.snaps[0]?.position).toEqual([1, 3, -1])
     const bw = wiersz.scene.vectors.find((v) => v.id === 'tb')!

@@ -252,13 +252,13 @@ kroki:
       col: 1
   - id: 3.1.05
     section: 3.1 Iloczyn tensorowy
-    title: Kolumna z kreski b_z
+    title: Kolumna z kreski bᵧ
     mode: goal
     narration:
-      A: Niebieska strzałka ma kreskę w głąb. Wydłuż ją do pierścienia. Górne okienko tej kolumny ma pokazać 6. Dolne okienko tej samej kolumny zrobi się niebieskie, bo złota kreska w głąb idzie do tyłu.
-      B: "aₓ = 2, a_z = −1. Wydłuż b_z do 3, do pierścienia. Kolumna b_z przepisuje się cała: aₓ b_z ma dojść do 6, a a_z b_z schodzi poniżej zera."
-      C: a = (2, 1, −1) stoi. Grot b prowadzisz do (−2, 0.5, 3). Kolumna iloczynu a⊗b o indeksie z jest równa b_z razy kolejne składowe a. Przy b_z = 3 komórka aₓ b_z wynosi 6, a komórka a_z b_z wynosi −3.
-    hint: Chwyć niebieski grot i dociągnij go do pierścienia w głębi. Patrz na całą kolumnę.
+      A: Niebieska strzałka leży na płaszczyźnie. Zieloną kreskę b dociągnij w górę, do pierścienia. Cała kolumna tej kreski się przepisze. Górne okienko ma pokazać 6, a środkowe zrobi się niebieskie, bo zielona kreska a idzie w dół.
+      B: "aₓ = 2, aᵧ = −1. Wydłuż bᵧ do 3, do pierścienia nad osią Y. Kolumna bᵧ przepisuje się cała: aₓ bᵧ ma dojść do 6, a aᵧ bᵧ schodzi poniżej zera."
+      C: a = (2, −1, 1) stoi i ma trzy składowe. Grot b prowadzisz do (1, 3, 0). Kolumna y iloczynu a⊗b jest bᵧ razy kolejne składowe a. Przy bᵧ = 3 komórka aₓ bᵧ wynosi 6, a komórka aᵧ bᵧ wynosi −3.
+    hint: Chwyć niebieski grot i dociągnij go w górę, do pierścienia. Patrz na całą kolumnę.
     scene:
       dim: 3
       axisRange: 4
@@ -282,8 +282,8 @@ kroki:
             - 0
           to:
             - 2
-            - 1
             - -1
+            - 1
           color: "#ffd166"
           label: a
         - id: tb
@@ -292,19 +292,19 @@ kroki:
             - 0
             - 0
           to:
-            - -2
-            - 0.5
             - 1
+            - 1
+            - 0
           color: "#66f0ff"
           label: b
           constraint: tip
           grabAnchor: tip
       snaps:
-        - id: bz-col-6
+        - id: by-col-6
           position:
-            - -2
-            - 0.5
+            - 1
             - 3
+            - 0
           forObject: tb
           anchor: tip
           radius: 0.65
@@ -312,13 +312,13 @@ kroki:
         visible: true
         aId: ta
         bId: tb
-        highlight: xz
-      formula: aₓ b_z = 6
+        highlight: axby
+      formula: aₓ bᵧ = 6
     goal:
       type: product-xx
       value: 6
       row: 0
-      col: 2
+      col: 1
   - id: 3.1.06
     section: 3.1 Iloczyn tensorowy
     title: Wiersz z kreski aᵧ
