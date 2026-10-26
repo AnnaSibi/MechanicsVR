@@ -1,6 +1,37 @@
 import { add, cross, length, scale, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_K, r3, st } from './helpers'
-import { combo, decoys, fmtV, ivec, notCollinear, pick, type Rng, shuffle, uniqueVecs } from './rng'
+import { combo, decoys, fmtV, ivec, key, notCollinear, type Rng, shuffle, uniqueVecs } from './rng'
+
+function collinear(a: Vec3, b: Vec3): boolean {
+  return length(cross(a, b)) < 1e-6
+}
+
+/** Sześć strzałek z jednego punktu, żadne dwie na tej samej prostej. */
+function spread(rng: Rng, n: number, lo: number, hi: number, required: Vec3[]): Vec3[] {
+  const seen = new Set(required.map(key))
+  const out = required.slice()
+  let guard = 0
+  while (out.length < n && guard++ < 400) {
+    const v = ivec(rng, lo, hi, 3)
+    if (seen.has(key(v))) continue
+    if (out.some((u) => collinear(u, v))) continue
+    seen.add(key(v))
+    out.push(v)
+  }
+  return shuffle(rng, out)
+}
+
+function differentVectors(rng: Rng): [Vec3, Vec3] {
+  for (let i = 0; i < 40; i++) {
+    const a = ivec(rng, -2, 2, 3)
+    const b = ivec(rng, -2, 2, 3)
+    if (key(a) !== key(b) && !collinear(a, b)) return [a, b]
+  }
+  return [
+    [1, 0, 0],
+    [0, 1, 0],
+  ]
+}
 
 export function buildModule2(rng: Rng) {
   return assemble('m2', [ex21(rng), ex22(rng), ex23(rng), ex24(rng), ex25(rng)])
@@ -39,9 +70,9 @@ function ex21(rng: Rng) {
 }
 
 function ex22(rng: Rng) {
-  const t = ivec(rng, -3, 3, 3)
-  const pool = uniqueVecs(rng, 6, -3, 3, 3, [t])
-  const hit = pool.findIndex((p) => p[0] === t[0] && p[1] === t[1] && p[2] === t[2])
+  const t = ivec(rng, -2, 2, 3)
+  const pool = spread(rng, 6, -2, 2, [t])
+  const hit = pool.findIndex((p) => key(p) === key(t))
   return [
     st(
       '2.2',
@@ -49,10 +80,11 @@ function ex22(rng: Rng) {
       'Wskaż kombinację',
       `Wskaż wektor ${combo(t)}.`,
       r3({
-        vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: fmtV(p) })),
+        vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K)),
+        hideReadouts: true,
       }),
       { type: 'touch', id: `c${hit}` },
-      { wrongText: 'To inna kombinacja wersorów.' },
+      { wrongText: 'To inna kombinacja wersorów.', expectedText: combo(t) },
     ),
   ]
 }
@@ -87,23 +119,32 @@ function ex23(rng: Rng) {
 }
 
 function ex24(rng: Rng) {
-  const [a] = notCollinear(rng, -2, 2, 3)
-  const lam = pick(rng, [-2, -1, 2, 3])
-  const t = scale(a, lam)
-  const extras = decoys(rng, 4, -4, 4, 3, [t, a, scale(a, -lam)])
-  const pool = shuffle(rng, [t, ...extras])
-  const hit = pool.findIndex((p) => p[0] === t[0] && p[1] === t[1] && p[2] === t[2])
-  return [
-    st(
-      '2.4',
-      'Ćwiczenie 2.4 — mnożenie przez skalar',
-      `λ = ${lam}`,
-      `Wskaż wektor λ a przy λ = ${lam}. Zielony to a.`,
+  const [coords, comboVec] = differentVectors(rng)
+  const ask = (id: string, title: string, text: string, target: Vec3, wrong: string, expected: string) => {
+    const pool = spread(rng, 6, -2, 2, [target])
+    const hit = pool.findIndex((p) => key(p) === key(target))
+    return st(
+      id,
+      'Ćwiczenie 2.4 — współrzędne i wersory',
+      title,
+      text,
       r3({
-        vectors: [arrow('a', a, C_A, { label: 'a' }), ...pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `k${i + 1}` }))],
+        vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K)),
+        hideReadouts: true,
       }),
       { type: 'touch', id: `c${hit}` },
-      { wrongText: 'To nie λa. Sprawdź zwrot i długość.' },
+      { wrongText: wrong, expectedText: expected },
+    )
+  }
+  return [
+    ask('2.4a', 'Współrzędne', `Wskaż wektor o współrzędnych ${fmtV(coords)}.`, coords, 'To inny wektor.', fmtV(coords)),
+    ask(
+      '2.4b',
+      'Kombinacja wersorów',
+      `Wskaż wektor ${combo(comboVec)}.`,
+      comboVec,
+      'To inna kombinacja wersorów.',
+      combo(comboVec),
     ),
   ]
 }

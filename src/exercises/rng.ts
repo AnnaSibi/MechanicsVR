@@ -139,14 +139,17 @@ export function fmtV(v: Vec3, dim: 2 | 3 = 3): string {
 }
 
 export function combo(v: Vec3): string {
-  const part = (n: number, sym: string) => {
-    if (n === 0) return ''
-    const sign = n < 0 ? ' − ' : ' + '
+  const pieces: string[] = []
+  const axes: [number, string][] = [
+    [v[0], 'i'],
+    [v[1], 'j'],
+    [v[2], 'k'],
+  ]
+  for (const [n, sym] of axes) {
+    if (n === 0) continue
     const mag = Math.abs(n)
-    const coef = mag === 1 ? '' : String(mag)
-    return `${sign}${coef}${sym}`
+    const body = mag === 1 ? sym : `${mag}${sym}`
+    pieces.push(pieces.length === 0 ? (n < 0 ? `−${body}` : body) : n < 0 ? ` − ${body}` : ` + ${body}`)
   }
-  let s = `${v[0] === 0 ? '' : v[0] === 1 ? 'i' : v[0] === -1 ? '−i' : `${fmtI(v[0])}i`}${part(v[1], 'j')}${part(v[2], 'k')}`
-  s = s.replace(/^\s\+\s/, '')
-  return s || '0'
+  return pieces.join('') || '0'
 }

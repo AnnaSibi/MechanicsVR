@@ -31,13 +31,15 @@ cwiczenia:
     tytul: Ćwiczenie 2.2 — kombinacja i, j, k
     gest: touch
     los:
-      t: { x: "gen(int, -3, 3)", y: "gen(int, -3, 3)", z: "gen(int, -3, 3)", odrzuc: wektor zerowy }
-      pula: { unikalne: 6, zakres: "gen(int, -3, 3)", dim: 3, wymagane: [t], tasuj: true }
+      t: { x: "gen(int, -2, 2)", y: "gen(int, -2, 2)", z: "gen(int, -2, 2)", odrzuc: wektor zerowy }
+      pula: { unikalne: 6, zakres: "gen(int, -2, 2)", dim: 3, wymagane: [t], tasuj: true, bez wspolliniowych: true }
     scena:
       dim: 3
-      wektory: "6 strzałek, etykieta = fmt współrzędnych (wyjątek: na wektorach są liczby)"
+      hideReadouts: true
+      wektory: "6 strzałek bez etykiet, żadne dwie na jednej prostej"
     cel: { type: touch, id: strzałka równa t }
     narracja: "Wskaż wektor {combo(t)}."
+    po_bledzie: To inna kombinacja wersorów.
 
   - id: "2.3"
     tytul: Ćwiczenie 2.3 — suma i różnica
@@ -52,17 +54,26 @@ cwiczenia:
     narracja: "Wskaż {a plus b | a minus b}. Zielony to a, niebieski to b."
 
   - id: "2.4"
-    tytul: Ćwiczenie 2.4 — mnożenie przez skalar
-    gest: touch
-    los:
-      a: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa, uzyte: pierwsza }
-      lambda: "gen(choice, -2, -1, 2, 3)"
-      cel: lambda * a
-      wabiki: { ile: 4, zakres: "gen(int, -4, 4)", dim: 3, zakazane: [λa, a, −λa] }
-      pula: { tasuj: [λa, oraz wabiki] }
-    scena: { dim: 3, a: zielony, kandydaci: k1… }
-    cel: { type: touch, id: kandydat równy λa }
-    narracja: "Wskaż wektor λ a przy λ = {λ}. Zielony to a."
+    tytul: Ćwiczenie 2.4 — współrzędne i wersory
+    kroki:
+      - id: "2.4a"
+        gest: touch
+        los:
+          wspolrzedne: { x: "gen(int, -2, 2)", y: "gen(int, -2, 2)", z: "gen(int, -2, 2)", odrzuc: wektor zerowy }
+          pula: { unikalne: 6, zakres: "gen(int, -2, 2)", dim: 3, wymagane: [wspolrzedne], tasuj: true, bez wspolliniowych: true }
+        scena: { dim: 3, hideReadouts: true, wektory: "6 strzałek bez etykiet" }
+        cel: { type: touch, id: strzałka równa współrzędnym }
+        narracja: "Wskaż wektor o współrzędnych {fmt(wspolrzedne)}."
+        po_bledzie: To inny wektor.
+      - id: "2.4b"
+        gest: touch
+        los:
+          kombinacja: { x: "gen(int, -2, 2)", y: "gen(int, -2, 2)", z: "gen(int, -2, 2)", odrzuc: [wektor zerowy, równy współrzędnym, współliniowy ze współrzędnymi] }
+          pula: { unikalne: 6, zakres: "gen(int, -2, 2)", dim: 3, wymagane: [kombinacja], tasuj: true, bez wspolliniowych: true }
+        scena: { dim: 3, hideReadouts: true, wektory: "6 strzałek bez etykiet" }
+        cel: { type: touch, id: strzałka równa kombinacji }
+        narracja: "Wskaż wektor {combo(kombinacja)}."
+        po_bledzie: To inna kombinacja wersorów.
 
   - id: "2.5"
     tytul: Ćwiczenie 2.5 — normalna do płaszczyzny

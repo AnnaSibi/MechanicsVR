@@ -13,7 +13,7 @@ import {
 } from '../lib/vec'
 import { buildPractice } from './index'
 import { lengthChoice } from './module1'
-import { fmtV } from './rng'
+import { combo, fmtV } from './rng'
 import { startTip } from './helpers'
 
 function disp(step: Step, id: string): Vec3 {
@@ -168,6 +168,64 @@ describe('poprawność merytoryczna ćwiczeń', () => {
       if (step.goal.type === 'quiz') {
         expect(step.goal.options).toEqual(['TAK', 'NIE'])
         expect(step.goal.correct).toBe(Math.abs(S) < 0.001 ? 0 : 1)
+      }
+    }
+  })
+
+  it('w 2.2 kombinacja nie jest podpisana na strzałce', () => {
+    for (const seed of seeds) {
+      const step = buildPractice(2, seed).steps.find((s) => s.id === '2.2')!
+      expect(step.hint, `seed ${seed}`).toBeUndefined()
+      expect(step.scene.hideReadouts, `seed ${seed}`).toBe(true)
+      expect(step.scene.vectors.length, `seed ${seed}`).toBeGreaterThanOrEqual(6)
+      for (const vector of step.scene.vectors) {
+        expect(vector.label ?? '', `seed ${seed} ${vector.id}`).toBe('')
+      }
+      for (let i = 0; i < step.scene.vectors.length; i++) {
+        for (let j = i + 1; j < step.scene.vectors.length; j++) {
+          expect(length(cross(disp(step, step.scene.vectors[i]!.id), disp(step, step.scene.vectors[j]!.id))), `seed ${seed}`).toBeGreaterThan(
+            1e-6,
+          )
+        }
+      }
+      expect(step.goal.type).toBe('touch')
+      if (step.goal.type === 'touch') {
+        const target = disp(step, step.goal.id)
+        expect(step.narration.B).toBe(`Wskaż wektor ${combo(target)}.`)
+        expect(step.scene.vectors.filter((vector) => almostEqual(sub(vector.to, vector.from), target))).toHaveLength(1)
+      }
+    }
+  })
+
+  it('w 2.4 są dwa różne wektory i żadna podpowiedź nie podaje wyniku', () => {
+    for (const seed of seeds) {
+      const steps = buildPractice(2, seed).steps.filter((s) => s.id.startsWith('2.4'))
+      expect(steps.map((s) => s.id)).toEqual(['2.4a', '2.4b'])
+      for (const step of steps) {
+        expect(step.hint, `seed ${seed} ${step.id}`).toBeUndefined()
+        expect(step.scene.hideReadouts, `seed ${seed}`).toBe(true)
+        expect(step.wrongText ?? '', `seed ${seed}`).not.toMatch(/λ|zwrot|długość|\(/)
+        for (const vector of step.scene.vectors) {
+          expect(vector.label ?? '', `seed ${seed} ${vector.id}`).toBe('')
+        }
+        expect(step.goal.type).toBe('touch')
+        if (step.goal.type === 'touch') {
+          const target = disp(step, step.goal.id)
+          expect(step.scene.vectors.filter((vector) => almostEqual(sub(vector.to, vector.from), target))).toHaveLength(1)
+        }
+      }
+      const coords = steps[0]!
+      const combination = steps[1]!
+      expect(coords.goal.type).toBe('touch')
+      expect(combination.goal.type).toBe('touch')
+      if (coords.goal.type === 'touch' && combination.goal.type === 'touch') {
+        const given = disp(coords, coords.goal.id)
+        const named = disp(combination, combination.goal.id)
+        expect(almostEqual(given, named), `seed ${seed}`).toBe(false)
+        expect(length(cross(given, named)), `seed ${seed}`).toBeGreaterThan(1e-6)
+        expect(coords.narration.B).toBe(`Wskaż wektor o współrzędnych ${fmtV(given)}.`)
+        expect(combination.narration.B).toBe(`Wskaż wektor ${combo(named)}.`)
+        expect(combination.narration.B).not.toMatch(/\(/)
       }
     }
   })

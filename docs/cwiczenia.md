@@ -28,9 +28,9 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 | ID | Temat | Gest | Losowanie |
 |---|---|---|---|
 | 2.1a–b | punkt i OP | dotknij P (bez etykiet), potem pokaż OP | 8 punktów w R³, −3…3 |
-| 2.2 | i, j, k | wskaż kombinację | 6 wektorów, etykiety współrzędnych |
+| 2.2 | i, j, k | wskaż kombinację | 6 wektorów bez etykiet, żadne dwie na jednej prostej |
 | 2.3a–b | suma / różnica | wskaż a+b, potem a−b | a, b niewspółliniowe + wabiki |
-| 2.4 | λa | wskaż | λ ∈ {−2,−1,2,3} |
+| 2.4a–b | współrzędne, potem kombinacja wersorów | wskaż | dwa różne wektory, strzałki bez etykiet i bez podpowiedzi |
 | 2.5 | normalna | wskaż n albo −n | płaszczyzna + 6 kandydatów |
 
 ### Moduł 3
@@ -191,10 +191,11 @@ Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 |---|---|---|---|---|---|---|---|
 | `2.1a` | Ćwiczenie 2.1 — punkt i wektor wodzący | Wskaż punkt | goal | `touch` | dotknij wskazany obiekt (id: p3). Scena: siatka całkowita | — | — |
 | `2.1b` | Ćwiczenie 2.1 — punkt i wektor wodzący | Wektor wodzący | explore | `continue` | przeczytaj i idź dalej | — | — |
-| `2.2` | Ćwiczenie 2.2 — kombinacja i, j, k | Wskaż kombinację | goal | `touch` | dotknij wskazany obiekt (id: c2) | — | — |
+| `2.2` | Ćwiczenie 2.2 — kombinacja i, j, k | Wskaż kombinację | goal | `touch` | dotknij wskazany obiekt (id: c2). Scena: bez odczytów na żywo | — | — |
 | `2.3a` | Ćwiczenie 2.3 — suma i różnica | a plus b | goal | `touch` | dotknij wskazany obiekt (id: c0) | — | — |
 | `2.3b` | Ćwiczenie 2.3 — suma i różnica | a minus b | goal | `touch` | dotknij wskazany obiekt (id: c2) | — | — |
-| `2.4` | Ćwiczenie 2.4 — mnożenie przez skalar | λ = 3 | goal | `touch` | dotknij wskazany obiekt (id: c3) | — | — |
+| `2.4a` | Ćwiczenie 2.4 — współrzędne i wersory | Współrzędne | goal | `touch` | dotknij wskazany obiekt (id: c1). Scena: bez odczytów na żywo | — | — |
+| `2.4b` | Ćwiczenie 2.4 — współrzędne i wersory | Kombinacja wersorów | goal | `touch` | dotknij wskazany obiekt (id: c1). Scena: bez odczytów na żywo | — | — |
 | `2.5` | Ćwiczenie 2.5 — normalna do płaszczyzny | Wskaż normalną | goal | `touch-any` | wybierz właściwy punkt (id: c0 \| c2) | — | — |
 
 ### 2.1a — Wskaż punkt
@@ -219,9 +220,10 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 ### 2.2 — Wskaż kombinację
 
 - **Sekcja:** Ćwiczenie 2.2 — kombinacja i, j, k
-- **Interakcja:** dotknij wskazany obiekt (id: c2)
-- **Treść (A=B=C w ćwiczeniach):** Wskaż wektor i + j + 3k.
+- **Interakcja:** dotknij wskazany obiekt (id: c2). Scena: bez odczytów na żywo
+- **Treść (A=B=C w ćwiczeniach):** Wskaż wektor i + j + 2k.
 - **Po błędzie:** To inna kombinacja wersorów.
+- **Oczekiwane:** i + j + 2k
 
 ### m2-loop-1 — menu pętli
 
@@ -249,12 +251,21 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 
 Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`sala`).
 
-### 2.4 — λ = 3
+### 2.4a — Współrzędne
 
-- **Sekcja:** Ćwiczenie 2.4 — mnożenie przez skalar
-- **Interakcja:** dotknij wskazany obiekt (id: c3)
-- **Treść (A=B=C w ćwiczeniach):** Wskaż wektor λ a przy λ = 3. Zielony to a.
-- **Po błędzie:** To nie λa. Sprawdź zwrot i długość.
+- **Sekcja:** Ćwiczenie 2.4 — współrzędne i wersory
+- **Interakcja:** dotknij wskazany obiekt (id: c1). Scena: bez odczytów na żywo
+- **Treść (A=B=C w ćwiczeniach):** Wskaż wektor o współrzędnych (-2, 0, -1).
+- **Po błędzie:** To inny wektor.
+- **Oczekiwane:** (-2, 0, -1)
+
+### 2.4b — Kombinacja wersorów
+
+- **Sekcja:** Ćwiczenie 2.4 — współrzędne i wersory
+- **Interakcja:** dotknij wskazany obiekt (id: c1). Scena: bez odczytów na żywo
+- **Treść (A=B=C w ćwiczeniach):** Wskaż wektor i + k.
+- **Po błędzie:** To inna kombinacja wersorów.
+- **Oczekiwane:** i + k
 
 ### m2-loop-3 — menu pętli
 
