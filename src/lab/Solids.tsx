@@ -276,6 +276,7 @@ function ComponentStubs({
               dashed: true,
               opacity: 0.92,
               pick: false,
+              segment: true,
             }}
             pose={{ from: tail, to: tip }}
             dim={dim}

@@ -198,9 +198,9 @@ kroki:
     const kolumna = os.find((s) => s.id === '3.1.05')!
     const az = kolumna.scene.vectors.find((v) => v.id === 'ta')!
     const bz = kolumna.scene.vectors.find((v) => v.id === 'tb')!
-    expect(kolumna.scene.snaps[0]?.position).toEqual([1, 0, 3])
+    expect(kolumna.scene.snaps[0]?.position).toEqual([-2, 0.5, 3])
     expect((az.to[0] - az.from[0]) * kolumna.scene.snaps[0]!.position[2]!).toBe(6)
-    expect(bz.to[2]).toBe(1)
+    expect(bz.to).toEqual([-2, 0.5, 1])
     const wiersz = os.find((s) => s.id === '3.1.06')!
     expect(wiersz.scene.snaps[0]?.position).toEqual([1, 3, -1])
     const bw = wiersz.scene.vectors.find((v) => v.id === 'tb')!

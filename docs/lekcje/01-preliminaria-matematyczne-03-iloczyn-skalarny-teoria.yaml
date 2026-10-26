@@ -257,7 +257,7 @@ kroki:
     narration:
       A: Niebieska strzałka ma kreskę w głąb. Wydłuż ją do pierścienia. Górne okienko tej kolumny ma pokazać 6. Dolne okienko tej samej kolumny zrobi się niebieskie, bo złota kreska w głąb idzie do tyłu.
       B: "aₓ = 2, a_z = −1. Wydłuż b_z do 3, do pierścienia. Kolumna b_z przepisuje się cała: aₓ b_z ma dojść do 6, a a_z b_z schodzi poniżej zera."
-      C: a = (2, 1, −1) stoi. Grot b prowadzisz do (1, 0, 3). Kolumna iloczynu a⊗b o indeksie z jest równa b_z razy kolejne składowe a. Przy b_z = 3 komórka aₓ b_z wynosi 6, a komórka a_z b_z wynosi −3.
+      C: a = (2, 1, −1) stoi. Grot b prowadzisz do (−2, 0.5, 3). Kolumna iloczynu a⊗b o indeksie z jest równa b_z razy kolejne składowe a. Przy b_z = 3 komórka aₓ b_z wynosi 6, a komórka a_z b_z wynosi −3.
     hint: Chwyć niebieski grot i dociągnij go do pierścienia w głębi. Patrz na całą kolumnę.
     scene:
       dim: 3
@@ -292,8 +292,8 @@ kroki:
             - 0
             - 0
           to:
-            - 1
-            - 0
+            - -2
+            - 0.5
             - 1
           color: "#66f0ff"
           label: b
@@ -302,8 +302,8 @@ kroki:
       snaps:
         - id: bz-col-6
           position:
-            - 1
-            - 0
+            - -2
+            - 0.5
             - 3
           forObject: tb
           anchor: tip
