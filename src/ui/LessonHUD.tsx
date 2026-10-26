@@ -236,7 +236,7 @@ export function LessonHUD() {
                   />
                 </label>
               )}
-              {step.scene.matrix && (
+              {step.scene.normalizeToggle && step.scene.matrix && (
                 <label className="mt-2 flex items-center gap-2 text-sm text-slate-200">
                   <input
                     type="checkbox"

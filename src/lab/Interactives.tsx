@@ -308,6 +308,31 @@ export function SnapRing({ spec, dim }: { spec: SnapSpec; dim: 2 | 3 }) {
   return <group position={spec.position}>{rings}</group>
 }
 
+function cellLit(highlight: MatrixSpec['highlight'], i: number, j: number): boolean {
+  switch (highlight) {
+    case 'diag':
+      return i === j
+    case 'aybz':
+    case 'yz':
+      return i === 1 && j === 2
+    case 'xz':
+      return i === 0 && j === 2
+    case 'xy':
+    case 'axby':
+      return i === 0 && j === 1
+    case 'antisym':
+      return i !== j
+    case 'axbx':
+      return i === 0 && j === 0
+    case 'ayby':
+      return i === 1 && j === 1
+    case 'azbz':
+      return i === 2 && j === 2
+    default:
+      return false
+  }
+}
+
 export function TensorGrid({
   spec,
   poses,
@@ -348,7 +373,10 @@ export function TensorGrid({
     colLetter: string,
     rowVals: Vec3,
     colVals: Vec3,
-  ) => (
+  ) => {
+    const peak =
+      source.reduce((max, row) => row.reduce((inner, value) => Math.max(inner, Math.abs(value) / norm), max), 0) || 1
+    return (
     <group position={[ox, oy, 0]}>
       <WorldLabel position={[0.72, 1.28, 0]} fontSize={0.16} color="#67e8f9">
         {label}
@@ -356,24 +384,9 @@ export function TensorGrid({
       {matrix.map((row, i) =>
         row.map((value, j) => {
           const id = `cell-${i}${j}`
-          const highlighted =
-            !spec.highlight || spec.highlight === 'off'
-              ? false
-              : spec.highlight === 'diag'
-                ? i === j
-                : spec.highlight === 'aybz' || spec.highlight === 'yz'
-                  ? i === 1 && j === 2
-                  : spec.highlight === 'xz'
-                    ? i === 0 && j === 2
-                    : spec.highlight === 'xy'
-                      ? i === 0 && j === 1
-                      : spec.highlight === 'antisym'
-                        ? i !== j
-                        : spec.highlight === 'axbx'
-                          ? i === 0 && j === 0
-                          : false
+          const highlighted = cellLit(spec.highlight, i, j)
           const dimDiag = mode === 'antisym' && i === j
-          const rgb = tensorCellRgb(source[i]![j]! / norm)
+          const rgb = tensorCellRgb(source[i]![j]! / norm, peak)
           const color = new Color().setRGB(rgb[0], rgb[1], rgb[2])
           return (
             <group key={id} position={[j * cell, -i * cell, 0]}>
@@ -393,7 +406,7 @@ export function TensorGrid({
                 <meshStandardMaterial
                   color={color}
                   emissive={color}
-                  emissiveIntensity={highlighted ? 0.35 : 0.16}
+                  emissiveIntensity={highlighted ? 0.42 : 0.05 + 0.7 * Math.max(rgb[0], rgb[2])}
                   transparent
                   opacity={dimDiag ? 0.25 : 0.94}
                 />
@@ -416,7 +429,8 @@ export function TensorGrid({
         </WorldLabel>
       ))}
     </group>
-  )
+    )
+  }
 
   const ba = spec.mode === 'compare' && !antisymOn ? tensor(bv, av) : null
   const baF = ba ? frobenius(ba) || 1 : 1

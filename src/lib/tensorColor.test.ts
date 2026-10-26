@@ -15,6 +15,14 @@ describe('kolor komórki a⊗b', () => {
     const quiet = tensorCellRgb(0.15)
     const loud = tensorCellRgb(0.9)
     expect(loud[0] - loud[1]).toBeGreaterThan(quiet[0] - quiet[1])
-    expect(tensorCellRgb(0)).toEqual([0.13, 0.15, 0.2])
+    expect(tensorCellRgb(0)).toEqual([0.1, 0.12, 0.16])
+  })
+
+  it('najgłośniejszą komórkę tablicy nasyca mocniej niż komórkę o ułamku tej wartości', () => {
+    const peak = 0.64
+    const loud = tensorCellRgb(peak, peak)
+    const quiet = tensorCellRgb(peak * 0.3, peak)
+    expect(loud[0]).toBeGreaterThan(0.9)
+    expect(loud[0] - loud[1]).toBeGreaterThan((quiet[0] - quiet[1]) * 3)
   })
 })

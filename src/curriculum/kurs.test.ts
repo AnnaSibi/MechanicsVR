@@ -153,8 +153,33 @@ kroki:
       return quizzes
     }
 
-    expect(getModule(3).steps.find((s) => s.id === '3.1.05')?.narration.C).toMatch(/część antysymetryczna/)
-    const naZywo = getModule(3).steps.find((s) => s.id === '3.1.04')!
+    expect(getModule(3).steps.find((s) => s.id === '3.1.08')?.narration.C).toMatch(/część antysymetryczna/)
+    const os = getModule(3).steps
+    const pierwszy = os.find((s) => s.id === '3.1.01')!
+    expect(pierwszy.scene.vectors.find((v) => v.id === 'ta')?.constraint).toBeUndefined()
+    expect(pierwszy.scene.vectors.find((v) => v.id === 'ta')?.to).toEqual([3, 0, 0])
+    expect(pierwszy.scene.vectors.find((v) => v.id === 'tb')?.constraint).toBe('tip')
+    const drugi = os.find((s) => s.id === '3.1.02')!
+    expect(drugi.scene.vectors.map((v) => v.constraint)).toEqual(['tip', 'tip'])
+    expect(os.find((s) => s.id === '3.1.03')?.scene.matrix?.highlight).toBe('off')
+    for (const id of ['3.1.05', '3.1.06', '3.1.07'] as const) {
+      expect(os.find((s) => s.id === id)?.goal.type, id).toBe('product-xx')
+    }
+    expect(os.find((s) => s.id === '3.1.05')?.goal).toMatchObject({ row: 1, col: 1, value: 6 })
+    expect(os.find((s) => s.id === '3.1.06')?.goal).toMatchObject({ row: 2, col: 2, value: 6 })
+    expect(os.find((s) => s.id === '3.1.07')?.goal).toMatchObject({ row: 0, col: 1, value: 6 })
+    const quizyNormy = ['3.2.01', '3.2.01b', '3.2.01c'].map((id) => os.find((s) => s.id === id)!)
+    expect(quizyNormy.map((s) => s.goal.type)).toEqual(['quiz', 'quiz', 'quiz'])
+    expect(quizyNormy.map((s) => (s.goal.type === 'quiz' ? s.goal.correct : -1))).toEqual([1, 2, 3])
+    for (const quiz of quizyNormy) {
+      expect(quiz.narration.B.toLowerCase()).not.toMatch(/\d+[.,]\d+/)
+      expect(quiz.scene.normalizeToggle).not.toBe(true)
+    }
+    const przedNorma = os.findIndex((s) => s.id === '3.2.02')
+    expect(os.slice(0, przedNorma).some((s) => s.scene.normalizeToggle)).toBe(false)
+    expect(os.find((s) => s.id === '3.2.02')?.scene.normalizeToggle).toBe(true)
+    expect(os.find((s) => s.id === '3.2.02')?.scene.matrix?.normalized).not.toBe(true)
+    const naZywo = os.find((s) => s.id === '3.1.04')!
     const ax = naZywo.scene.vectors.find((v) => v.id === 'ta')!
     const bx = naZywo.scene.vectors.find((v) => v.id === 'tb')!
     expect((ax.to[0] - ax.from[0]) * (bx.to[0] - bx.from[0])).toBe(4)

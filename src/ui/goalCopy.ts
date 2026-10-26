@@ -21,8 +21,12 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
       return 'obróć b aż a·b ≈ 0'
     case 'angle':
       return `ustaw kąt ≈ ${goal.value}°`
-    case 'product-xx':
-      return 'uzyskaj aₓbₓ = 6'
+    case 'product-xx': {
+      const mark = ['ₓ', 'ᵧ', '_z']
+      const row = goal.row ?? 0
+      const col = goal.col ?? 0
+      return `uzyskaj a${mark[row]}b${mark[col]} = ${goal.value}`
+    }
     case 'orientation':
       return 'ustaw wektory prostopadle'
     case 'continue':

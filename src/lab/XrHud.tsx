@@ -438,7 +438,7 @@ export function XrHud() {
               onClick={() => setSwapCross(!swapCross)}
             />
           )}
-          {step.scene.matrix && (
+          {step.scene.normalizeToggle && step.scene.matrix && (
             <XrBtn
               position={[0.38, 0, 0]}
               w={0.36}

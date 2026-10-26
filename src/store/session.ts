@@ -227,9 +227,11 @@ function maybeAdvanceFromLive(
     const a = poses.ta
     const b = poses.tb
     if (!a || !b) return
-    const ax = a.to[0] - a.from[0]
-    const bx = b.to[0] - b.from[0]
-    if (Math.abs(ax * bx - goal.value) <= 0.75) succeed(get, set)
+    const row = goal.row ?? 0
+    const col = goal.col ?? 0
+    const ai = a.to[row] - a.from[row]
+    const bj = b.to[col] - b.from[col]
+    if (Math.abs(ai * bj - goal.value) <= 0.75) succeed(get, set)
     return
   }
   if (goal.type === 'dot-zero' || goal.type === 'orientation') {
@@ -524,7 +526,7 @@ export const useSession = create<SessionState>((set, get) => ({
   resetHudPos: () => set({ hudPos: DEFAULT_HUD_POS }),
   setMatrixNormalized: (matrixNormalized) => {
     set({ matrixNormalized, hasInteracted: true })
-    if (get().step().id === '3.3.02' && matrixNormalized) succeed(get, set)
+    if (get().step().id === '3.2.02' && matrixNormalized) succeed(get, set)
   },
 
   setLambda: (lambda) => {

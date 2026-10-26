@@ -117,7 +117,7 @@ export type MatrixSpec = {
   aId: string
   bId: string
   normalized?: boolean
-  highlight?: 'diag' | 'aybz' | 'axbx' | 'off' | 'yz' | 'xz' | 'xy' | 'antisym'
+  highlight?: 'diag' | 'aybz' | 'axbx' | 'ayby' | 'azbz' | 'axby' | 'off' | 'yz' | 'xz' | 'xy' | 'antisym'
   mode?: 'tensor' | 'antisym' | 'compare'
 }
 
@@ -184,6 +184,8 @@ export type SceneSpec = {
   hideReadouts?: boolean
   /** Pokaż w panelu żywą wartość a·b. Bez tej flagi liczba pojawia się tylko przy celu dot-zero / dot-value. */
   showScalar?: boolean
+  /** Przełącznik dzielenia tablicy przez normę Frobeniusa. Przed lekcją o tej normie zostaje wyłączony. */
+  normalizeToggle?: boolean
   guideRadius?: number
   /** Środek okręgu `guideRadius` (domyślnie O). */
   guideCenter?: Vec3
@@ -208,7 +210,7 @@ export type Goal =
   | { type: 'quiz'; options: string[]; correct: number }
   | { type: 'dot-zero'; aId: string; bId: string; tolerance: number }
   | { type: 'angle'; value: number; tolerance: number }
-  | { type: 'product-xx'; value: number }
+  | { type: 'product-xx'; value: number; row?: 0 | 1 | 2; col?: 0 | 1 | 2 }
   | { type: 'orientation'; mode: 'parallel' | 'perpendicular'; aId: string; bId: string }
   | { type: 'toggle-antisym' }
   | { type: 'moved-both'; ids: string[] }
