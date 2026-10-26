@@ -529,8 +529,79 @@ export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
       push(spec.b.i, 0, VERSOR.i, 'i')
       push(spec.b.j, 1, VERSOR.j, 'j')
       push(spec.b.k, 2, VERSOR.k, 'k')
-      made.push({ from: new Vector3(), to: origin.clone(), color: '#ffd166', label: 'a+b', appear: t + 0.15 })
+      made.push({
+        from: new Vector3(),
+        to: origin.clone(),
+        color: '#ffd166',
+        label: spec.resultLabel ?? 'a+b',
+        appear: t + 0.15,
+      })
       return { arrows: made, loop: t + 2.4 }
+    }
+
+    if (spec.mode === 'cancel') {
+      const parts: { axis: 0 | 1 | 2; letter: string; count: number; color: string }[] = [
+        { axis: 0, letter: 'i', count: spec.a.i, color: VERSOR.i },
+        { axis: 1, letter: 'j', count: spec.a.j, color: VERSOR.j },
+        { axis: 2, letter: 'k', count: spec.a.k, color: VERSOR.k },
+      ]
+      const cursor = new Vector3()
+      const forward: MovieArrow[] = []
+      const meta: { axis: 0 | 1 | 2; letter: string; sign: number; from: Vector3; to: Vector3; color: string }[] = []
+      let t = 0.28
+      for (const part of parts) {
+        const sign = part.count < 0 ? -1 : 1
+        const n = Math.abs(Math.round(part.count))
+        const text = sign < 0 ? `−${part.letter}` : part.letter
+        for (let i = 0; i < n; i++) {
+          const from = cursor.clone()
+          const to = from.clone()
+          to.setComponent(part.axis, from.getComponent(part.axis) + sign)
+          const arrow: MovieArrow = { from, to, color: part.color, label: text, appear: t }
+          forward.push(arrow)
+          meta.push({ axis: part.axis, letter: part.letter, sign, from, to, color: part.color })
+          cursor.copy(to)
+          t += 0.4
+        }
+      }
+      made.push(...forward)
+      t += 0.55
+      for (let i = meta.length - 1; i >= 0; i--) {
+        const seg = meta[i]!
+        const off = seg.axis === 0 ? new Vector3(0, 0.34, 0) : seg.axis === 1 ? new Vector3(0.34, 0, 0) : new Vector3(0.34, 0.2, 0)
+        const own = seg.sign < 0 ? `−${seg.letter}` : seg.letter
+        const opp = seg.sign < 0 ? seg.letter : `−${seg.letter}`
+        const hold = 1.05
+        made.push({
+          from: seg.to.clone().add(off),
+          to: seg.from.clone().add(off),
+          color: seg.color,
+          label: opp,
+          appear: t,
+          vanish: t + hold,
+        })
+        const mid = seg.from.clone().add(seg.to).multiplyScalar(0.5).add(off)
+        if (seg.axis === 0) mid.y += 0.42
+        else mid.x += 0.46
+        made.push({
+          from: mid,
+          to: mid,
+          color: '#f8fafc',
+          appear: t,
+          vanish: t + hold,
+          caption: `${own} + ${opp.startsWith('−') ? `(${opp})` : opp} = 0`,
+        })
+        forward[i]!.vanish = t + hold
+        t += hold + 0.18
+      }
+      made.push({
+        from: new Vector3(0.2, 0.85, 0.15),
+        to: new Vector3(0.2, 0.85, 0.15),
+        color: '#f8fafc',
+        appear: t,
+        caption: 'b + (−b) = 0',
+      })
+      return { arrows: made, loop: t + 2.6 }
     }
 
     const cursor = new Vector3()
@@ -565,9 +636,12 @@ export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
     }
     made.push({ from: new Vector3(), to: cursor.clone(), color: '#ffd166', label: 'a−b', appear: t })
     return { arrows: made, loop: t + 3.1 }
-  }, [spec.mode, spec.a.i, spec.a.j, spec.a.k, spec.b.i, spec.b.j, spec.b.k])
+  }, [spec.mode, spec.a.i, spec.a.j, spec.a.k, spec.b.i, spec.b.j, spec.b.k, spec.resultLabel])
 
   const t0 = useRef<number | null>(null)
+  useEffect(() => {
+    t0.current = null
+  }, [spec.mode, spec.a.i, spec.a.j, spec.a.k, spec.b.i, spec.b.j, spec.b.k, spec.resultLabel])
   const group = useRef<Group>(null)
   useFrame(({ clock }) => {
     if (t0.current == null) t0.current = clock.elapsedTime

@@ -136,11 +136,13 @@ export type BrickSpec = {
   merge?: boolean
 }
 
-/** Animacja dokładania wersorów a i b (suma) albo odejmowania ich oś po osi. */
+/** Animacja wersorów: suma a i b, znoszenie a z −a, albo różnica oś po osi. */
 export type VersorMovieSpec = {
-  mode: 'sum' | 'diff'
+  mode: 'sum' | 'diff' | 'cancel'
   a: { i: number; j: number; k: number }
   b: { i: number; j: number; k: number }
+  /** Napis przy złotej strzałce wyniku w trybie sum. Domyślnie a+b. */
+  resultLabel?: string
 }
 
 export type SceneSpec = {

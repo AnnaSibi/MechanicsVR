@@ -337,24 +337,64 @@ kroki:
     expect(trojkat.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b'])
     const schodki = przestrzen.find((step) => step.id === '2.5.01')!
     expect(schodki.scene.vectors.map((vector) => vector.label)).toEqual(['2i', 'j', 'k', '−i', '2j', 'k', 'a', 'b'])
+    const wersoryPrzeciwne = przestrzen.find((step) => step.id === '2.5.04')!
+    expect(wersoryPrzeciwne.scene.vectors.find((vector) => vector.id === 'b')?.to).toEqual([-1, 2, 1])
+    expect(wersoryPrzeciwne.scene.vectors.find((vector) => vector.id === 'neg-b')?.from).toEqual([0, 0, 0])
+    expect(wersoryPrzeciwne.scene.vectors.find((vector) => vector.id === 'neg-b')?.to).toEqual([1, -2, -1])
+    expect(wersoryPrzeciwne.scene.vectors.map((vector) => vector.label)).toEqual([
+      '−i', 'j', 'j', 'k', 'i', '−j', '−j', '−k', 'b', '−b',
+    ])
+    const znoszenie = przestrzen.find((step) => step.id === '2.5.05')!
+    expect(znoszenie.scene.versorMovie).toEqual({
+      mode: 'cancel',
+      a: { i: -1, j: 2, k: 1 },
+      b: { i: 1, j: -2, k: -1 },
+    })
+    expect(znoszenie.narration.B).toMatch(/b \+ \(−b\)/)
+    const minusB = przestrzen.find((step) => step.id === '2.5.06')!
+    expect(minusB.scene.vectors.find((vector) => vector.id === 'neg-b')).toMatchObject({
+      from: [0, 0, 0],
+      to: [1, -2, -1],
+      label: '−b',
+    })
+    expect(minusB.scene.vectors.map((vector) => vector.label)).toEqual(['i', '−j', '−j', '−k', '−b'])
+    expect(minusB.scene.vectors.some((vector) => vector.id === 'a')).toBe(false)
     const odejmowanieWersorow = przestrzen.find((step) => step.id === '2.5.07')!
-    expect(odejmowanieWersorow.scene.versorMovie?.mode).toBe('diff')
+    expect(odejmowanieWersorow.scene.versorMovie).toEqual({
+      mode: 'sum',
+      resultLabel: 'a−b',
+      a: { i: 2, j: 1, k: 1 },
+      b: { i: 1, j: -2, k: -1 },
+    })
+    expect(odejmowanieWersorow.scene.vectors.find((vector) => vector.id === 'neg-b')?.from).toEqual([2, 1, 1])
+    expect(odejmowanieWersorow.scene.vectors.find((vector) => vector.id === 'diff')?.to).toEqual([3, -1, 0])
+    expect(odejmowanieWersorow.narration.B).toMatch(/2i − \(−i\) = 3i/)
+    expect(odejmowanieWersorow.narration.A).toMatch(/wersory −b/)
     const kolejnosc = przestrzen.find((step) => step.id === '2.5.08')!
     expect(kolejnosc.scene.vectors.map((vector) => vector.label).filter(Boolean)).toEqual([
-      'a+b+c', 'a+c+b', 'b+a+c', 'b+c+a', 'c+a+b', 'c+b+a', 'suma',
+      'a', 'b', 'c', 'a+b+c', 'a+c+b', 'b+a+c', 'b+c+a', 'c+a+b', 'c+b+a', 'suma',
     ])
-    for (const id of ['abc-1', 'acb-1', 'bac-1', 'bca-1', 'cab-1', 'cba-1']) {
+    const skokKoloru = (vector: { from: number[]; to: number[] }) =>
+      vector.to.map((value, index) => value - vector.from[index])
+    const zloto = '#ffd166'
+    const blekit = '#66f0ff'
+    const zielony = '#5dff8a'
+    for (const vector of kolejnosc.scene.vectors.filter((item) => item.id !== 'sum')) {
+      const delta = skokKoloru(vector)
+      if (vector.color === zloto) expect(delta, vector.id).toEqual([2, 0, 0])
+      else if (vector.color === blekit) expect(delta, vector.id).toEqual([0, 2, 0])
+      else if (vector.color === zielony) expect(delta, vector.id).toEqual([1, 0, 2])
+      else throw new Error(`nieoczekiwany kolor ${vector.color} na ${vector.id}`)
+    }
+    expect(kolejnosc.scene.vectors.filter((vector) => vector.color === zloto)).toHaveLength(4)
+    expect(kolejnosc.scene.vectors.filter((vector) => vector.color === blekit)).toHaveLength(4)
+    expect(kolejnosc.scene.vectors.filter((vector) => vector.color === zielony)).toHaveLength(4)
+    for (const id of ['leg-a', 'leg-b', 'leg-c']) {
       expect(kolejnosc.scene.vectors.find((vector) => vector.id === id)?.from, id).toEqual([0, 0, 0])
     }
-    for (const id of ['abc-3', 'acb-3', 'bac-3', 'bca-3', 'cab-3', 'cba-3']) {
-      expect(kolejnosc.scene.vectors.find((vector) => vector.id === id)?.to, id).toEqual([2, 2, 2])
-    }
-    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-1')?.color).toBe('#ffd166')
-    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-2')?.color).toBe('#66f0ff')
-    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-3')?.color).toBe('#5dff8a')
-    expect(kolejnosc.narration.A).toMatch(/Złoty odcinek to a/)
-    expect(odejmowanieWersorow.scene.vectors).toEqual([])
-    expect(odejmowanieWersorow.narration.B).toMatch(/2i − \(−i\) = 3i/)
+    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'sum')?.to).toEqual([3, 2, 2])
+    expect(kolejnosc.narration.A).toMatch(/Złoty to zawsze a/)
+    expect(kolejnosc.narration.A).toMatch(/tylko kolejność/)
     expect(trojkat.narration.A).toMatch(/\(2, 1, 1\)/)
     expect(trojkat.narration.A).toMatch(/2i \+ j \+ k/)
     expect(trojkat.narration.A).toMatch(/−i \+ 2j \+ k/)
