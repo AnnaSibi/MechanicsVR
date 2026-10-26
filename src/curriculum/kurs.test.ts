@@ -198,10 +198,11 @@ kroki:
     const kolumna = os.find((s) => s.id === '3.1.05')!
     const az = kolumna.scene.vectors.find((v) => v.id === 'ta')!
     const bz = kolumna.scene.vectors.find((v) => v.id === 'tb')!
-    expect(kolumna.scene.snaps[0]?.position).toEqual([2.2, 3, 0])
+    expect(kolumna.scene.snaps[0]?.position).toEqual([0, 3, 0])
     expect((az.to[0] - az.from[0]) * kolumna.scene.snaps[0]!.position[1]!).toBe(6)
-    expect(az.to[1]).toBe(-1)
-    expect(bz.to).toEqual([2.2, 0.8, 0])
+    expect(az.to).toEqual([2, -1, 1])
+    expect(bz.constraint).toBe('scale')
+    expect(bz.to).toEqual([0, 1, 0])
     const wiersz = os.find((s) => s.id === '3.1.06')!
     expect(wiersz.scene.snaps[0]?.position).toEqual([1, 3, -1])
     const bw = wiersz.scene.vectors.find((v) => v.id === 'tb')!
