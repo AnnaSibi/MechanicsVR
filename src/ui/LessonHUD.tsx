@@ -69,8 +69,10 @@ export function LessonHUD() {
   const a = poses.ta ?? poses.a
   const b = poses.tb ?? poses.b
   const hideReadouts = Boolean(step.scene.hideReadouts)
+  const scalarGoal = step.goal.type === 'dot-zero' || step.goal.type === 'dot-value'
+  const showScalar = !hideReadouts && (scalarGoal || step.scene.showScalar === true)
   const liveDot =
-    a && b && !hideReadouts
+    a && b && showScalar
       ? (a.to[0] - a.from[0]) * (b.to[0] - b.from[0]) +
         (a.to[1] - a.from[1]) * (b.to[1] - b.from[1]) +
         (a.to[2] - a.from[2]) * (b.to[2] - b.from[2])

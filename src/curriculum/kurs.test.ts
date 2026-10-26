@@ -153,14 +153,25 @@ kroki:
       return quizzes
     }
 
-    expect(getModule(3).steps.find((s) => s.id === '3.2.05')?.narration.C).toMatch(/część antysymetryczna/)
-    const naZywo = getModule(3).steps.find((s) => s.id === '3.2.04')!
+    expect(getModule(3).steps.find((s) => s.id === '3.1.05')?.narration.C).toMatch(/część antysymetryczna/)
+    const naZywo = getModule(3).steps.find((s) => s.id === '3.1.04')!
     const ax = naZywo.scene.vectors.find((v) => v.id === 'ta')!
     const bx = naZywo.scene.vectors.find((v) => v.id === 'tb')!
     expect((ax.to[0] - ax.from[0]) * (bx.to[0] - bx.from[0])).toBe(4)
     expect(naZywo.scene.snaps[0]?.position).toEqual([3, 0, 0])
     expect(naZywo.scene.snaps[0]?.position[0]! * (bx.to[0] - bx.from[0])).toBe(6)
     expect(filled(3, '3')[0]?.narration.A).toMatch(/kąt prosty/)
+    expect(getModule(3).steps[0]?.id).toBe('3.1.01')
+    expect(getModule(3).steps[0]?.section).toMatch(/Iloczyn tensorowy/)
+    expect(getModule(3).steps.some((step) => step.section.includes('Intensywność'))).toBe(false)
+    expect(getModule(3).steps.find((step) => step.id === '3.3.03')?.scene.showScalar).not.toBe(true)
+    expect(getModule(3).steps.find((step) => step.id === '3.3.03')?.goal.type).toBe('quiz')
+    expect(getModule(3).steps.find((step) => step.id === '3.4.04')?.scene.showScalar).toBe(true)
+    expect(getModule(3).steps.find((step) => step.id === '3.4.01')?.goal.type).toBe('dot-zero')
+    const wektorowy = getModule(4).steps
+    expect(wektorowy[0]?.id).toBe('4.0.01')
+    expect(wektorowy[0]?.narration.A).toMatch(/płaszczyzny/)
+    expect(wektorowy.filter((step) => step.id.startsWith('4.0.'))).toHaveLength(6)
     expect(getModule(4).steps.find((s) => s.id === '4.1.01')?.narration.A).toMatch(/skosie kratki/)
     expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)
     expect(getModule(5).steps.find((s) => s.id === '5.2.01')?.narration.A).toMatch(/dnem pudełka/)

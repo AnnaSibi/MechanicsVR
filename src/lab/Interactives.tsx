@@ -3,6 +3,7 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Color, DoubleSide, Ray, Raycaster, Vector2, Vector3, type Group } from 'three'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec, VersorMovieSpec } from '../curriculum/types'
+import { tensorCellRgb } from '../lib/tensorColor'
 import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { DragPlane, slideRayOnAxis } from './dragPlane'
@@ -324,45 +325,64 @@ export function TensorGrid({
   const av: Vec3 = [a.to[0] - a.from[0], a.to[1] - a.from[1], a.to[2] - a.from[2]]
   const bv: Vec3 = [b.to[0] - b.from[0], b.to[1] - b.from[1], b.to[2] - b.from[2]]
   const mode = spec.mode === 'antisym' || antisymOn ? 'antisym' : spec.mode ?? 'tensor'
-  let m = mode === 'antisym' ? antisymmetric(av, bv) : tensor(av, bv)
-  if (mode === 'compare' && !antisymOn) {
-    /* keep tensor(a,b); second grid below */
-  }
-  const F = frobenius(m) || 1
-  if (normalized) m = m.map((row) => row.map((v) => v / F))
-  const labels = ['x', 'y', 'z']
+  const raw = mode === 'antisym' ? antisymmetric(av, bv) : tensor(av, bv)
+  const F = frobenius(raw) || 1
+  const shown = normalized ? raw.map((row) => row.map((v) => v / F)) : raw
+  const axes = ['x', 'y', 'z'] as const
   const origin: [number, number, number] = [4.6, 2.4, 0]
   const cell = 0.72
-  const maxAbs = Math.max(0.001, ...m.flat().map((v) => Math.abs(v)))
   const title = mode === 'antisym' ? 'a⊗b − b⊗a' : 'a ⊗ b'
+  const axisTag = (letter: string, axis: (typeof axes)[number], value: number) => {
+    const sub = axis === 'x' ? 'ₓ' : axis === 'y' ? 'ᵧ' : '_z'
+    return `${letter}${sub}=${fmt(value, 2)}`
+  }
 
-  const grid = (matrix: number[][], ox: number, oy: number, label: string) => (
+  const grid = (
+    matrix: number[][],
+    source: number[][],
+    norm: number,
+    ox: number,
+    oy: number,
+    label: string,
+    rowLetter: string,
+    colLetter: string,
+    rowVals: Vec3,
+    colVals: Vec3,
+  ) => (
     <group position={[ox, oy, 0]}>
-      <WorldLabel position={[0.72, 1.15, 0]} fontSize={0.16} color="#67e8f9">
+      <WorldLabel position={[0.72, 1.28, 0]} fontSize={0.16} color="#67e8f9">
         {label}
       </WorldLabel>
       {matrix.map((row, i) =>
         row.map((value, j) => {
           const id = `cell-${i}${j}`
           const highlighted =
-            spec.highlight === 'diag'
-              ? i === j
-              : spec.highlight === 'aybz' || spec.highlight === 'yz'
-                ? i === 1 && j === 2
-                : spec.highlight === 'xz'
-                  ? i === 0 && j === 2
-                  : spec.highlight === 'xy'
-                    ? i === 0 && j === 1
-                    : spec.highlight === 'antisym'
-                      ? i !== j
-                      : spec.highlight === 'axbx'
-                        ? i === 0 && j === 0
-                        : spec.highlight !== 'off'
+            !spec.highlight || spec.highlight === 'off'
+              ? false
+              : spec.highlight === 'diag'
+                ? i === j
+                : spec.highlight === 'aybz' || spec.highlight === 'yz'
+                  ? i === 1 && j === 2
+                  : spec.highlight === 'xz'
+                    ? i === 0 && j === 2
+                    : spec.highlight === 'xy'
+                      ? i === 0 && j === 1
+                      : spec.highlight === 'antisym'
+                        ? i !== j
+                        : spec.highlight === 'axbx'
+                          ? i === 0 && j === 0
+                          : false
           const dimDiag = mode === 'antisym' && i === j
-          const t = value / maxAbs
-          const color = new Color().setRGB(t > 0 ? t : 0, 0.12, t < 0 ? -t : 0.08)
+          const rgb = tensorCellRgb(source[i]![j]! / norm)
+          const color = new Color().setRGB(rgb[0], rgb[1], rgb[2])
           return (
             <group key={id} position={[j * cell, -i * cell, 0]}>
+              {highlighted && (
+                <mesh position={[0, 0, -0.03]}>
+                  <boxGeometry args={[0.7, 0.7, 0.03]} />
+                  <meshBasicMaterial color="#f8fafc" transparent opacity={0.9} />
+                </mesh>
+              )}
               <mesh
                 onClick={(e) => {
                   e.stopPropagation()
@@ -372,10 +392,10 @@ export function TensorGrid({
                 <boxGeometry args={[0.62, 0.62, 0.08]} />
                 <meshStandardMaterial
                   color={color}
-                  emissive={highlighted ? '#66f0ff' : color}
-                  emissiveIntensity={highlighted ? 0.45 : 0.12}
+                  emissive={color}
+                  emissiveIntensity={highlighted ? 0.35 : 0.16}
                   transparent
-                  opacity={dimDiag ? 0.25 : 0.92}
+                  opacity={dimDiag ? 0.25 : 0.94}
                 />
               </mesh>
               <WorldLabel position={[0, 0, 0.08]} fontSize={0.12} color="#f8fafc">
@@ -385,25 +405,27 @@ export function TensorGrid({
           )
         }),
       )}
-      {labels.map((l, i) => (
-        <WorldLabel key={`c${l}`} position={[i * cell, 0.55, 0]} fontSize={0.12} color="#94a3b8">
-          {`b${l}`}
+      {axes.map((axis, i) => (
+        <WorldLabel key={`c${axis}`} position={[i * cell, 0.62, 0]} fontSize={0.1} color="#e2e8f0">
+          {axisTag(colLetter, axis, colVals[i] ?? 0)}
         </WorldLabel>
       ))}
-      {labels.map((l, i) => (
-        <WorldLabel key={`r${l}`} position={[-0.62, -i * cell, 0]} fontSize={0.12} color="#94a3b8">
-          {`a${l}`}
+      {axes.map((axis, i) => (
+        <WorldLabel key={`r${axis}`} position={[-1.08, -i * cell, 0]} fontSize={0.1} color="#e2e8f0">
+          {axisTag(rowLetter, axis, rowVals[i] ?? 0)}
         </WorldLabel>
       ))}
     </group>
   )
 
   const ba = spec.mode === 'compare' && !antisymOn ? tensor(bv, av) : null
+  const baF = ba ? frobenius(ba) || 1 : 1
+  const baShown = ba && normalized ? ba.map((row) => row.map((v) => v / baF)) : ba
 
   return (
     <group position={origin}>
-      {grid(m, 0, 0, `${title}${normalized ? ' / ‖A‖F' : ''}`)}
-      {ba && grid(ba, 0, -3.05, 'b ⊗ a')}
+      {grid(shown, raw, F, 0, 0, `${title}${normalized ? ' / ‖A‖F' : ''}`, 'a', 'b', av, bv)}
+      {ba && baShown && grid(baShown, ba, baF, 0, -3.2, 'b ⊗ a', 'b', 'a', bv, av)}
     </group>
   )
 }

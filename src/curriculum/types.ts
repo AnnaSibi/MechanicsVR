@@ -182,6 +182,8 @@ export type SceneSpec = {
   sumGhost?: boolean
   integerSnap?: boolean
   hideReadouts?: boolean
+  /** Pokaż w panelu żywą wartość a·b. Bez tej flagi liczba pojawia się tylko przy celu dot-zero / dot-value. */
+  showScalar?: boolean
   guideRadius?: number
   /** Środek okręgu `guideRadius` (domyślnie O). */
   guideCenter?: Vec3

@@ -7,8 +7,328 @@ title: Lekcja 4
 subtitle: "Iloczyn wektorowy"
 color: "#5dff8a"
 dzial: I. Preliminaria matematyczne
-blurb: "Ramka na dwóch strzałkach, prawa dłoń, pole i antysymetria."
+blurb: "Suwak intensywności, ramka na dwóch strzałkach, prawa dłoń i pole."
 kroki:
+  - id: 4.0.01
+    section: 4.0 Intensywność wektora i biwektora
+    title: Skalowanie jako intensywność
+    mode: explore
+    narration:
+      A: Zanim złożymy ramkę z dwóch strzałek, zobacz suwak. Wydłuża strzałkę, skraca ją, odwraca albo gasi do kropki. Razem ze strzałką zmienia się pole płaszczyzny.
+      B: Suwakiem λ zmieniasz długość wektora i pole biwektora. Kierunek zostaje, dopóki λ jest różne od zera.
+      C: Długość wektora i pole odpowiadającego mu biwektora nazywamy intensywnością. Mnożenie przez λ zmienia oba naraz, bez zmiany kierunku. Tę płaszczyznę zaraz rozepniemy na dwóch krawędziach.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: original-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#9aa7c2"
+          label: a
+          dashed: true
+        - id: scaled-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: λa
+          constraint: scale
+          grabAnchor: tip
+          bivector: true
+      snaps: []
+      lambdaControl: true
+      formula: intensywność = (|a|, pole biwektora)
+    goal:
+      type: continue
+  - id: 4.0.02
+    section: 4.0 Intensywność wektora i biwektora
+    title: λ = 2
+    mode: goal
+    narration:
+      A: Suwak w plus wydłuża strzałkę. Ustaw λ = 2.
+      B: Suwakiem λ zmieniasz długość wektora. Ustaw λ = 2. Kierunek zostaje.
+      C: Pomnóż wektor przez λ = 2, ustawiając odpowiednią wartość na suwaku. Z wektora a = (1, 2, 2) otrzymujemy wektor 2a = (2, 4, 4). Zobacz, że rośnie zarówno strzałka, jak i płaszczyzna. Kierunek i zwrot pozostają te same, zmienia się tylko „moc” obiektu.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: original-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#9aa7c2"
+          label: a
+          dashed: true
+        - id: scaled-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: λa
+          constraint: scale
+          grabAnchor: tip
+          bivector: true
+      snaps: []
+      lambdaControl: true
+      formula: 2a = (2, 4, 4)
+    goal:
+      type: lambda
+      value: 2
+      tolerance: 0.12
+  - id: 4.0.03
+    section: 4.0 Intensywność wektora i biwektora
+    title: λ = 1/2
+    mode: goal
+    narration:
+      A: Ustaw suwak na połowę. Strzałka jest krótsza, strona zostaje.
+      B: Ustaw λ = 0,5. Wektor jest o połowę krótszy. Kierunek i zwrot zostają.
+      C: "Ustaw λ = 0,5. Otrzymujemy wektor o połowę krótszy: 0,5a. Znowu intensywność spada, ale kierunek i zwrot pozostają takie same."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: original-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#9aa7c2"
+          label: a
+          dashed: true
+        - id: scaled-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: λa
+          constraint: scale
+          grabAnchor: tip
+          bivector: true
+      snaps: []
+      lambdaControl: true
+      formula: 0,5 a = (0,5, 1, 1)
+    goal:
+      type: lambda
+      value: 0.5
+      tolerance: 0.1
+  - id: 4.0.04
+    section: 4.0 Intensywność wektora i biwektora
+    title: λ = −1
+    mode: goal
+    narration:
+      A: Ustaw suwak na minus jeden. Strzałka odwraca się na drugą stronę.
+      B: Ustaw λ = −1. Dostajesz wektor przeciwny −a. Zwrot się odwraca.
+      C: Ustaw λ = −1. Otrzymujemy wektor przeciwny −a. Strzałka odwraca swój zwrot, a płaszczyzna orientację.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: original-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#9aa7c2"
+          label: a
+          dashed: true
+        - id: scaled-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#ff6b6b"
+          label: λa
+          constraint: scale
+          grabAnchor: tip
+          bivector: true
+      snaps: []
+      lambdaControl: true
+      formula: −a = (−1, −2, −2)
+    goal:
+      type: lambda
+      value: -1
+      tolerance: 0.12
+  - id: 4.0.05
+    section: 4.0 Intensywność wektora i biwektora
+    title: λ = 0
+    mode: goal
+    narration:
+      A: Ustaw suwak na zero. Strzałka gaśnie do kropki. Kropka nie ma strony.
+      B: Ustaw λ = 0. Zostaje wektor zerowy — punkt, który nie wyznacza kierunku.
+      C: Ustaw λ = 0. Wektor i płaszczyzna gasną — zostaje tylko punkt nazywany wektorem zerowym. Nie wyznacza on żadnego kierunku.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: original-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#9aa7c2"
+          label: a
+          dashed: true
+        - id: scaled-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: λa
+          constraint: scale
+          grabAnchor: tip
+          bivector: true
+      snaps: []
+      lambdaControl: true
+      formula: 0 · a = 0
+    goal:
+      type: lambda
+      value: 0
+      tolerance: 0.08
+  - id: 4.0.06
+    section: 4.0 Intensywność wektora i biwektora
+    title: Podsumowanie skalowania
+    mode: explore
+    narration:
+      A: Suwak wydłuża, skraca, odwraca albo gasi strzałkę i jej płaszczyznę. Kierunek zostaje, dopóki suwak nie stoi na zerze.
+      B: "Skalowanie to suwak intensywności: λ = 2 wydłuża, 1/2 skraca, −1 odwraca, 0 gasi. Kierunek zostaje, gdy λ jest różne od zera."
+      C: Suwak zmienia długość wektora i pole biwektora, a kierunek zostawia w spokoju. Od następnego kroku tę płaszczyznę złożymy z dwóch strzałek.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: scaled-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: a
+          bivector: true
+          constraint: scale
+          grabAnchor: tip
+      snaps: []
+      lambdaControl: true
+    goal:
+      type: continue
+    celebrate: true
   - id: 4.1.01
     section: 4.1 Antysymetria i a∧b
     title: Macierz a⊗b
