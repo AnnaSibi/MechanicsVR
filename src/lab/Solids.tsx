@@ -5,6 +5,7 @@ import type { PairRef, SarrusKind, SolidKind, TripleRef } from '../curriculum/ty
 import {
   add,
   cross,
+  fmt,
   length,
   projectOnDir,
   sarrusCrossMinus,
@@ -232,6 +233,85 @@ export function LiveCross({
       dim={dim}
       active={false}
     />
+  )
+}
+
+const COMPONENT_AXES = [
+  { i: 0 as const, name: 'x', sub: 'ₓ', color: AXIS.x },
+  { i: 1 as const, name: 'y', sub: 'ᵧ', color: AXIS.y },
+  { i: 2 as const, name: 'z', sub: '_z', color: AXIS.z },
+]
+
+function ComponentStubs({
+  pose,
+  letter,
+  shift,
+  dim,
+}: {
+  pose: Pose
+  letter: string
+  shift: Vec3
+  dim: 2 | 3
+}) {
+  const tail: Vec3 = [pose.from[0] + shift[0], pose.from[1] + shift[1], pose.from[2] + shift[2]]
+  return (
+    <>
+      {COMPONENT_AXES.map((axis) => {
+        if (dim === 2 && axis.i === 2) return null
+        const value = pose.to[axis.i] - pose.from[axis.i]
+        if (Math.abs(value) < 0.12) return null
+        const tip: Vec3 = [tail[0], tail[1], tail[2]]
+        tip[axis.i] += value
+        const id = `comp-${letter}-${axis.name}`
+        const sign = value < 0 ? '−' : ''
+        return (
+          <VectorArrow
+            key={id}
+            spec={{
+              id,
+              from: tail,
+              to: tip,
+              color: axis.color,
+              label: `${letter}${axis.sub} ${sign}${fmt(Math.abs(value), 1)}`,
+              dashed: true,
+              opacity: 0.92,
+              pick: false,
+            }}
+            pose={{ from: tail, to: tip }}
+            dim={dim}
+            active={false}
+          />
+        )
+      })}
+    </>
+  )
+}
+
+/** Składowe dwóch wektorów jako kreski na osiach. Druga trójka jest odsunięta, gdy ogony się pokrywają. */
+export function AxisComponents({
+  poses,
+  aId,
+  bId,
+  dim,
+}: {
+  poses: Record<string, Pose>
+  aId: string
+  bId: string
+  dim: 2 | 3
+}) {
+  const a = poses[aId]
+  const b = poses[bId]
+  if (!a || !b) return null
+  const sameTail =
+    Math.abs(a.from[0] - b.from[0]) < 0.2 &&
+    Math.abs(a.from[1] - b.from[1]) < 0.2 &&
+    Math.abs(a.from[2] - b.from[2]) < 0.2
+  const bShift: Vec3 = sameTail ? [0.62, -0.48, 0.28] : [0, 0, 0]
+  return (
+    <group>
+      <ComponentStubs pose={a} letter="a" shift={[0, 0, 0]} dim={dim} />
+      <ComponentStubs pose={b} letter="b" shift={bShift} dim={dim} />
+    </group>
   )
 }
 

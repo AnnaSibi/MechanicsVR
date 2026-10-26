@@ -9,6 +9,7 @@ import { useSession, type Pose } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
 import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks, VersorMovie } from './Interactives'
 import {
+  AxisComponents,
   ComponentChain,
   DemoOrbitB,
   FaceShadows,
@@ -128,6 +129,9 @@ export function World() {
       )}
       {scene.faceShadows && pair && <FaceShadows spec={pair} poses={poses} />}
       {scene.chainComponents && <ComponentChain poses={poses} dim={scene.dim} />}
+      {scene.axisComponents && scene.matrix && (
+        <AxisComponents poses={poses} aId={scene.matrix.aId} bId={scene.matrix.bId} dim={scene.dim} />
+      )}
       {scene.sarrus && <SarrusBoard kind={scene.sarrus} poses={poses} />}
       {scene.heightLine && scene.parallelepiped && <HeightLine spec={scene.parallelepiped} poses={poses} />}
       {pointPos['lid-handle'] && pair && <LidCopy spec={pair} poses={poses} lid={pointPos['lid-handle']} />}

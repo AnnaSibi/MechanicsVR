@@ -14,9 +14,9 @@ kroki:
     title: Pełne mnożenie dwóch wektorów
     mode: explore
     narration:
-      A: Złota strzałka leży na osi i zostaje na miejscu. Chwyć niebieski grot i patrz, jak górny rząd kratki przepisuje liczby.
-      B: a leży na osi X i ma tylko jedną składową. Przesuń grot b. Żyje wyłącznie górny wiersz, bo każde jego okienko mnoży aₓ przez kolejną składową b.
-      C: "Iloczyn tensorowy a⊗b ustawia składowe a w wierszach, a składowe b w kolumnach. Tu a = (aₓ, 0, 0), więc niezerowy jest tylko pierwszy wiersz. Ruch grotu b przepisuje go na żywo."
+      A: "Przy strzałkach stoją kolorowe kreski: czerwona na X, zielona na Y, niebieska na Z. Złota zostaje na osi. Chwyć niebieski grot i patrz, jak górny rząd kratki przepisuje liczby."
+      B: "Kolorowe kreski to składowe. a leży na osi X i ma tylko aₓ. Przesuń grot b: jego kreski na Y i na Z zmieniają długość, a górny wiersz kratki mnoży aₓ przez każdą z nich."
+      C: Iloczyn tensorowy a⊗b ustawia składowe a w wierszach, a składowe b w kolumnach. Kreski przy strzałkach pokazują te składowe. Tu a = (aₓ, 0, 0), więc niezerowy jest tylko pierwszy wiersz. Ruch grotu b przepisuje go na żywo.
     hint: Chwyć niebieski grot i przesuń go. Górny rząd kratki zmienia liczby razem z nim.
     scene:
       dim: 3
@@ -31,6 +31,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
+      axisComponents: true
       points: []
       vectors:
         - id: ta
@@ -71,9 +72,9 @@ kroki:
     title: Powstanie macierzy
     mode: explore
     narration:
-      A: Teraz ruszają obie strzałki. Chwyć oba groty i zobacz, jak kratka zapełnia się nowymi liczbami.
-      B: Na starcie a stoi na osi X, a b na osi Y, więc świeci jedno okienko aₓ bᵧ. Przesuń oba groty. Każda para składowych dostaje własne okienko aᵢ bⱼ.
-      C: "(a⊗b)ᵢⱼ = aᵢ bⱼ. Dwie strzałki na osiach dają jedną niezerową komórkę. Gdy obie schodzą z osi, tablica zapełnia się wszystkimi parami składowych."
+      A: Kreski obu strzałek da się zmieniać. Chwyć oba groty. Każda para kresek dostaje własne okienko na kratce.
+      B: Na starcie a ma kreskę na X, a b na Y, więc świeci okienko aₓ bᵧ. Przesuń oba groty. Nowa kreska dopisuje cały wiersz albo całą kolumnę.
+      C: (a⊗b)ᵢⱼ = aᵢ bⱼ. Kreski na osiach to właśnie te aᵢ i bⱼ. Dwie strzałki na osiach dają jedną niezerową komórkę. Gdy obie schodzą z osi, tablica zapełnia się wszystkimi parami składowych.
     hint: Chwyć złoty grot i niebieski grot. Każdy ruch dopisuje liczby w kratce.
     scene:
       dim: 3
@@ -88,6 +89,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
+      axisComponents: true
       points: []
       vectors:
         - id: ta
@@ -129,9 +131,9 @@ kroki:
     title: Odczyt klatki aᵧ b_z
     mode: goal
     narration:
-      A: Nic nie jest podświetlone. Znajdź wiersz z napisem aᵧ i kolumnę z napisem b_z. Dotknij okienka na ich skrzyżowaniu.
-      B: Kratka nie zaznacza odpowiedzi. Odczytaj aᵧ przy wierszu i b_z przy kolumnie, potem dotknij ich wspólnego okienka.
-      C: Wskaż komórkę aᵧ b_z iloczynu a⊗b. Jej miejsce czytasz z indeksów na brzegu, a wartość z iloczynu właśnie tych dwóch składowych.
+      A: Nic nie jest podświetlone. Zielona kreska a i niebieska kreska b spotykają się w jednym okienku. Dotknij go.
+      B: Kratka nie zaznacza odpowiedzi. Zielona kreska a to aᵧ, niebieska kreska b to b_z. Dotknij okienka na skrzyżowaniu tego wiersza i tej kolumny.
+      C: Wskaż komórkę aᵧ b_z iloczynu a⊗b. Jej miejsce czytasz ze składowych na kreskach i z indeksów na brzegu, a wartość z iloczynu właśnie tych dwóch składowych.
     scene:
       dim: 3
       axisRange: 4
@@ -145,6 +147,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
+      axisComponents: true
       points: []
       vectors:
         - id: ta
@@ -180,13 +183,13 @@ kroki:
       id: cell-12
   - id: 3.1.04
     section: 3.1 Iloczyn tensorowy
-    title: Macierz na żywo
+    title: Wiersz z kreski aₓ
     mode: goal
     narration:
-      A: Złota strzałka jedzie po osi X. Dociągnij grot do pierścienia. W podświetlonym okienku ma wyjść 6.
-      B: bₓ zostaje równe 2. Dociągnij grot a do pierścienia na osi X. Podświetlone okienko aₓ bₓ ma dojść do 6.
-      C: Macierz liczy się na żywo. bₓ = 2 i kierunek b zostaje. Skalujesz a wzdłuż osi X do pierścienia (3, 0, 0). Wtedy aₓ bₓ = 6.
-    hint: Chwyć złoty grot i dociągnij go do świecącego pierścienia na osi X.
+      A: Złota strzałka idzie skośnie. Czerwona kreska to jej kawałek na X, zielona kreska b to kawałek na Y. Dociągnij złoty grot do pierścienia, aż okienko tych dwóch kresek pokaże 6. Ruszy się cały górny rząd.
+      B: bᵧ zostaje równe 2. Wydłuż kreskę aₓ do 3, dociągając grot a do pierścienia. Okienko aₓ bᵧ ma dojść do 6. Razem z nim zmienia się cały pierwszy wiersz, bo każde jego okienko mnoży to samo aₓ.
+      C: "a nie leży na osi: ma aₓ i aᵧ. Prowadzisz grot do (3, 1, 0), więc rośnie tylko aₓ. Wiersz iloczynu a⊗b jest aₓ razy kolejne składowe b. Przy bᵧ = 2 komórka aₓ bᵧ staje się równa 6."
+    hint: Chwyć złoty grot i dociągnij go do pierścienia. Patrz na czerwoną kreskę a i zieloną kreskę b.
     scene:
       dim: 3
       axisRange: 4
@@ -200,6 +203,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
+      axisComponents: true
       points: []
       vectors:
         - id: ta
@@ -209,11 +213,11 @@ kroki:
             - 0
           to:
             - 2
-            - 0
+            - 1
             - 0
           color: "#ffd166"
           label: a
-          constraint: scale
+          constraint: tip
           grabAnchor: tip
         - id: tb
           from:
@@ -221,16 +225,16 @@ kroki:
             - 0
             - 0
           to:
-            - 2
             - 1
+            - 2
             - 0
           color: "#66f0ff"
           label: b
       snaps:
-        - id: ax-6
+        - id: ax-by-6
           position:
             - 3
-            - 0
+            - 1
             - 0
           forObject: ta
           anchor: tip
@@ -239,20 +243,22 @@ kroki:
         visible: true
         aId: ta
         bId: tb
-        highlight: axbx
-      formula: aₓ bₓ = 6
+        highlight: axby
+      formula: aₓ bᵧ = 6
     goal:
       type: product-xx
       value: 6
+      row: 0
+      col: 1
   - id: 3.1.05
     section: 3.1 Iloczyn tensorowy
-    title: Okienko na osi Y
+    title: Kolumna z kreski b_z
     mode: goal
     narration:
-      A: Tym razem złota strzałka jedzie po osi Y. Dociągnij grot do pierścienia, aż środkowe okienko skosu pokaże 6.
-      B: bᵧ zostaje równe 2. Wydłuż a wzdłuż osi Y do pierścienia. Okienko aᵧ bᵧ ma dojść do 6.
-      C: Ten sam gest, inna oś. b = (0, 2, 0). Skalujesz a wzdłuż Y do (0, 3, 0). Komórka aᵧ bᵧ iloczynu a⊗b staje się równa 6.
-    hint: Chwyć złoty grot i dociągnij go do pierścienia na osi Y.
+      A: Niebieska strzałka ma kreskę w głąb. Wydłuż ją do pierścienia. Górne okienko tej kolumny ma pokazać 6. Dolne okienko tej samej kolumny zrobi się niebieskie, bo złota kreska w głąb idzie do tyłu.
+      B: "aₓ = 2, a_z = −1. Wydłuż b_z do 3, do pierścienia. Kolumna b_z przepisuje się cała: aₓ b_z ma dojść do 6, a a_z b_z schodzi poniżej zera."
+      C: a = (2, 1, −1) stoi. Grot b prowadzisz do (1, 0, 3). Kolumna iloczynu a⊗b o indeksie z jest równa b_z razy kolejne składowe a. Przy b_z = 3 komórka aₓ b_z wynosi 6, a komórka a_z b_z wynosi −3.
+    hint: Chwyć niebieski grot i dociągnij go do pierścienia w głębi. Patrz na całą kolumnę.
     scene:
       dim: 3
       axisRange: 4
@@ -266,6 +272,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
+      axisComponents: true
       points: []
       vectors:
         - id: ta
@@ -274,77 +281,9 @@ kroki:
             - 0
             - 0
           to:
-            - 0
+            - 2
             - 1
-            - 0
-          color: "#ffd166"
-          label: a
-          constraint: scale
-          grabAnchor: tip
-        - id: tb
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 0
-            - 2
-            - 0
-          color: "#66f0ff"
-          label: b
-      snaps:
-        - id: ay-6
-          position:
-            - 0
-            - 3
-            - 0
-          forObject: ta
-          anchor: tip
-          radius: 0.65
-      matrix:
-        visible: true
-        aId: ta
-        bId: tb
-        highlight: ayby
-      formula: aᵧ bᵧ = 6
-    goal:
-      type: product-xx
-      value: 6
-      row: 1
-      col: 1
-  - id: 3.1.06
-    section: 3.1 Iloczyn tensorowy
-    title: Okienko na osi Z
-    mode: goal
-    narration:
-      A: Teraz jedzie niebieska strzałka, wzdłuż osi Z. Dociągnij jej grot do pierścienia. Dolne okienko skosu ma pokazać 6.
-      B: a_z zostaje równe 2. Wydłuż b wzdłuż osi Z do pierścienia. Okienko a_z b_z ma dojść do 6.
-      C: a = (0, 0, 2) stoi. Skalujesz b wzdłuż Z do (0, 0, 3). Komórka a_z b_z iloczynu a⊗b staje się równa 6.
-    hint: Chwyć niebieski grot i dociągnij go do pierścienia na osi Z.
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: true
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: false
-      points: []
-      vectors:
-        - id: ta
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 0
-            - 0
-            - 2
+            - -1
           color: "#ffd166"
           label: a
         - id: tb
@@ -353,17 +292,17 @@ kroki:
             - 0
             - 0
           to:
-            - 0
+            - 1
             - 0
             - 1
           color: "#66f0ff"
           label: b
-          constraint: scale
+          constraint: tip
           grabAnchor: tip
       snaps:
-        - id: bz-6
+        - id: bz-col-6
           position:
-            - 0
+            - 1
             - 0
             - 3
           forObject: tb
@@ -373,21 +312,90 @@ kroki:
         visible: true
         aId: ta
         bId: tb
-        highlight: azbz
-      formula: a_z b_z = 6
+        highlight: xz
+      formula: aₓ b_z = 6
     goal:
       type: product-xx
       value: 6
-      row: 2
+      row: 0
+      col: 2
+  - id: 3.1.06
+    section: 3.1 Iloczyn tensorowy
+    title: Wiersz z kreski aᵧ
+    mode: goal
+    narration:
+      A: Złota strzałka ma trzy kreski, jedna idzie do tyłu. Dociągnij grot do pierścienia tak, żeby urosła zielona kreska. Okienko tej kreski i kreski b w głąb ma pokazać 6. Ruszy się cały środkowy rząd.
+      B: b_z zostaje równe 2. Ustaw aᵧ = 3, dociągając grot a do pierścienia. Okienko aᵧ b_z ma dojść do 6. Cały wiersz aᵧ mnoży tę samą składową przez kolejne kreski b.
+      C: a = (1, 1, −1) ma trzy składowe. Grot prowadzisz do (1, 3, −1), więc rośnie aᵧ. Wiersz y iloczynu a⊗b jest aᵧ razy składowe b. Przy b_z = 2 komórka aᵧ b_z staje się równa 6.
+    hint: Chwyć złoty grot i dociągnij go do pierścienia. Zielona kreska a ma dojść do 3.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      axisComponents: true
+      points: []
+      vectors:
+        - id: ta
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - -1
+          color: "#ffd166"
+          label: a
+          constraint: tip
+          grabAnchor: tip
+        - id: tb
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - 1
+            - 2
+          color: "#66f0ff"
+          label: b
+      snaps:
+        - id: ay-bz-6
+          position:
+            - 1
+            - 3
+            - -1
+          forObject: ta
+          anchor: tip
+          radius: 0.65
+      matrix:
+        visible: true
+        aId: ta
+        bId: tb
+        highlight: aybz
+      formula: aᵧ b_z = 6
+    goal:
+      type: product-xx
+      value: 6
+      row: 1
       col: 2
   - id: 3.1.07
     section: 3.1 Iloczyn tensorowy
     title: Okienko z dwóch osi
     mode: goal
     narration:
-      A: Złota strzałka stoi na osi X. Dociągnij niebieski grot do pierścienia na osi Y. Okienko w pierwszym wierszu i drugiej kolumnie ma pokazać 6.
-      B: aₓ zostaje równe 2. Ustaw grot b w pierścieniu na osi Y. Okienko aₓ bᵧ ma dojść do 6.
-      C: a = (2, 0, 0) jest nieruchome. Grot b prowadzisz do (0, 3, 0). Wtedy komórka aₓ bᵧ iloczynu a⊗b jest równa 6. To para z dwóch różnych osi.
+      A: Złota strzałka stoi na osi X, a jej czerwona kreska ma długość 2. Dociągnij niebieski grot do pierścienia na osi Y. Okienko czerwonej kreski a i zielonej kreski b ma pokazać 6.
+      B: aₓ zostaje równe 2. Ustaw grot b w pierścieniu na osi Y, aż zielona kreska bᵧ dojdzie do 3. Okienko aₓ bᵧ ma dojść do 6.
+      C: a = (2, 0, 0) jest nieruchome, więc żyje tylko czerwona kreska aₓ. Grot b prowadzisz do (0, 3, 0). Wtedy komórka aₓ bᵧ iloczynu a⊗b jest równa 6. To para z dwóch różnych osi.
     hint: Chwyć niebieski grot i dociągnij go do pierścienia na osi Y.
     scene:
       dim: 3
@@ -402,6 +410,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
+      axisComponents: true
       points: []
       vectors:
         - id: ta
@@ -469,6 +478,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
+      axisComponents: true
       points: []
       vectors:
         - id: ta

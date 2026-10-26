@@ -165,9 +165,18 @@ kroki:
     for (const id of ['3.1.05', '3.1.06', '3.1.07'] as const) {
       expect(os.find((s) => s.id === id)?.goal.type, id).toBe('product-xx')
     }
-    expect(os.find((s) => s.id === '3.1.05')?.goal).toMatchObject({ row: 1, col: 1, value: 6 })
-    expect(os.find((s) => s.id === '3.1.06')?.goal).toMatchObject({ row: 2, col: 2, value: 6 })
+    expect(os.find((s) => s.id === '3.1.05')?.goal).toMatchObject({ row: 0, col: 2, value: 6 })
+    expect(os.find((s) => s.id === '3.1.06')?.goal).toMatchObject({ row: 1, col: 2, value: 6 })
     expect(os.find((s) => s.id === '3.1.07')?.goal).toMatchObject({ row: 0, col: 1, value: 6 })
+    const nnz = (vector: { from: number[]; to: number[] }) =>
+      [0, 1, 2].filter((i) => Math.abs(vector.to[i]! - vector.from[i]!) > 0.2).length
+    for (const id of ['3.1.04', '3.1.05', '3.1.06'] as const) {
+      const step = os.find((s) => s.id === id)!
+      expect(step.scene.axisComponents, id).toBe(true)
+      const ta = step.scene.vectors.find((v) => v.id === 'ta')!
+      const tb = step.scene.vectors.find((v) => v.id === 'tb')!
+      expect(nnz(ta) + nnz(tb), id).toBeGreaterThanOrEqual(3)
+    }
     const quizyNormy = ['3.2.01', '3.2.01b', '3.2.01c'].map((id) => os.find((s) => s.id === id)!)
     expect(quizyNormy.map((s) => s.goal.type)).toEqual(['quiz', 'quiz', 'quiz'])
     expect(quizyNormy.map((s) => (s.goal.type === 'quiz' ? s.goal.correct : -1))).toEqual([1, 2, 3])
@@ -182,9 +191,20 @@ kroki:
     const naZywo = os.find((s) => s.id === '3.1.04')!
     const ax = naZywo.scene.vectors.find((v) => v.id === 'ta')!
     const bx = naZywo.scene.vectors.find((v) => v.id === 'tb')!
-    expect((ax.to[0] - ax.from[0]) * (bx.to[0] - bx.from[0])).toBe(4)
-    expect(naZywo.scene.snaps[0]?.position).toEqual([3, 0, 0])
-    expect(naZywo.scene.snaps[0]?.position[0]! * (bx.to[0] - bx.from[0])).toBe(6)
+    expect(ax.constraint).toBe('tip')
+    expect((ax.to[0] - ax.from[0]) * (bx.to[1] - bx.from[1])).toBe(4)
+    expect(naZywo.scene.snaps[0]?.position).toEqual([3, 1, 0])
+    expect(naZywo.scene.snaps[0]?.position[0]! * (bx.to[1] - bx.from[1])).toBe(6)
+    const kolumna = os.find((s) => s.id === '3.1.05')!
+    const az = kolumna.scene.vectors.find((v) => v.id === 'ta')!
+    const bz = kolumna.scene.vectors.find((v) => v.id === 'tb')!
+    expect(kolumna.scene.snaps[0]?.position).toEqual([1, 0, 3])
+    expect((az.to[0] - az.from[0]) * kolumna.scene.snaps[0]!.position[2]!).toBe(6)
+    expect(bz.to[2]).toBe(1)
+    const wiersz = os.find((s) => s.id === '3.1.06')!
+    expect(wiersz.scene.snaps[0]?.position).toEqual([1, 3, -1])
+    const bw = wiersz.scene.vectors.find((v) => v.id === 'tb')!
+    expect(wiersz.scene.snaps[0]!.position[1]! * (bw.to[2] - bw.from[2])).toBe(6)
     expect(filled(3, '3')[0]?.narration.A).toMatch(/kąt prosty/)
     expect(getModule(3).steps[0]?.id).toBe('3.1.01')
     expect(getModule(3).steps[0]?.section).toMatch(/Iloczyn tensorowy/)

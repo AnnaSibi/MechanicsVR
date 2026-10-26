@@ -186,6 +186,8 @@ export type SceneSpec = {
   showScalar?: boolean
   /** Przełącznik dzielenia tablicy przez normę Frobeniusa. Przed lekcją o tej normie zostaje wyłączony. */
   normalizeToggle?: boolean
+  /** Kreski składowych a i b na osiach, żeby komórka kratki była iloczynem dwóch kresek. */
+  axisComponents?: boolean
   guideRadius?: number
   /** Środek okręgu `guideRadius` (domyślnie O). */
   guideCenter?: Vec3
