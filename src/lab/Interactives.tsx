@@ -477,10 +477,36 @@ type MovieArrow = {
   label?: string
   appear: number
   vanish?: number
+  /** Napis bez strzałki, np. równanie osi. */
+  caption?: string
 }
 
-function stamp(arrows: { from: Vector3; to: Vector3; color: string; label: string }[], appear: number, vanish?: number): MovieArrow[] {
-  return arrows.map((arrow) => ({ ...arrow, appear, vanish }))
+function versorTerm(count: number, letter: string): string {
+  const mag = Math.abs(Math.round(count))
+  const body = mag === 0 ? '0' : mag === 1 ? letter : `${mag}${letter}`
+  return count < 0 ? `−${body}` : body
+}
+
+function signedUnits(
+  start: Vector3,
+  axis: 0 | 1 | 2,
+  count: number,
+  color: string,
+  label: string | undefined,
+  appear: number,
+  vanish?: number,
+): MovieArrow[] {
+  const sign = count < 0 ? -1 : 1
+  const n = Math.abs(Math.round(count))
+  const arrows: MovieArrow[] = []
+  for (let i = 0; i < n; i++) {
+    const from = start.clone()
+    from.setComponent(axis, start.getComponent(axis) + sign * i)
+    const to = from.clone()
+    to.setComponent(axis, from.getComponent(axis) + sign)
+    arrows.push({ from, to, color, label: i === 0 ? label : undefined, appear, vanish })
+  }
+  return arrows
 }
 
 export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
@@ -507,29 +533,38 @@ export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
       return { arrows: made, loop: t + 2.4 }
     }
 
-    const result = new Vector3()
-    let t = 0.15
+    const cursor = new Vector3()
+    let t = 0.3
     const axes = [
-      { axis: 0 as const, a: spec.a.i, b: spec.b.i, color: VERSOR.i, label: 'i', side: new Vector3(0, 0.7, 0) },
-      { axis: 1 as const, a: spec.a.j, b: spec.b.j, color: VERSOR.j, label: 'j', side: new Vector3(0.7, 0, 0) },
-      { axis: 2 as const, a: spec.a.k, b: spec.b.k, color: VERSOR.k, label: 'k', side: new Vector3(0.7, 0, 0) },
+      { axis: 0 as const, letter: 'i', a: spec.a.i, b: spec.b.i, color: VERSOR.i, side: new Vector3(0, 1.2, 0), caption: new Vector3(0.4, 2.45, 0.35) },
+      { axis: 1 as const, letter: 'j', a: spec.a.j, b: spec.b.j, color: VERSOR.j, side: new Vector3(0, 0, 1.2), caption: new Vector3(0.2, 1.35, 1.85) },
+      { axis: 2 as const, letter: 'k', a: spec.a.k, b: spec.b.k, color: VERSOR.k, side: new Vector3(1.05, 0, 0), caption: new Vector3(0.35, -1.4, 1.15) },
     ]
     for (const axis of axes) {
       const show = t
-      const hide = t + 1.15
-      const aOrigin = result.clone().add(axis.side)
-      const bOrigin = result.clone().sub(axis.side)
-      made.push(...stamp(versorChain(axis.a, axis.axis, aOrigin, axis.color, axis.label), show, hide))
-      made.push(...stamp(versorChain(axis.b, axis.axis, bOrigin, axis.color, axis.label), show, hide))
+      const hide = t + 1.7
       const diff = axis.a - axis.b
-      const built = versorChain(diff, axis.axis, result, axis.color, axis.label)
-      for (const arrow of built) {
-        made.push({ ...arrow, appear: hide })
-      }
-      t = hide + 0.35
+      made.push(
+        ...signedUnits(cursor.clone().add(axis.side), axis.axis, axis.a, axis.color, `a: ${versorTerm(axis.a, axis.letter)}`, show, hide),
+      )
+      made.push(
+        ...signedUnits(cursor.clone().sub(axis.side), axis.axis, axis.b, axis.color, `b: ${versorTerm(axis.b, axis.letter)}`, show, hide),
+      )
+      const captionAt = cursor.clone().add(axis.caption)
+      made.push({
+        from: captionAt,
+        to: captionAt,
+        color: '#f8fafc',
+        appear: show,
+        vanish: hide + 0.85,
+        caption: `${versorTerm(axis.a, axis.letter)} − ${axis.b < 0 ? `(${versorTerm(axis.b, axis.letter)})` : versorTerm(axis.b, axis.letter)} = ${versorTerm(diff, axis.letter)}`,
+      })
+      made.push(...signedUnits(cursor.clone(), axis.axis, diff, axis.color, versorTerm(diff, axis.letter), hide))
+      cursor.setComponent(axis.axis, cursor.getComponent(axis.axis) + diff)
+      t = hide + 0.55
     }
-    made.push({ from: new Vector3(), to: result.clone(), color: '#ffd166', label: 'a−b', appear: t })
-    return { arrows: made, loop: t + 2.6 }
+    made.push({ from: new Vector3(), to: cursor.clone(), color: '#ffd166', label: 'a−b', appear: t })
+    return { arrows: made, loop: t + 3.1 }
   }, [spec.mode, spec.a.i, spec.a.j, spec.a.k, spec.b.i, spec.b.j, spec.b.k])
 
   const t0 = useRef<number | null>(null)
@@ -545,9 +580,17 @@ export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
   })
   return (
     <group ref={group}>
-      {arrows.map((arrow, idx) => (
-        <UnitArrow key={idx} from={arrow.from} to={arrow.to} color={arrow.color} opacity={0.95} label={arrow.label} />
-      ))}
+      {arrows.map((arrow, idx) =>
+        arrow.caption ? (
+          <group key={idx}>
+            <WorldLabel position={[arrow.from.x, arrow.from.y, arrow.from.z]} color={arrow.color} fontSize={0.16}>
+              {arrow.caption}
+            </WorldLabel>
+          </group>
+        ) : (
+          <UnitArrow key={idx} from={arrow.from} to={arrow.to} color={arrow.color} opacity={0.95} label={arrow.label} />
+        ),
+      )}
     </group>
   )
 }

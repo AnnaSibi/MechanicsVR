@@ -346,6 +346,15 @@ kroki:
     for (const id of ['abc-1', 'acb-1', 'bac-1', 'bca-1', 'cab-1', 'cba-1']) {
       expect(kolejnosc.scene.vectors.find((vector) => vector.id === id)?.from, id).toEqual([0, 0, 0])
     }
+    for (const id of ['abc-3', 'acb-3', 'bac-3', 'bca-3', 'cab-3', 'cba-3']) {
+      expect(kolejnosc.scene.vectors.find((vector) => vector.id === id)?.to, id).toEqual([2, 2, 2])
+    }
+    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-1')?.color).toBe('#ffd166')
+    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-2')?.color).toBe('#66f0ff')
+    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-3')?.color).toBe('#5dff8a')
+    expect(kolejnosc.narration.A).toMatch(/Złoty odcinek to a/)
+    expect(odejmowanieWersorow.scene.vectors).toEqual([])
+    expect(odejmowanieWersorow.narration.B).toMatch(/2i − \(−i\) = 3i/)
     expect(trojkat.narration.A).toMatch(/\(2, 1, 1\)/)
     expect(trojkat.narration.A).toMatch(/2i \+ j \+ k/)
     expect(trojkat.narration.A).toMatch(/−i \+ 2j \+ k/)

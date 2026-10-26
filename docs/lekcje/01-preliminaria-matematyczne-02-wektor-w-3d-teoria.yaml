@@ -2495,9 +2495,9 @@ kroki:
     title: Wynik a − b
     mode: explore
     narration:
-      A: "Animacja odejmuje wersory oś po osi: na X zostają trzy czerwone, na Y jeden zielony wstecz, na Z klocki się znoszą."
-      B: "Odejmujemy współczynniki przy tych samych wersorach. 2i − (−i) = 3i, j − 2j = −j, k − k = 0. Wynik a−b = (3, −1, 0) = 3i − j."
-      C: "Animacja zestawia wersory a i b na każdej osi, a potem zostawia różnicę. a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k, a−b = (3, −1, 0) = 3i − j."
+      A: "Na każdej osi połóż wersory a obok wersorów b, potem zostaw różnicę. Na X zostają trzy czerwone, na Y jeden zielony wstecz, na Z oba klocki znikają."
+      B: "Odejmujemy współczynniki przy tych samych wersorach. 2i − (−i) = 3i, j − 2j = −j, k − k = 0. Złota strzałka a−b = (3, −1, 0) = 3i − j zbiera to, co zostało."
+      C: "Animacja zestawia wersory a i b na jednej osi, odejmuje je i przechodzi do następnej. a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k, a−b = (3, −1, 0) = 3i − j."
     scene:
       dim: 3
       axisRange: 4
@@ -2512,40 +2512,7 @@ kroki:
       originLabel: O
       xyPlane: false
       points: []
-      vectors:
-        - id: a
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 2
-            - 1
-            - 1
-          color: "#ffd166"
-          label: a
-        - id: neg-b
-          from:
-            - 2
-            - 1
-            - 1
-          to:
-            - 3
-            - -1
-            - 0
-          color: "#ff6b6b"
-          label: −b
-        - id: diff
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 3
-            - -1
-            - 0
-          color: "#5dff8a"
-          label: a−b
+      vectors: []
       snaps: []
       versorMovie:
         mode: diff
@@ -2567,8 +2534,8 @@ kroki:
     title: Łączność dodawania
     mode: explore
     narration:
-      A: "Sześć kolorowych dróg z O do tego samego punktu. Kolejność a, b i c nie zmienia sumy."
-      B: "Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Każda kończy się w (2, 2, 2)."
+      A: "Złoty odcinek to a, błękitny to b, zielony to c. Sześć dróg wychodzi z O i schodzi się w jednym punkcie. Kolejność nie zmienia sumy."
+      B: "Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Biała strzałka to wspólna suma (2, 2, 2)."
       C: "Sześć permutacji a, b i c daje ten sam wektor (2, 2, 2). Dodawanie jest łączne i przemienne, dlatego nawiasy i kolejność nie zmieniają sumy."
     scene:
       dim: 3
@@ -2591,36 +2558,36 @@ kroki:
             - 0
             - 0
           to:
-            - 2
+            - 2.73
+            - -0.73
             - 0
-            - 0
-          color: "#ff5a5a"
-          opacity: 0.82
+          color: "#ffd166"
+          opacity: 0.94
           pick: false
         - id: abc-2
           from:
-            - 2
-            - 0
+            - 2.73
+            - -0.73
             - 0
           to:
-            - 2
-            - 2
+            - 2.73
+            - 1.27
             - 0
-          color: "#ff5a5a"
+          color: "#66f0ff"
           label: "a+b+c"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: abc-3
           from:
-            - 2
-            - 2
+            - 2.73
+            - 1.27
             - 0
           to:
             - 2
             - 2
             - 2
-          color: "#ff5a5a"
-          opacity: 0.82
+          color: "#5dff8a"
+          opacity: 0.94
           pick: false
         - id: acb-1
           from:
@@ -2628,36 +2595,36 @@ kroki:
             - 0
             - 0
           to:
-            - 2
+            - 2.73
             - 0
-            - 0
+            - -0.73
           color: "#ffd166"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: acb-2
           from:
-            - 2
+            - 2.73
             - 0
-            - 0
+            - -0.73
           to:
-            - 2
+            - 2.73
             - 0
-            - 2
-          color: "#ffd166"
+            - 1.27
+          color: "#5dff8a"
           label: "a+c+b"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: acb-3
           from:
-            - 2
+            - 2.73
             - 0
-            - 2
+            - 1.27
           to:
             - 2
             - 2
             - 2
-          color: "#ffd166"
-          opacity: 0.82
+          color: "#66f0ff"
+          opacity: 0.94
           pick: false
         - id: bac-1
           from:
@@ -2666,35 +2633,35 @@ kroki:
             - 0
           to:
             - 0
-            - 2
-            - 0
-          color: "#5dff8a"
-          opacity: 0.82
+            - 2.73
+            - -0.73
+          color: "#66f0ff"
+          opacity: 0.94
           pick: false
         - id: bac-2
           from:
             - 0
-            - 2
-            - 0
+            - 2.73
+            - -0.73
           to:
-            - 2
-            - 2
-            - 0
-          color: "#5dff8a"
+            - 2.0
+            - 2.73
+            - -0.73
+          color: "#ffd166"
           label: "b+a+c"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: bac-3
           from:
-            - 2
-            - 2
-            - 0
+            - 2.0
+            - 2.73
+            - -0.73
           to:
             - 2
             - 2
             - 2
           color: "#5dff8a"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: bca-1
           from:
@@ -2702,36 +2669,36 @@ kroki:
             - 0
             - 0
           to:
-            - 0
-            - 2
+            - -0.73
+            - 2.73
             - 0
           color: "#66f0ff"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: bca-2
           from:
-            - 0
-            - 2
+            - -0.73
+            - 2.73
             - 0
           to:
-            - 0
-            - 2
-            - 2
-          color: "#66f0ff"
+            - -0.73
+            - 2.73
+            - 2.0
+          color: "#5dff8a"
           label: "b+c+a"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: bca-3
           from:
-            - 0
-            - 2
-            - 2
+            - -0.73
+            - 2.73
+            - 2.0
           to:
             - 2
             - 2
             - 2
-          color: "#66f0ff"
-          opacity: 0.82
+          color: "#ffd166"
+          opacity: 0.94
           pick: false
         - id: cab-1
           from:
@@ -2739,36 +2706,36 @@ kroki:
             - 0
             - 0
           to:
+            - -0.73
             - 0
-            - 0
-            - 2
-          color: "#c9b6ff"
-          opacity: 0.82
+            - 2.73
+          color: "#5dff8a"
+          opacity: 0.94
           pick: false
         - id: cab-2
           from:
+            - -0.73
             - 0
-            - 0
-            - 2
+            - 2.73
           to:
-            - 2
+            - 1.27
             - 0
-            - 2
-          color: "#c9b6ff"
+            - 2.73
+          color: "#ffd166"
           label: "c+a+b"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: cab-3
           from:
-            - 2
+            - 1.27
             - 0
-            - 2
+            - 2.73
           to:
             - 2
             - 2
             - 2
-          color: "#c9b6ff"
-          opacity: 0.82
+          color: "#66f0ff"
+          opacity: 0.94
           pick: false
         - id: cba-1
           from:
@@ -2777,35 +2744,35 @@ kroki:
             - 0
           to:
             - 0
-            - 0
-            - 2
-          color: "#ff9f6b"
-          opacity: 0.82
+            - -0.73
+            - 2.73
+          color: "#5dff8a"
+          opacity: 0.94
           pick: false
         - id: cba-2
           from:
             - 0
-            - 0
-            - 2
+            - -0.73
+            - 2.73
           to:
             - 0
-            - 2
-            - 2
-          color: "#ff9f6b"
+            - 1.27
+            - 2.73
+          color: "#66f0ff"
           label: "c+b+a"
-          opacity: 0.82
+          opacity: 0.94
           pick: false
         - id: cba-3
           from:
             - 0
-            - 2
-            - 2
+            - 1.27
+            - 2.73
           to:
             - 2
             - 2
             - 2
-          color: "#ff9f6b"
-          opacity: 0.82
+          color: "#ffd166"
+          opacity: 0.94
           pick: false
         - id: sum
           from:
