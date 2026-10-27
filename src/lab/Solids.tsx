@@ -1,3 +1,4 @@
+import { Billboard, Text } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo } from 'react'
 import { BufferAttribute, BufferGeometry, DoubleSide, Quaternion, Vector3 } from 'three'
@@ -15,6 +16,7 @@ import {
   type Vec3,
 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
+import { FONT } from './font'
 import { AXIS, lookAlong, v3 } from './math3'
 import { VectorArrow } from './VectorArrow'
 import { WorldLabel } from './WorldLabel'
@@ -98,6 +100,7 @@ export function ParallelepipedFill({
   poses: Record<string, Pose>
   color?: string
 }) {
+  const hot = useSession((s) => s.steps[s.stepIndex]?.goal.type === 'triple-volume')
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
   const cP = poses[spec.cId]
@@ -125,7 +128,6 @@ export function ParallelepipedFill({
     ]
   }, [aP, bP, cP])
   if (!aP || !bP || !cP) return null
-  const hot = useSession((s) => s.steps[s.stepIndex]?.goal.type === 'triple-volume')
   const fill = color ?? (hot ? '#9af7ff' : '#66f0ff')
   return (
     <group>
@@ -146,8 +148,103 @@ export function ParallelepipedFill({
   )
 }
 
-export function FaceShadows({ spec, poses }: { spec: PairRef; poses: Record<string, Pose> }) {
+type WallId = 'yz' | 'xz' | 'xy'
+
+function boardNum(n: number): string {
+  const rounded = Math.round(n * 100) / 100
+  const neg = rounded < -0.0005
+  const mag = Math.abs(rounded)
+  const body = Math.abs(mag - Math.round(mag)) < 0.001 ? String(Math.round(mag)) : String(Math.round(mag * 100) / 100)
+  return neg ? `−${body}` : body
+}
+
+function MinorCard({
+  anchor,
+  color,
+  title,
+  headers,
+  cells,
+  detLine,
+  areaLine,
+  dimmed,
+}: {
+  anchor: [number, number, number]
+  color: string
+  title: string
+  headers: [string, string]
+  cells: [string, string, string, string]
+  detLine: string
+  areaLine: string
+  dimmed: boolean
+}) {
+  const ink = dimmed ? '#94a3b8' : '#f8fafc'
+  const head = dimmed ? '#64748b' : color
+  const spots: [number, number, string][] = [
+    [-0.4, 0.16, cells[0]],
+    [0.4, 0.16, cells[1]],
+    [-0.4, -0.2, cells[2]],
+    [0.4, -0.2, cells[3]],
+  ]
+  return (
+    <Billboard position={anchor} follow>
+      <group raycast={() => null}>
+        <mesh position={[0, 0, -0.04]} renderOrder={3}>
+          <planeGeometry args={[2.05, 1.72]} />
+          <meshBasicMaterial color={color} transparent opacity={dimmed ? 0.28 : 0.95} depthWrite={false} />
+        </mesh>
+        <mesh position={[0, 0, -0.02]} renderOrder={3}>
+          <planeGeometry args={[1.92, 1.58]} />
+          <meshBasicMaterial color="#0b1220" transparent opacity={dimmed ? 0.55 : 0.92} depthWrite={false} />
+        </mesh>
+        <Text position={[0, 0.58, 0.02]} font={FONT} fontSize={0.15} color={head} anchorX="center" anchorY="middle" outlineWidth={0.012} outlineColor="#07090f">
+          {title}
+        </Text>
+        <Text position={[-0.4, 0.38, 0.02]} font={FONT} fontSize={0.12} color={head} anchorX="center" anchorY="middle" outlineWidth={0.01} outlineColor="#07090f">
+          {headers[0]}
+        </Text>
+        <Text position={[0.4, 0.38, 0.02]} font={FONT} fontSize={0.12} color={head} anchorX="center" anchorY="middle" outlineWidth={0.01} outlineColor="#07090f">
+          {headers[1]}
+        </Text>
+        {spots.map(([x, y, label], index) => (
+          <group key={index} position={[x, y, 0]}>
+            <mesh position={[0, 0, 0]} renderOrder={4}>
+              <planeGeometry args={[0.74, 0.3]} />
+              <meshBasicMaterial color={dimmed ? '#1e293b' : '#132033'} transparent opacity={0.95} depthWrite={false} />
+            </mesh>
+            <Text position={[0, 0, 0.02]} font={FONT} fontSize={0.13} color={ink} anchorX="center" anchorY="middle" outlineWidth={0.01} outlineColor="#07090f">
+              {label}
+            </Text>
+          </group>
+        ))}
+        <Text position={[0, -0.48, 0.02]} font={FONT} fontSize={0.11} color={ink} anchorX="center" anchorY="middle" maxWidth={1.85} textAlign="center" outlineWidth={0.008} outlineColor="#07090f">
+          {detLine}
+        </Text>
+        <Text position={[0, -0.68, 0.02]} font={FONT} fontSize={0.12} color={head} anchorX="center" anchorY="middle" maxWidth={1.85} textAlign="center" outlineWidth={0.008} outlineColor="#07090f">
+          {areaLine}
+        </Text>
+      </group>
+    </Billboard>
+  )
+}
+
+export function FaceShadows({
+  spec,
+  poses,
+  minors = false,
+  focus = 'all',
+}: {
+  spec: PairRef
+  poses: Record<string, Pose>
+  minors?: boolean
+  focus?: WallId | 'all'
+}) {
   const touch = useSession((s) => s.touch)
+  const goalKey = useSession((s) => {
+    const goal = s.step().goal
+    if (goal.type === 'touch') return goal.id
+    if (goal.type === 'touch-all' || goal.type === 'touch-any') return goal.ids.join('|')
+    return ''
+  })
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
   if (!aP || !bP) return null
@@ -155,36 +252,121 @@ export function FaceShadows({ spec, poses }: { spec: PairRef; poses: Record<stri
   const a = poseVec(aP)
   const b = poseVec(bP)
   const corners = [o, add(o, a), add(o, add(a, b)), add(o, b)]
-  const yz = corners.map((p) => v3([0, p[1], p[2]]))
-  const xz = corners.map((p) => v3([p[0], 0, p[2]]))
-  const xy = corners.map((p) => v3([p[0], p[1], 0]))
-  const faces = [
-    { pts: yz, color: AXIS.x, id: 'shadow-yz' },
-    { pts: xz, color: AXIS.y, id: 'shadow-xz' },
-    { pts: xy, color: AXIS.z, id: 'shadow-xy' },
+  const project = (drop: 0 | 1 | 2) => corners.map((p) => v3(p.map((value, axis) => (axis === drop ? 0 : value)) as Vec3))
+  const yz = project(0)
+  const xz = project(1)
+  const xy = project(2)
+  const ax = a[0]
+  const ay = a[1]
+  const az = a[2]
+  const bx = b[0]
+  const by = b[1]
+  const bz = b[2]
+  const detYZ = ay * bz - az * by
+  const detXZ = ax * bz - az * bx
+  const detXY = ax * by - ay * bx
+  const faces: {
+    id: WallId
+    pts: Vector3[]
+    color: string
+    anchor: [number, number, number]
+    labelAt: [number, number, number]
+    title: string
+    headers: [string, string]
+    cells: [string, string, string, string]
+    detLine: string
+    areaLine: string
+    area: number
+  }[] = [
+    {
+      id: 'yz',
+      pts: yz,
+      color: AXIS.x,
+      anchor: [0.28, 1.15, 3.2],
+      labelAt: [0.42, (yz[0].y + yz[1].y + yz[2].y + yz[3].y) / 4, (yz[0].z + yz[1].z + yz[2].z + yz[3].z) / 4],
+      title: 'minor YZ',
+      headers: ['Y', 'Z'],
+      cells: [`aᵧ=${boardNum(ay)}`, `a_z=${boardNum(az)}`, `bᵧ=${boardNum(by)}`, `b_z=${boardNum(bz)}`],
+      detLine: `det = ${boardNum(ay)}·${boardNum(bz)} − ${boardNum(az)}·${boardNum(by)} = ${boardNum(detYZ)}`,
+      areaLine: `pole cienia = (a×b)ₓ = ${boardNum(detYZ)}`,
+      area: detYZ,
+    },
+    {
+      id: 'xz',
+      pts: xz,
+      color: AXIS.y,
+      anchor: [2.65, 0.32, 1.05],
+      labelAt: [(xz[0].x + xz[1].x + xz[2].x + xz[3].x) / 4, 0.42, (xz[0].z + xz[1].z + xz[2].z + xz[3].z) / 4],
+      title: 'minor XZ',
+      headers: ['X', 'Z'],
+      cells: [`aₓ=${boardNum(ax)}`, `a_z=${boardNum(az)}`, `bₓ=${boardNum(bx)}`, `b_z=${boardNum(bz)}`],
+      detLine: `det = ${boardNum(ax)}·${boardNum(bz)} − ${boardNum(az)}·${boardNum(bx)} = ${boardNum(detXZ)}`,
+      areaLine: `pole cienia = −det = (a×b)ᵧ = ${boardNum(-detXZ)}`,
+      area: -detXZ,
+    },
+    {
+      id: 'xy',
+      pts: xy,
+      color: AXIS.z,
+      anchor: [2.65, 1.55, 0.32],
+      labelAt: [(xy[0].x + xy[1].x + xy[2].x + xy[3].x) / 4, (xy[0].y + xy[1].y + xy[2].y + xy[3].y) / 4, 0.42],
+      title: 'minor XY',
+      headers: ['X', 'Y'],
+      cells: [`aₓ=${boardNum(ax)}`, `aᵧ=${boardNum(ay)}`, `bₓ=${boardNum(bx)}`, `bᵧ=${boardNum(by)}`],
+      detLine: `det = ${boardNum(ax)}·${boardNum(by)} − ${boardNum(ay)}·${boardNum(bx)} = ${boardNum(detXY)}`,
+      areaLine: `pole cienia = (a×b)_z = ${boardNum(detXY)}`,
+      area: detXY,
+    },
   ]
   return (
     <group>
-      {faces.map((f) => (
-        <mesh
-          key={f.id}
-          geometry={quad(f.pts[0], f.pts[1], f.pts[2], f.pts[3])}
-          onClick={(e) => {
-            e.stopPropagation()
-            touch(f.id)
-          }}
-        >
-          <meshStandardMaterial
-            color={f.color}
-            emissive={f.color}
-            emissiveIntensity={0.45}
-            transparent
-            opacity={0.38}
-            side={DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-      ))}
+      {faces.map((f) => {
+        const hot = !minors || focus === 'all' || focus === f.id
+        const clickable = goalKey.split('|').includes(`shadow-${f.id}`)
+        return (
+          <group key={f.id}>
+            <mesh
+              geometry={quad(f.pts[0], f.pts[1], f.pts[2], f.pts[3])}
+              raycast={clickable ? undefined : () => null}
+              onClick={
+                clickable
+                  ? (e) => {
+                      e.stopPropagation()
+                      touch(`shadow-${f.id}`)
+                    }
+                  : undefined
+              }
+            >
+              <meshStandardMaterial
+                color={f.color}
+                emissive={f.color}
+                emissiveIntensity={hot ? 0.55 : 0.12}
+                transparent
+                opacity={hot ? 0.5 : 0.14}
+                side={DoubleSide}
+                depthWrite={false}
+              />
+            </mesh>
+            {minors && (
+              <>
+                <WorldLabel position={f.labelAt} color={hot ? f.color : '#64748b'} fontSize={hot ? 0.2 : 0.14}>
+                  {`pole = ${boardNum(f.area)}`}
+                </WorldLabel>
+                <MinorCard
+                  anchor={f.anchor}
+                  color={f.color}
+                  title={f.title}
+                  headers={f.headers}
+                  cells={f.cells}
+                  detLine={f.detLine}
+                  areaLine={f.areaLine}
+                  dimmed={!hot}
+                />
+              </>
+            )}
+          </group>
+        )
+      })}
     </group>
   )
 }

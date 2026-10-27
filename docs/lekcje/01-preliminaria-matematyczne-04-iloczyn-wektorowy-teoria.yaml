@@ -500,7 +500,7 @@ kroki:
     narration:
       A: Dwie strzałki rozpinają ramkę (płaszczyznę). Szukamy trzeciej strzałki, która wystaje prosto z tej ramki.
       B: Dwa wektory rozpinają płaszczyznę i równoległobok. Szukamy strzałki prostopadłej do obu.
-      C: Ta macierz jest związana z płaszczyzną rozpiętą przez a i b. Płaszczyzna jest zorientowana — ma przód i tył. Jest biwektorem a∧b.
+      C: Ta macierz jest ściśle związana z płaszczyzną rozpiętą przez a i b. W kolejnych krokach omówimy tę relację. Płaszczyzna jest zorientowana — ma przód i tył. Jest biwektorem, tak jak płaszczyzna przypięta do wektora swobodnego, którą omawialiśmy wcześniej.
     scene:
       dim: 3
       axisRange: 5
@@ -557,7 +557,7 @@ kroki:
     narration:
       A: Ta wystająca strzałka to iloczyn wektorowy. Stoi w poprzek obu i ma długość równą polu ramki.
       B: Ta strzałka to iloczyn wektorowy a×b. Stoi prostopadle do płaszczyzny rozpiętej na a i b.
-      C: Ten biwektor ma odpowiadającą mu strzałkę. Stoi prostopadle do powierzchni, a jej długość odpowiada polu rozpiętego równoległoboku. W R³ nazywamy ją iloczynem wektorowym a×b.
+      C: Ten biwektor też ma odpowiadającą mu strzałkę. Stoi ona prostopadle do powierzchni, a jej długość odpowiada polu rozpiętego równoległoboku. W R³ tę strzałkę nazywamy iloczynem wektorowym a i b i oznaczamy a×b.
     scene:
       dim: 3
       axisRange: 5
@@ -780,7 +780,7 @@ kroki:
     narration:
       A: Zamień kolejność strzałek. Wystająca strzałka odwraca się na drugą stronę ramki.
       B: Zamień kolejność czynników. Wektor obraca się o sto osiemdziesiąt stopni, bo b×a = −(a×b).
-      C: "Zamień kolejność a×b na b×a. Wektor zmienia zwrot, płaszczyzna zmienia orientację. Antysymetria: b×a = −(a×b)."
+      C: "Zamień kolejność działania a×b na b×a. Wektor zmienia zwrot, czyli płaszczyzna zmienia orientację. Znowu widać antysymetrię: b×a = −(a×b)."
     hint: Włącz przełącznik a×b ↔ b×a.
     scene:
       dim: 3
@@ -886,9 +886,9 @@ kroki:
     title: Trzy ściany, trzy wyznaczniki
     mode: explore
     narration:
-      A: "Trzy liczby strzałki liczymy ze składowych: każda to „kratka minus kratka”. Wynik jest strzałką, nie liczbą."
-      B: Składowe liczymy ze wzoru (ay bz − az by, az bx − ax bz, ax by − ay bx). Wynikiem jest wektor, nie liczba.
-      C: Pole każdego z tych cieni opisane jest komórką macierzy antysymetrycznej. Wzór ten wyprowadzić możemy też jako wyznacznik macierzy 2×2 złożonej z odpowiednich składowych wektorów. Składowe a×b to zorientowane pola cieni na ścianach YZ, XZ i XY — minory 2×2.
+      A: "Obok każdego cienia leży kratka dwa na dwa. Liczba pod kratką jest polem tego cienia. Trzy pola dają trzy liczby wystającej strzałki, a wynikiem jest strzałka, nie liczba."
+      B: Obok każdego cienia leży minor 2×2 ze składowych a i b, w symbolach i w liczbach. Wyznacznik tej kratki jest zorientowanym polem cienia, a trzy pola są składowymi a×b. Wynikiem jest wektor, nie liczba.
+      C: Pole każdego z tych cieni opisane jest komórką macierzy antysymetrycznej. Obok cienia widać też minor 2×2 — symbole i wartości składowych. Wyznacznik tej macierzy jest zorientowanym polem cienia na ścianie YZ, XZ albo XY.
     scene:
       dim: 3
       axisRange: 5
@@ -932,6 +932,7 @@ kroki:
         bId: b
       crossProduct: true
       faceShadows: true
+      wallMinors: true
       matrix:
         visible: true
         aId: a
@@ -945,9 +946,9 @@ kroki:
     title: Składowa X z cienia YZ
     mode: explore
     narration:
-      A: Cień na ścianie YZ daje pierwszą liczbę wystającej strzałki. Tu wychodzi 4.
-      B: Pierwsza składowa to ay bz minus az by. Dla a = (1, 2, 0) i b = (0, 1, 2) wychodzi 4.
-      C: Zaczniemy od ściany YZ. Macierz budujemy ze składowych Y i Z obu wektorów. Obliczamy iloczyny wyrazów na przekątnych i je od siebie odejmujemy — tak liczymy wyznacznik. Jego wartość równa jest zorientowanemu polu powierzchni tego rzutu.
+      A: Na czerwonej ścianie YZ kratka daje 4. To pole cienia i pierwsza liczba wystającej strzałki.
+      B: Ściana YZ. Minor ze składowych Y i Z ma wyznacznik aᵧb_z − a_zbᵧ = 4. Ta liczba jest zorientowanym polem cienia i składową (a×b)ₓ.
+      C: Zaczniemy od ściany YZ. Macierz budujemy ze składowych Y i Z obu wektorów. Obliczamy iloczyny wyrazów na przekątnych i je od siebie odejmujemy — tak liczymy wyznacznik. Dla a = (1, 2, 0) i b = (0, 1, 2) wychodzi 4, i tyle wynosi zorientowane pole tego rzutu oraz (a×b)ₓ.
     scene:
       dim: 3
       axisRange: 5
@@ -991,6 +992,7 @@ kroki:
         bId: b
       crossProduct: true
       faceShadows: true
+      wallMinors: true
       matrix:
         visible: true
         aId: a
@@ -1005,9 +1007,9 @@ kroki:
     title: Składowa Y z cienia XZ
     mode: explore
     narration:
-      A: Cień na ścianie XZ daje drugą liczbę. Tu wychodzi minus 2.
-      B: Druga składowa to az bx minus ax bz. Tu wychodzi −2.
-      C: Teraz ściana XZ. Tym razem bierzemy składowe X i Z obu wektorów. Znowu wymnażamy liczby na przekątnych i je odejmujemy. Mamy drugi wyznacznik, czyli zorientowane pole drugiego rzutu.
+      A: "Na zielonej ścianie XZ kratka liczy 2, a pole cienia bierze znak przeciwny: minus 2. To druga liczba strzałki."
+      B: Ściana XZ. Minor ze składowych X i Z ma wyznacznik aₓb_z − a_zbₓ = 2. Para osi X, Z patrzy przeciwnie do osi Y, więc pole cienia i (a×b)ᵧ są równe −det, czyli −2.
+      C: Teraz ściana XZ. Bierzemy składowe X i Z obu wektorów i tak samo liczymy wyznacznik aₓb_z − a_zbₓ = 2. Zorientowane pole rzutu liczymy względem osi Y, która ma zwrot przeciwny do tej pary osi, dlatego pole cienia i składowa (a×b)ᵧ wynoszą −2.
     scene:
       dim: 3
       axisRange: 5
@@ -1051,6 +1053,7 @@ kroki:
         bId: b
       crossProduct: true
       faceShadows: true
+      wallMinors: true
       matrix:
         visible: true
         aId: a
@@ -1065,9 +1068,9 @@ kroki:
     title: Składowa Z z cienia XY
     mode: explore
     narration:
-      A: Cień na ścianie xy daje trzecią liczbę. Tu wychodzi 1.
-      B: Trzecia składowa to ax by minus ay bx. Tu wychodzi 1.
-      C: Pozostaje ściana XY. Bierzemy składowe X i Y obu wektorów i tworzymy z nich macierz. Tak jak poprzednio liczymy wyznacznik i otrzymujemy zorientowane pole trzeciego rzutu.
+      A: Na niebieskiej ścianie XY kratka daje 1. To pole cienia i trzecia liczba strzałki.
+      B: Ściana XY. Minor ze składowych X i Y ma wyznacznik aₓbᵧ − aᵧbₓ = 1. Ta liczba jest zorientowanym polem cienia i składową (a×b)_z.
+      C: Pozostaje ściana XY. Bierzemy składowe X i Y obu wektorów i tworzymy z nich macierz. Wyznacznik aₓbᵧ − aᵧbₓ = 1, i tyle wynosi zorientowane pole trzeciego rzutu oraz (a×b)_z.
     scene:
       dim: 3
       axisRange: 5
@@ -1111,6 +1114,7 @@ kroki:
         bId: b
       crossProduct: true
       faceShadows: true
+      wallMinors: true
       matrix:
         visible: true
         aId: a
@@ -1125,9 +1129,9 @@ kroki:
     title: Trzy strzałki składowe
     mode: explore
     narration:
-      A: "Trzy cienie dają trzy klocki: 4, minus 2 i 1. Z nich składa się wystająca strzałka."
-      B: "Trzy cienie dają trzy składowe: 4, −2 i 1. Z nich składa się a×b."
-      C: Każdy z rzutów ma odpowiadającą mu prostopadłą strzałkę o długości równej polu powierzchni równoległoboku. W rozpatrywanym przykładzie otrzymujemy trzy strzałki o długościach 4, 2 i 1 i o zwrotach odpowiadających orientacji pól.
+      A: "Trzy cienie mają pola 4, minus 2 i 1. Strzałki prostopadłe do ścian mają te długości i te zwroty."
+      B: "Każda strzałka stoi prostopadle do swojej ściany. Jej długość to wartość bezwzględna pola cienia, a zwrot bierze się ze znaku. Stąd składowe 4, −2 i 1."
+      C: Każdy z rzutów ma odpowiadającą mu prostopadłą strzałkę. Długość bierzemy z modułu wyznacznika, a zwrot ze znaku pola cienia. W tym przykładzie są to strzałki o długościach 4, 2 i 1.
     scene:
       dim: 3
       axisRange: 5
@@ -1202,6 +1206,8 @@ kroki:
       parallelogram:
         aId: a
         bId: b
+      faceShadows: true
+      wallMinors: true
       formula: "|det YZ| = 4,  |det XZ| = 2,  |det XY| = 1"
     goal:
       type: continue
@@ -1291,6 +1297,8 @@ kroki:
       parallelogram:
         aId: a
         bId: b
+      faceShadows: true
+      wallMinors: true
       formula: a=(1,2,0), b=(0,1,2) → (4, −2, 1)
     goal:
       type: touch-all
@@ -1651,8 +1659,8 @@ kroki:
     mode: explore
     narration:
       A: Długość wystającej strzałki to pole ramki. Przekątna tnie ramkę na pół — trójkąt ma połowę pola.
-      B: "Pole równoległoboku rozpiętego na a i b jest równe długości a×b. Pole trójkąta to połowa: ½ |a×b|."
-      C: Długość a×b odpowiada polu równoległoboku. W przykładzie |a×b| = √21 = |a|·|b|·sinα. Przekątna dzieli równoległobok na dwa trójkąty o polu ½ |a×b|.
+      B: "Długość a×b to √(16+4+1) = √21. To samo wychodzi z P = |a|·|b|·sin α, bo sin α = √21/5. Pole równoległoboku równa się długości a×b."
+      C: Długość a×b liczymy ze wzoru na długość i dostajemy √21. Z iloczynu skalarnego wyznaczamy sinus kąta α między a i b, a potem pole P = |a|·|b|·sin α. Oba rachunki dają √21, więc długość a×b jest polem równoległoboku rozpiętego na tych wektorach. Przekątna dzieli go na dwa trójkąty o polu połowy.
     scene:
       dim: 3
       axisRange: 5
@@ -1707,9 +1715,11 @@ kroki:
         bId: b
       crossProduct: true
       formula: |-
+        a×b = (4, −2, 1)
         |a×b| = √(16+4+1) = √21
-        P = |a|·|b|·sin α = √21
-        a·b = 2,  cos α = 2/5,  sin α = √21/5
+        a·b = 0+2+0 = 2,  cos α = 2/5
+        sin α = √(21/25) = √21/5
+        P = √5·√5·√21/5 = √21
     goal:
       type: continue
   - id: 4.4.02
@@ -1774,8 +1784,8 @@ kroki:
         bId: b
       crossProduct: true
       formula: |-
-        (a×b)·a = 4−4+0 = 0
-        (a×b)·b = 0−2+2 = 0
+        (a×b)·a = 4·1 + (−2)·2 + 1·0 = 4−4+0 = 0
+        (a×b)·b = 4·0 + (−2)·1 + 1·2 = 0−2+2 = 0
     goal:
       type: continue
   - id: 4.4.03
@@ -1841,7 +1851,10 @@ kroki:
       crossProduct: true
       rightHand: true
       swapCrossToggle: true
-      formula: b×a = (−4, 2, −1) = −(a×b)
+      formula: |-
+        b×a = (−4, 2, −1)
+        −(a×b) = (−4, 2, −1)
+        b×a = −(a×b)
     goal:
       type: continue
   - id: 4.4.04
@@ -1851,7 +1864,7 @@ kroki:
     narration:
       A: "Zapamiętaj trzy rzeczy: długość to pole, strzałka stoi w poprzek obu, zwrot daje prawa dłoń."
       B: "Zapamiętaj trzy fakty: długość to pole, a×b jest prostopadły do a i do b, a zwrot daje prawa dłoń."
-      C: "Zapamiętaj trzy najważniejsze informacje: (1) długość a×b to pole równoległoboku; (2) a×b jest prostopadły do a i do b; (3) zwrot ustala reguła prawej dłoni. W następnym module dojdzie trzeci wektor c i iloczyn mieszany — objętość."
+      C: "Zapamiętaj trzy najważniejsze informacje: (1) długość a×b to pole równoległoboku rozpiętego na wektorach; (2) a×b jest prostopadły do a i do b; (3) zwrot ustala reguła prawej dłoni, a zamiana kolejności odwraca wektor. W następnym module dojdzie trzeci wektor c i iloczynem mieszanym policzymy objętość."
     scene:
       dim: 3
       axisRange: 5

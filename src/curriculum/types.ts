@@ -174,6 +174,8 @@ export type SceneSpec = {
   parallelepiped?: TripleRef
   crossProduct?: boolean
   faceShadows?: boolean
+  /** Minory 2×2 na ścianach, obok cieni równoległoboku. Wyznacznik = zorientowane pole cienia. */
+  wallMinors?: boolean
   chainComponents?: boolean
   sarrus?: SarrusKind
   heightLine?: boolean

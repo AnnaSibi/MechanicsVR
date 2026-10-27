@@ -132,7 +132,18 @@ export function World() {
       {scene.crossProduct && !hasStaticCross && (
         <LiveCross poses={scene.permutationBoard ? remapped : poses} swapped={swapCross} dim={scene.dim} />
       )}
-      {scene.faceShadows && pair && <FaceShadows spec={pair} poses={poses} />}
+      {scene.faceShadows && pair && (
+        <FaceShadows
+          spec={pair}
+          poses={poses}
+          minors={scene.wallMinors}
+          focus={
+            scene.matrix?.highlight === 'yz' || scene.matrix?.highlight === 'xz' || scene.matrix?.highlight === 'xy'
+              ? scene.matrix.highlight
+              : 'all'
+          }
+        />
+      )}
       {scene.chainComponents && <ComponentChain poses={poses} dim={scene.dim} />}
       {moduleId === 3 && scene.matrix?.visible && (
         <ComponentPanel poses={poses} aId={scene.matrix.aId} bId={scene.matrix.bId} />

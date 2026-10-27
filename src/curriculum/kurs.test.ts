@@ -206,6 +206,21 @@ kroki:
     expect(wektorowy[0]?.narration.A).toMatch(/płaszczyzny/)
     expect(wektorowy.filter((step) => step.id.startsWith('4.0.'))).toHaveLength(6)
     expect(getModule(4).steps.find((s) => s.id === '4.1.01')?.narration.A).toMatch(/skosie kratki/)
+    const sciany = getModule(4).steps.find((s) => s.id === '4.3.02')!
+    const yz = getModule(4).steps.find((s) => s.id === '4.3.03')!
+    const xz = getModule(4).steps.find((s) => s.id === '4.3.04')!
+    const xy = getModule(4).steps.find((s) => s.id === '4.3.05')!
+    const strzalki = getModule(4).steps.find((s) => s.id === '4.3.06')!
+    for (const step of [sciany, yz, xz, xy, strzalki]) {
+      expect(step.scene.faceShadows, step.id).toBe(true)
+      expect(step.scene.wallMinors, step.id).toBe(true)
+    }
+    expect(sciany.narration.B).toMatch(/polem cienia/)
+    expect(yz.narration.B).toMatch(/polem cienia/)
+    expect(xz.narration.B).toMatch(/−det/)
+    expect(xz.narration.A).toMatch(/minus 2/)
+    expect(xy.narration.B).toMatch(/polem cienia/)
+    expect(strzalki.narration.A).toMatch(/pola 4/)
     expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)
     expect(getModule(5).steps.find((s) => s.id === '5.2.01')?.narration.A).toMatch(/dnem pudełka/)
     const mixed = getModule(5).steps
