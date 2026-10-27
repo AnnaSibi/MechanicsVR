@@ -21,6 +21,7 @@ import {
   ParallelogramFill,
   SarrusBoard,
 } from './Solids'
+import { VolumeDivision } from './Division'
 import { VectorArrow } from './VectorArrow'
 import { Atmosphere, envGridTone } from './Atmosphere'
 
@@ -122,8 +123,11 @@ export function World() {
           integerSnap={Boolean(scene.integerSnap)}
         />
       ))}
-      {scene.parallelepiped && !scene.solids && (
+      {scene.parallelepiped && !scene.solids && !scene.division && (
         <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />
+      )}
+      {scene.division && scene.parallelepiped && (
+        <VolumeDivision mode={scene.division} spec={scene.parallelepiped} poses={poses} />
       )}
       {scene.crossProduct && !hasStaticCross && (
         <LiveCross poses={scene.permutationBoard ? remapped : poses} swapped={swapCross} dim={scene.dim} />

@@ -7,7 +7,7 @@ title: Lekcja 5
 subtitle: "Iloczyn mieszany"
 color: "#5aa7ff"
 dzial: I. Preliminaria matematyczne
-blurb: "Pudełko na trzech strzałkach, objętość, czworościan i znak orientacji."
+blurb: "Pudełko na trzech strzałkach, objętość, podział na graniastosłup i ostrosłup."
 kroki:
   - id: 5.1.01
     section: 5.1 Wstęp do iloczynu mieszanego
@@ -15,7 +15,7 @@ kroki:
     mode: goal
     narration:
       A: "Trzem strzałkom dajemy jedną liczbę: najpierw wystająca z dwóch, potem „ile trzecia idzie w tę stronę”. Dotknij kolejno a, b i c."
-      B: "Trzem wektorom iloczyn mieszany przypisuje jedną liczbę: [a, b, c] = a·(b×c). Dotknij kolejno a, b i c."
+      B: "Iloczyn mieszany dotyczy trzech wektorów i zapisujemy go jako (a×b)·c. Najpierw iloczyn wektorowy, potem mnożenie skalarne przez trzeci wektor. Dotknij kolejno a, b i c."
       C: Iloczyn mieszany dotyczy trzech wektorów w R³ i zapisujemy go jako (a×b)·c. Najpierw tworzymy iloczyn wektorowy, a potem mnożymy go skalarnie przez trzeci wektor. Dotknij kolejno trzech wektorów.
     hint: "Kolejność: a, potem b, na końcu c."
     wrongText: Dotykaj kolejno a, b i c.
@@ -82,9 +82,9 @@ kroki:
     title: Równoległościan
     mode: goal
     narration:
-      A: Ta liczba mówi, jak duże jest pudełko na trzech strzałkach. Minus znaczy tylko „na drugą stronę”.
-      B: Ta liczba to zorientowana objętość równoległościanu. Geometryczna objętość jest jej wartością bezwzględną. Który zapis podaje wektory a, b i c?
-      C: Trzy wektory wyznaczają równoległościan. Pole podstawy razy wysokość daje zorientowaną objętość S = (a×b)·c. Wartość bezwzględna to geometryczna objętość V.
+      A: "Trzy strzałki, które nie leżą na jednej kartce, robią pudełko. Ta liczba mówi, jak jest duże. Minus znaczy tylko „na drugą stronę”."
+      B: "Trzy wektory wyznaczają równoległościan. Jeżeli nie leżą w jednej płaszczyźnie, objętość jest niezerowa. Z a i b powstaje podstawa, a c wyznacza trzeci kierunek. Ta liczba to zorientowana objętość równoległościanu, a geometryczna jest jej wartością bezwzględną. Który zapis podaje wektory a, b i c?"
+      C: "Trzy wektory w przestrzeni wyznaczają równoległościan. Z a i b tworzymy podstawę, a c wyznacza trzeci kierunek i drugą podstawę. Iloczyn mieszany (a×b)·c daje zorientowaną objętość. Jej wartość bezwzględna jest geometryczną objętością bryły."
     scene:
       dim: 3
       axisRange: 6
@@ -237,7 +237,7 @@ kroki:
     mode: goal
     narration:
       A: Strzałka wystająca z ramki ma długość równą polu dna. Tu ta długość wynosi 3.
-      B: Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to pole równoległoboku. Najpierw dotknij a×b, potem jego biwektor.
+      B: "Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to geometryczne pole równoległoboku, a zwrot odpowiada orientacji. Najpierw dotknij a×b, potem jego biwektor."
       C: Wiesz już, że zorientowane pole tego równoległoboku jest wyrażone przez iloczyn wektorowy a×b. Jego wynikiem jest wektor o długości równej geometrycznemu polu równoległoboku i zwrocie odpowiadającemu jego orientacji.
     scene:
       dim: 3
@@ -318,7 +318,7 @@ kroki:
     mode: goal
     narration:
       A: "Przenieś kopię ramki na koniec trzeciej strzałki. W ten sposób powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12."
-      B: Przenieś kopię podstawy na drugi koniec wektora c. Powstaje równoległościan. Objętość liczy się na żywo.
+      B: "Przenieś kopię podstawy na drugi koniec wektora c. Powstaje równoległościan. Gdy c jest prostopadłe do podstawy, jest to graniastosłup prosty, a długość c jest jego wysokością."
       C: Przenieś kopię podstawy na drugi koniec wektora c. W ten sposób powstaje równoległościan. Gdy c jest prostopadły do podstawy, jest to graniastosłup prosty, a długość c jest jego wysokością.
     hint: Chwyć zieloną ramkę i przesuń ją wzdłuż c aż do grotu.
     scene:
@@ -490,7 +490,7 @@ kroki:
     mode: goal
     narration:
       A: Pociągnij grot. Pudełko powiększa się albo spłaszcza — liczba zmienia się od razu. Teraz trzecia strzałka jest nachylona.
-      B: Objętość bryły jest podświetlona. Obróć wektor c tak, żeby ta objętość spadła o połowę.
+      B: "Dla nachylonych wektorów iloczyn mieszany nadal oznacza objętość. Obróć wektor c tak, żeby ta objętość spadła o połowę."
       C: "Dla pochyłych wektorów iloczyn mieszany nadal oznacza objętość: pole podstawy razy rzut c na kierunek a×b. Porusz wektorami; V liczy się na żywo."
     hint: Obróć grot c. Przejście następuje, gdy objętość jest około połowy wartości początkowej.
     scene:
@@ -802,7 +802,7 @@ kroki:
     mode: goal
     narration:
       A: Obróć trzecią strzałkę, aż pudełko będzie największe. Największe jest, gdy stoi prosto na ramce.
-      B: Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy.
+      B: "Długości zostają stałe. Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy i cosinus kąta wynosi 1."
       C: Długości wektorów pozostają stałe. Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy jest on prostopadły do podstawy — cos α wynosi wtedy 1. Gdy c przechyla się od kierunku prostopadłego w stronę płaszczyzny podstawy, α rośnie od 0° do 90°, a geometryczna objętość maleje do zera.
     hint: Chwyć grot c i obracaj, aż strzałka a×b i c będą prawie równoległe.
     scene:
@@ -1015,7 +1015,7 @@ kroki:
     mode: goal
     narration:
       A: Zamień stronę trzeciej strzałki. Pudełko wygląda tak samo, liczba zmienia znak.
-      B: Zamień miejscami stronę c. Objętość zostaje ta sama, a znak iloczynu się odwraca.
+      B: "Obróć c na drugą stronę płaszczyzny podstawy. Kąt z kierunkiem a×b robi się rozwarty, cosinus jest ujemny i iloczyn mieszany zmienia znak. Geometryczna objętość zostaje wartością bezwzględną."
       C: Obróć wektor c tak, żeby przeszedł na drugą stronę płaszczyzny podstawy — kąt pomiędzy wektorem c a kierunkiem a×b będzie wtedy rozwarty, a cos α będzie ujemny. Cały iloczyn mieszany również zmienił znak na minus. Geometryczna objętość nadal jest wartością bezwzględną iloczynu mieszanego. Zmiana znaku oznacza zmianę orientacji uporządkowanej trójki wektorów.
     hint: Przenieś c pod płaszczyznę podstawy, aż S < 0.
     scene:
@@ -1085,9 +1085,11 @@ kroki:
     title: Przekrój po przekątnej
     mode: goal
     narration:
-      A: Wróćmy do plusa. Przetnij pudełko po przekątnej na pół. Dotknij grotów a i b.
-      B: Wróćmy do dodatniego znaku. Dotknij grotów a i b, żeby przeciąć równoległościan wzdłuż przekątnej podstawy na pół.
-      C: Wróćmy do przypadku dodatniego. Taką bryłę możemy podzielić na mniejsze części. Dotknij grotów wektorów a i b, żeby przeciąć równoległościan wzdłuż przekątnej podstawy na pół.
+      A: "Wróćmy do plusa. Przekątna łączy groty a i b. Dotknij ich po kolei, a pudełko przetnie się na pół."
+      B: "Wróćmy do dodatniego znaku. Przekątna podstawy łączy groty a i b. Dotknij ich po kolei: płaszczyzna cięcia pójdzie wzdłuż tej przekątnej i wzdłuż c, a równoległościan rozdzieli się na dwa graniastosłupy."
+      C: "Wróćmy do przypadku dodatniego. Taką bryłę możemy podzielić na mniejsze części. Dotknij grotów a i b. Przekątna podstawy wyznacza cięcie, a równoległościan rozpada się na dwa graniastosłupy o trójkątnej podstawie."
+    hint: "Najpierw grot a, potem grot b. Po obu dotknięciach bryła sama się rozsuwa."
+    wrongText: "Najpierw a, potem b."
     scene:
       dim: 3
       axisRange: 6
@@ -1104,61 +1106,41 @@ kroki:
       points: []
       vectors:
         - id: a
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 2
-            - 0
-            - 1
+          from: [0, 0, 0]
+          to: [2, 0, 1]
           color: "#ffd166"
           label: a
         - id: b
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 3
-            - 0
-            - -1
+          from: [0, 0, 0]
+          to: [3, 0, -1]
           color: "#66f0ff"
           label: b
         - id: c
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - -1
-            - 3
-            - 0
+          from: [0, 0, 0]
+          to: [-1, 3, 0]
           color: "#ff8ad4"
           label: c
       snaps: []
-      parallelogram:
-        aId: a
-        bId: b
       parallelepiped:
         aId: a
         bId: b
         cId: c
-      crossProduct: true
+      division: cut
     goal:
       type: touch-all
       ids:
         - a
         - b
+      ordered: true
+
   - id: 5.4.02
     section: 5.4 Czworościan 1/6
-    title: Wskaż czworościan
-    mode: goal
+    title: Dwie równe połówki
+    mode: explore
     narration:
-      A: Połówkę tniemy na trzy ostrosłupy. Piramidka na a, b i c to jedna szósta pudełka. Dotknij jej wierzchołków.
-      B: Powstał graniastosłup o trójkątnej podstawie. Można go podzielić na trzy ostrosłupy o tej samej objętości. Czworościan na a, b i c ma jedną szóstą objętości równoległościanu. Dotknij wierzchołków.
-      C: Powstał graniastosłup o trójkątnej podstawie. Można go podzielić na trzy ostrosłupy o tej samej objętości. Jeden z nich zbudowany bezpośrednio na wektorach a, b i c. Dotknij jego wierzchołków.
-    hint: Dotknij O oraz grotów a, b i c.
+      A: "Dwie połówki mają trójkątne dna o tym samym polu i tę samą wysokość. Każda to połowa pudełka."
+      B: "Przekątna dzieli równoległobok podstawy na dwa trójkąty o równym polu. Oba graniastosłupy mają tę samą wysokość, więc każdy ma połowę objętości równoległościanu."
+      C: "Przekątna podstawy przepoławia pole równoległoboku. Graniastosłup o trójkątnej podstawie ma objętość równą polu trójkąta razy wysokość, czyli połowę wartości bezwzględnej iloczynu mieszanego."
     scene:
       dim: 3
       axisRange: 6
@@ -1175,50 +1157,124 @@ kroki:
       points: []
       vectors:
         - id: a
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 2
-            - 0
-            - 1
+          from: [0, 0, 0]
+          to: [2, 0, 1]
           color: "#ffd166"
           label: a
         - id: b
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 3
-            - 0
-            - -1
+          from: [0, 0, 0]
+          to: [3, 0, -1]
           color: "#66f0ff"
           label: b
         - id: c
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - -1
-            - 3
-            - 0
+          from: [0, 0, 0]
+          to: [-1, 3, 0]
           color: "#ff8ad4"
           label: c
       snaps: []
-      parallelogram:
-        aId: a
-        bId: b
       parallelepiped:
         aId: a
         bId: b
         cId: c
-      crossProduct: true
-      solids:
-        - 1/2
-        - 1/6
+      division: halves
+      formula: "V(graniastosłup) = ½ |(a×b)·c|"
+    goal:
+      type: continue
+
+  - id: 5.4.03
+    section: 5.4 Czworościan 1/6
+    title: Graniastosłup i ostrosłup
+    mode: explore
+    narration:
+      A: "Zostaje jedna połówka. Ostrosłup na tym samym trójkącie i o tej samej wysokości ma jedną trzecią tej połówki, czyli jedną szóstą pudełka."
+      B: "Zostaje graniastosłup o trójkątnej podstawie. Jego objętość to pole podstawy razy wysokość, czyli połowa równoległościanu. Ostrosłup o tej samej podstawie i tej samej wysokości ma jedną trzecią tej objętości. Dlatego ma jedną szóstą równoległościanu."
+      C: "Graniastosłup trójkątny ma objętość połowy |(a×b)·c|. Ostrosłup o podstawie tego trójkąta i o tej samej wysokości ma jedną trzecią objętości graniastosłupa, czyli jedną szóstą. To czworościan zbudowany na a, b i c."
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from: [0, 0, 0]
+          to: [2, 0, 1]
+          color: "#ffd166"
+          label: a
+        - id: b
+          from: [0, 0, 0]
+          to: [3, 0, -1]
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from: [0, 0, 0]
+          to: [-1, 3, 0]
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      division: pyramid
+      formula: "V(ostrosłup) = ⅓ · pole · h = ⅙ |(a×b)·c|"
+    goal:
+      type: continue
+
+  - id: 5.4.04
+    section: 5.4 Czworościan 1/6
+    title: Trzy ostrosłupy
+    mode: goal
+    narration:
+      A: "Połówka rozpada się na trzy ostrosłupy o tej samej wielkości. Różowy stoi na a, b i c. Dotknij O oraz grotów."
+      B: "Graniastosłup dzieli się na trzy ostrosłupy o tej samej objętości. Jeden z nich jest zbudowany bezpośrednio na wektorach a, b i c. Dotknij jego wierzchołków: O oraz końców a, b i c."
+      C: "Trzy ostrosłupy wypełniają graniastosłup bez szczelin i mają tę samą objętość. Czworościan na a, b i c jest jednym z nich. Dotknij jego wierzchołków."
+    hint: "Dotknij O oraz grotów a, b i c."
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from: [0, 0, 0]
+          to: [2, 0, 1]
+          color: "#ffd166"
+          label: a
+        - id: b
+          from: [0, 0, 0]
+          to: [3, 0, -1]
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from: [0, 0, 0]
+          to: [-1, 3, 0]
+          color: "#ff8ad4"
+          label: c
+      snaps: []
+      parallelepiped:
+        aId: a
+        bId: b
+        cId: c
+      division: three
+      formula: "3 × ⅙ = ½"
     goal:
       type: touch-all
       ids:
@@ -1226,18 +1282,20 @@ kroki:
         - a
         - b
         - c
-  - id: 5.4.03
+
+  - id: 5.4.05
     section: 5.4 Czworościan 1/6
     title: 1 → 1/2 → 1/6
     mode: goal
     narration:
-      A: Dotknij brył 1, ½ i ⅙. Piramidka to jedna szósta pudełka.
-      B: "Dotknij kolejno brył: 1, 1/2, 1/6. Czworościan ma jedną szóstą objętości równoległościanu."
-      C: "Najpierw podzieliliśmy objętość przez dwa, potem przez trzy. Czworościan ma w takim razie jedną szóstą objętości równoległościanu z iloczynu mieszanego. Dotknij kolejno brył: 1, 1/2, 1/6."
+      A: "Dotknij brył 1, ½ i ⅙. Piramidka to jedna szósta pudełka."
+      B: "Najpierw całość, potem połowa graniastosłupa, na końcu ostrosłup. Dotknij kolejno 1, 1/2 i 1/6."
+      C: "Najpierw podzieliliśmy objętość przez dwa, potem przez trzy. Czworościan ma jedną szóstą objętości równoległościanu z iloczynu mieszanego. Dotknij kolejno brył: 1, 1/2, 1/6."
+    hint: "Kolejność: 1, potem 1/2, na końcu 1/6."
     wrongText: "Kolejność: najpierw całość (1), potem połowa, na końcu czworościan 1/6."
     scene:
       dim: 3
-      axisRange: 6
+      axisRange: 8
       showX: true
       showY: true
       showZ: true
@@ -1251,51 +1309,26 @@ kroki:
       points: []
       vectors:
         - id: a
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 2
-            - 0
-            - 1
+          from: [0, 0, 0]
+          to: [2, 0, 1]
           color: "#ffd166"
           label: a
         - id: b
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 3
-            - 0
-            - -1
+          from: [0, 0, 0]
+          to: [3, 0, -1]
           color: "#66f0ff"
           label: b
         - id: c
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - -1
-            - 3
-            - 0
+          from: [0, 0, 0]
+          to: [-1, 3, 0]
           color: "#ff8ad4"
           label: c
       snaps: []
-      parallelogram:
-        aId: a
-        bId: b
       parallelepiped:
         aId: a
         bId: b
         cId: c
-      crossProduct: true
-      solids:
-        - "1"
-        - 1/2
-        - 1/6
+      division: fractions
     goal:
       type: touch-all
       ids:
@@ -1303,6 +1336,7 @@ kroki:
         - solid-half
         - solid-sixth
       ordered: true
+
   - id: 5.5.01
     section: 5.5 Wyznacznik macierzy
     title: Wyznacznik ze współrzędnych
@@ -1310,7 +1344,7 @@ kroki:
     narration:
       A: Tę samą liczbę można odczytać z tabeli trzech wierszy. W sali nie układamy skomplikowanego rachunku — wystarczy wiedzieć, że to ten sam wynik.
       B: Iloczyn mieszany [a, b, c] jest równy wyznacznikowi macierzy, której wiersze to a, b i c.
-      C: Klasyczne obliczenia zastępujemy wyznacznikiem macierzy o wierszach a, b i c. Wynik to to samo S. Reguła Sarrusa zostaje w implementacji jako opcja rachunku, nie jako osobny tok sali v4.0.
+      C: "Podobnie jak przy iloczynie wektorowym, iloczyn mieszany liczymy jako wyznacznik macierzy o wierszach a, b i c. Znasz już regułę Sarrusa. Spójrz na obliczenia na tablicy."
     scene:
       dim: 3
       axisRange: 6
@@ -1519,7 +1553,7 @@ kroki:
     mode: goal
     narration:
       A: Cztery pinezki leżą na jednej kartce, gdy trzy kroki między nimi dają puste pudełko. Połóż c na ramce a i b.
-      B: "Cztery punkty leżą na jednej płaszczyźnie, gdy iloczyn mieszany wektorów AB, AC i AD wynosi zero. Tu: połóż c w płaszczyźnie a i b."
+      B: "Koplanarność trzech wektorów oznacza, że leżą w jednej płaszczyźnie. Ustaw c w płaszczyźnie wyznaczonej przez a i b. Objętość bryły i iloczyn mieszany wynoszą wtedy zero."
       C: Współpłaszczyznowość punktów A, B, C, D jest równoważna komplanarności wektorów AB, AC i AD, czyli [AB, AC, AD] = 0. Ustaw c w płaszczyźnie a i b — objętość i iloczyn mieszany wynoszą wtedy zero.
     scene:
       dim: 3
@@ -1594,8 +1628,8 @@ kroki:
     mode: explore
     narration:
       A: Jedna liczba opisuje trójkę. Jej wielkość to objętość, zero — wszystko leży płasko. Koniec kursu. Brawo!
-      B: Jedna liczba opisuje trójkę wektorów. Jej wartość bezwzględna to objętość, a zero oznacza, że wektory leżą w jednej płaszczyźnie. Koniec kursu.
-      C: "Na tym kończymy kurs: od R² i R³ przez wektory aż do iloczynów skalarnego, wektorowego i mieszanego. Zero iloczynu mieszanego to komplanarność; wartość bezwzględna to objętość. Gratulacje!"
+      B: "Jedna liczba opisuje trójkę wektorów. Jej wartość bezwzględna to objętość, a zero oznacza, że wektory leżą w jednej płaszczyźnie. Na tym kończymy kurs algebry wektorowej. Gratulacje!"
+      C: "Na tym kończymy ten krótki kurs. Przeszliśmy od układu dwuwymiarowego do trójwymiarowego, przez wektory, aż do iloczynów skalarnego, wektorowego i mieszanego. Zero iloczynu mieszanego to komplanarność, a wartość bezwzględna to objętość. Gratulacje!"
     scene:
       dim: 3
       axisRange: 6

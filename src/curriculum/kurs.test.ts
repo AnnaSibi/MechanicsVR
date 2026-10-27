@@ -248,6 +248,22 @@ kroki:
     const s8 = mixed.find((step) => step.id === '5.3.02')!
     expect(s8.scene.vectors.map((vector) => vector.constraint)).toEqual(['tip', 'tip', 'tip'])
     expect(s8.narration.B).toMatch(/długość i kierunek/)
+    const cut = mixed.find((step) => step.id === '5.4.01')!
+    expect(cut.scene.division).toBe('cut')
+    expect(cut.goal).toMatchObject({ type: 'touch-all', ids: ['a', 'b'], ordered: true })
+    const polowki = mixed.find((step) => step.id === '5.4.02')!
+    expect(polowki.scene.division).toBe('halves')
+    expect(polowki.narration.B).toMatch(/połow/)
+    const ostroslup = mixed.find((step) => step.id === '5.4.03')!
+    expect(ostroslup.scene.division).toBe('pyramid')
+    expect(ostroslup.narration.B).toMatch(/jedną trzecią/)
+    expect(ostroslup.narration.B).toMatch(/wysokość/)
+    const trzy = mixed.find((step) => step.id === '5.4.04')!
+    expect(trzy.scene.division).toBe('three')
+    expect(trzy.goal).toMatchObject({ type: 'touch-all', ids: ['origin', 'a', 'b', 'c'] })
+    const ulamki = mixed.find((step) => step.id === '5.4.05')!
+    expect(ulamki.scene.division).toBe('fractions')
+    expect(ulamki.goal).toMatchObject({ type: 'touch-all', ids: ['solid-1', 'solid-half', 'solid-sixth'], ordered: true })
     expect(filled(5, '5')[0]?.narration.A).toMatch(/Jaka jest objętość/)
   })
 

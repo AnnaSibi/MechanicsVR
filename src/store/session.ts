@@ -78,6 +78,8 @@ type SessionState = {
   prev: () => void
   resetStepRuntime: () => void
   touch: (id: string) => void
+  /** Po animacji cięcia równoległościanu. */
+  advanceAfterDivision: () => void
   answerQuiz: (index: number) => void
   updateVectorPose: (id: string, pose: Pose) => void
   updatePoint: (id: string, position: Vec3) => void
@@ -646,6 +648,16 @@ export const useSession = create<SessionState>((set, get) => ({
     })
   },
 
+  advanceAfterDivision: () => {
+    const step = get().step()
+    if (step.scene.division !== 'cut') return
+    if (get().verdict === 'ok') return
+    const goal = step.goal
+    if (goal.type !== 'touch-all') return
+    if (!goal.ids.every((id) => get().touched.includes(id))) return
+    succeed(get, set)
+  },
+
   touch: (id) => {
     const step = get().step()
     const goal = step.goal
@@ -695,7 +707,10 @@ export const useSession = create<SessionState>((set, get) => ({
       }
       const nextTouched = get().touched.includes(id) ? get().touched : [...get().touched, id]
       set({ touched: nextTouched, feedback: null })
-      if (goal.ids.every((x) => nextTouched.includes(x))) succeed(get, set)
+      if (goal.ids.every((x) => nextTouched.includes(x))) {
+        if (step.scene.division === 'cut') return
+        succeed(get, set)
+      }
     }
   },
 

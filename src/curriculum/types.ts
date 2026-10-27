@@ -129,6 +129,9 @@ export type SarrusKind = 'cross-frame' | 'cross-copy' | 'cross-plus' | 'cross-mi
 
 export type SolidKind = '1' | '1/2' | '1/6'
 
+/** Animacja podziału równoległościanu: cięcie, połówki, ostrosłup, trzy ostrosłupy, ułamki. */
+export type DivisionMode = 'cut' | 'halves' | 'pyramid' | 'three' | 'fractions'
+
 export type BrickSpec = {
   i: number
   j: number
@@ -175,6 +178,8 @@ export type SceneSpec = {
   sarrus?: SarrusKind
   heightLine?: boolean
   solids?: SolidKind[]
+  /** Animowany podział równoległościanu na graniastosłup i ostrosłupy. */
+  division?: DivisionMode
   permutationBoard?: boolean
   antisymToggle?: boolean
   swapCrossToggle?: boolean
