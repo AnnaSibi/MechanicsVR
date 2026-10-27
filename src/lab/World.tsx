@@ -9,8 +9,8 @@ import { useSession, type Pose } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
 import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks, VersorMovie } from './Interactives'
 import {
-  AxisComponents,
   ComponentChain,
+  ComponentPanel,
   DemoOrbitB,
   FaceShadows,
   FractionSolids,
@@ -41,6 +41,7 @@ function CameraRig({ dim }: { dim: 2 | 3 }) {
 }
 
 export function World() {
+  const moduleId = useSession((s) => s.moduleId)
   const stepIndex = useSession((s) => s.stepIndex)
   const steps = useSession((s) => s.steps)
   const poses = useSession((s) => s.poses)
@@ -129,8 +130,8 @@ export function World() {
       )}
       {scene.faceShadows && pair && <FaceShadows spec={pair} poses={poses} />}
       {scene.chainComponents && <ComponentChain poses={poses} dim={scene.dim} />}
-      {scene.axisComponents && scene.matrix && (
-        <AxisComponents poses={poses} aId={scene.matrix.aId} bId={scene.matrix.bId} dim={scene.dim} />
+      {moduleId === 3 && scene.matrix?.visible && (
+        <ComponentPanel poses={poses} aId={scene.matrix.aId} bId={scene.matrix.bId} />
       )}
       {scene.sarrus && <SarrusBoard kind={scene.sarrus} poses={poses} />}
       {scene.heightLine && scene.parallelepiped && <HeightLine spec={scene.parallelepiped} poses={poses} />}

@@ -155,27 +155,32 @@ kroki:
 
     expect(getModule(3).steps.find((s) => s.id === '3.1.08')?.narration.C).toMatch(/część antysymetryczna/)
     const os = getModule(3).steps
-    const pierwszy = os.find((s) => s.id === '3.1.01')!
-    expect(pierwszy.scene.vectors.find((v) => v.id === 'ta')?.constraint).toBeUndefined()
-    expect(pierwszy.scene.vectors.find((v) => v.id === 'ta')?.to).toEqual([3, 0, 0])
-    expect(pierwszy.scene.vectors.find((v) => v.id === 'tb')?.constraint).toBe('tip')
-    const drugi = os.find((s) => s.id === '3.1.02')!
-    expect(drugi.scene.vectors.map((v) => v.constraint)).toEqual(['tip', 'tip'])
-    expect(os.find((s) => s.id === '3.1.03')?.scene.matrix?.highlight).toBe('off')
-    for (const id of ['3.1.05', '3.1.06', '3.1.07'] as const) {
-      expect(os.find((s) => s.id === id)?.goal.type, id).toBe('product-xx')
+    const przyklad = (id: string) => os.find((s) => s.id === id)!
+    const konce = (id: string) => {
+      const step = przyklad(id)
+      const delta = (vectorId: string) => {
+        const vector = step.scene.vectors.find((v) => v.id === vectorId)!
+        return vector.to.map((value, index) => value - vector.from[index])
+      }
+      return [delta('ta'), delta('tb')]
     }
-    expect(os.find((s) => s.id === '3.1.05')?.goal).toMatchObject({ row: 0, col: 1, value: 6 })
-    expect(os.find((s) => s.id === '3.1.06')?.goal).toMatchObject({ row: 1, col: 2, value: 6 })
-    expect(os.find((s) => s.id === '3.1.07')?.goal).toMatchObject({ row: 0, col: 1, value: 6 })
-    const nnz = (vector: { from: number[]; to: number[] }) =>
-      [0, 1, 2].filter((i) => Math.abs(vector.to[i]! - vector.from[i]!) > 0.2).length
-    for (const id of ['3.1.04', '3.1.05', '3.1.06'] as const) {
-      const step = os.find((s) => s.id === id)!
-      expect(step.scene.axisComponents, id).toBe(true)
-      const ta = step.scene.vectors.find((v) => v.id === 'ta')!
-      const tb = step.scene.vectors.find((v) => v.id === 'tb')!
-      expect(nnz(ta) + nnz(tb), id).toBeGreaterThanOrEqual(3)
+    expect(konce('3.1.01')).toEqual([[4, 0, 0], [2, 0, 0]])
+    expect(przyklad('3.1.01').scene.vectors.every((v) => v.constraint == null)).toBe(true)
+    expect(konce('3.1.02')).toEqual([[4, 0, 0], [0, 3, 0]])
+    expect(konce('3.1.03')).toEqual([[1, 2, 3], [1, 2, 3]])
+    expect(przyklad('3.1.03').scene.matrix?.highlight).toBe('off')
+    expect(konce('3.1.04')).toEqual([[1, 2, 0], [-2, 1, 0]])
+    expect(konce('3.1.06')).toEqual([[5, 0.2, 0], [5, 0.2, 0]])
+    expect(konce('3.1.07')).toEqual([[1, 0, 2], [0, 3, 1]])
+    expect(przyklad('3.1.08').scene.vectors.map((v) => v.constraint)).toEqual(['tip', 'tip'])
+    const kolumnaNowa = przyklad('3.1.05')
+    expect(kolumnaNowa.goal).toMatchObject({ type: 'product-xx', row: 0, col: 1, value: 12 })
+    expect(kolumnaNowa.scene.vectors.find((v) => v.id === 'ta')?.to).toEqual([3, 1, 0])
+    expect(kolumnaNowa.scene.vectors.find((v) => v.id === 'tb')).toMatchObject({ to: [2, 0, 0], constraint: 'tip' })
+    expect(kolumnaNowa.scene.snaps[0]?.position).toEqual([2, 4, 0])
+    for (const id of ['3.1.01', '3.1.02', '3.1.04', '3.1.05', '3.1.06', '3.1.07'] as const) {
+      expect(przyklad(id).scene.axisComponents, id).toBe(true)
+      expect(przyklad(id).narration.B, id).not.toMatch(/tensor/)
     }
     const quizyNormy = ['3.2.01', '3.2.01b', '3.2.01c'].map((id) => os.find((s) => s.id === id)!)
     expect(quizyNormy.map((s) => s.goal.type)).toEqual(['quiz', 'quiz', 'quiz'])
@@ -188,25 +193,6 @@ kroki:
     expect(os.slice(0, przedNorma).some((s) => s.scene.normalizeToggle)).toBe(false)
     expect(os.find((s) => s.id === '3.2.02')?.scene.normalizeToggle).toBe(true)
     expect(os.find((s) => s.id === '3.2.02')?.scene.matrix?.normalized).not.toBe(true)
-    const naZywo = os.find((s) => s.id === '3.1.04')!
-    const ax = naZywo.scene.vectors.find((v) => v.id === 'ta')!
-    const bx = naZywo.scene.vectors.find((v) => v.id === 'tb')!
-    expect(ax.constraint).toBe('tip')
-    expect((ax.to[0] - ax.from[0]) * (bx.to[1] - bx.from[1])).toBe(4)
-    expect(naZywo.scene.snaps[0]?.position).toEqual([3, 1, 0])
-    expect(naZywo.scene.snaps[0]?.position[0]! * (bx.to[1] - bx.from[1])).toBe(6)
-    const kolumna = os.find((s) => s.id === '3.1.05')!
-    const az = kolumna.scene.vectors.find((v) => v.id === 'ta')!
-    const bz = kolumna.scene.vectors.find((v) => v.id === 'tb')!
-    expect(kolumna.scene.snaps[0]?.position).toEqual([0, 3, 0])
-    expect((az.to[0] - az.from[0]) * kolumna.scene.snaps[0]!.position[1]!).toBe(6)
-    expect(az.to).toEqual([2, -1, 1])
-    expect(bz.constraint).toBe('scale')
-    expect(bz.to).toEqual([0, 1, 0])
-    const wiersz = os.find((s) => s.id === '3.1.06')!
-    expect(wiersz.scene.snaps[0]?.position).toEqual([1, 3, -1])
-    const bw = wiersz.scene.vectors.find((v) => v.id === 'tb')!
-    expect(wiersz.scene.snaps[0]!.position[1]! * (bw.to[2] - bw.from[2])).toBe(6)
     expect(filled(3, '3')[0]?.narration.A).toMatch(/kąt prosty/)
     expect(getModule(3).steps[0]?.id).toBe('3.1.01')
     expect(getModule(3).steps[0]?.section).toMatch(/Iloczyn tensorowy/)

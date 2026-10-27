@@ -308,6 +308,18 @@ export function SnapRing({ spec, dim }: { spec: SnapSpec; dim: 2 | 3 }) {
   return <group position={spec.position}>{rings}</group>
 }
 
+/** Prawa krawędź układu. Lewa karta składowych jest odbiciem tego punktu. */
+export const TENSOR_ANCHOR: [number, number, number] = [4.6, 2.4, 0]
+
+function boardNumber(n: number, normalized: boolean): string {
+  if (normalized) return fmt(n, 2)
+  const mag = Math.abs(n)
+  if (mag < 0.005) return '0'
+  if (mag < 1) return fmt(n, 2)
+  if (Math.abs(n - Math.round(n)) < 0.05) return fmt(n, 0)
+  return fmt(n, 1)
+}
+
 function cellLit(highlight: MatrixSpec['highlight'], i: number, j: number): boolean {
   switch (highlight) {
     case 'diag':
@@ -354,7 +366,7 @@ export function TensorGrid({
   const F = frobenius(raw) || 1
   const shown = normalized ? raw.map((row) => row.map((v) => v / F)) : raw
   const axes = ['x', 'y', 'z'] as const
-  const origin: [number, number, number] = [4.6, 2.4, 0]
+  const origin = TENSOR_ANCHOR
   const cell = 0.72
   const title = mode === 'antisym' ? 'a⊗b − b⊗a' : 'a ⊗ b'
   const axisTag = (letter: string, axis: (typeof axes)[number], value: number) => {
@@ -412,7 +424,7 @@ export function TensorGrid({
                 />
               </mesh>
               <WorldLabel position={[0, 0, 0.08]} fontSize={0.12} color="#f8fafc">
-                {fmt(value, normalized ? 2 : 1)}
+                {boardNumber(value, normalized)}
               </WorldLabel>
             </group>
           )

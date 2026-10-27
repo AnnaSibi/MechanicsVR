@@ -18,7 +18,7 @@ import { useSession, type Pose } from '../store/session'
 import { AXIS, lookAlong, v3 } from './math3'
 import { VectorArrow } from './VectorArrow'
 import { WorldLabel } from './WorldLabel'
-import { usePointDrag } from './Interactives'
+import { TENSOR_ANCHOR, usePointDrag } from './Interactives'
 
 function poseVec(pose?: Pose): Vec3 {
   if (!pose) return [0, 0, 0]
@@ -242,76 +242,76 @@ const COMPONENT_AXES = [
   { i: 2 as const, name: 'z', sub: '_z', color: AXIS.z },
 ]
 
-function ComponentStubs({
-  pose,
+function compLabel(n: number): string {
+  const mag = Math.abs(n)
+  const digits = mag < 0.005 ? 0 : mag < 1 ? 2 : Math.abs(n - Math.round(n)) < 0.05 ? 0 : 1
+  return fmt(n, digits).replace('-', '−')
+}
+
+function ComponentCard({
   letter,
-  shift,
-  dim,
+  color,
+  value,
+  y,
 }: {
-  pose: Pose
   letter: string
-  shift: Vec3
-  dim: 2 | 3
+  color: string
+  value: Vec3
+  y: number
 }) {
-  const tail: Vec3 = [pose.from[0] + shift[0], pose.from[1] + shift[1], pose.from[2] + shift[2]]
   return (
-    <>
-      {COMPONENT_AXES.map((axis) => {
-        if (dim === 2 && axis.i === 2) return null
-        const value = pose.to[axis.i] - pose.from[axis.i]
-        if (Math.abs(value) < 0.12) return null
-        const tip: Vec3 = [tail[0], tail[1], tail[2]]
-        tip[axis.i] += value
-        const id = `comp-${letter}-${axis.name}`
-        const sign = value < 0 ? '−' : ''
+    <group position={[0, y, 0]}>
+      <mesh position={[-1.35, -0.22, -0.06]}>
+        <boxGeometry args={[2.55, 1.42, 0.03]} />
+        <meshStandardMaterial color="#0c1422" transparent opacity={0.78} />
+      </mesh>
+      <WorldLabel position={[-1.2, 0.26, 0.04]} fontSize={0.15} color={color}>
+        {`${letter} = (${compLabel(value[0])}, ${compLabel(value[1])}, ${compLabel(value[2])})`}
+      </WorldLabel>
+      {COMPONENT_AXES.map((axis, index) => {
+        const component = value[axis.i] ?? 0
+        const quiet = Math.abs(component) < 0.05
+        const len = quiet ? 0.14 : Math.min(1.55, Math.abs(component) * 0.3)
+        const row = -0.12 - index * 0.32
         return (
-          <VectorArrow
-            key={id}
-            spec={{
-              id,
-              from: tail,
-              to: tip,
-              color: axis.color,
-              label: `${letter}${axis.sub} ${sign}${fmt(Math.abs(value), 1)}`,
-              dashed: true,
-              opacity: 0.92,
-              pick: false,
-              segment: true,
-            }}
-            pose={{ from: tail, to: tip }}
-            dim={dim}
-            active={false}
-          />
+          <group key={axis.name} position={[0, row, 0]}>
+            <mesh position={[-0.72 - len / 2, 0, 0]}>
+              <boxGeometry args={[len, 0.09, 0.045]} />
+              <meshStandardMaterial
+                color={axis.color}
+                emissive={axis.color}
+                emissiveIntensity={quiet ? 0.05 : 0.4}
+                transparent
+                opacity={quiet ? 0.28 : 0.95}
+              />
+            </mesh>
+            <WorldLabel position={[-0.22, 0, 0.05]} fontSize={0.12} color={axis.color}>
+              {`${letter}${axis.sub}=${compLabel(component)}`}
+            </WorldLabel>
+          </group>
         )
       })}
-    </>
+    </group>
   )
 }
 
-/** Składowe dwóch wektorów jako kreski na osiach. Druga trójka jest odsunięta, gdy ogony się pokrywają. */
-export function AxisComponents({
+/** Lewa karta: u góry a, u dołu b. Odbicie tablicy a⊗b stojącej po prawej. */
+export function ComponentPanel({
   poses,
   aId,
   bId,
-  dim,
 }: {
   poses: Record<string, Pose>
   aId: string
   bId: string
-  dim: 2 | 3
 }) {
   const a = poses[aId]
   const b = poses[bId]
   if (!a || !b) return null
-  const sameTail =
-    Math.abs(a.from[0] - b.from[0]) < 0.2 &&
-    Math.abs(a.from[1] - b.from[1]) < 0.2 &&
-    Math.abs(a.from[2] - b.from[2]) < 0.2
-  const bShift: Vec3 = sameTail ? [0.62, -0.48, 0.28] : [0, 0, 0]
   return (
-    <group>
-      <ComponentStubs pose={a} letter="a" shift={[0, 0, 0]} dim={dim} />
-      <ComponentStubs pose={b} letter="b" shift={bShift} dim={dim} />
+    <group position={[-TENSOR_ANCHOR[0], TENSOR_ANCHOR[1], TENSOR_ANCHOR[2]]}>
+      <ComponentCard letter="a" color="#ffd166" value={poseVec(a)} y={0.85} />
+      <ComponentCard letter="b" color="#66f0ff" value={poseVec(b)} y={-0.85} />
     </group>
   )
 }
