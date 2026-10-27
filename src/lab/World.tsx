@@ -113,6 +113,12 @@ export function World() {
       {scene.sumGhost !== false && !scene.parallelogram && !scene.crossProduct && !scene.parallelepiped && (
         <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
       )}
+      {scene.parallelepiped && !scene.solids && !scene.division && (
+        <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />
+      )}
+      {scene.division && scene.parallelepiped && (
+        <VolumeDivision key={scene.division} mode={scene.division} spec={scene.parallelepiped} poses={poses} />
+      )}
       {scene.vectors.map((v) => (
         <VectorArrow
           key={v.id}
@@ -123,12 +129,6 @@ export function World() {
           integerSnap={Boolean(scene.integerSnap)}
         />
       ))}
-      {scene.parallelepiped && !scene.solids && !scene.division && (
-        <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />
-      )}
-      {scene.division && scene.parallelepiped && (
-        <VolumeDivision mode={scene.division} spec={scene.parallelepiped} poses={poses} />
-      )}
       {scene.crossProduct && !hasStaticCross && (
         <LiveCross poses={scene.permutationBoard ? remapped : poses} swapped={swapCross} dim={scene.dim} />
       )}

@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BufferAttribute, BufferGeometry, DoubleSide, Vector3 } from 'three'
 import type { DivisionMode, TripleRef } from '../curriculum/types'
-import { add, cross, dot, length, normalize, scale, type Vec3 } from '../lib/vec'
+import { add, cross, dot, length, normalize, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { lookAlong, v3 } from './math3'
 import { WorldLabel } from './WorldLabel'
@@ -161,7 +161,9 @@ function build(a: Vec3, b: Vec3, c: Vec3): Bundle {
   const n = cross(a, b)
   const nu = unit(n, [0, 1, 0])
   const h = dot(c, nu)
-  const dir = unit(add(a, b), [1, 0, 0])
+  const across = cross(sub(b, a), n)
+  const acrossU = unit(across, [1, 0, 0])
+  const dir = scale(acrossU, dot(add(a, b), acrossU) >= 0 ? 1 : -1)
   const pts = [O, A, B, C, AC, BC, AB, ABC]
   return {
     box,
@@ -283,9 +285,9 @@ export function VolumeDivision({
   const sep = mode === 'cut' && !armed ? 0 : opening
   const plane = mode === 'cut' ? (armed ? Math.max(0, 1 - opening) * ease(elapsed / 0.7) : 0.22 + 0.18 * Math.sin(elapsed * 3)) : 0.15 * (1 - sep)
   const showBox = sep < 0.04
-  const gap = 1.05 * sep
-  const nearAt = shift([0, 0, 0], geo.dir, -0.62 * gap)
-  const farAt = shift([0, 0, 0], geo.dir, 0.62 * gap)
+  const gap = 1.7 * sep
+  const nearAt = shift([0, 0, 0], geo.dir, -gap)
+  const farAt = shift([0, 0, 0], geo.dir, gap)
 
   return (
     <group>
@@ -322,15 +324,15 @@ export function VolumeDivision({
 }
 
 function PyramidSplit({ geo, elapsed, fan }: { geo: Bundle; elapsed: number; fan: boolean }) {
-  const grow = fan ? 1 : ease((elapsed - 1.15) / 1.5)
-  const split = fan ? ease(elapsed / 1.7) : ease((elapsed - 3.6) / 2.1)
+  const grow = fan ? 1 : ease((elapsed - 4) / 2.4)
+  const split = fan ? ease(elapsed / 2.4) : ease((elapsed - 8) / 2.8)
   const shell = fan ? 0.05 : 0.3 * (1 - split)
-  const travel = (fan ? 1.55 : 1.25) * split
+  const travel = (fan ? 2.5 : 2.15) * split
   const caption = fan
     ? 'trzy ostrosłupy o tej samej objętości'
-    : elapsed < 1.3
+    : elapsed < 4
       ? 'graniastosłup = pole × wysokość = 1/2'
-      : elapsed < 3.7
+      : elapsed < 8
         ? 'ta sama podstawa i ta sama wysokość'
         : 'ostrosłup = 1/3 graniastosłupa = 1/6'
   return (
@@ -346,7 +348,7 @@ function PyramidSplit({ geo, elapsed, fan }: { geo: Bundle; elapsed: number; fan
         </WorldLabel>
       </group>
       <group position={shift([0, 0, 0], geo.slideA, travel)}>
-        <Glass geos={geo.tetB} color="#5dff8a" opacity={0.48 * Math.max(grow * 0.35, split)} />
+        <Glass geos={geo.tetB} color="#5dff8a" opacity={0.5 * split} />
         {split > 0.35 && (
           <WorldLabel position={shift(geo.labelNear, geo.slideA, 0.2)} fontSize={0.16} color="#c8ffd8">
             1/6
@@ -354,7 +356,7 @@ function PyramidSplit({ geo, elapsed, fan }: { geo: Bundle; elapsed: number; fan
         )}
       </group>
       <group position={shift([0, 0, 0], geo.slideB, travel)}>
-        <Glass geos={geo.tetC} color="#66f0ff" opacity={0.48 * Math.max(grow * 0.35, split)} />
+        <Glass geos={geo.tetC} color="#66f0ff" opacity={0.5 * split} />
         {split > 0.35 && (
           <WorldLabel position={shift(geo.labelFar, geo.slideB, 0.15)} fontSize={0.16} color="#c9f7ff">
             1/6
