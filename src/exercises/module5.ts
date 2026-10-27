@@ -1,6 +1,28 @@
-import { scalarTriple } from '../lib/vec'
+import { scalarTriple, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_C, r3, st, startTip } from './helpers'
 import { fmtV, notCollinear, pick, quiz, thirdIndependent, type Rng, shuffle } from './rng'
+
+const BINS5 = ['−16 … −13', '−12 … −9', '−8 … −5', '−4 … −1', '0', '1 … 4', '5 … 8', '9 … 12', '13 … 16']
+const GRID = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
+
+function bin5(V: number): number {
+  if (V === 0) return 4
+  if (V < -12) return 0
+  if (V < -8) return 1
+  if (V < -4) return 2
+  if (V < 0) return 3
+  if (V <= 4) return 5
+  if (V <= 8) return 6
+  if (V <= 12) return 7
+  return 8
+}
+
+function mLabel(k: number): string {
+  if (k === 0) return '0'
+  if (k === 1) return 'M'
+  if (k === -1) return '−M'
+  return `${k < 0 ? '−' : ''}${Math.abs(k)}M`
+}
 
 export function buildModule5(rng: Rng) {
   return assemble('m5', [ex51(rng), ex52(rng), ex53(rng), ex54(rng), ex55(rng), ex56(rng)])
@@ -21,7 +43,7 @@ function ex51(rng: Rng) {
       '5.1a',
       'Ćwiczenie 5.1 — ustaw a, b, c',
       'Ustaw a',
-      `Ustaw a = ${fmtV(a)} na całkowitej siatce. Współrzędne są na tablicy.`,
+      `Ustaw zielony wektor a według tablicy docelowej ${fmtV(a)}. Gdy składowa jest poprawna, grot siada na siatce całkowitej. Potem odsłonisz iloczyn mieszany i ocenisz, czy wektory są komplanarne.`,
       r3({
         vectors: [arrow('a', startTip(a, [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
         integerSnap: true,
@@ -33,7 +55,7 @@ function ex51(rng: Rng) {
       '5.1b',
       'Ćwiczenie 5.1 — ustaw a, b, c',
       'Ustaw b',
-      `Ustaw b = ${fmtV(b)}.`,
+      `Teraz niebieski wektor b według tablicy ${fmtV(b)}. Te same zasady: tablica docelowa i snap do siatki całkowitej.`,
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -48,7 +70,7 @@ function ex51(rng: Rng) {
       '5.1c',
       'Ćwiczenie 5.1 — ustaw a, b, c',
       'Ustaw c',
-      `Ustaw c = ${fmtV(c)}.`,
+      `Czerwony wektor c ustaw według tablicy ${fmtV(c)}. Gdy c leży w płaszczyźnie a i b, iloczyn mieszany jest zerem — to komplanarność.`,
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -65,7 +87,7 @@ function ex51(rng: Rng) {
       '5.1d',
       'Ćwiczenie 5.1 — współpłaszczyznowość',
       '[a, b, c]',
-      `Iloczyn mieszany [a, b, c] = ${S}. Czy wektory są współpłaszczyznowe?`,
+      `Iloczyn mieszany [a, b, c] = ${S}. Czy wektory są komplanarne, czyli współpłaszczyznowe? Wybierz TAK albo NIE.`,
       r3({
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
@@ -96,7 +118,7 @@ function ex52(rng: Rng) {
       '5.2a',
       'Ćwiczenie 5.2 — zadana objętość',
       'V = 0',
-      'Najpierw ustaw c tak, aby objętość |[a, b, c]| wynosiła 0 — c leży w płaszczyźnie a i b.',
+      'Dane są dwa wektory i docelowa objętość. Zanim trafisz w V*, ustaw c tak, by V = 0 — trzeci wektor leży wtedy w płaszczyźnie dwóch pozostałych.',
       r3(base),
       { type: 'triple-volume', mode: 'abs', value: 0 },
     ),
@@ -104,7 +126,7 @@ function ex52(rng: Rng) {
       '5.2b',
       'Ćwiczenie 5.2 — zadana objętość',
       `V = ${V}`,
-      `Teraz ustaw c tak, aby |[a, b, c]| wynosiło ${V}. Możesz obracać nieznany wektor.`,
+      `Ustaw trzeci wektor tak, by objętość |V| wynosiła ${V}. Znak wyniku może być dodatni albo ujemny — ważna jest wartość bezwzględna.`,
       r3({
         ...base,
         vectors: [
@@ -112,6 +134,22 @@ function ex52(rng: Rng) {
           arrow('b', b, C_B, { label: 'b' }),
           arrow('c', startC, C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
         ],
+      }),
+      { type: 'triple-volume', mode: 'abs', value: V },
+    ),
+    st(
+      '5.2c',
+      'Ćwiczenie 5.2 — inna niewiadoma',
+      `Szukasz a, V = ${V}`,
+      `Ta sama objętość, inna niewiadoma. Tym razem dane są b i c, a szukasz a tak, by |[a, b, c]| = ${V}.`,
+      r3({
+        vectors: [
+          arrow('a', [0, 0, 2], C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' }),
+          arrow('b', b, C_B, { label: 'b' }),
+          arrow('c', [0, 0, 1], C_C, { label: 'c' }),
+        ],
+        integerSnap: true,
+        parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
       }),
       { type: 'triple-volume', mode: 'abs', value: V },
     ),
@@ -139,7 +177,7 @@ function ex53(rng: Rng) {
       '5.3a',
       'Ćwiczenie 5.3 — macierz 3×3 i Sarrus',
       'Wypełnij macierz',
-      `Wypełnij dziewięć składowych macierzy. Dotykaj etykiet w kolejności wierszy a, b, c. a = ${fmtV(a)}, b = ${fmtV(b)}, c = ${fmtV(c)}.`,
+      `Z składowych ułożysz macierz wyznacznika: wiersz to wektor, kolumna to oś. a = ${fmtV(a)}, b = ${fmtV(b)}, c = ${fmtV(c)}. W macierzy świeci się kolejne pole. Dotykaj etykiet w kolejności wierszy a, b i c.`,
       r3({
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
         sarrus: 'triple',
@@ -155,7 +193,7 @@ function ex53(rng: Rng) {
       '5.3b',
       'Ćwiczenie 5.3 — wynik Sarrusa',
       'Odczytaj S',
-      'Schemat Sarrusa jest gotowy. Ile wynosi [a, b, c]?',
+      'Macierz gotowa. Reguła Sarrusa dopisze kolumny, zbierze iloczyny i pokaże wyznacznik. Ile wynosi [a, b, c]? To ta sama liczba co det.',
       r3({
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
         sarrus: 'triple',
@@ -167,54 +205,81 @@ function ex53(rng: Rng) {
   ]
 }
 
+function boundedTriple(rng: Rng): { a: Vec3; b: Vec3; c: Vec3; V: number } {
+  for (let i = 0; i < 40; i++) {
+    const [a, b] = notCollinear(rng, -2, 2, 3)
+    const c = thirdIndependent(rng, a, b, -2, 2)
+    const V = scalarTriple(a, b, c)
+    if (Math.abs(V) <= 16 && Number.isInteger(V)) return { a, b, c, V }
+  }
+  return { a: [2, 0, 0], b: [0, 2, 0], c: [0, 0, 2], V: 8 }
+}
+
 function ex54(rng: Rng) {
-  const [a, b] = notCollinear(rng, -2, 2, 3)
-  const c = thirdIndependent(rng, a, b, -2, 2)
-  const V = scalarTriple(a, b, c)
-  const lo = V - 3
-  const hi = V + 3
-  const q = quiz(rng, `${lo} … ${hi}`, [`${lo - 10} … ${hi - 10}`, `${lo + 10} … ${hi + 10}`])
+  const { a, b, c, V } = boundedTriple(rng)
   return [
     st(
-      '5.4',
+      '5.4a',
       'Ćwiczenie 5.4 — oszacuj objętość',
-      'Rząd wielkości',
-      'Obejrzyj równoległościan. Nie pokazuję liczby — oszacuj [a, b, c] co do rzędu wielkości.',
+      'Przedział',
+      'Przyjrzyj się układowi i bryle, bez odczytywania współrzędnych. Oceń grubość równoległościanu i orientację, a potem wskaż przedział iloczynu mieszanego. Zero oznacza układ komplanarny.',
       r3({
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
         hideReadouts: true,
       }),
-      { type: 'quiz', options: q.options, correct: q.correct },
-      { wrongText: `Wartość wynosi ${V}.` },
+      { type: 'quiz', options: [...BINS5], correct: bin5(V) },
+      { wrongText: 'To inny przedział. Większa bryła daje większy moduł, a znak bierze się z orientacji.' },
+    ),
+    st(
+      '5.4b',
+      'Ćwiczenie 5.4 — odsłona',
+      'Wartość',
+      `Oto dokładna wartość: [a, b, c] = ${V}. Porównaj ją z przedziałem, który wybrałeś.`,
+      r3({
+        vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
+        parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
+        formula: `[a, b, c] = ${V}`,
+      }),
+      { type: 'continue' },
     ),
   ]
 }
 
+function axisScales(rng: Rng): [number, number, number] {
+  for (let i = 0; i < 40; i++) {
+    const sa = pick(rng, [1, -1, 2])
+    const sb = pick(rng, [1, -1, 2])
+    const sc = pick(rng, [1, -1, 2])
+    const product = sa * sb * sc
+    if (product !== 0 && Math.abs(product) <= 3) return [sa, sb, sc]
+  }
+  return [1, 1, 1]
+}
+
 function ex55(rng: Rng) {
-  const sa = pick(rng, [1, 2, -1])
-  const sb = pick(rng, [1, 2, -2])
-  const sc = pick(rng, [1, -1, 2])
+  const [sa, sb, sc] = axisScales(rng)
   const M = sa * sb * sc
   const pose = {
     a: arrow('a', [sa, 0, 0], C_A, { label: 'a' }),
     b: arrow('b', [0, sb, 0], C_B, { label: 'b' }),
     c: arrow('c', [0, 0, sc], C_C, { label: 'c' }),
   }
-  const mq = quiz(rng, String(M), [String(-M === M ? 2 : -M), String(M === 0 ? 2 : M * 2)])
-  const actions = [
-    { q: 'Zamień a z b. Co się dzieje z M?', ok: 'zmienia znak', bad: ['zostaje to samo', 'spada do zera'] },
-    { q: 'Zamień b z c. Co się dzieje z M?', ok: 'zmienia znak', bad: ['zostaje to samo', 'spada do zera'] },
-    { q: 'Przesuń c równolegle do a. Co z M?', ok: 'bez zmiany', bad: ['mnoży się przez 2', 'zmienia znak'] },
-    { q: 'Odwróć zwrot c. Co z M?', ok: 'zmienia znak', bad: ['bez zmiany', 'spada do zera'] },
-    { q: 'Podwój długość a. Co z M?', ok: 'mnoży się przez 2', bad: ['bez zmiany', 'zmienia znak'] },
-  ]
+  const grid = GRID.map(mLabel)
+  const onGrid = (value: number) => ({ type: 'quiz' as const, options: grid, correct: GRID.indexOf(value) })
+  const actions = shuffle(rng, [
+    { name: 'Kolejność a i b', q: 'Zamień kolejność a i b. Oszacuj wynik na siatce od −6M do 6M.', value: -M },
+    { name: 'Zwrot c', q: 'Odwróć zwrot c. Oszacuj wynik na siatce od −6M do 6M.', value: -M },
+    { name: 'Podwojenie a', q: 'Podwój długość a. Oszacuj wynik na siatce od −6M do 6M.', value: 2 * M },
+    { name: 'c równoległe do a', q: 'Ustaw c równolegle do a. Oszacuj wynik na siatce od −6M do 6M.', value: 0 },
+    { name: 'Kolejność b i c', q: 'Zamień kolejność b i c. Oszacuj wynik na siatce od −6M do 6M.', value: -M },
+  ])
   return [
     st(
       '5.5a',
       'Ćwiczenie 5.5 — skale osi jednostkowych',
       'Skala a',
-      `Osie startują jako wektory jednostkowe. Ustaw a na (${sa}, 0, 0).`,
+      `Zaczynasz od wersorów osi i objętości M = 1. Ustaw a na (${sa}, 0, 0). Każde skalowanie pomnoży objętość przez liczbę całkowitą.`,
       r3({
         vectors: [
           arrow('a', startTip([sa, 0, 0], [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' }),
@@ -262,28 +327,28 @@ function ex55(rng: Rng) {
       '5.5d',
       'Ćwiczenie 5.5 — oszacuj M',
       'Skala −6M … 6M',
-      'Oszacuj iloczyn mieszany na skali od −6M do 6M.',
+      'Oszacuj objętość równoległościanu — iloczyn mieszany ustawionych wektorów. Wybierz wartość na siatce od −6M do 6M.',
       r3({
         vectors: [pose.a, pose.b, pose.c],
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
         hideReadouts: true,
       }),
-      { type: 'quiz', options: mq.options, correct: mq.correct },
-      { wrongText: `[a, b, c] = ${M}.` },
+      onGrid(M),
+      { wrongText: `Wynik to ${mLabel(M)}.` },
     ),
     ...actions.map((item, i) => {
-      const q = quiz(rng, item.ok, item.bad)
       return st(
         `5.5q.${i}`,
         'Ćwiczenie 5.5 — działanie na M',
-        'Quiz',
+        item.name,
         item.q,
         r3({
           vectors: [pose.a, pose.b, pose.c],
           parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
+          hideReadouts: true,
         }),
-        { type: 'quiz', options: q.options, correct: q.correct },
-        { wrongText: item.ok },
+        onGrid(item.value),
+        { wrongText: `Wynik to ${mLabel(item.value)}.` },
       )
     }),
   ]
@@ -291,15 +356,15 @@ function ex55(rng: Rng) {
 
 function ex56(rng: Rng) {
   const cards = shuffle(rng, [
-    { expr: '[a, b, c]', kind: 'SKALAR' },
-    { expr: 'a × b', kind: 'WEKTOR' },
-    { expr: '(a × b) · c', kind: 'SKALAR' },
-    { expr: '(a × b) × c', kind: 'WEKTOR' },
-    { expr: 'a · (b × c)', kind: 'SKALAR' },
-    { expr: 'a × b × c', kind: 'BEZ SENSU' },
-    { expr: '[a, a, b]', kind: 'SKALAR' },
-    { expr: '(a · b) × c', kind: 'BEZ SENSU' },
-    { expr: '[a, b, a + b]', kind: 'SKALAR' },
+    { expr: 'a ∘ (b × c)', kind: 'SKALAR' },
+    { expr: '(a ∘ b) × c', kind: 'BEZ SENSU' },
+    { expr: '(a × b) ∘ c', kind: 'SKALAR' },
+    { expr: 'a × (b ∘ c)', kind: 'BEZ SENSU' },
+    { expr: '|a| · (b × c)', kind: 'WEKTOR' },
+    { expr: 'a × (b × c)', kind: 'WEKTOR' },
+    { expr: '(|a| ∘ b) × c', kind: 'WEKTOR' },
+    { expr: '|b| ∘ (a × c)', kind: 'WEKTOR' },
+    { expr: 'a ∘ |b × c|', kind: 'SKALAR' },
   ])
   const kinds = ['SKALAR', 'WEKTOR', 'BEZ SENSU']
   return cards.map((c, i) =>
@@ -307,7 +372,7 @@ function ex56(rng: Rng) {
       `5.6.${i}`,
       'Ćwiczenie 5.6 — skalar, wektor, bez sensu',
       c.expr,
-      `Sklasyfikuj wyrażenie ${c.expr}.`,
+      `Sklasyfikuj wyrażenie ${c.expr}. Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.`,
       r3({ formula: c.expr, formulaTitle: 'Wyrażenie' }),
       { type: 'quiz', options: kinds, correct: kinds.indexOf(c.kind) },
       { wrongText: `${c.expr} to ${c.kind}.` },

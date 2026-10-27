@@ -12,9 +12,16 @@ import {
   type Vec3,
 } from '../lib/vec'
 import { buildPractice } from './index'
-import { lengthChoice } from './module1'
 import { combo, fmtV } from './rng'
 import { startTip } from './helpers'
+
+function covers(label: string, value: number): boolean {
+  if (label === '0') return value === 0
+  const [loRaw, hiRaw] = label.split(' … ')
+  const lo = Number(loRaw?.replaceAll('−', '-'))
+  const hi = Number(hiRaw?.replaceAll('−', '-'))
+  return value >= lo && value <= hi
+}
 
 function disp(step: Step, id: string): Vec3 {
   const v = step.scene.vectors.find((x) => x.id === id)
@@ -122,7 +129,7 @@ describe('poprawność merytoryczna ćwiczeń', () => {
     }
   })
 
-  it('w ćwiczeniu 1.2 punkty nie mają podpisów P i Q, a quiz podaje długość', () => {
+  it('w ćwiczeniu 1.2 punkty nie mają podpisów P i Q, a składowe to Q − P', () => {
     for (const seed of seeds) {
       const steps = buildPractice(1, seed).steps.filter((s) => s.id.startsWith('1.2'))
       expect(steps.map((s) => s.id)).toEqual(['1.2a', '1.2b', '1.2c'])
@@ -132,14 +139,13 @@ describe('poprawność merytoryczna ćwiczeń', () => {
         expect(point.label ?? '', `seed ${seed}`).not.toMatch(/^[PQ]$/)
       }
       expect(placed.scene.snaps.filter((s) => s.id.startsWith('zmyłka-'))).not.toHaveLength(0)
-      const quizStep = steps[2]!
-      const vector = quizStep.scene.vectors[0]!
+      const confirm = steps[2]!
+      const vector = confirm.scene.vectors[0]!
       const dx = vector.to[0] - vector.from[0]
       const dy = vector.to[1] - vector.from[1]
-      expect(quizStep.goal.type).toBe('quiz')
-      if (quizStep.goal.type === 'quiz') {
-        expect(quizStep.goal.options[quizStep.goal.correct]).toBe(lengthChoice(dx, dy).answer)
-      }
+      expect(confirm.goal.type).toBe('continue')
+      expect(confirm.narration.B).toContain(`(${dx}, ${dy})`)
+      expect(confirm.scene.formula).toBe(`v = (${dx}, ${dy})`)
     }
   })
 
@@ -191,42 +197,146 @@ describe('poprawność merytoryczna ćwiczeń', () => {
       expect(step.goal.type).toBe('touch')
       if (step.goal.type === 'touch') {
         const target = disp(step, step.goal.id)
-        expect(step.narration.B).toBe(`Wskaż wektor ${combo(target)}.`)
+        expect(step.narration.B).toContain(combo(target))
+        expect(step.narration.B).toContain('kombinacji liniowej')
         expect(step.scene.vectors.filter((vector) => almostEqual(sub(vector.to, vector.from), target))).toHaveLength(1)
       }
     }
   })
 
-  it('w 2.4 są dwa różne wektory i żadna podpowiedź nie podaje wyniku', () => {
+  it('w 2.4 jest jeden kandydat równy λa i podpisany jest tylko a', () => {
     for (const seed of seeds) {
       const steps = buildPractice(2, seed).steps.filter((s) => s.id.startsWith('2.4'))
-      expect(steps.map((s) => s.id)).toEqual(['2.4a', '2.4b'])
-      for (const step of steps) {
-        expect(step.hint, `seed ${seed} ${step.id}`).toBeUndefined()
-        expect(step.scene.hideReadouts, `seed ${seed}`).toBe(true)
-        expect(step.wrongText ?? '', `seed ${seed}`).not.toMatch(/λ|zwrot|długość|\(/)
-        for (const vector of step.scene.vectors) {
-          expect(vector.label ?? '', `seed ${seed} ${vector.id}`).toBe('')
-        }
-        expect(step.goal.type).toBe('touch')
-        if (step.goal.type === 'touch') {
-          const target = disp(step, step.goal.id)
-          expect(step.scene.vectors.filter((vector) => almostEqual(sub(vector.to, vector.from), target))).toHaveLength(1)
-        }
+      expect(steps.map((s) => s.id)).toEqual(['2.4'])
+      const step = steps[0]!
+      expect(step.hint, `seed ${seed}`).toBeUndefined()
+      expect(step.scene.hideReadouts, `seed ${seed}`).toBe(true)
+      expect(step.scene.vectors.find((vector) => vector.id === 'a')?.label).toBe('a')
+      for (const vector of step.scene.vectors.filter((item) => item.id.startsWith('c'))) {
+        expect(vector.label ?? '', `seed ${seed} ${vector.id}`).toBe('')
       }
-      const coords = steps[0]!
-      const combination = steps[1]!
-      expect(coords.goal.type).toBe('touch')
-      expect(combination.goal.type).toBe('touch')
-      if (coords.goal.type === 'touch' && combination.goal.type === 'touch') {
-        const given = disp(coords, coords.goal.id)
-        const named = disp(combination, combination.goal.id)
-        expect(almostEqual(given, named), `seed ${seed}`).toBe(false)
-        expect(length(cross(given, named)), `seed ${seed}`).toBeGreaterThan(1e-6)
-        expect(coords.narration.B).toBe(`Wskaż wektor o współrzędnych ${fmtV(given)}.`)
-        expect(combination.narration.B).toBe(`Wskaż wektor ${combo(named)}.`)
-        expect(combination.narration.B).not.toMatch(/\(/)
+      const lamRaw = step.title.replace('λ = ', '')
+      const lam = lamRaw === '1/2' ? 0.5 : Number(lamRaw)
+      expect([2, -1, -2, 3, 0.5], `seed ${seed}`).toContain(lam)
+      const a = disp(step, 'a')
+      const target = [a[0] * lam, a[1] * lam, a[2] * lam] as Vec3
+      const hits = step.scene.vectors.filter((vector) => vector.id.startsWith('c') && almostEqual(sub(vector.to, vector.from), target))
+      expect(hits, `seed ${seed}`).toHaveLength(1)
+      expect(step.goal.type).toBe('touch')
+      if (step.goal.type === 'touch') expect(step.goal.id).toBe(hits[0]?.id)
+      expect(step.wrongText ?? '', `seed ${seed}`).not.toContain(fmtV(target))
+      if (lam > 0) {
+        const opposite = step.scene.vectors.filter(
+          (vector) => vector.id.startsWith('c') && almostEqual(sub(vector.to, vector.from), [-target[0], -target[1], -target[2]]),
+        )
+        expect(opposite, `seed ${seed}`).toHaveLength(1)
       }
+    }
+  })
+
+  it('w 3.2 B jest ukryte do odpowiedzi, a klasy biorą się ze znaku a·b', () => {
+    for (const seed of seeds) {
+      const steps = buildPractice(3, seed).steps
+      const ask = steps.find((s) => s.id === '3.2a')!
+      const reveal = steps.find((s) => s.id === '3.2b')!
+      expect(ask.scene.vectors.map((vector) => vector.id)).toEqual(['a'])
+      expect(ask.goal.type).toBe('quiz')
+      if (ask.goal.type === 'quiz') {
+        expect(ask.goal.options).toEqual(['prostopadły', 'równoległy, ten sam zwrot', 'równoległy, przeciwny zwrot'])
+        const product = dot(disp(reveal, 'a'), disp(reveal, 'b'))
+        const expected = product === 0 ? 0 : product > 0 ? 1 : 2
+        expect(ask.goal.correct, `seed ${seed}`).toBe(expected)
+      }
+    }
+  })
+
+  it('w 3.4 i 5.4 dokładnie jeden stały przedział zawiera wynik', () => {
+    const bins3 = ['−24 … −20', '−19 … −15', '−14 … −10', '−9 … −5', '−4 … −1', '0', '1 … 5', '6 … 10', '11 … 15', '16 … 20', '21 … 24']
+    const bins5 = ['−16 … −13', '−12 … −9', '−8 … −5', '−4 … −1', '0', '1 … 4', '5 … 8', '9 … 12', '13 … 16']
+    for (const seed of seeds) {
+      const dotStep = buildPractice(3, seed).steps.find((s) => s.id === '3.4a')!
+      const S = dot(disp(dotStep, 'ta'), disp(dotStep, 'tb'))
+      expect(dotStep.goal.type).toBe('quiz')
+      if (dotStep.goal.type === 'quiz') {
+        expect(dotStep.goal.options).toEqual(bins3)
+        expect(dotStep.goal.options.filter((label) => covers(label, S)), `seed ${seed} S=${S}`).toEqual([
+          dotStep.goal.options[dotStep.goal.correct],
+        ])
+      }
+      const vol = buildPractice(5, seed).steps.find((s) => s.id === '5.4a')!
+      const V = scalarTriple(disp(vol, 'a'), disp(vol, 'b'), disp(vol, 'c'))
+      expect(vol.goal.type).toBe('quiz')
+      if (vol.goal.type === 'quiz') {
+        expect(vol.goal.options).toEqual(bins5)
+        expect(vol.goal.options.filter((label) => covers(label, V)), `seed ${seed} V=${V}`).toEqual([
+          vol.goal.options[vol.goal.correct],
+        ])
+      }
+    }
+  })
+
+  it('w 3.5 i 5.6 pula wyrażeń ma klucz z dokumentacji', () => {
+    const kinds3 = new Map([
+      ['a · b', 'LICZBA'],
+      ['a + b', 'WEKTOR'],
+      ['a · (b ∘ c)', 'WEKTOR'],
+      ['(|a| · b) ∘ c', 'LICZBA'],
+      ['a + (b ∘ c)', 'NIEWYKONALNE'],
+      ['(a ∘ b) − (a ∘ c)', 'LICZBA'],
+      ['(a + 2b) ∘ c', 'LICZBA'],
+      ['a + a', 'WEKTOR'],
+    ])
+    const kinds5 = new Map([
+      ['a ∘ (b × c)', 'SKALAR'],
+      ['(a ∘ b) × c', 'BEZ SENSU'],
+      ['(a × b) ∘ c', 'SKALAR'],
+      ['a × (b ∘ c)', 'BEZ SENSU'],
+      ['|a| · (b × c)', 'WEKTOR'],
+      ['a × (b × c)', 'WEKTOR'],
+      ['(|a| ∘ b) × c', 'WEKTOR'],
+      ['|b| ∘ (a × c)', 'WEKTOR'],
+      ['a ∘ |b × c|', 'SKALAR'],
+    ])
+    const bank3 = buildPractice(3, 7).steps.filter((s) => s.id.startsWith('3.5.'))
+    const bank5 = buildPractice(5, 7).steps.filter((s) => s.id.startsWith('5.6.'))
+    expect(bank3).toHaveLength(kinds3.size)
+    expect(bank5).toHaveLength(kinds5.size)
+    for (const step of bank3) {
+      expect(step.goal.type).toBe('quiz')
+      if (step.goal.type !== 'quiz') continue
+      expect(step.goal.options[step.goal.correct]).toBe(kinds3.get(step.title))
+    }
+    for (const step of bank5) {
+      expect(step.goal.type).toBe('quiz')
+      if (step.goal.type !== 'quiz') continue
+      expect(step.goal.options[step.goal.correct]).toBe(kinds5.get(step.title))
+    }
+  })
+
+  it('w 5.5 odpowiedzi działań leżą na siatce −6M…6M', () => {
+    const grid = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].map((k) =>
+      k === 0 ? '0' : k === 1 ? 'M' : k === -1 ? '−M' : `${k < 0 ? '−' : ''}${Math.abs(k)}M`,
+    )
+    for (const seed of seeds) {
+      const steps = buildPractice(5, seed).steps
+      const estimate = steps.find((s) => s.id === '5.5d')!
+      const M = scalarTriple(disp(estimate, 'a'), disp(estimate, 'b'), disp(estimate, 'c'))
+      expect(estimate.goal.type).toBe('quiz')
+      if (estimate.goal.type === 'quiz') {
+        expect(estimate.goal.options).toEqual(grid)
+        expect(estimate.goal.options[estimate.goal.correct]).toBe(grid[[-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].indexOf(M)])
+      }
+      const actions = steps.filter((s) => s.id.startsWith('5.5q.'))
+      expect(actions).toHaveLength(5)
+      const answers = actions.map((step) => {
+        expect(step.goal.type).toBe('quiz')
+        if (step.goal.type !== 'quiz') return ''
+        expect(step.goal.options).toEqual(grid)
+        expect(step.title, `seed ${seed}`).not.toBe(step.goal.options[step.goal.correct])
+        return step.goal.options[step.goal.correct]
+      })
+      const label = (k: number) => grid[[-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].indexOf(k)]
+      expect(answers.slice().sort()).toEqual([label(-M), label(-M), label(-M), label(2 * M), label(0)].sort())
     }
   })
 

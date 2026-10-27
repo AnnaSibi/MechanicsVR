@@ -21,18 +21,6 @@ function spread(rng: Rng, n: number, lo: number, hi: number, required: Vec3[]): 
   return shuffle(rng, out)
 }
 
-function differentVectors(rng: Rng): [Vec3, Vec3] {
-  for (let i = 0; i < 40; i++) {
-    const a = ivec(rng, -2, 2, 3)
-    const b = ivec(rng, -2, 2, 3)
-    if (key(a) !== key(b) && !collinear(a, b)) return [a, b]
-  }
-  return [
-    [1, 0, 0],
-    [0, 1, 0],
-  ]
-}
-
 export function buildModule2(rng: Rng) {
   return assemble('m2', [ex21(rng), ex22(rng), ex23(rng), ex24(rng), ex25(rng)])
 }
@@ -50,7 +38,7 @@ function ex21(rng: Rng) {
       '2.1a',
       'Ćwiczenie 2.1 — punkt i wektor wodzący',
       'Wskaż punkt',
-      `Dotknij punkt P = ${fmtV(P)}.`,
+      `W przestrzeni punkt ma trzy współrzędne. Na tablicy widzisz ${fmtV(P)}. Wskaż odpowiadający jej punkt. Ujemna współrzędna to strona przeciwna do kierunku osi.`,
       r3({ points, integerSnap: true }),
       { type: 'touch', id: tid },
       { wrongText: 'To inny punkt.' },
@@ -59,7 +47,7 @@ function ex21(rng: Rng) {
       '2.1b',
       'Ćwiczenie 2.1 — punkt i wektor wodzący',
       'Wektor wodzący',
-      'Patrz: z O wychodzi wektor wodzący do P. Cienie na ścianach pokazują składowe.',
+      'Po wyborze punktu powstaje wektor zaczepiony w początku układu — od O do wybranego punktu. Jego składowe to właśnie współrzędne tego punktu.',
       r3({
         points: [{ id: 'P', position: P, label: 'P' }],
         vectors: [arrow('a', P, C_A, { label: 'OP' })],
@@ -78,7 +66,7 @@ function ex22(rng: Rng) {
       '2.2',
       'Ćwiczenie 2.2 — kombinacja i, j, k',
       'Wskaż kombinację',
-      `Wskaż wektor ${combo(t)}.`,
+      `Na tablicy widzisz ${combo(t)}. Współczynniki przy i, j i k to składowe. Wskaż wektor równy tej kombinacji liniowej wersorów.`,
       r3({
         vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K)),
         hideReadouts: true,
@@ -101,7 +89,9 @@ function ex23(rng: Rng) {
       id,
       'Ćwiczenie 2.3 — suma i różnica',
       say,
-      `Wskaż ${say}. Zielony to a, niebieski to b.`,
+      say === 'a plus b'
+        ? 'Wskaż wektor będący sumą a i b — składowe dodane osobno w każdej osi. Zielony to a, niebieski to b.'
+        : 'Teraz wskaż różnicę a minus b. To to samo, co dodać do a wektor przeciwny do b.',
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -118,35 +108,59 @@ function ex23(rng: Rng) {
   return [make('2.3a', sum, 'a plus b'), make('2.3b', dif, 'a minus b')]
 }
 
+function evenish(rng: Rng): Vec3 {
+  for (let i = 0; i < 30; i++) {
+    const v: Vec3 = [2 * (rng() < 0.5 ? -1 : 1) * (1 + Math.floor(rng() * 2)), 2 * (rng() < 0.5 ? -1 : 1) * Math.floor(rng() * 2), 0]
+    if (v[0] !== 0 || v[1] !== 0) return v
+  }
+  return [2, 0, 0]
+}
+
 function ex24(rng: Rng) {
-  const [coords, comboVec] = differentVectors(rng)
-  const ask = (id: string, title: string, text: string, target: Vec3, wrong: string, expected: string) => {
-    const pool = spread(rng, 6, -2, 2, [target])
-    const hit = pool.findIndex((p) => key(p) === key(target))
-    return st(
-      id,
-      'Ćwiczenie 2.4 — współrzędne i wersory',
-      title,
-      text,
+  const half = rng() < 0.35
+  const a = half ? evenish(rng) : ivec(rng, -2, 2, 3)
+  const lam = half ? 0.5 : pickOne(rng)
+  const scaled = scale(a, lam)
+  const target: Vec3 = [Math.round(scaled[0]), Math.round(scaled[1]), Math.round(scaled[2])]
+  const neg: Vec3 = [-target[0], -target[1], -target[2]]
+  const required = [target]
+  if (key(neg) !== key(target)) required.push(neg)
+  if (key(a) !== key(target) && !required.some((v) => key(v) === key(a))) required.push(a)
+  const extras = decoys(rng, 6 - required.length, -4, 4, 3, required)
+  const pool = shuffle(rng, [...required, ...extras])
+  const hit = pool.findIndex((p) => key(p) === key(target))
+  const tails: Vec3[] = [
+    [3.2, 1.6, 0],
+    [-3.2, 1.6, 0],
+    [3.2, -1.8, 0],
+    [-3.2, -1.8, 0],
+    [0.4, 3.2, 1.2],
+    [0.4, -3.2, 1.2],
+  ]
+  const lamText = lam === 0.5 ? '1/2' : String(lam)
+  return [
+    st(
+      '2.4',
+      'Ćwiczenie 2.4 — skalowanie',
+      `λ = ${lamText}`,
+      `Dany jest wektor a i współczynnik λ = ${lamText}. Skalowanie mnoży każdą składową przez λ. Wskaż wektor równy λa. Przy λ dodatnim zwrot jest ten sam, przy ujemnym przeciwny.`,
       r3({
-        vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K)),
+        vectors: [
+          arrow('a', a, C_A, { label: 'a' }),
+          ...pool.map((p, i) => arrow(`c${i}`, add(tails[i] ?? [3, 0, 0], p), C_K, { from: tails[i] ?? [3, 0, 0] })),
+        ],
         hideReadouts: true,
+        sumGhost: false,
       }),
       { type: 'touch', id: `c${hit}` },
-      { wrongText: wrong, expectedText: expected },
-    )
-  }
-  return [
-    ask('2.4a', 'Współrzędne', `Wskaż wektor o współrzędnych ${fmtV(coords)}.`, coords, 'To inny wektor.', fmtV(coords)),
-    ask(
-      '2.4b',
-      'Kombinacja wersorów',
-      `Wskaż wektor ${combo(comboVec)}.`,
-      comboVec,
-      'To inna kombinacja wersorów.',
-      combo(comboVec),
+      { wrongText: 'To nie jest wynik skalowania a o podane λ.' },
     ),
   ]
+}
+
+function pickOne(rng: Rng): number {
+  const pool = [2, -1, -2, 3]
+  return pool[Math.floor(rng() * pool.length)]!
 }
 
 function basisOfPlane(n: Vec3): { u: Vec3; w: Vec3 } {
@@ -172,7 +186,7 @@ function ex25(rng: Rng) {
       '2.5',
       'Ćwiczenie 2.5 — normalna do płaszczyzny',
       'Wskaż normalną',
-      'Wskaż wektor prostopadły do półprzezroczystej płaszczyzny. Dopuszczalny jest też wektor przeciwny.',
+      'Na scenie widzisz płaszczyznę. Wskaż wektor do niej prostopadły — normalną. Dopuszczalny jest też zwrot przeciwny. Strzałka leżąca na płaszczyźnie albo skośna do niej nie jest normalną.',
       r3({
         vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `n${i + 1}` })),
         plane: { u, w, color: '#5aa7ff' },
