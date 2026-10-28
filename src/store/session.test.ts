@@ -3,7 +3,7 @@ import { getModule } from '../curriculum'
 import { FINISH_MS, SUCCEED_MS, useSession } from './session'
 
 vi.mock('../lib/speech', () => ({
-  speakPolish: vi.fn((_text: string, onEnd?: () => void) => {
+  speakNarration: vi.fn((_text: string, _clip: string | null, onEnd?: () => void) => {
     onEnd?.()
   }),
   stopSpeech: vi.fn(),

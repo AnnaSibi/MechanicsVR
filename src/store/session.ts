@@ -6,7 +6,8 @@ import { buildPractice } from '../exercises'
 import { buildExam } from '../exam/buildExam'
 import type { ExamAnswer } from '../exam/types'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
-import { speakPolish, stopSpeech } from '../lib/speech'
+import { narrationClip } from '../content/modul1SciezkaB'
+import { speakNarration, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
 import { exitVR } from '../lab/xr'
 
@@ -574,7 +575,7 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   speakCurrent: () => {
-    const { path, muted } = get()
+    const { path, muted, moduleId, track } = get()
     const step = get().step()
     const text = step.narration[path]
     set({ speechEnded: false })
@@ -582,7 +583,7 @@ export const useSession = create<SessionState>((set, get) => ({
       set({ speechEnded: true })
       return
     }
-    speakPolish(text, () => {
+    speakNarration(text, narrationClip(moduleId, path, track, step.id), () => {
       if (get().screen !== 'lab') return
       set({ speechEnded: true })
     })
