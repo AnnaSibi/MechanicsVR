@@ -19,6 +19,7 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
 | [lekcje/00-egzamin-cwiczenia.yaml](lekcje/00-egzamin-cwiczenia.yaml) | redakcja egzaminu | szablon 10 pytań; sala liczy go w kodzie |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | jedna realizacja (ziarno 7) + skrót gestów |
+| [narracja-cwiczenia-1-5.txt](narracja-cwiczenia-1-5.txt) | TTS | narracja ćwiczeń modułów 1–5, ziarno 7, jedna wypowiedź na linię |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład ziarna 7 |
 | [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
 | [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |

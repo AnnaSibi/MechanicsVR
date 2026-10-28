@@ -1,0 +1,103 @@
+Na tablicy widzisz współrzędne (-3, -3) — najpierw x, potem y. Na scenie jest dziesięć punktów. Wskaż ten właściwy. Ujemne x lub y to strona przeciwna do kierunku osi.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Na tablicy początek to (3, 0), a koniec (1, 1). Chwyć początek wektora i ustaw go w pierwszym punkcie. Siatka przyciąga do całkowitych współrzędnych.
+Teraz chwyć grot i ustaw go w punkcie końcowym (1, 1). Początek zostaje na miejscu — to wektor zaczepiony od pierwszego punktu do drugiego.
+Wektor jest zaczepiony we właściwych punktach. Jego składowe to różnica współrzędnych końca i początku: (-2, 1).
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Wektor jest zaczepiony w początku układu. Ustaw grot tak, by długość strzałki wynosiła 4. Kierunek możesz wybrać dowolnie. Początek zostaje w O.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Na tablicy docelowe λ wynosi 2. Chwyć grot i przeciągnij go wzdłuż linii wektora, aż etykieta λ wskaże tę wartość. Wydłużenie to λ większe od jednego, druga strona linii to λ ujemne.
+Na tablicy docelowe λ wynosi -1. Chwyć grot i przeciągnij go wzdłuż linii wektora, aż etykieta λ wskaże tę wartość. Wydłużenie to λ większe od jednego, druga strona linii to λ ujemne.
+Na tablicy docelowe λ wynosi 0.5. Chwyć grot i przeciągnij go wzdłuż linii wektora, aż etykieta λ wskaże tę wartość. Wydłużenie to λ większe od jednego, druga strona linii to λ ujemne.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Wskaż wektor będący sumą a i b. Zielony to a, niebieski to b.
+Teraz wskaż różnicę a minus b — to jak dodać do a wektor przeciwny do b. Zielony to a, niebieski to b.
+Wskaż wektor przeciwny do a: ta sama długość, przeciwny zwrot. Zielony to a, niebieski to b.
+Na koniec wskaż podwojenie a: ten sam zwrot, dwa razy dłuższy. Zielony to a, niebieski to b.
+To ostatnie ćwiczenie tego modułu. Powtórz je albo wróć do sali.
+
+W przestrzeni punkt ma trzy współrzędne. Na tablicy widzisz (-3, -3, 3). Wskaż odpowiadający jej punkt. Ujemna współrzędna to strona przeciwna do kierunku osi.
+Po wyborze punktu powstaje wektor zaczepiony w początku układu — od O do wybranego punktu. Jego składowe to właśnie współrzędne tego punktu.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Na tablicy widzisz i + j + 2k. Współczynniki przy i, j i k to składowe. Wskaż wektor równy tej kombinacji liniowej wersorów.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Wskaż wektor będący sumą a i b — składowe dodane osobno w każdej osi. Zielony to a, niebieski to b.
+Teraz wskaż różnicę a minus b. To to samo, co dodać do a wektor przeciwny do b.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Dany jest wektor a i współczynnik λ = 1/2. Skalowanie mnoży każdą składową przez λ. Wskaż wektor równy λa. Przy λ dodatnim zwrot jest ten sam, przy ujemnym przeciwny.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Na scenie widzisz płaszczyznę. Wskaż wektor do niej prostopadły — normalną. Dopuszczalny jest też zwrot przeciwny. Strzałka leżąca na płaszczyźnie albo skośna do niej nie jest normalną.
+To ostatnie ćwiczenie tego modułu. Powtórz je albo wróć do sali.
+
+Masz dany wektor a i docelową wartość iloczynu skalarnego S* = -6. Na tablicy widać a ⊗ b, a ślad tej macierzy to a · b. Ustaw niebieski wektor b tak, by ślad miał zadaną wartość.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Widzisz wektor A. Wektor B jest ukryty. Iloczyn skalarny a · b wynosi 6. Czy B jest prostopadły do A, równoległy o tym samym zwrocie, czy równoległy o przeciwnym zwrocie? Zero oznacza prostopadłość, znak dodatni przy równoległości ten sam zwrot, znak ujemny zwrot przeciwny.
+Oto wektor B. Porównaj go z A i z tym, co wybrałeś.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Długości obu wektorów są ustalone: |a| = 3, |b| = 2. Możesz zmieniać tylko kąt. Ustaw wektory tak, aby iloczyn skalarny wynosił 3.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Obejrzyj wektory a i b. Nie licz współrzędnych. Oszacuj iloczyn skalarny z kąta, zwrotu i długości, a potem wskaż przedział.
+Oto dokładna wartość iloczynu skalarnego: a · b = 21. Porównaj ją z przedziałem, który wybrałeś.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Sklasyfikuj wyrażenie (a + 2b) ∘ c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie a + (b ∘ c). Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie a · b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie (a ∘ b) − (a ∘ c). Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie a + b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie (|a| · b) ∘ c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie a + a. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie a · (b ∘ c). Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+To ostatnie ćwiczenie tego modułu. Powtórz je albo wróć do sali.
+
+Przed tobą dwa wektory: zielone a i niebieskie b. Wskaż ich iloczyn wektorowy — wektor prostopadły do obu, o zwrocie zgodnym z regułą prawej dłoni. Wektor przeciwny nie jest poprawny.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Znasz wynik iloczynu wektorowego oraz jeden czynnik. Wskaż drugi czynnik, który razem z danym wektorem daje złoty wynik. Szukasz wektora b.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Iloczyn wektorowy zapiszesz jako wyznacznik: w pierwszym wierszu wersory, pod spodem składowe a i b. a = (0, 2, 1), b = (1, -1, -1). Dotykaj etykiet w kolejności podświetlanego pola: najpierw wiersz a, potem wiersz b.
+Macierz jest gotowa. Reguła Sarrusa zbiera iloczyny przy wersorach. Wynikiem jest wektor, nie liczba. Który zapis to a × b?
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Ustaw zielony wektor a według tablicy docelowej (1, 2, 0). Gdy składowa jest poprawna, grot siada na siatce całkowitej.
+Teraz niebieski wektor b według tablicy (2, 1, 2). Te same zasady: docelowe składowe i snap do siatki.
+a i b są ustawione. Ustaw pomarańczowy wektor wyniku w a × b = (4, -2, -3). Kierunek i zwrot zgodne z regułą prawej dłoni, długość równa polu równoległoboku.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Długości a i b są ustalone: |a| = 3, |b| = 2. Możesz tylko zmieniać kąt. Pierwszy cel: pole równoległoboku ma wynosić 2.
+Drugi cel: pole trójkąta między a i b ma wynosić 2. Trójkąt to połowa równoległoboku, więc pole równoległoboku ma być 4.
+Trzeci cel: największe możliwe pole przy tych długościach, czyli 6. Ustaw wektory prostopadle.
+Czwarty cel: sprowadź pole do zera. Ustaw wektory równolegle — kąt zero albo sto osiemdziesiąt stopni.
+To ostatnie ćwiczenie tego modułu. Powtórz je albo wróć do sali.
+
+Ustaw zielony wektor a według tablicy docelowej (-2, -2, 2). Gdy składowa jest poprawna, grot siada na siatce całkowitej. Potem odsłonisz iloczyn mieszany i ocenisz, czy wektory są komplanarne.
+Teraz niebieski wektor b według tablicy (1, 0, 0). Te same zasady: tablica docelowa i snap do siatki całkowitej.
+Czerwony wektor c ustaw według tablicy (-1, -2, 2). Gdy c leży w płaszczyźnie a i b, iloczyn mieszany jest zerem — to komplanarność.
+Iloczyn mieszany [a, b, c] = 0. Czy wektory są komplanarne, czyli współpłaszczyznowe? Wybierz TAK albo NIE.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Dane są dwa wektory i docelowa objętość. Zanim trafisz w V*, ustaw c tak, by V = 0 — trzeci wektor leży wtedy w płaszczyźnie dwóch pozostałych.
+Ustaw trzeci wektor tak, by objętość |V| wynosiła 4. Znak wyniku może być dodatni albo ujemny — ważna jest wartość bezwzględna.
+Ta sama objętość, inna niewiadoma. Tym razem dane są b i c, a szukasz a tak, by |[a, b, c]| = 4.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Z składowych ułożysz macierz wyznacznika: wiersz to wektor, kolumna to oś. a = (0, 1, -1), b = (-2, 1, 0), c = (-2, -1, -1). W macierzy świeci się kolejne pole. Dotykaj etykiet w kolejności wierszy a, b i c.
+Macierz gotowa. Reguła Sarrusa dopisze kolumny, zbierze iloczyny i pokaże wyznacznik. Ile wynosi [a, b, c]? To ta sama liczba co det.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Przyjrzyj się układowi i bryle, bez odczytywania współrzędnych. Oceń grubość równoległościanu i orientację, a potem wskaż przedział iloczynu mieszanego. Zero oznacza układ komplanarny.
+Oto dokładna wartość: [a, b, c] = 4. Porównaj ją z przedziałem, który wybrałeś.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Zaczynasz od wersorów osi i objętości M = 1. Ustaw a na (1, 0, 0). Każde skalowanie pomnoży objętość przez liczbę całkowitą.
+Ustaw b na (0, 1, 0).
+Ustaw c na (0, 0, -1).
+Oszacuj objętość równoległościanu — iloczyn mieszany ustawionych wektorów. Wybierz wartość na siatce od −6M do 6M.
+Zamień kolejność b i c. Oszacuj wynik na siatce od −6M do 6M.
+Odwróć zwrot c. Oszacuj wynik na siatce od −6M do 6M.
+Ustaw c równolegle do a. Oszacuj wynik na siatce od −6M do 6M.
+Zamień kolejność a i b. Oszacuj wynik na siatce od −6M do 6M.
+Podwój długość a. Oszacuj wynik na siatce od −6M do 6M.
+Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
+Sklasyfikuj wyrażenie (a ∘ b) × c. Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie |a| · (b × c). Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie a ∘ (b × c). Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie (a × b) ∘ c. Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie (|a| ∘ b) × c. Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie a × (b × c). Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie |b| ∘ (a × c). Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie a ∘ |b × c|. Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+Sklasyfikuj wyrażenie a × (b ∘ c). Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
+To ostatnie ćwiczenie tego modułu. Powtórz je albo wróć do sali.
