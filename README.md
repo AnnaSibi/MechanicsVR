@@ -1,8 +1,8 @@
 # MechanicsVR
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). W aplikacji działają preliminaria matematyczne: wektory w R² i R³, iloczyn skalarny, iloczyn wektorowy i iloczyn mieszany. Statyka (w tym kratownica, rama i zadania trójwymiarowe), kinematyka i dynamika oraz dwie dalsze lekcje preliminariów są w dokumentacji DOCX i nie mają modułów w kodzie.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala prowadzi 35 lekcji w pięciu działach: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Lekcje czyta z plików YAML.
 
-**Autor:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+**Autor:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
 
 ## Anotacja
 
@@ -14,28 +14,16 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 ## Co jest w laboratorium
 
-Działająca aplikacja to preliminaria matematyczne, lekcje 1–5: pięć modułów poniżej (`src/curriculum`, `src/exercises`, `src/exam`). Lekcje 6–7 tego działu oraz statyka, kinematyka i dynamika nie są podpięte do sceny.
-
-- **Ścieżka A / B / C** — te same gesty i scena, inne słowa. A: dzieci (plansza, strzałka, klocek, ramka, pudełko; bez wzorów). B: student, TTS v4.0 słowo w słowo (w module 3 tabela dziewięciu iloczynów, bez słowa „tensor”). C: student+, język tomu (wersory, a⊗b i ślad, biwektor, Sarrus, iloczyn mieszany).
-- **Moduł 1** — układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, dodawanie metodą trójkąta.
-- **Moduł 2** — R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja.
-- **Moduł 3** — intensywność, tabela 3×3 / a⊗b, mapa kolorów, a·b jako ślad, kąt i rzut.
-- **Moduł 4** — strzałka wystająca z ramki / a×b, trzy cienie, własności; Sarrus na ścieżce C.
-- **Moduł 5** — pudełko / iloczyn mieszany (a×b)·c, objętość, czworościan 1/6, det bez Sarrusa jako toku B.
-
-- **Ćwiczenia** przy każdym module — bank zadań z dokumentacji (1.1–1.5 … 5.1–5.6), losowane liczby, pętla „jeszcze raz / następne / sala”.
-- **Egzamin** — 10 pytań z preliminariów (moduły 1–5), nie ze statyki ani z dalszych działów. Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
+- **Ścieżka A / B / C** — te same gesty i scena, inne słowa. A: młodzież (plansza, strzałka, klocek, ramka, pudełko; bez wzorów). B: student, TTS v4.0 słowo w słowo (w module 3 tabela dziewięciu iloczynów, bez słowa „tensor”). C: student+, język tomu (wersory, a⊗b i ślad, biwektor, Sarrus, iloczyn mieszany).
+- **I. Preliminaria matematyczne** — wektor w 2D i w 3D, iloczyn skalarny, wektorowy i mieszany, skalar–wektor–tensor, pole skalarne i wektorowe, dywergencja i rotacja, rzut wektora, rozkład w bazie.
+- **Preliminaria fizyczne** — siła i dynamika Newtona, moment siły i ruch obrotowy, energia i praca, pęd, siła i energia, pole siłowe (grawitacja).
+- **II. Statyka** — stopnie swobody, reakcje i podpory, warunki równowagi, redukcja układu sił, belka, most dwuprzęsłowy, kratownice, rama, redukcja w 3D, równowaga w 3D.
+- **III. Kinematyka** — kinematyka punktu, ruch krzywoliniowy, ciało sztywne, rzut ukośny, toczenie i ICR.
+- **IV. Dynamika** — zasady Newtona, pęd i popęd, praca i energia, moment pędu, zderzenia.
+- **Ćwiczenia** — lekcje 1–5 losują bank 1.1–5.6. Matematyka, fizyka i statyka mają też kroki ćwiczeń w YAML. Kinematyka i dynamika są w sali jako teoria, bez przycisku Ćwiczenia.
+- **Egzamin** — 10 pytań z preliminariów wektorowych (punkt, kombinacje, iloczyny). Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
 
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; prawy drążek krąży wokół początku układu (lewo/prawo, bliżej/dalej), lewy unosi i opuszcza widok, tak żeby osie zostawały na środku.
-
-## Tylko w dokumentacji
-
-Scenariusze kroków (Word: krok, obiekty na scenie, interakcja, tekst A/B/C) leżą w [`docs/docx/`](docs/docx/README.md). Nie ma ich w `src/curriculum`, `src/exercises` ani `src/exam`, więc nie wchodzą do sali, ćwiczeń ani egzaminu.
-
-- **Preliminaria matematyczne, lekcje 6–7** (lekcje 1–5 są w aplikacji): rzut wektora; rozkład w bazie.
-- **II. Statyka:** siły i linia działania; moment siły i para; równowaga; redukcja układu sił; belka i reakcje; most dwuprzęsłowy; kratownica (metoda węzłów); rama (cięcie w przegubach); redukcja w 3D; równowaga bryły 3D.
-- **III. Kinematyka:** kinematyka punktu; ruch krzywoliniowy; ciało sztywne; rzut ukośny; toczenie i ICR.
-- **IV. Dynamika:** zasady Newtona; pęd i popęd; praca i energia; moment pędu; zderzenia.
 
 ## Uruchomienie na swoim komputerze
 
@@ -53,7 +41,7 @@ Dev serwer działa na **HTTPS** (port `43141`), żeby Quest mógł odpalić WebX
 Na komputerze otwórz [https://127.0.0.1:43141](https://127.0.0.1:43141) i zaakceptuj certyfikat deweloperski.
 
 ```bash
-npm test      # testy algebry wektorowej
+npm test      # testy lekcji i algebry
 npm run build # produkcja
 ```
 
@@ -103,10 +91,10 @@ Dane testowe z dokumentacji: a×b dla a = (1, 2, 0), b = (0, 1, 2) wynosi (4, �
 
 ## Dokumentacja
 
-Pełny opis techniczny, trzy ścieżki narracji (do korekty ze studentami), bank ćwiczeń i egzamin:
+Sala czyta te pięć działów z `docs/lekcje/*.yaml`.
 
+- [docs/projekt.md](docs/projekt.md) — architektura, zawartość, YAML i Word, modele CAD, testy, optymalizacja
 - [docs/README.md](docs/README.md) — spis
-- [docs/docx/README.md](docs/docx/README.md) — scenariusze DOCX całego kursu; lekcje 1–5 preliminariów pokrywają się z aplikacją, reszta (lekcje 6–7, statyka, kinematyka, dynamika) jest tylko w tych plikach
 - [docs/lekcje-sciezki-i-interakcje.md](docs/lekcje-sciezki-i-interakcje.md) — A / B / C i gest przy każdym kroku lekcji
 - [docs/korekta-narracji.csv](docs/korekta-narracji.csv) — ten sam materiał do arkusza
 - [docs/cwiczenia.md](docs/cwiczenia.md) · [docs/egzamin.md](docs/egzamin.md)

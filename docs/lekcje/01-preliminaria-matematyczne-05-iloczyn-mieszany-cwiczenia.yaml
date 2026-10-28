@@ -1,0 +1,1503 @@
+# Dokument: 01-preliminaria-matematyczne-05-iloczyn-mieszany-cwiczenia
+# Teoria tej lekcji: 01-preliminaria-matematyczne-05-iloczyn-mieszany-teoria.yaml
+# Notacja gen: docs/lekcje/README.md
+# Sala liczy zestaw w src/exercises, nie z tego pliku. Identyfikator sali zostaje 5.
+
+id: 5
+dokument: 01-preliminaria-matematyczne-05-iloczyn-mieszany
+ile: 6
+cwiczenia:
+  - id: "5.1"
+    tytul: Ćwiczenie 5.1 — ustaw a, b, c
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      wspolplaszczyznowe: "gen(coin, 0.5)"
+      c: "gdy moneta: a+b; inaczej trzeci wektor, |[a,b,c]| ≥ 1, składowe gen(int, -2, 2)"
+      S: "[a, b, c]"
+    kroki:
+      - { id: "5.1a", gest: place, obiekt: a, tolerance: 0.35, board: true }
+      - { id: "5.1b", gest: place, obiekt: b, tolerance: 0.35, board: true }
+      - { id: "5.1c", gest: place, obiekt: c, tolerance: 0.35, parallelepiped: true, board: true }
+      - id: "5.1d"
+        gest: quiz
+        opcje_stale: [TAK, NIE]
+        poprawna: "TAK, gdy |S| < 0.001; inaczej NIE"
+        scena: { parallelepiped: true, formula: "[a, b, c] = {S}" }
+    scena_place: { dim: 3, integerSnap: true, constraint: tip }
+    narracja_place: "Ustaw wektor na całkowitej siatce. Współrzędne są na tablicy."
+
+  - id: "5.2"
+    tytul: Ćwiczenie 5.2 — zadana objętość
+    gest: triple-volume
+    stale: { a: [2, 0, 0], b: [0, 2, 0] }
+    los:
+      V: "gen(choice, 4, 8)"
+      start_c: "(0, 0, 2), gdy V = 4; (0, 0, 1), gdy V = 8"
+    scena: { dim: 3, integerSnap: true, parallelepiped: true, c: { constraint: tip, grabAnchor: tip } }
+    kroki:
+      - { id: "5.2a", mode: abs, value: 0, narracja: "Ustaw c tak, aby objętość wynosiła 0." }
+      - { id: "5.2b", mode: abs, value: V, narracja: "Ustaw c tak, aby |[a, b, c]| wynosiło {V}." }
+    uwaga: Start c celowo nie spełnia ani zera, ani V.
+
+  - id: "5.3"
+    tytul: Ćwiczenie 5.3 — macierz 3×3 i Sarrus
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      c: { niezalezny_od: [a, b], zakres: "gen(int, -2, 2)" }
+      S: "[a, b, c]"
+      chips: { tasuj_wizualnie: dziewięć składowych ax…cz }
+    kroki:
+      - id: "5.3a"
+        gest: touch-all
+        ordered: true
+        ids: [ax, ay, az, bx, by, bz, cx, cy, cz]
+        scena: { sarrus: triple, parallelepiped: true }
+      - id: "5.3b"
+        gest: quiz
+        quiz:
+          poprawna: "{S}"
+          wabiki: ["−S albo S+3 gdy S = 0", "S+4", "S−5"]
+          tasuj: true
+          dopycha_do: 4
+    narracja_a: "Wypełnij dziewięć składowych. Kolejność wierszy a, b, c."
+
+  - id: "5.4"
+    tytul: Ćwiczenie 5.4 — oszacuj objętość
+    gest: quiz
+    los:
+      para: { zakres: "gen(int, -2, 2)", dim: 3, para: niewspółliniowa }
+      c: { niezalezny_od: [a, b], zakres: "gen(int, -2, 2)" }
+      V: "[a, b, c]"
+      przedzial: "{V−3} … {V+3}"
+      wabiki: ["przesunięty o −10", "przesunięty o +10"]
+      quiz: { tasuj: true, dopycha_do: 4 }
+    scena: { dim: 3, parallelepiped: true, hideReadouts: true }
+    narracja: Obejrzyj równoległościan. Nie pokazuję liczby — oszacuj [a, b, c] co do rzędu wielkości.
+
+  - id: "5.5"
+    tytul: Ćwiczenie 5.5 — skale osi jednostkowych
+    los:
+      sa: "gen(choice, 1, 2, -1)"
+      sb: "gen(choice, 1, 2, -2)"
+      sc: "gen(choice, 1, -1, 2)"
+      M: sa * sb * sc
+    kroki:
+      - { id: "5.5a", gest: place, cel: [sa, 0, 0], tolerance: 0.3 }
+      - { id: "5.5b", gest: place, cel: [0, sb, 0], tolerance: 0.3 }
+      - { id: "5.5c", gest: place, cel: [0, 0, sc], tolerance: 0.3 }
+      - id: "5.5d"
+        gest: quiz
+        quiz:
+          poprawna: "{M}"
+          wabiki: ["−M albo 2 gdy M = 0", "2M albo 2 gdy M = 0"]
+          tasuj: true
+          dopycha_do: 4
+        scena: { hideReadouts: true }
+      - id: "5.5q"
+        ile: 5
+        gest: quiz
+        opcje_z_listy: tasowane, bez doliczania liczbowego gdy odpowiedź nie jest samą liczbą
+        pytania:
+          - { tresc: Zamień a z b. Co się dzieje z M?, ok: zmienia znak }
+          - { tresc: Zamień b z c. Co się dzieje z M?, ok: zmienia znak }
+          - { tresc: Przesuń c równolegle do a. Co z M?, ok: bez zmiany }
+          - { tresc: Odwróć zwrot c. Co z M?, ok: zmienia znak }
+          - { tresc: Podwój długość a. Co z M?, ok: mnoży się przez 2 }
+    scena: { dim: 3, integerSnap: true, parallelepiped: true, osie_start: i, j, k }
+
+  - id: "5.6"
+    tytul: Ćwiczenie 5.6 — skalar, wektor, bez sensu
+    gest: quiz
+    los: { tasuj: dziewięć kart }
+    opcje: [SKALAR, WEKTOR, BEZ SENSU]
+    karty:
+      - { expr: "[a, b, c]", rodzaj: SKALAR }
+      - { expr: a × b, rodzaj: WEKTOR }
+      - { expr: (a × b) · c, rodzaj: SKALAR }
+      - { expr: (a × b) × c, rodzaj: WEKTOR }
+      - { expr: a · (b × c), rodzaj: SKALAR }
+      - { expr: a × b × c, rodzaj: BEZ SENSU }
+      - { expr: "[a, a, b]", rodzaj: SKALAR }
+      - { expr: (a · b) × c, rodzaj: BEZ SENSU }
+      - { expr: "[a, b, a + b]", rodzaj: SKALAR }
+    scena: { dim: 3, formula: wyrażenie }
+    narracja: "Sklasyfikuj wyrażenie {expr}."
+kroki:
+  - id: 5.i.01
+    section: Ćwiczenia
+    title: Wysokość pudełka
+    mode: goal
+    narration:
+      A: Dwie krawędzie leżą na planszy. Wskaż trzecią, która sterczy do góry.
+      B: Wskaż krawędź c = (0, 0, 3) pudełka o podstawie a i b.
+      C: Wskaż wektor wysokości prostopadły do podstawy.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+          pick: false
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+          pick: false
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 3
+          color: "#5dff8a"
+        - id: plaski
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 0
+          color: "#d7c4a8"
+      snaps: []
+      sumGhost: false
+      parallelepiped: &a1
+        aId: a
+        bId: b
+        cId: c
+      hideReadouts: true
+    goal:
+      type: touch
+      id: c
+    hint: Wysokość jest równoległa do osi Z.
+    wrongText: c ma być prostopadłe do płaszczyzny a i b.
+    expectedText: (0, 0, 3)
+  - id: 5.c.01
+    section: Ćwiczenia
+    title: Objętość
+    mode: goal
+    narration:
+      A: "Trzy krawędzie pudełka: (1, 0, 0), (0, 2, 0), (0, 0, 3). Jaka jest
+        objętość?"
+      B: Oblicz [a, b, c] = a · (b × c).
+      C: Iloczyn mieszany równa się wyznacznikowi z tych kolumn. Wskaż objętość.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 3
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Objętość
+        text: Oblicz [a, b, c] = a · (b × c).
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: 1 · 2 · 3 przy krawędziach wzdłuż osi.
+    expectedText: "6"
+    goal:
+      type: quiz
+      options:
+        - "6"
+        - "5"
+        - "1"
+        - "0"
+      correct: 0
+  - id: 5.c.02
+    section: Ćwiczenia
+    title: Płaskie
+    mode: goal
+    narration:
+      A: Trzecia strzałka leży w ramce dwóch pierwszych. Jaka jest objętość pudełka?
+      B: "[a, b, c] przy c w płaszczyźnie a, b."
+      C: Wektory są liniowo zależne, wyznacznik znika. Wskaż objętość.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Płaskie
+        text: "[a, b, c] przy c w płaszczyźnie a, b."
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: Płaskie pudełko nie ma wysokości.
+    expectedText: "0"
+    goal:
+      type: quiz
+      options:
+        - "0"
+        - "1"
+        - "|a||b||c|"
+        - "6"
+      correct: 0
+  - id: 5.i.02
+    section: Ćwiczenia
+    title: Leży na planszy
+    mode: goal
+    narration:
+      A: Wskaż strzałkę, która leży płasko razem ze złotą i niebieską.
+      B: Wskaż wektor leżący w płaszczyźnie a i b. Objętość pudełka z nim wynosi zero.
+      C: Wskaż c współpłaszczyznowe z a i b.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+          pick: false
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+          pick: false
+        - id: cel
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#5dff8a"
+        - id: wys
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 2
+          color: "#d7c4a8"
+      snaps: []
+      sumGhost: false
+      hideReadouts: true
+    goal:
+      type: touch
+      id: cel
+    hint: Płaska strzałka nie odrywa się od planszy.
+    wrongText: Wektor w płaszczyźnie a i b daje iloczyn mieszany zero.
+    expectedText: w płaszczyźnie
+  - id: 5.c.03
+    section: Ćwiczenia
+    title: Znak
+    mode: goal
+    narration:
+      A: Zamiana dwóch krawędzi zmienia znak objętości. Co dostajesz z [b, a, c], gdy
+        [a, b, c] = 4?
+      B: Użyj antysymetrii iloczynu mieszanego.
+      C: Jedna transpozycja zmienia znak. Wskaż [b, a, c].
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Znak
+        text: Użyj antysymetrii iloczynu mieszanego.
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: Zamiana dwóch argumentów odwraca orientację.
+    expectedText: −4
+    goal:
+      type: quiz
+      options:
+        - −4
+        - "4"
+        - "0"
+        - "8"
+      correct: 0
+  - id: 5.c.04
+    section: Ćwiczenia
+    title: Czworościan
+    mode: goal
+    narration:
+      A: Pudełko ma objętość 6. Jaką objętość ma czworościan na tych samych trzech
+        krawędziach?
+      B: Objętość czworościanu to jedna szósta |[a, b, c]|.
+      C: V = (1/6) |a · (b × c)|. Wskaż objętość.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 3
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Czworościan
+        text: Objętość czworościanu to jedna szósta |[a, b, c]|.
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: Najpierw połowa graniastosłupa, potem jeszcze jedna trzecia.
+    expectedText: "1"
+    goal:
+      type: quiz
+      options:
+        - "1"
+        - "6"
+        - "3"
+        - "2"
+      correct: 0
+  - id: 5.i.03
+    section: Ćwiczenia
+    title: Domknięcie bazy
+    mode: goal
+    narration:
+      A: Masz i oraz j. Wskaż k, które domyka prawą rękę.
+      B: Wskaż k takie, że [i, j, k] = 1.
+      C: Wskaż trzeci wersor bazy prawoskrętnej.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: i
+          pick: false
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#5dff8a"
+          label: j
+          pick: false
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 2
+          color: "#66f0ff"
+        - id: minus
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - -2
+          color: "#d7c4a8"
+      snaps: []
+      sumGhost: false
+      rightHand: true
+      hideReadouts: true
+    goal:
+      type: touch
+      id: k
+    hint: Kciuk prawej dłoni celuje w dodatnią oś Z.
+    wrongText: "[i, j, k] = 1."
+    expectedText: k
+  - id: 5.c.05
+    section: Ćwiczenia
+    title: Kolejność cykliczna
+    mode: goal
+    narration:
+      A: "[a, b, c] = 5. Ile wynosi [b, c, a]?"
+      B: Cykliczne przestawienie zachowuje znak.
+      C: Parzysta permutacja. Wskaż [b, c, a].
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 5
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Kolejność cykliczna
+        text: Cykliczne przestawienie zachowuje znak.
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: Przesunięcie w kółko zostawia orientację.
+    expectedText: "5"
+    goal:
+      type: quiz
+      options:
+        - "5"
+        - −5
+        - "0"
+        - "15"
+      correct: 0
+  - id: 5.c.06
+    section: Ćwiczenia
+    title: Zero w iloczynie
+    mode: goal
+    narration:
+      A: b × c = 0. Ile wynosi a · (b × c)?
+      B: Podstaw wektor zerowy do iloczynu skalarnego.
+      C: Iloczyn mieszany znika. Wskaż wartość.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Zero w iloczynie
+        text: Podstaw wektor zerowy do iloczynu skalarnego.
+      hideReadouts: true
+    wrongText: Skalar z wektorem zerowym jest zerem.
+    expectedText: "0"
+    goal:
+      type: quiz
+      options:
+        - "0"
+        - "|a|"
+        - "1"
+        - a · b
+      correct: 0
+  - id: 5.i.04
+    section: Ćwiczenia
+    title: Trzy na jednej planszy
+    mode: goal
+    narration:
+      A: Wskaż trzecią strzałkę, z którą pudełko robi się płaskie.
+      B: Wskaż c współpłaszczyznowe z a i b.
+      C: Wskaż c, dla którego [a, b, c] = 0.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+          pick: false
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 1
+          color: "#66f0ff"
+          label: b
+          pick: false
+        - id: cel
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#5dff8a"
+        - id: wys
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - -1
+            - 1
+          color: "#d7c4a8"
+      snaps: []
+      sumGhost: false
+      parallelogram:
+        aId: a
+        bId: b
+        color: "#9ad7ff"
+      hideReadouts: true
+    goal:
+      type: touch
+      id: cel
+    hint: Wspólna płaszczyzna znaczy brak wysokości.
+    wrongText: Wektor wystający z planszy daje niezerową objętość.
+    expectedText: współpłaszczyznowy
+  - id: 5.c.07
+    section: Ćwiczenia
+    title: Współpłaszczyznowość
+    mode: goal
+    narration:
+      A: Który warunek mówi, że trzy strzałki leżą w jednej płaszczyźnie?
+      B: Warunek współpłaszczyznowości a, b, c.
+      C: "[a, b, c] = 0. Wskaż zapis."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 1
+            - 0
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Współpłaszczyznowość
+        text: Warunek współpłaszczyznowości a, b, c.
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: Objętość zero oznacza brak wysokości.
+    expectedText: a · (b × c) = 0
+    goal:
+      type: quiz
+      options:
+        - a · (b × c) = 0
+        - a · b = 1
+        - "|a × b| = 1"
+        - a + b + c = 0
+      correct: 0
+  - id: 5.c.08
+    section: Ćwiczenia
+    title: Jednostkowe osie
+    mode: goal
+    narration:
+      A: Oblicz i · (j × k).
+      B: Baza prawoskrętna. Wskaż [i, j, k].
+      C: j × k = i, potem i · i = 1. Wskaż wynik.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: i
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Jednostkowe osie
+        text: Baza prawoskrętna. Wskaż [i, j, k].
+      parallelepiped:
+        aId: i
+        bId: j
+        cId: k
+      rightHand: true
+      hideReadouts: true
+    wrongText: Wersory osi w kolejności prawej dłoni dają jeden.
+    expectedText: "1"
+    goal:
+      type: quiz
+      options:
+        - "1"
+        - "0"
+        - −1
+        - "3"
+      correct: 0
+  - id: 5.i.05
+    section: Ćwiczenia
+    title: Przeciwny kciuk
+    mode: goal
+    narration:
+      A: i oraz k są już na miejscu. Wskaż strzałkę w dół, przeciwną do prawej ręki.
+      B: Wskaż −k. Przy kolejności i, k, j objętość zmienia znak.
+      C: Wskaż wektor (0, 0, −1).
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: i
+          pick: false
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 2
+          color: "#5aa7ff"
+          label: k
+          pick: false
+        - id: cel
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - -2
+          color: "#66f0ff"
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#d7c4a8"
+      snaps: []
+      sumGhost: false
+      hideReadouts: true
+    goal:
+      type: touch
+      id: cel
+    hint: Minus k wskazuje w ujemną stronę osi Z.
+    wrongText: Szukamy zwrotu przeciwnego do osi Z.
+    expectedText: (0, 0, −1)
+  - id: 5.c.09
+    section: Ćwiczenia
+    title: Odwrotna ręka
+    mode: goal
+    narration:
+      A: Ile wynosi i · (k × j)?
+      B: Zamień j z k względem poprzedniego zadania.
+      C: Jedna zamiana zmienia znak. Wskaż wynik.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff8b8b"
+          label: i
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Odwrotna ręka
+        text: Zamień j z k względem poprzedniego zadania.
+      parallelepiped:
+        aId: i
+        bId: k
+        cId: j
+      hideReadouts: true
+    wrongText: Lewa kolejność daje minus jeden.
+    expectedText: −1
+    goal:
+      type: quiz
+      options:
+        - −1
+        - "1"
+        - "0"
+        - k
+      correct: 0
+  - id: 5.c.10
+    section: Ćwiczenia
+    title: Liczba
+    mode: goal
+    narration:
+      A: Jakiego typu wielkością jest iloczyn mieszany trzech strzałek?
+      B: a · (b × c) jest skalarem. Wskaż typ.
+      C: Wynik to liczba ze znakiem, objętość ze zwrotem. Wskaż typ.
+    scene:
+      dim: 3
+      axisRange: 6
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1.5
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1.5
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Liczba
+        text: a · (b × c) jest skalarem. Wskaż typ.
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: Na końcu stoi iloczyn skalarny, więc zostaje liczba.
+    expectedText: liczba
+    goal:
+      type: quiz
+      options:
+        - liczba
+        - strzałka
+        - ramka
+        - punkt
+      correct: 0
+  - id: 5.i.06
+    section: Ćwiczenia
+    title: Podwój krawędź
+    mode: goal
+    narration:
+      A: Złap grot złotej krawędzi i dociągnij go do pierścienia. Krawędź ma być dwa
+        razy dłuższa.
+      B: Przeciągnij grot a = (2, 0, 0) do (4, 0, 0).
+      C: Ustaw 2a. Objętość pudełka podwoi się.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+          constraint: scale
+          grabAnchor: tip
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#66f0ff"
+          label: b
+          pick: false
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#ff8b8b"
+          label: c
+          pick: false
+      snaps:
+        - id: grot
+          position:
+            - 4
+            - 0
+            - 0
+          forObject: a
+          anchor: tip
+          radius: 0.55
+      sumGhost: false
+      parallelepiped: *a1
+      hideReadouts: true
+    goal:
+      type: snap
+      objectId: a
+      zoneId: grot
+    hint: Pierścień jest na osi X w punkcie 4.
+    wrongText: Nowa krawędź kończy się w (4, 0, 0).
+    expectedText: (4, 0, 0)
+  - id: 5.c.11
+    section: Ćwiczenia
+    title: Wysokość
+    mode: goal
+    narration:
+      A: Pole podstawy wynosi 4, wysokość pudełka 2, kąt między wysokością a podstawą
+        jest prosty. Jaka jest objętość?
+      B: "|[a, b, c]| = pole podstawy razy wysokość. Wskaż objętość."
+      C: 4 · 2 = 8. Wskaż |a · (b × c)|.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 2
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Wysokość
+        text: "|[a, b, c]| = pole podstawy razy wysokość. Wskaż objętość."
+      parallelepiped: *a1
+      hideReadouts: true
+    wrongText: Objętość to pole podstawy razy wysokość.
+    expectedText: "8"
+    goal:
+      type: quiz
+      options:
+        - "8"
+        - "6"
+        - "2"
+        - "16"
+      correct: 0
+  - id: 5.c.12
+    section: Ćwiczenia
+    title: Podwojenie krawędzi
+    mode: goal
+    narration:
+      A: "[a, b, c] = 3. Ile wynosi [2a, b, c]?"
+      B: Skalar wolno wyjąć z iloczynu mieszanego.
+      C: 2 · 3 = 6. Wskaż wynik.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: a
+        - id: dwa
+          from:
+            - 0
+            - 0.4
+            - 0
+          to:
+            - 2
+            - 0.4
+            - 0
+          color: "#66f0ff"
+          label: 2a
+          dashed: true
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5aa7ff"
+          label: b
+        - id: c
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 3
+          color: "#ff8b8b"
+          label: c
+      snaps: []
+      sumGhost: false
+      board:
+        id: board
+        title: Podwojenie krawędzi
+        text: Skalar wolno wyjąć z iloczynu mieszanego.
+      hideReadouts: true
+    wrongText: Jedna krawędź dwa razy dłuższa podwaja objętość.
+    expectedText: "6"
+    goal:
+      type: quiz
+      options:
+        - "6"
+        - "3"
+        - "5"
+        - "9"
+      correct: 0

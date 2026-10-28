@@ -57,6 +57,8 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
       return `ustaw |a × b| ≈ ${goal.value}`
     case 'menu':
       return 'wybierz: jeszcze raz, następne lub sala'
+    case 'play-motion':
+      return 'naciśnij Start'
     default:
       return ''
   }

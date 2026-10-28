@@ -1,4 +1,3 @@
-import { Line } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Matrix4, Quaternion, Raycaster, Vector2, Vector3, type Mesh } from 'three'
@@ -30,6 +29,21 @@ function applyConstraint(
   const z = pose.from[2]
   const dir0 = sub(spec.to, spec.from)
   const disp = sub(pose.to, pose.from)
+
+  if (spec.constraint === 'carry' || (spec.constraint === 'pivot' && grab === 'tip')) {
+    const to = flatten(world, dim, z)
+    return { from: flatten(sub(to, disp), dim, z), to }
+  }
+
+  if (spec.constraint === 'spin' || (spec.constraint === 'pivot' && grab === 'body')) {
+    const origin = pose.from
+    let rel = sub(world, origin)
+    if (dim === 2) rel = [rel[0], rel[1], 0]
+    const n = length(rel)
+    if (n < 1e-4) return pose
+    const radius = Math.max(length(disp), 0.4)
+    return { from: origin, to: add(origin, scale(rel, radius / n)) }
+  }
 
   if (spec.constraint === 'orbit' || spec.constraint === 'tip') {
     const origin = pose.from
@@ -85,9 +99,10 @@ function magnetize(pose: Pose, spec: VectorSpec, snaps: SnapSpec[]): { pose: Pos
     }
   }
   if (!best) return { pose, zoneId: null }
-  if (best.anchor === 'tip') return { pose: { from: pose.from, to: best.position }, zoneId: best.id }
+  const zoneId = best.countsAs ?? best.id
+  if (best.anchor === 'tip') return { pose: { from: pose.from, to: best.position }, zoneId }
   const d = sub(pose.to, pose.from)
-  return { pose: { from: best.position, to: add(best.position, d) }, zoneId: best.id }
+  return { pose: { from: best.position, to: add(best.position, d) }, zoneId }
 }
 
 export function VectorArrow({
@@ -96,12 +111,15 @@ export function VectorArrow({
   dim,
   active,
   integerSnap = false,
+  tipLift = 0.08,
 }: {
   spec: VectorSpec
   pose: Pose
   dim: 2 | 3
   active: boolean
   integerSnap?: boolean
+  /** Przesunięcie grota ku kamerze w R², żeby nie chował się w duchu sumy ani w pierścieniu. */
+  tipLift?: number
 }) {
   const touch = useSession((s) => s.touch)
   const updateVectorPose = useSession((s) => s.updateVectorPose)
@@ -111,6 +129,8 @@ export function VectorArrow({
   const snaps = useSession((s) => s.steps[s.stepIndex]?.scene.snaps ?? [])
   const { camera, gl } = useThree()
   const shaft = useRef<Mesh>(null)
+  const cone = useRef<Mesh>(null)
+  const coneBase = useRef(new Vector3())
   const [grabbing, setGrabbing] = useState<'body' | 'tip' | null>(null)
   const [nearSnap, setNearSnap] = useState(false)
   const poseRef = useRef(pose)
@@ -129,9 +149,11 @@ export function VectorArrow({
   const quat = lookAlong(dir)
   const opacity = spec.opacity ?? 1
   const unit = len > 1e-6 ? dir.clone().normalize() : new Vector3(0, 1, 0)
-  const shaftLen = Math.max(0.06, len - CONE_H)
+  const head = spec.segment ? 0 : CONE_H
+  const shaftLen = Math.max(0.06, len - head)
   const shaftCenter = from.clone().addScaledVector(unit, shaftLen / 2)
   const coneCenter = from.clone().addScaledVector(unit, shaftLen + CONE_H / 2)
+  coneBase.current.copy(coneCenter)
   const handle = from.clone().addScaledVector(unit, shaftLen * 0.45)
 
   const plane = useMemo(() => new DragPlane(), [])
@@ -178,7 +200,15 @@ export function VectorArrow({
     if (e.ray) plane.capture(e.ray, dim, [e.point.x, e.point.y, e.point.z])
     const world = worldFromEvent(e)
     if (!world) return
-    if (kind === 'body' || spec.constraint === 'free' || spec.constraint === 'full' || spec.constraint === 'place' || spec.constraint === 'line') {
+    if (spec.constraint === 'carry' || (spec.constraint === 'pivot' && kind === 'tip')) {
+      offsetRef.current = [0, 0, 0]
+      grabbingRef.current = 'tip'
+      setGrabbing('tip')
+    } else if (spec.constraint === 'spin' || (spec.constraint === 'pivot' && kind === 'body')) {
+      offsetRef.current = [0, 0, 0]
+      grabbingRef.current = 'body'
+      setGrabbing('body')
+    } else if (kind === 'body' || spec.constraint === 'free' || spec.constraint === 'full' || spec.constraint === 'place' || spec.constraint === 'line') {
       offsetRef.current = sub(poseRef.current.from, world)
       grabbingRef.current = 'body'
       setGrabbing('body')
@@ -234,54 +264,58 @@ export function VectorArrow({
     }
   }, [grabbing, spec, dim, snaps, integerSnap])
 
-  useFrame(({ clock }) => {
-    if (!shaft.current) return
-    const mat = shaft.current.material as unknown as { emissiveIntensity: number }
-    mat.emissiveIntensity = active || grabbing ? 0.75 + Math.sin(clock.elapsedTime * 5) * 0.25 : 0.22
+  useFrame(({ clock, camera }) => {
+    if (shaft.current) {
+      const mat = shaft.current.material as unknown as { emissiveIntensity: number }
+      mat.emissiveIntensity = active || grabbing ? 0.75 + Math.sin(clock.elapsedTime * 5) * 0.25 : 0.22
+    }
+    if (!cone.current || dim !== 2 || tipLift <= 0) return
+    const toward = new Vector3().subVectors(camera.position, coneBase.current)
+    if (toward.lengthSq() < 1e-8) return
+    toward.normalize()
+    cone.current.position.copy(coneBase.current).addScaledVector(toward, tipLift)
   })
 
   const grabbable = Boolean(spec.constraint && spec.constraint !== 'none')
   const zero = len < 0.08
+  const labelSide = new Vector3(-unit.y, unit.x, 0)
+  if (labelSide.lengthSq() < 1e-8) labelSide.set(1, 0, 0)
+  labelSide.normalize()
+  const labelAt = (zero ? from.clone() : shaftCenter.clone()).addScaledVector(labelSide, 0.28)
+  if (dim === 2) labelAt.z += 0.04
   const magnetHot = nearSnap && grabbing != null
   const dragHandlers = {
-    onPointerDown: (e: ThreeEvent<PointerEvent>) => start(spec.grabAnchor === 'tip' ? 'tip' : 'body', e),
+    onPointerDown: (e: ThreeEvent<PointerEvent>) => {
+      if (spec.constraint === 'carry') return
+      if (spec.constraint === 'spin' || spec.constraint === 'pivot') start('body', e)
+      else start(spec.grabAnchor === 'tip' ? 'tip' : 'body', e)
+    },
     onPointerMove: onMove,
     onPointerUp: (e: ThreeEvent<PointerEvent>) => finish(e),
     onPointerCancel: (e: ThreeEvent<PointerEvent>) => finish(e),
     onLostPointerCapture: () => finish(),
   }
 
-  const linePts = useMemo(() => {
-    if (!spec.lineOfAction) return null
-    const d = v3(sub(spec.to, spec.from))
-    if (d.lengthSq() < 1e-8) return null
-    d.normalize()
-    const o = v3(pose.from)
-    return [
-      o.clone().addScaledVector(d, -12).toArray() as [number, number, number],
-      o.clone().addScaledVector(d, 12).toArray() as [number, number, number],
-    ]
-  }, [spec.lineOfAction, spec.from, spec.to, pose.from])
+  const showLine = Boolean(spec.lineOfAction) && len > 0.08
 
   const bivector = spec.bivector && len > 0.15
 
   return (
     <group>
-      {spec.lineOfAction && linePts && (
-        <>
-          <Line points={linePts} color={AXIS.line} dashed dashScale={10} lineWidth={1.6} />
+      {showLine && (
+        <group quaternion={quat} position={from.toArray()}>
           <mesh
-            quaternion={quat}
-            position={from.toArray()}
             onClick={(e) => {
               e.stopPropagation()
               touch(`line-${spec.id}`)
             }}
           >
-            <cylinderGeometry args={[0.1, 0.1, 24, 8]} />
-            <meshBasicMaterial transparent opacity={0} />
+            <cylinderGeometry args={[0.028, 0.028, 24, 12]} />
+            <meshStandardMaterial color={AXIS.line} emissive={AXIS.line} emissiveIntensity={0.55} />
           </mesh>
-        </>
+          <LineHit y0={-12} y1={-0.28} onTouch={() => touch(`line-${spec.id}`)} />
+          <LineHit y0={len + 0.42} y1={12} onTouch={() => touch(`line-${spec.id}`)} />
+        </group>
       )}
       {bivector && <Bivector from={from} dir={dir} color={spec.color} id={`bivector-${spec.id}`} />}
       {grabbing && <DragSpaceCatcher handlers={dragHandlers} />}
@@ -309,9 +343,10 @@ export function VectorArrow({
       ) : (
         <group
           pointerEventsType={denyGrab}
+          raycast={spec.pick === false ? () => null : undefined}
           {...dragHandlers}
           onClick={(e) => {
-            if (grabbing) return
+            if (grabbing || spec.pick === false) return
             e.stopPropagation()
             touch(spec.id)
           }}
@@ -339,28 +374,36 @@ export function VectorArrow({
               wireframe={spec.dashed}
             />
           </mesh>
-          <mesh
-            position={coneCenter.toArray()}
-            quaternion={quat}
-            pointerEventsType={denyGrab}
-            onPointerDown={(e) => start(spec.constraint === 'scale' || spec.constraint === 'orbit' || spec.constraint === 'tip' ? 'tip' : 'body', e)}
-          >
-            <coneGeometry args={[0.14, CONE_H, 18]} />
-            <meshStandardMaterial
-              color={spec.color}
-              emissive={spec.color}
-              emissiveIntensity={0.5}
-              transparent
-              opacity={opacity}
-            />
-          </mesh>
+          {spec.segment ? null : (
+            <mesh
+              position={coneCenter.toArray()}
+              quaternion={quat}
+              renderOrder={4}
+              pointerEventsType={denyGrab}
+              ref={cone}
+              onPointerDown={(e) => {
+                if (spec.constraint === 'spin') return
+                if (spec.constraint === 'carry' || spec.constraint === 'pivot') start('tip', e)
+                else start(spec.constraint === 'scale' || spec.constraint === 'orbit' || spec.constraint === 'tip' ? 'tip' : 'body', e)
+              }}
+            >
+              <coneGeometry args={[0.14, CONE_H, 18]} />
+              <meshStandardMaterial
+                color={spec.color}
+                emissive={spec.color}
+                emissiveIntensity={0.5}
+                transparent
+                opacity={opacity}
+              />
+            </mesh>
+          )}
           <mesh position={from.toArray()}>
             <sphereGeometry args={[0.1, 16, 16]} />
             <meshStandardMaterial color={spec.color} emissive={spec.color} emissiveIntensity={0.4} />
           </mesh>
-          {grabbable && (
-            <mesh position={handle.toArray()}>
-              <sphereGeometry args={[magnetHot ? 0.16 : 0.12, 16, 16]} />
+          {grabbable && spec.constraint !== 'carry' && (
+            <mesh position={(spec.constraint === 'spin' || spec.constraint === 'pivot' ? shaftCenter : handle).toArray()}>
+              <sphereGeometry args={[spec.constraint === 'spin' || spec.constraint === 'pivot' ? 0.16 : magnetHot ? 0.16 : 0.12, 16, 16]} />
               <meshStandardMaterial
                 color="#ffffff"
                 emissive={magnetHot ? '#66f0ff' : spec.color}
@@ -372,16 +415,39 @@ export function VectorArrow({
           )}
         </group>
       )}
+      {(spec.constraint === 'carry' || spec.constraint === 'pivot') && (
+        <mesh position={to.toArray()} onPointerDown={(e) => start('tip', e)}>
+          <sphereGeometry args={[0.15, 16, 16]} />
+          <meshStandardMaterial color="#ffffff" emissive={spec.color} emissiveIntensity={0.65} />
+        </mesh>
+      )}
       {spec.label && (
         <WorldLabel
-          position={to.clone().add(unit.clone().multiplyScalar(0.22)).add(new Vector3(0, 0.18, 0)).toArray()}
+          position={labelAt.toArray()}
           color={spec.color}
-          onClick={() => touch(spec.id)}
+          onClick={spec.pick === false ? undefined : () => touch(spec.id)}
         >
           {spec.label}
         </WorldLabel>
       )}
     </group>
+  )
+}
+
+function LineHit({ y0, y1, onTouch }: { y0: number; y1: number; onTouch: () => void }) {
+  const span = y1 - y0
+  if (span < 0.4) return null
+  return (
+    <mesh
+      position={[0, (y0 + y1) / 2, 0]}
+      onClick={(e) => {
+        e.stopPropagation()
+        onTouch()
+      }}
+    >
+      <cylinderGeometry args={[0.14, 0.14, span, 8]} />
+      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+    </mesh>
   )
 }
 
@@ -404,7 +470,8 @@ function Bivector({
   const side = Math.sqrt(Math.max(dir.length(), 0.2))
   const m = new Matrix4().makeBasis(x, y, n)
   const q = new Quaternion().setFromRotationMatrix(m)
-  const pos = from.clone().add(dir)
+  // Środek kartki na początku wektora. Strzałka wychodzi ze środka płaszczyzny.
+  const pos = from.clone()
   return (
     <mesh
       position={pos.toArray()}
@@ -419,6 +486,7 @@ function Bivector({
         color={color}
         transparent
         opacity={0.28}
+        depthWrite={false}
         side={DoubleSide}
         emissive={color}
         emissiveIntensity={0.2}

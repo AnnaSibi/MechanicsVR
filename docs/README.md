@@ -1,6 +1,6 @@
 # Dokumentacja MechanicsVR
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). W aplikacji i w eksporcie poniżej działają preliminaria matematyczne: pięć modułów algebry wektorowej (R², R³, iloczyn skalarny, wektorowy i mieszany). Lekcje 6–7 preliminariów oraz statyka, kinematyka i dynamika są scenariuszami DOCX i nie wchodzą do `src/`. Autor: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. Autor: dr inż. Anna Sibilska. Konsultacja modułów 1–5: Maria Bogusz.
 
 Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
 
@@ -12,33 +12,30 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 | Plik | Dla kogo | Treść |
 |---|---|---|
+| [projekt.md](projekt.md) | całość | architektura, zawartość, YAML i Word, modele CAD i ich interakcja, mowa (bez ElevenLabs), testy, optymalizacja |
 | [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
-| [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | **korekta ze studentami** | wszystkie kroki lekcji, A/B/C i gest |
+| [lekcje/README.md](lekcje/README.md) | **redakcja lekcji** | `RR-rozdział-LL-lekcja-teoria.yaml` czyta sala; obok jest `…-cwiczenia.yaml` |
+| [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
-| [cwiczenia.md](cwiczenia.md) | dydaktyka | szablony 1.1–5.6 + przykładowy zestaw |
-| [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
+| [lekcje/00-egzamin-cwiczenia.yaml](lekcje/00-egzamin-cwiczenia.yaml) | redakcja egzaminu | szablon 10 pytań; sala liczy go w kodzie |
+| [cwiczenia.md](cwiczenia.md) | dydaktyka | jedna realizacja (ziarno 7) + skrót gestów |
+| [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład ziarna 7 |
 | [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
 | [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |
-| [docx/24-kratownica-metoda-wezlow.docx](docx/24-kratownica-metoda-wezlow.docx) | dydaktyka / wydruk | Statyka lekcja 7 · zadanie 5 (kratownica) |
-| [docx/25-rama-ciecie-w-przegubach.docx](docx/25-rama-ciecie-w-przegubach.docx) | dydaktyka / wydruk | Statyka lekcja 8 · zadanie 6 (rama) |
-| [docx/26-redukcja-w-3d.docx](docx/26-redukcja-w-3d.docx) | dydaktyka / wydruk | Statyka lekcja 9 · zadanie 4 (redukcja w 3D) |
-| [docx/27-rownowaga-bryly-3d.docx](docx/27-rownowaga-bryly-3d.docx) | dydaktyka / wydruk | Statyka lekcja 10 · zadanie 5 (równowaga bryły 3D) |
 | [most-zadanie-21.md](most-zadanie-21.md) | dydaktyka / korekta | karty kroków zadania 21 |
 
-## Liczby (stan eksportu)
+## Liczby
 
-- Kroków lekcji: **157**
-- Z różnym tekstem A i B: **152**
-- Z różnym tekstem B i C: **150**
-- Moduły w aplikacji: 5 (R², R³, skalarny, wektorowy, mieszany)
-- Ćwiczenia: 5 na moduł 1–4, 6 na moduł 5
+- Lekcje w sali: **35** (matematyka 10, fizyka 5, statyka 10, kinematyka 5, dynamika 5)
+- Kroki teorii: **485** (do karty lekcji sala dokleja jeszcze kroki z pliku ćwiczeń)
+- Wykaz matematyki, fizyki i statyki: **23** lekcje, po **12** kroków ćwiczeń w kluczu `kroki`
+- Przycisk Ćwiczenia: lekcje z sekcją Ćwiczenia w kluczu `kroki` (wykaz ma 12 zadań). Moduły 1–4 nadal losują 5 zadań, moduł 5 losuje 6. Kinematyka i dynamika bez tego przycisku.
 - Egzamin: 10 pytań, trudność A łagodny / B standard / C wymagający
-- Poza tym eksportem: scenariusze DOCX (preliminaria, lekcje 6–7; statyka; kinematyka; dynamika) — [docx/README.md](docx/README.md)
 
 ## Regeneracja
 
 ```bash
-npx --yes tsx scripts/export-docs.ts
+python3 scripts/export_docx.py
 ```
 
-Eksport czyta wyłącznie `src/curriculum`, `src/exercises` i `src/exam` — nie przepisuj ręcznie tabel A/B/C, zmień źródło i odpal skrypt.
+Word czyta `docs/lekcje`: teorię i, gdy jest, listę `kroki`. Arkusz korekty (`export-docs.ts`) czyta teorię oraz przykładowy zestaw z `src/exercises` i `src/exam` (ziarno 7). Szablon `gen` w plikach ćwiczeń zostaje. Tabele poprawiasz w YAML, potem odpalasz skrypt.

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { getModule, type ModuleId, type PathId } from '../curriculum'
+import { lessonStepsForPath } from '../curriculum/forPath'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
 import { buildPractice } from '../exercises'
 import { buildExam } from '../exam/buildExam'
@@ -228,7 +229,7 @@ function maybeAdvanceFromLive(
     if (!a || !b) return
     const ax = a.to[0] - a.from[0]
     const bx = b.to[0] - b.from[0]
-    if (Math.abs(ax * bx - goal.value) <= 0.25) succeed(get, set)
+    if (Math.abs(ax * bx - goal.value) <= 0.75) succeed(get, set)
     return
   }
   if (goal.type === 'dot-zero' || goal.type === 'orientation') {
@@ -383,7 +384,7 @@ export const useSession = create<SessionState>((set, get) => ({
   setPath: (path) => set({ path }),
 
   enterLab: (moduleId) => {
-    const steps = getModule(moduleId).steps
+    const steps = lessonStepsForPath(getModule(moduleId).steps, get().path)
     const first = steps[0]
     cancelPending()
     stopSpeech()
@@ -663,6 +664,11 @@ export const useSession = create<SessionState>((set, get) => ({
       id.startsWith('shadow-') ||
       id.startsWith('board-')
 
+    if (goal.type === 'play-motion') {
+      const playId = step.scene.motionLab?.playId ?? 'play'
+      if (id === playId) succeed(get, set)
+      return
+    }
     if (goal.type === 'touch') {
       if (id === goal.id) succeed(get, set)
       else if (isCandidate) fail(get, set, step.wrongText ?? 'To nie jest właściwy obiekt.')
@@ -736,10 +742,11 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   checkSnap: (objectId, zoneId) => {
-    const goal = get().step().goal
-    if (goal.type === 'snap' && goal.objectId === objectId && goal.zoneId === zoneId) {
-      succeed(get, set)
-    }
+    const step = get().step()
+    const goal = step.goal
+    if (goal.type !== 'snap' || goal.objectId !== objectId) return
+    if (goal.zoneId === zoneId) succeed(get, set)
+    else fail(get, set, step.wrongText ?? 'To inny punkt.')
   },
 
   setAntisymOn: (antisymOn) => {

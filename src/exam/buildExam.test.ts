@@ -42,6 +42,18 @@ describe('egzamin', () => {
     }
   })
 
+  it('pytanie 7 rysuje wektory z wyrażenia', () => {
+    for (const path of ['A', 'B', 'C'] as const) {
+      for (const seed of [1, 7, 42]) {
+        const step = buildExam(path, seed).find((item) => item.id === 'e7')!
+        expect(step.scene.vectors.length, `${path} ${seed}`).toBeGreaterThan(0)
+        const text = step.narration.B
+        if (text.includes('a + b') || text.includes('strzałka a plus')) expect(step.scene.sumGhost).not.toBe(false)
+        if (text.includes('a · b') && !text.includes('+')) expect(step.scene.sumGhost).toBe(false)
+      }
+    }
+  })
+
   it('pytanie o |a×b| ma dokładne całkowite pole', () => {
     for (const path of ['B', 'C'] as const) {
       for (const seed of [1, 2, 7, 13, 42, 99, 128, 255]) {

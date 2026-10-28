@@ -1,8 +1,8 @@
 # Architektura techniczna MechanicsVR
 
-Wirtualne laboratorium mechaniki ogólnej w przeglądarce i na goglach (WebXR). Działający kod to preliminaria matematyczne (moduły 1–5): jeden kod, trzy ścieżki narracji, te same gesty. Statyka, kinematyka, dynamika i lekcje 6–7 preliminariów są w `docs/docx/` i nie mają modułów w `src/`.
+Wirtualne laboratorium mechaniki ogólnej w przeglądarce i na goglach (WebXR). Jeden kod, pięć działów, trzy ścieżki narracji, te same gesty.
 
-**Autor:** dr inż. Anna Sibilska · **Konsultacja:** Maria Bogusz
+**Autor:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
 
 ## 1. Stos
 
@@ -38,15 +38,23 @@ Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`. Ćwicz
 
 Krok (`Step`) to jednostka dydaktyczna: **jedna scena + jeden cel + trzy teksty TTS**.
 
+Sala czyta kroki z **`docs/lekcje/*-teoria.yaml`**, a potem dokleja listę `kroki` z bliźniaczego `*-cwiczenia.yaml`. Nazwa pliku to `RR-nazwa-rozdziału-LL-nazwa-lekcji-teoria.yaml`: numer rozdziału, nazwa rozdziału, numer lekcji, nazwa lekcji. Klucz `cwiczenia:` (zapis `gen`) zostaje szablonem. `module1.ts`–`module5.ts` to archiwum preliminariów i aplikacja ich nie ładuje. Szerszy opis, w tym modele CAD i optymalizacja: [projekt.md](projekt.md).
+
 ```
+docs/lekcje/        teoria (*-teoria.yaml) i ćwiczenia (*-cwiczenia.yaml)
 src/curriculum/
-  types.ts      PathId, SceneSpec, Goal, Step, say()
-  module1.ts … module5.ts
+  parseKurs.ts      walidacja YAML → Step
+  loadBundled.ts    import plików do aplikacji (Vite)
+  paths.ts          ścieżki A / B / C
+  index.ts          MODULES, getModule()
+  types.ts          SceneSpec, Goal, Step
   permutations.ts   6 kolejności (a×b)·c
-  index.ts          MODULES, PATHS, getModule()
+scripts/loadKursFs.ts   ten sam YAML dla eksportu dokumentacji (Node)
 ```
 
-`say(A, B?, C?)` — jeden argument kopiuje tekst na trzy poziomy; dwa argumenty dają A i B=C; trzy — pełny rozdział.
+Opis pól i numeracji: [lekcje/README.md](lekcje/README.md). Arkusz korekty (`lekcje-sciezki-i-interakcje.md`, CSV) powstaje przez `npx --yes tsx scripts/export-docs.ts`. Tabele Word w `docs/docx` powstają przez `python3 scripts/export_docx.py`. Różnicę sześciu i czterech kolumn opisuje [projekt.md](projekt.md).
+
+Ćwiczenia i egzamin mają szablon obok lekcji (`*-cwiczenia.yaml`, `00-egzamin-cwiczenia.yaml`, notacja `gen(int, lo, hi)`). Lekcje 1–5 i egzamin sala nadal losuje w kodzie. Pozostałe lekcje z sekcją Ćwiczenia otwierają stałe kroki z klucza `kroki`.
 
 **Zakazy językowe (testowane):**
 
@@ -108,7 +116,7 @@ Iloczyn wektorowy: \((a_y b_z - a_z b_y,\; a_z b_x - a_x b_z,\; a_x b_y - a_y b_
 
 ## 7. Mowa
 
-`src/lib/speech.ts` — Web Speech API, `pl-PL`. Tekst = `step.narration[path]`. Wyciszenie na Home i w HUD.
+`src/lib/speech.ts` — Web Speech API, `pl-PL`, tempo 1,02, pierwszy polski głos przeglądarki. Tekst = `step.narration[path]`. Wyciszenie na Home, w HUD i na panelu VR. Wyboru lektora i ElevenLabs nie ma; opis dopięcia: [projekt.md](projekt.md) §7.
 
 ## 8. Testy
 
@@ -120,7 +128,14 @@ Iloczyn wektorowy: \((a_y b_z - a_z b_y,\; a_z b_x - a_x b_z,\; a_x b_y - a_y b_
 | `src/exercises/correctness.test.ts` | cele nie są spełnione na starcie, quizy, 4.4c ≠ 0 |
 | `src/exam/buildExam.test.ts` | 10 pytań, \|a×b\| całkowite, punkty bez cyfr |
 | `src/store/session.test.ts` | nawigacja, sala, egzamin |
-| `src/ui/jumpList.test.ts` | lista kroków / ćwiczeń |
+| `src/ui/jumpGroups.test.ts` | lista kroków / ćwiczeń |
+| `src/curriculum/mechanika.test.ts` | numeracja plików, działy, ćwiczenia wykazu, kroki lekcji 6–8 |
+| `src/curriculum/kurs.test.ts` | start modułu 1 |
+| `src/exercises/practice.test.ts` | bank losowany i bank z sekcji Ćwiczenia |
+| `src/lab/orbit.test.ts` | drążki orbity |
+| `src/lab/xrOrigin.test.ts` | kamera VR na początek układu |
+
+Pełna tabela i liczby kroków: [projekt.md](projekt.md).
 
 ```bash
 npm test
@@ -132,15 +147,20 @@ npm run build
 ```
 src/
   App.tsx                 home | lab | report
-  curriculum/             lekcje 1–5
-  exercises/              banki 1.1–5.6
-  exam/                   10 pytań
+  curriculum/             odczyt teorii z docs/lekcje/*-teoria.yaml
+  exercises/              banki 1.1–5.6 (losowe; szablon w docs/lekcje/*-cwiczenia.yaml)
+  exam/                   10 pytań (losowe; szablon w docs/lekcje/00-egzamin-cwiczenia.yaml)
   lab/                    WebGL + WebXR
   store/session.ts        jedyny store
   ui/                     Home, HUD, JumpList, raport
   lib/vec.ts              algebra
-docs/                     ta dokumentacja (eksport ze źródła)
-scripts/export-docs.ts    regeneracja docs/
+docs/lekcje/              teoria i ćwiczenia; nazwa: RR-rozdział-LL-lekcja-teoria|cwiczenia
+docs/kurs/                przekierowanie do docs/lekcje (rozdział 01)
+docs/mechanika/           przekierowanie do docs/lekcje (rozdziały 02–05)
+docs/praktyka/            przekierowanie do docs/lekcje (pliki ćwiczeń)
+docs/                     wydruk (eksport z YAML lekcji oraz z kodu ćwiczeń i egzaminu)
+scripts/export-docs.ts    regeneracja wydruku
+scripts/dump-kurs.ts      jednorazowy zrzut ze starych module*.ts — nie po ręcznej korekcie
 ```
 
 ## 10. VR / Quest

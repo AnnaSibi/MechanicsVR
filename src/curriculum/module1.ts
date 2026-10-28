@@ -1,3 +1,4 @@
+/** Archiwum. Aplikacja czyta kroki z docs/lekcje/*-teoria.yaml, nie z tego pliku. */
 import { say, scene2d, type Step } from './types'
 import type { PointSpec, SceneSpec, VectorSpec } from './types'
 import type { Vec3 } from '../lib/vec'

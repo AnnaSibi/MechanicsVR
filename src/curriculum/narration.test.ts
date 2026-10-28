@@ -5,7 +5,7 @@ const spoken = (moduleId: 1 | 2 | 3 | 4 | 5) =>
   getModule(moduleId).steps.filter((s) => s.narration.A.trim().length > 0)
 
 describe('trzy poziomy TTS', () => {
-  it('rozdziela dzieci / student / student+ na każdym module', () => {
+  it('rozdziela młodzież / student / student+ na każdym module', () => {
     for (const id of [1, 2, 3, 4, 5] as const) {
       const steps = spoken(id)
       const split = steps.filter((s) => s.narration.A !== s.narration.B || s.narration.B !== s.narration.C)
@@ -40,7 +40,7 @@ describe('trzy poziomy TTS', () => {
     expect(text.toLowerCase()).toMatch(/ślad/)
   })
 
-  it('dzieci słyszą ramkę i pudełko, student+ — tom', () => {
+  it('młodzież słyszy ramkę i pudełko, student+ — tom', () => {
     const kids4 = spoken(4)
       .map((s) => s.narration.A)
       .join(' ')

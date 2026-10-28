@@ -77,6 +77,7 @@ function ex23(rng: Rng) {
           ...pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `k${i + 1}` })),
         ],
         sumGhost: false,
+        hideReadouts: true,
       }),
       { type: 'touch', id: `c${hit}` },
       { wrongText: 'To nie ta kombinacja.' },

@@ -1,7 +1,48 @@
 import type { Vec3 } from '../lib/vec'
 
 export type PathId = 'A' | 'B' | 'C'
-export type ModuleId = 1 | 2 | 3 | 4 | 5
+export type ModuleId =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15
+  | 16
+  | 17
+  | 18
+  | 19
+  | 20
+  | 21
+  | 22
+  | 23
+  | 24
+  | 25
+  | 26
+  | 27
+  | 28
+  | 29
+  | 30
+  | 31
+  | 32
+  | 33
+  | 34
+  | 35
+  | 36
+  | 37
+
+/** Identyfikatory lekcji, które sala ładuje z YAML. 6 i 7 weszły w lekcje 29 i 32. */
+export const LESSON_IDS: ModuleId[] = [
+  1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+  31, 32, 33, 34, 35, 36, 37,
+]
 
 export type Narration = {
   A: string
@@ -15,12 +56,30 @@ export type PointSpec = {
   label?: string
   color?: string
   ghost?: boolean
+  /** `none`: punkt zostaje w danych (chwyt, cel), bez kuli na scenie. */
+  marker?: 'none'
   /** Ślizg po prostej (np. kopia podstawy wzdłuż c). */
   axis?: Vec3
   axisOrigin?: Vec3
+  /** Pionowa kreska do siatki podłogi, żeby widać było całkowite (x, z). */
+  drop?: boolean
 }
 
-export type VectorConstraint = 'none' | 'line' | 'free' | 'scale' | 'full' | 'orbit' | 'place' | 'tip'
+export type VectorConstraint =
+  | 'none'
+  | 'line'
+  | 'free'
+  | 'scale'
+  | 'full'
+  | 'orbit'
+  | 'place'
+  | 'tip'
+  /** Tylko koniec: przesunięcie równoległe. */
+  | 'carry'
+  /** Tylko środek: obrót wokół początku, długość stała. */
+  | 'spin'
+  /** Koniec przesuwa równolegle, środek obraca. */
+  | 'pivot'
 
 export type VectorSpec = {
   id: string
@@ -35,6 +94,10 @@ export type VectorSpec = {
   opacity?: number
   dashed?: boolean
   hiddenShaft?: boolean
+  /** Odcinek bez grotu (belka, pręt). */
+  segment?: boolean
+  /** Fałsz: rysunek tła, bez kliknięcia. */
+  pick?: boolean
 }
 
 export type SnapSpec = {
@@ -43,6 +106,10 @@ export type SnapSpec = {
   forObject: string
   anchor?: 'tail' | 'tip'
   radius?: number
+  /** Id celu, jeśli strefa ma dokończyć krok pod inną nazwą niż własne id. */
+  countsAs?: string
+  /** false: strefa łapie obiekt, ale nie rysuje pierścienia. */
+  marker?: boolean
 }
 
 export type MatrixSpec = {
@@ -108,7 +175,13 @@ export type SceneSpec = {
   integerSnap?: boolean
   hideReadouts?: boolean
   guideRadius?: number
+  /** Środek okręgu `guideRadius` (domyślnie O). */
+  guideCenter?: Vec3
   board?: { id: string; title: string; text: string }
+  /** Zacieniowany sześcian. Klik zalicza `id`, gdy `pick` nie jest fałszem. */
+  cube?: { origin: Vec3; size: number; color?: string; id?: string; pick?: boolean; opacity?: number }
+  /** Przyciski Start / Reset laboratorium ruchu. Trajektorii Freneta sala jeszcze nie liczy. */
+  motionLab?: { kind: 'frenet'; playId?: string; resetId?: string }
   plane?: { u: Vec3; w: Vec3; color?: string }
   chips?: { id: string; label: string }[]
 }
@@ -138,6 +211,8 @@ export type Goal =
   | { type: 'dot-value'; aId: string; bId: string; value: number; tolerance: number }
   | { type: 'area-value'; aId: string; bId: string; value: number; tolerance: number }
   | { type: 'menu'; actions: { label: string; action: 'retry' | 'next' | 'sala' }[] }
+  /** Start laboratorium. Sala zalicza dotknięcie przycisku; śladu spirali nie rysuje. */
+  | { type: 'play-motion'; minArc?: number }
 
 export type Step = {
   id: string
@@ -152,6 +227,10 @@ export type Step = {
   expectedText?: string
   celebrate?: boolean
   exerciseIndex?: number
+  /** Krok jest tylko na tych ścieżkach. */
+  paths?: PathId[]
+  /** Zastępuje `goal` na wybranej ścieżce. */
+  goalByPath?: Partial<Record<PathId, Goal>>
 }
 
 export type ModuleDef = {
@@ -159,10 +238,14 @@ export type ModuleDef = {
   title: string
   subtitle: string
   color: string
+  dzial?: string
+  blurb?: string
+  /** Fałsz: karta na sali nie ma losowanych ćwiczeń. */
+  hasPractice?: boolean
   steps: Step[]
 }
 
-/** A — dzieci; B — student (TTS v4.0); C — student+ (tom). Jeden argument = te same słowa na trzech poziomach. */
+/** A — młodzież; B — student (TTS v4.0); C — student+ (tom). Jeden argument = te same słowa na trzech poziomach. */
 export function say(A: string, B?: string, C?: string): Narration {
   const student = B ?? A
   const plus = C === undefined || C === '__' ? student : C

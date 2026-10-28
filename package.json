@@ -2,7 +2,7 @@
   "name": "mechanicsvr",
   "private": true,
   "version": "1.0.0",
-  "description": "Wirtualne laboratorium mechaniki ogólnej (WebXR): aplikacja prowadzi preliminaria matematyczne w zakresie algebry wektorowej (R², R³, iloczyn skalarny, wektorowy i mieszany), a statyka, kinematyka i dynamika są na razie tylko w dokumentacji DOCX.",
+  "description": "Wirtualne laboratorium mechaniki ogólnej (WebXR): 35 lekcji w sali — preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika.",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 43141",
@@ -24,6 +24,7 @@
     "react-dom": "19.2.8",
     "tailwind-merge": "^3.6.0",
     "three": "^0.186.0",
+    "yaml": "^2.9.1",
     "zustand": "^5.0.15"
   },
   "devDependencies": {

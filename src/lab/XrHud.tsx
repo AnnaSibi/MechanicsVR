@@ -193,7 +193,7 @@ export function XrHud() {
       : track === 'practice'
         ? 'ćwiczenia'
         : path === 'A'
-          ? 'dzieci'
+          ? 'młodzież'
           : path === 'B'
             ? 'student'
             : 'student+'
@@ -262,7 +262,7 @@ export function XrHud() {
       </mesh>
 
       <HudText position={[0, headerY + 0.028, 0.01]} fontSize={0.032} color="#67e8f9">
-        {`${track === 'exam' ? 'Egzamin' : mod.title} · ${practiceLabel} · ${current}/${total}`}
+        {`${track === 'exam' ? 'Egzamin' : mod.subtitle} · ${practiceLabel} · ${current}/${total}`}
       </HudText>
       <HudText position={[0, headerY - 0.028, 0.01]} fontSize={0.04} color="#f8fafc">
         {step.title}
@@ -276,7 +276,7 @@ export function XrHud() {
             position={[(i - 1) * 0.38, 0, 0]}
             w={0.34}
             h={0.1}
-            label={p.id === 'A' ? 'A dzieci' : p.id === 'B' ? 'B student' : 'C student+'}
+            label={p.id === 'A' ? 'A młodzież' : p.id === 'B' ? 'B student' : 'C student+'}
             active={path === p.id}
             onClick={() => setPath(p.id)}
           />

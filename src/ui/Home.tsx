@@ -2,11 +2,14 @@ import { Headphones, VolumeX } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { APP_NAME, ANNOTATION, ATTRIBUTION } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
+import { modulesByChapter } from '../curriculum/chapters'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
 import { PreviewCanvas } from '../lab/PreviewCanvas'
 import { primeVoices } from '../lib/speech'
 import { useSession } from '../store/session'
 import { Button } from './Button'
+
+const CHAPTERS = modulesByChapter(MODULES)
 
 export function Home() {
   const path = useSession((s) => s.path)
@@ -18,6 +21,10 @@ export function Home() {
   const setMuted = useSession((s) => s.setMuted)
   const [questUrls, setQuestUrls] = useState<string[]>([])
   const [previewReady, setPreviewReady] = useState(false)
+  const [chapterId, setChapterId] = useState(
+    CHAPTERS.find((item) => item.id === 'II. Statyka')?.id ?? CHAPTERS[0]?.id ?? '',
+  )
+  const chapter = CHAPTERS.find((item) => item.id === chapterId) ?? CHAPTERS[0]
 
   useEffect(() => {
     const id = window.setTimeout(() => setPreviewReady(true), 160)
@@ -58,12 +65,61 @@ export function Home() {
         </header>
 
         <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Wejdź do wirtualnego laboratorium algebry wektorowej. Ścieżka A, B albo C zmienia słowa
-          narracji w lekcji — i trudność egzaminu. Chwytaj osie, ślizgaj wektory, składaj wersory i licz
-          iloczyny.
+          Pięć działów kursu: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i
+          dynamika. Ścieżka A, B albo C zmienia słowa narracji w lekcji — i trudność egzaminu.
         </p>
 
-        <aside className="mt-5 max-w-xl rounded-2xl border border-cyan-300/25 bg-cyan-300/8 px-4 py-3 text-sm leading-relaxed text-slate-200">
+        <nav className="mt-5 flex max-w-3xl flex-wrap gap-2" aria-label="Działy kursu">
+          {CHAPTERS.map((item) => {
+            const active = item.id === chapter?.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setChapterId(item.id)}
+                className={`rounded-full border px-4 py-2 text-sm transition ${
+                  active
+                    ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
+                    : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/30'
+                }`}
+              >
+                {item.short}
+                <span className="ml-2 text-xs text-slate-400">{item.modules.length}</span>
+              </button>
+            )
+          })}
+        </nav>
+
+        <section className="mt-6">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">{chapter?.id ?? 'Lekcje'}</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {(chapter?.modules ?? []).map((m) => (
+              <article
+                key={m.id}
+                className="flex flex-col rounded-2xl border border-white/10 bg-[#0c1422]/80 p-5 backdrop-blur"
+              >
+                <div className="text-xs" style={{ color: m.color }}>
+                  {m.dzial ? `${m.dzial} · ` : ''}
+                  {m.title} · {m.steps.length} kroków
+                </div>
+                <h3 className="mt-1 font-serif text-2xl text-white">{m.subtitle}</h3>
+                <p className="mt-2 flex-1 text-sm text-slate-400">{m.blurb}</p>
+                <div className={`mt-4 grid gap-2 ${m.hasPractice === false ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                  <Button className="w-full" onClick={() => enterLab(m.id)}>
+                    Start lekcji
+                  </Button>
+                  {m.hasPractice !== false && (
+                    <Button variant="outline" className="w-full" onClick={() => enterPractice(m.id)}>
+                      Ćwiczenia
+                    </Button>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <aside className="mt-8 max-w-xl rounded-2xl border border-cyan-300/25 bg-cyan-300/8 px-4 py-3 text-sm leading-relaxed text-slate-200">
           <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-200/90">Quest 3 · Wi-Fi · HTTPS</p>
           <p className="mt-1">
             Ta sama sieć co komputer. W Meta Browser otwórz adres HTTPS, zaakceptuj certyfikat, wejdź do
@@ -115,37 +171,7 @@ export function Home() {
           </article>
         </section>
 
-        <section className="mt-8 pb-10">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Wejdź do modułu</h2>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {MODULES.map((m) => (
-              <article
-                key={m.id}
-                className="flex flex-col rounded-2xl border border-white/10 bg-[#0c1422]/80 p-5 backdrop-blur"
-              >
-                <div className="text-xs" style={{ color: m.color }}>
-                  {m.title} · {m.steps.length} kroków
-                </div>
-                <h3 className="mt-1 font-serif text-2xl text-white">{m.subtitle}</h3>
-                <p className="mt-2 flex-1 text-sm text-slate-400">
-                  {m.id === 1 && 'Układ R², wektor zaczepiony / ślizgowy / swobodny, skalowanie λ, metoda trójkąta.'}
-                  {m.id === 2 && 'R³ prawoskrętny, więzy swobody, wersory i, j, k, normalizacja â = a/|a|.'}
-                  {m.id === 3 && 'Intensywność, tabela dziewięciu iloczynów, mapa kolorów, iloczyn skalarny i kąt.'}
-                  {m.id === 4 && 'Strzałka wystająca z ramki, trzy cienie, a×b, prawa dłoń i pole.'}
-                  {m.id === 5 && 'Pudełko na trzech strzałkach, objętość, czworościan 1/6 i znak trójki.'}
-                </p>
-                <div className="mt-4 grid grid-cols-2 gap-2">
-                  <Button className="w-full" onClick={() => enterLab(m.id)}>
-                    Start lekcji
-                  </Button>
-                  <Button variant="outline" className="w-full" onClick={() => enterPractice(m.id)}>
-                    Ćwiczenia
-                  </Button>
-                </div>
-              </article>
-            ))}
-          </div>
-          <footer className="mt-6 max-w-3xl space-y-3 pb-4 text-xs leading-relaxed text-slate-500">
+        <footer className="mt-8 max-w-3xl space-y-3 pb-10 text-xs leading-relaxed text-slate-500">
             <p className="text-slate-400">{ATTRIBUTION}</p>
             <p className="whitespace-pre-line">{ANNOTATION}</p>
             <p>
@@ -166,8 +192,7 @@ export function Home() {
                 ))}
               </p>
             )}
-          </footer>
-        </section>
+        </footer>
       </div>
     </div>
   )

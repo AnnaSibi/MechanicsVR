@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo } from 'react'
-import { BufferAttribute, BufferGeometry, DoubleSide, Vector3 } from 'three'
+import { BufferAttribute, BufferGeometry, DoubleSide, Quaternion, Vector3 } from 'three'
 import type { PairRef, SarrusKind, SolidKind, TripleRef } from '../curriculum/types'
 import {
   add,
@@ -74,7 +74,7 @@ export function ParallelogramFill({
   if (!a || !b) return null
   const fill = color ?? spec.color ?? '#ff8ad4'
   return (
-    <mesh geometry={geometry}>
+    <mesh geometry={geometry} raycast={() => null}>
       <meshStandardMaterial
         color={fill}
         emissive={fill}
@@ -124,17 +124,18 @@ export function ParallelepipedFill({
     ]
   }, [aP, bP, cP])
   if (!aP || !bP || !cP) return null
-  const fill = color ?? '#66f0ff'
+  const hot = useSession((s) => s.steps[s.stepIndex]?.goal.type === 'triple-volume')
+  const fill = color ?? (hot ? '#9af7ff' : '#66f0ff')
   return (
     <group>
       {faces.map((g, i) => (
-        <mesh key={i} geometry={g}>
+        <mesh key={i} geometry={g} raycast={() => null}>
           <meshStandardMaterial
             color={fill}
             emissive={fill}
-            emissiveIntensity={0.16}
+            emissiveIntensity={hot ? 0.62 : 0.16}
             transparent
-            opacity={0.18}
+            opacity={hot ? 0.38 : 0.18}
             side={DoubleSide}
             depthWrite={false}
           />
@@ -319,6 +320,13 @@ export function LidCopy({
   const p1 = v3(add(lid, ua))
   const p2 = v3(add(lid, add(ua, vb)))
   const p3 = v3(add(lid, vb))
+  const edges = [p0, p1, p2, p3]
+  const normal = new Vector3().crossVectors(v3(ua), v3(vb))
+  const ringQuat =
+    normal.lengthSq() > 1e-8
+      ? new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), normal.normalize())
+      : new Quaternion()
+  const mid = p0.clone().add(p2).multiplyScalar(0.5)
   return (
     <group>
       {drag && (
@@ -342,13 +350,32 @@ export function LidCopy({
         <meshStandardMaterial
           color="#5dff8a"
           emissive="#5dff8a"
-          emissiveIntensity={drag ? 0.7 : 0.35}
+          emissiveIntensity={drag ? 0.45 : 0.18}
           transparent
-          opacity={drag ? 0.62 : 0.48}
+          opacity={drag ? 0.38 : 0.22}
           side={DoubleSide}
           depthWrite={false}
         />
       </mesh>
+      {edges.map((from, i) => {
+        const to = edges[(i + 1) % edges.length]!
+        const dir = to.clone().sub(from)
+        const len = dir.length()
+        if (len < 1e-4) return null
+        return (
+          <mesh key={i} position={from.clone().add(to).multiplyScalar(0.5).toArray()} quaternion={lookAlong(dir)}>
+            <cylinderGeometry args={[0.016, 0.016, len, 8]} />
+            <meshStandardMaterial color="#e7fff2" emissive="#5dff8a" emissiveIntensity={drag ? 0.8 : 0.45} />
+          </mesh>
+        )
+      })}
+      <mesh position={p0.toArray()} quaternion={ringQuat} {...handlers}>
+        <torusGeometry args={[0.16, 0.018, 10, 28]} />
+        <meshStandardMaterial color="#e7fff2" emissive="#5dff8a" emissiveIntensity={drag ? 0.9 : 0.55} />
+      </mesh>
+      <WorldLabel position={mid.toArray()} fontSize={0.13} color="#d8ffe8">
+        podstawa
+      </WorldLabel>
     </group>
   )
 }

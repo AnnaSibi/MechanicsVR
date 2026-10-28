@@ -93,11 +93,13 @@ export function LessonHUD() {
       : track === 'practice'
         ? 'Ćwiczenia'
         : path === 'A'
-          ? 'dzieci'
+          ? 'młodzież'
           : path === 'B'
             ? 'student'
             : 'student+'
-  const modTitle = track === 'exam' ? 'Egzamin' : getModule(moduleId).title
+  const currentModule = getModule(moduleId)
+  const modTitle =
+    track === 'exam' ? 'Egzamin' : currentModule.dzial ? `${currentModule.dzial} · ${currentModule.subtitle}` : currentModule.subtitle
   const showFormulas = path !== 'A'
   const antisymLabel =
     path === 'A' ? 'Włącz lustrzane odbicie kratki' : path === 'B' ? 'Włącz różnicę tabel (kolejność a, b)' : 'Włącz antysymetrię a⊗b − b⊗a'

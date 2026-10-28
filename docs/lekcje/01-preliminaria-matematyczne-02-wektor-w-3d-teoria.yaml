@@ -1,0 +1,2678 @@
+# Dokument: 01-preliminaria-matematyczne-02-wektor-w-3d-teoria
+# Ćwiczenia tej lekcji: 01-preliminaria-matematyczne-02-wektor-w-3d-cwiczenia.yaml
+# Sala czyta tylko pliki *-teoria.yaml. Opis pól: docs/lekcje/README.md
+
+id: 2
+title: Lekcja 2
+subtitle: "Wektor w 3D"
+color: "#ffd166"
+dzial: I. Preliminaria matematyczne
+blurb: "Wektor w przestrzeni, układ prawoskrętny, wersory i, j, k oraz normalizacja."
+kroki:
+  - id: 2.1.01
+    section: 2.1 Układ R³
+    title: Z R² do R³
+    mode: explore
+    narration:
+      A: Dotąd chodziliśmy po kartce. Teraz dokładamy trzecią oś — do przodu i do tyłu. Tak powstaje przestrzeń, w której każdy punkt ma trzy liczby.
+      B: W układzie R² położenie punktu opisują dwie współrzędne. Aby opisać przestrzeń, potrzebujemy trzeciej osi i trzeciej współrzędnej. Taki układ oznaczamy jako R³.
+      C: W układzie R² położenie punktu opisują dwie współrzędne. Aby opisać przestrzeń, potrzebujemy trzeciej osi i trzeciej współrzędnej. Taki układ oznaczamy jako R³.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: false
+      ticksX: true
+      ticksY: true
+      ticksZ: false
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: true
+      points: []
+      vectors: []
+      snaps: []
+    goal:
+      type: continue
+  - id: 2.1.02
+    section: 2.1 Układ R³
+    title: Powstanie osi Z
+    mode: explore
+    narration:
+      A: Oś Z wystaje z kartki i stoi prosto do X i do Y. Palce prawej ręki od X do Y, kciuk pokazuje plus Z. Tak zapamiętujemy kierunek.
+      B: "Przez punkt O przechodzi trzecia oś, oznaczana literą Z. Jest ona prostopadła zarówno do osi X, jak i do osi Y. Trzy osie tworzą prostokątny układ współrzędnych w przestrzeni. Zwróć uwagę: oś Z może być skierowana w dwóch przeciwnych kierunkach. Wybór kierunku osi Z determinuje tzw. skrętność układu. W matematyce klasycznej i w naszej symulacji standardem jest układ prawoskrętny (gdy palce prawej dłoni wskazują od X do Y, kciuk pokazuje dodatnią oś Z)."
+      C: "Przez punkt O przechodzi trzecia oś, oznaczana literą Z. Jest ona prostopadła zarówno do osi X, jak i do osi Y. Trzy osie tworzą prostokątny układ współrzędnych w przestrzeni. Zwróć uwagę: oś Z może być skierowana w dwóch przeciwnych kierunkach. Określa to skrętność układu. W tej symulacji korzystamy z układu prawoskrętnego. Łatwo jest go zapamiętać dzięki regule prawej dłoni: ustaw prawą dłoń tak, aby zgięte palce obracały się od osi X w kierunku osi Y. Wyprostowany kciuk wskaże dodatni kierunek osi Z."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors: []
+      snaps: []
+      rightHand: true
+    goal:
+      type: continue
+  - id: 2.1.03
+    section: 2.1 Układ R³
+    title: Rozpoznanie osi Z
+    mode: goal
+    narration:
+      A: Oś Z wystaje z kartki i stoi prosto do X i do Y. Dotknij osi Z.
+      B: Dotknij osi Z.
+      C: Dotknij osi Z. Jest prostopadła zarówno do osi X, jak i do osi Y.
+    wrongText: To nie jest oś Z. Szukamy niebieskiej osi, prostopadłej do X i Y.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors: []
+      snaps: []
+    goal:
+      type: touch
+      id: axis-z
+  - id: 2.1.04
+    section: 2.1 Układ R³
+    title: Współrzędne punktu P
+    mode: explore
+    narration:
+      A: "Punkt w pokoju ma trzy liczby: najpierw w bok, potem w górę, na końcu w głąb. Tu P = (2, 1, 3)."
+      B: "Położenie punktu w R³ opisujemy trzema liczbami zapisanymi w ustalonej kolejności: x, y, z. Punkt P=(2,1,3) ma współrzędną x równą 2, współrzędną y równą 1 i współrzędną z równą 3."
+      C: "Położenie punktu w R³ opisujemy trzema liczbami zapisanymi w ustalonej kolejności: x, y, z. Punkt P=(2,1,3) ma współrzędną x równą 2, współrzędną y równą 1 i współrzędną z równą 3."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: P
+          position:
+            - 2
+            - 1
+            - 3
+          label: P (2, 1, 3)
+          color: "#ffd166"
+      vectors:
+        - id: gx
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: x=2
+          opacity: 0.8
+        - id: gy
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: y=1
+          opacity: 0.8
+        - id: gz
+          from:
+            - 2
+            - 1
+            - 0
+          to:
+            - 2
+            - 1
+            - 3
+          color: "#5aa7ff"
+          label: z=3
+          opacity: 0.8
+      snaps: []
+      formula: P = (x, y, z) = (2, 1, 3)
+    goal:
+      type: continue
+  - id: 2.1.05
+    section: 2.1 Układ R³
+    title: Wskaż punkt P
+    mode: goal
+    narration:
+      A: "Punkt w pokoju ma trzy liczby: w bok, w górę, w głąb. Wskaż P = (2, 1, 3)."
+      B: Wskaż punkt o współrzędnych P=(2,1,3).
+      C: "Położenie punktu w R³ opisujemy trzema liczbami w ustalonej kolejności: x, y, z. Wskaż punkt o współrzędnych P = (2, 1, 3)."
+    wrongText: To nie jest P. Sprawdź znaki wszystkich trzech współrzędnych.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: P
+          position:
+            - 2
+            - 1
+            - 3
+        - id: S
+          position:
+            - 3
+            - -1
+            - 2
+        - id: n1
+          position:
+            - -2
+            - 1
+            - 3
+        - id: n2
+          position:
+            - 2
+            - -1
+            - 3
+        - id: n3
+          position:
+            - 2
+            - 1
+            - -3
+        - id: n4
+          position:
+            - 1
+            - 2
+            - 2
+      vectors: []
+      snaps: []
+    goal:
+      type: touch
+      id: P
+  - id: 2.1.06
+    section: 2.1 Układ R³
+    title: Ujemna współrzędna Z
+    mode: explore
+    narration:
+      A: Liczby mogą być na minusie. Tu Q = (−1, 2, −2).
+      B: Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q=(-1,2,-2) leży po ujemnej stronie osi X, po dodatniej stronie osi Y i po ujemnej stronie osi Z.
+      C: Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q=(−1,2,−2) leży po ujemnej stronie osi X, po dodatniej stronie osi Y i po ujemnej stronie osi Z.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: Q
+          position:
+            - -1
+            - 2
+            - -2
+          label: Q (−1, 2, −2)
+          color: "#ff8ad4"
+          drop: true
+      vectors: []
+      snaps: []
+      formula: Q = (−1, 2, −2)
+    goal:
+      type: continue
+  - id: 2.1.07
+    section: 2.1 Układ R³
+    title: Wskaż punkt Q
+    mode: goal
+    narration:
+      A: Liczby mogą być na minusie. Wskaż Q = (−1, 2, −2).
+      B: Wskaż punkt o współrzędnych Q=(-1,2,-2).
+      C: Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q = (−1, 2, −2) leży po ujemnej stronie osi X, po dodatniej Y i po ujemnej Z. Wskaż Q.
+    wrongText: To nie jest Q.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: Q
+          position:
+            - -1
+            - 2
+            - -2
+          drop: true
+        - id: T
+          position:
+            - -2
+            - -3
+            - -1
+          drop: true
+        - id: q1
+          position:
+            - -1
+            - -2
+            - -2
+          drop: true
+        - id: q2
+          position:
+            - 1
+            - 2
+            - -2
+          drop: true
+        - id: q3
+          position:
+            - -1
+            - 2
+            - 2
+          drop: true
+        - id: q4
+          position:
+            - -1
+            - -2
+            - 2
+          drop: true
+      vectors: []
+      snaps: []
+    goal:
+      type: touch
+      id: Q
+  - id: 2.1.08
+    section: 2.1 Układ R³
+    title: Ustaw punkt R
+    mode: goal
+    narration:
+      A: Przenieś pionek na pole R = (1, −2, 2).
+      B: Przenieś punkt do położenia R=(1,-2,2).
+      C: Przenieś punkt do położenia R = (1, −2, 2).
+    hint: Chwyć punkt. Skacze po całkowitych węzłach. Szukaj R = (1, −2, 2).
+    wrongText: To inny węzeł. R ma współrzędne (1, −2, 2).
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      integerSnap: true
+      points:
+        - id: R-handle
+          position:
+            - 0
+            - 1
+            - 1
+          color: "#ffd166"
+          drop: true
+      vectors: []
+      snaps:
+        - id: R-ok
+          position:
+            - 1
+            - -2
+            - 2
+          forObject: R-handle
+          radius: 0.45
+        - id: decoy-a
+          position:
+            - 1
+            - 2
+            - 2
+          forObject: R-handle
+          radius: 0.45
+        - id: decoy-b
+          position:
+            - -1
+            - -2
+            - 2
+          forObject: R-handle
+          radius: 0.45
+        - id: decoy-c
+          position:
+            - 1
+            - -2
+            - -2
+          forObject: R-handle
+          radius: 0.45
+        - id: decoy-d
+          position:
+            - 2
+            - -1
+            - 2
+          forObject: R-handle
+          radius: 0.45
+      formula: R = (1, −2, 2)
+    goal:
+      type: snap
+      objectId: R-handle
+      zoneId: R-ok
+  - id: 2.1.09
+    section: 2.1 Układ R³
+    title: Podsumowanie R³
+    mode: explore
+    narration:
+      A: W pokoju każdy punkt ma trzy liczby. Plus Z sterczy w tę stronę, którą wskazuje układ prawoskrętny.
+      B: "W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Standardem w matematyce i fizyce jest układ prawoskrętny. W układzie lewoskrętnym wzór na iloczyn wektorowy ze składowych daje wektor przeciwny do reguły prawej dłoni, a iloczyn mieszany zmienia znak. Dalej liczymy w układzie prawoskrętnym."
+      C: "W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. W matematyce i fizyce obowiązuje układ prawoskrętny. W układzie lewoskrętnym ten sam wzór na składowe daje przeciwny iloczyn wektorowy i zmienia znak iloczynu mieszanego."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: P
+          position:
+            - 2
+            - 1
+            - 3
+          label: P
+          color: "#ff5a5a"
+        - id: Q
+          position:
+            - -1
+            - 2
+            - -2
+          label: Q
+          color: "#5dff8a"
+        - id: R
+          position:
+            - 1
+            - -2
+            - 2
+          label: R
+          color: "#5aa7ff"
+      vectors: []
+      snaps: []
+    goal:
+      type: continue
+    celebrate: true
+  - id: 2.2.01
+    section: 2.2 Typy wektorów
+    title: Swoboda strzałki
+    mode: goal
+    narration:
+      A: Chwyć biały koniec strzałki i dociągnij jej początek do świecącego pierścienia.
+      B: Zaczynamy od wektora, który można przenieść. Chwyć koniec strzałki i zaczep jej początek we wskazanym punkcie.
+      C: "Bryła sztywna ma sześć stopni swobody: trzy przesunięcia i trzy obroty. Strzałka wektora nie ma skręcenia wokół własnej osi. Zostają trzy przesunięcia i dwa stopnie swobody grotu na sferze, razem pięć. Chwyć koniec i zaczep początek we wskazanym punkcie."
+    hint: Chwyć biały koniec. Początek strzałki ma trafić w pierścień.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: full
+          from:
+            - 2
+            - -1
+            - -1
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#ffd166"
+          label: obiekt
+          constraint: carry
+      snaps:
+        - id: full-zone
+          position:
+            - -2
+            - 1
+            - 1
+          forObject: full
+          anchor: tail
+          radius: 0.5
+    goal:
+      type: snap
+      objectId: full
+      zoneId: full-zone
+  - id: 2.2.02
+    section: 2.2 Typy wektorów
+    title: Ustalenie kierunku
+    mode: goal
+    narration:
+      A: Złap biały punkt na środku strzałki i obróć ją, aż wskaże to samo co jasny wzór.
+      B: "Wektor z poprzedniego kroku obracasz, łapiąc za środkowy punkt. Długość zostaje, początek stoi w miejscu, zmienia się kierunek. Ustaw strzałkę tak jak jasny wzór."
+      C: "Chwyt za środek obraca wektor wokół ustalonego początku. Długość zostaje. Obrót o kąt, który nie jest wielokrotnością pełnego obrotu, zmienia kierunek, czyli prostą grotu. Wyjątkiem jest pół obrotu: prosta zostaje, a zwrot się odwraca. Doprowadź wektor do jasnego wzoru."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: free
+          from:
+            - -2
+            - 1
+            - 1
+          to:
+            - -2
+            - 1
+            - 4
+          color: "#66f0ff"
+          label: v
+          constraint: spin
+        - id: aim
+          from:
+            - -2
+            - 1
+            - 1
+          to:
+            - 1
+            - 1
+            - 1
+          color: "#fff4c2"
+          label: wzór
+          opacity: 0.4
+          pick: false
+      snaps: []
+      formula: obrót wokół początku, długość bez zmian
+    goal:
+      type: components
+      objectId: free
+      from:
+        - -2
+        - 1
+        - 1
+      to:
+        - 1
+        - 1
+        - 1
+      tolerance: 0.45
+  - id: 2.2.03
+    section: 2.2 Typy wektorów
+    title: Wektor swobodny i biwektor
+    mode: goal
+    narration:
+      A: "Kartka stoi w poprzek tej jednej strzałki. Jej pole ustawiliśmy na długość |v|. To jeszcze nie jest iloczyn dwóch wektorów. Dotknij kartki."
+      B: "Kierunek, zwrot i długość są ustalone. Został wektor swobodny: wolno go przenieść równolegle, zostają 3 przesunięcia. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miarę rysujemy jako liczbę |v|. To nie jest |a×b|."
+      C: "Wektor swobodny ma ustalone długość, kierunek i zwrot. Towarzysząca mu płaszczyzna jest dualna do tego jednego wektora i prostopadła do niego. Jej miarę przyjmujemy równą |v|. Nie jest to |a×b|, czyli pole równoległoboku rozpiętego przez dwa wektory. Dotknij tej płaszczyzny."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: free
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: v
+          bivector: true
+      snaps: []
+      formula: "miara kartki = |v| = 3. To nie jest |a×b|"
+      formulaTitle: Obraz jednego wektora
+    goal:
+      type: touch
+      id: bivector-free
+  - id: 2.2.04
+    section: 2.2 Typy wektorów
+    title: Przenoszenie wektora swobodnego
+    mode: goal
+    narration:
+      A: Przenieś strzałkę. Kartka jedzie razem z nią, ale nie kręci się. Dociągnij do celu.
+      B: Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna — biwektor. Orientacja wektora i biwektora pozostają stałe; zmienia się tylko położenie. To właśnie te 3 translacyjne stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku.
+      C: Poruszaj wektorem w przestrzeni. Razem z nim podróżuje biwektor. Zwróć uwagę, że ich orientacje pozostają stałe; zmienia się tylko położenie. To właśnie te 3 stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku. Przenieś cały wektor do zaznaczonego miejsca.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: free
+          from:
+            - 0.2
+            - 0.2
+            - 0.2
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: v
+          constraint: free
+          bivector: true
+      snaps:
+        - id: carry-zone
+          position:
+            - -2
+            - -1
+            - 1
+          forObject: free
+          anchor: tail
+          radius: 0.5
+    goal:
+      type: snap
+      objectId: free
+      zoneId: carry-zone
+  - id: 2.2.05
+    section: 2.2 Typy wektorów
+    title: Składowe wektora
+    mode: explore
+    narration:
+      A: "Składowe v = (1, 2, 2) to koniec minus początek. Punkt B leży w (0, 2, 2). Start nie jest w O, więc to dwie różne trójki."
+      B: "Składowe wektora to różnica: współrzędne końca minus współrzędne początku. Punkt B = (0, 2, 2), początek A = (−1, 0, 0), więc v = B − A = (1, 2, 2). Te składowe opisują krok. Współrzędne punktu B opisują miejsce. Te trójki pokrywają się tylko wtedy, gdy początek leży w początku układu."
+      C: "Składowe vₓ, vᵧ, v_z liczymy jako koniec minus początek. Dla A = (−1, 0, 0) i B = (0, 2, 2) składowe to (1, 2, 2), a współrzędne punktu B zostają (0, 2, 2). Obie trójki są równe wyłącznie wtedy, gdy początek wektora leży w O."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: A
+          position:
+            - -1
+            - 0
+            - 0
+          label: A (−1, 0, 0)
+          color: "#ffd166"
+        - id: Bpt
+          position:
+            - 0
+            - 2
+            - 2
+          label: B (0, 2, 2)
+          color: "#ffd166"
+      vectors:
+        - id: vAB
+          from:
+            - -1
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: v
+        - id: cx
+          from:
+            - -1
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: vₓ
+          opacity: 0.8
+        - id: cy
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 2
+            - 0
+          color: "#5dff8a"
+          label: vᵧ
+          opacity: 0.8
+        - id: cz
+          from:
+            - 0
+            - 2
+            - 0
+          to:
+            - 0
+            - 2
+            - 2
+          color: "#5aa7ff"
+          label: v_z
+          opacity: 0.8
+      snaps: []
+      formula: "B = (0, 2, 2),  v = B − A = (1, 2, 2)"
+      formulaTitle: Składowe i współrzędne punktu
+    goal:
+      type: continue
+  - id: 2.2.06
+    section: 2.2 Typy wektorów
+    title: Trzy składowe
+    mode: goal
+    narration:
+      A: "Dotknij kolejno trzech klocków strzałki: w bok, w górę i w głąb."
+      B: Dotknij kolejno składowej X, składowej Y i składowej Z wektora v.
+      C: Dotknij kolejno składowej X, składowej Y i składowej Z wektora v.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#ffd166"
+          label: v
+          opacity: 0.45
+        - id: comp-x
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: vₓ
+        - id: comp-y
+          from:
+            - 1
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 0
+          color: "#5dff8a"
+          label: vᵧ
+        - id: comp-z
+          from:
+            - 1
+            - 2
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#5aa7ff"
+          label: v_z
+      snaps: []
+    goal:
+      type: touch-all
+      ids:
+        - comp-x
+        - comp-y
+        - comp-z
+  - id: 2.2.07
+    section: 2.2 Typy wektorów
+    title: Długość wektora
+    mode: goal
+    narration:
+      A: Jedna ze strzałek ma długość 3. Dotknij właśnie jej.
+      B: "Długość liczymy z twierdzenia Pitagorasa w przestrzeni. Dotknij wektor, którego długość wynosi 3. Pozostałe strzałki są krótsze albo dłuższe."
+      C: "Długość wektora v = (1, 2, 2) to √(1²+2²+2²) = 3. Dotknij wektor o tej długości."
+    wrongText: Ta strzałka ma inną długość. Szukaj |v| = 3.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: v
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: v
+        - id: p
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 4
+            - 0
+            - 0
+          color: "#ffd166"
+          label: p
+        - id: q
+          from:
+            - -2
+            - 0
+            - 1
+          to:
+            - -2
+            - 2
+            - 1
+          color: "#5dff8a"
+          label: q
+        - id: r
+          from:
+            - 0
+            - -2
+            - 0
+          to:
+            - 1
+            - -1
+            - 1
+          color: "#ff8ad4"
+          label: r
+        - id: s
+          from:
+            - -1
+            - 1
+            - -1
+          to:
+            - 1
+            - 1
+            - 1
+          color: "#5aa7ff"
+          label: s
+      snaps: []
+      hideReadouts: true
+    goal:
+      type: touch
+      id: v
+  - id: 2.2.08
+    section: 2.2 Typy wektorów
+    title: Linia działania
+    mode: goal
+    narration:
+      A: Biały koniec przesuwa strzałkę równolegle. Biały środek ją obraca. Żeby iść dalej, dotknij różowej prostej.
+      B: "Linia działania to prosta wyznaczona przez kierunek wektora i dowolny jego punkt. Zwrot mówi, w którą stronę tej prostej idzie strzałka, ale prostej nie zmienia. Koniec strzałki przesuwa ją równolegle, środek ją obraca. Krok kończy samo dotknięcie tej prostej."
+      C: "Linia działania to prosta, na której leży wektor. Chwyt za koniec przesuwa wektor równolegle, chwyt za środek obraca go. Dotknij prostej, aby przejść dalej."
+    hint: "Koniec przesuwa, środek obraca. Zakończenie: dotknij różowej prostej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: free
+          from:
+            - 1
+            - 0
+            - 0
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#ff4dcd"
+          label: v
+          constraint: pivot
+          lineOfAction: true
+      snaps: []
+    goal:
+      type: touch
+      id: line-free
+  - id: 2.2.09
+    section: 2.2 Typy wektorów
+    title: Wektor ślizgowy
+    mode: goal
+    narration:
+      A: "Przesuń strzałkę równolegle, aż różowa prosta przejdzie przez środek. Od tej chwili wolno jej jechać tylko po tej prostej."
+      B: "Kierunek jest już ustalony. Teraz wybierasz prostą: przesuń strzałkę równolegle, aż linia działania przejdzie przez początek układu O. Potem wektor ślizgowy ma jeden stopień swobody, ruch wzdłuż tej prostej."
+      C: "Linia działania nie jest jeszcze wybrana. Przesuń wektor równolegle, aż prosta przejdzie przez O. Od tej chwili jest ustalona i zostaje jeden stopień swobody: przesunięcie wzdłuż niej."
+    hint: Przesuwaj strzałkę równolegle, aż różowa prosta wpadnie w początek układu.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: sliding
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 3
+            - 2
+            - 2
+          color: "#ff4dcd"
+          label: "a(ℓ)"
+          constraint: free
+          lineOfAction: true
+      snaps:
+        - id: slide-3d
+          position:
+            - 0
+            - 0
+            - 0
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+        - id: slide-3d-a
+          position:
+            - 0.33
+            - 0.67
+            - 0.67
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+        - id: slide-3d-b
+          position:
+            - -0.33
+            - -0.67
+            - -0.67
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+        - id: slide-3d-c
+          position:
+            - 0.67
+            - 1.33
+            - 1.33
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+        - id: slide-3d-d
+          position:
+            - -0.67
+            - -1.33
+            - -1.33
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+        - id: slide-3d-e
+          position:
+            - 1
+            - 2
+            - 2
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+        - id: slide-3d-f
+          position:
+            - -1
+            - -2
+            - -2
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+        - id: slide-3d-g
+          position:
+            - 1.33
+            - 2.67
+            - 2.67
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+        - id: slide-3d-h
+          position:
+            - -1.33
+            - -2.67
+            - -2.67
+          forObject: sliding
+          anchor: tail
+          radius: 0.6
+          countsAs: slide-3d
+          marker: false
+      formula: linia działania przez O
+    goal:
+      type: snap
+      objectId: sliding
+      zoneId: slide-3d
+  - id: 2.2.10
+    section: 2.2 Typy wektorów
+    title: Wektor zaczepiony
+    mode: goal
+    narration:
+      A: Strzałka z A do B jest przyklejona do startu. Umieść jej początek w punkcie A.
+      B: "Ostatni więź, jaki możemy nałożyć na wektor, to ustalenie punktu zaczepienia. Odbieramy mu pozostały stopień swobody: nie wolno już nawet ślizgać się po prostej. Linia działania przechodzi przez wybrany punkt, a początek wektora zostaje w tym punkcie unieruchomiony. To odpowiednik bryły całkowicie unieruchomionej — zero stopni swobody ruchu. Powstał wektor zaczepiony. Umieść jego początek w punkcie A."
+      C: "Ostatnie ograniczenie, jakie możemy nałożyć na wektor, to ustalenie konkretnego punktu zaczepienia. Odbieramy mu pozostały stopień swobody: nie wolno już nawet ślizgać się po prostej. Powstał wektor zaczepiony. Umieść jego początek w punkcie A."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: A
+          position:
+            - -1
+            - 0
+            - 0
+          label: A
+          color: "#ffd166"
+      vectors:
+        - id: hooked
+          from:
+            - -2
+            - -2
+            - -2
+          to:
+            - -1
+            - 0
+            - 0
+          color: "#ffd166"
+          label: "a(p)"
+          constraint: line
+          lineOfAction: true
+      snaps:
+        - id: hook-A
+          position:
+            - -1
+            - 0
+            - 0
+          forObject: hooked
+          anchor: tail
+          radius: 0.65
+    goal:
+      type: snap
+      objectId: hooked
+      zoneId: hook-A
+  - id: 2.2.11
+    section: 2.2 Typy wektorów
+    title: Zaczepienie w O
+    mode: explore
+    narration:
+      A: "Start w O. Składowe v i współrzędne punktu B to ta sama trójka (1, 2, 2), bo początek ma same zera."
+      B: "Umowa wygodna: wektor zaczepiony często startuje w O. Wtedy v = B − O, więc składowe vₓ, vᵧ, v_z równają się współrzędnym punktu B. Definicja zostaje ta sama: składowe to zawsze koniec minus początek. Przy starcie w początku układu początek ma same zera, stąd równość liczb."
+      C: "Dla wektora zaczepionego w O zachodzi v = B − O, więc składowe pokrywają się ze współrzędnymi punktu końcowego. To równość liczb przy tej umowie. Składowe nadal liczymy jako koniec minus początek."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points:
+        - id: B
+          position:
+            - 1
+            - 2
+            - 2
+          label: B (1, 2, 2)
+          color: "#ffd166"
+      vectors:
+        - id: hooked
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#ffd166"
+          label: v
+      snaps: []
+      formula: v = B − O = (1, 2, 2)
+      formulaTitle: Składowe równe współrzędnym B
+    goal:
+      type: continue
+  - id: 2.2.12
+    section: 2.2 Typy wektorów
+    title: Porównanie typów
+    mode: explore
+    narration:
+      A: "a(p) zostaje przy punkcie, a(ℓ) jedzie po prostej, a przenosisz równolegle. Tu długość wszystkich trzech jest ta sama. Różni się tylko to, co wolno z nimi zrobić."
+      B: "Rodzaje wektorów różnią się więzami. Wektor swobodny a: ustalone są długość, kierunek i zwrot; wolno go przenieść równolegle i nie ma jednej stałej prostej. Kartka przy nim jest obrazem tego jednego wektora, nie iloczynem dwóch. Wektor ślizgowy a(ℓ) jedzie tylko wzdłuż ustalonej prostej. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Składowe równają się współrzędnym końca tylko wtedy, gdy początek leży w O. Na tej scenie składowe wszystkich trzech to (1, 2, 2)."
+      C: "Wektor swobodny a ma ustalone długość, kierunek i zwrot; wolno go przenieść równolegle. Wektor ślizgowy a(ℓ) ma ustaloną prostą działania. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Na tej scenie składowe wszystkich trzech to (1, 2, 2), więc i długość jest ta sama. Różnica leży w więzach."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: hooked
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#ffd166"
+          label: "a(p)"
+        - id: sliding
+          from:
+            - -2
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 2
+          color: "#ff4dcd"
+          label: "a(ℓ)"
+          constraint: line
+          lineOfAction: true
+        - id: free
+          from:
+            - 2
+            - -2
+            - 0
+          to:
+            - 3
+            - 0
+            - 2
+          color: "#66f0ff"
+          label: a
+          constraint: free
+          bivector: true
+      snaps: []
+    goal:
+      type: continue
+    celebrate: true
+  - id: 2.3.04
+    section: 2.3 Działania
+    title: Dodawanie i odejmowanie
+    mode: explore
+    narration:
+      A: Teraz dołożymy drugą strzałkę na koniec pierwszej.
+      B: Mając te podstawy, przechodzimy do dodawania i odejmowania wektorów.
+      C: "Mając te podstawy, możemy przejść do podstawowych operacji na wektorach: dodawania i odejmowania."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+      snaps: []
+      formula: a = (2,1,1),  b = (−1,2,1)
+      hideReadouts: true
+    goal:
+      type: continue
+  - id: 2.3.05
+    section: 2.3 Działania
+    title: Dodawanie — wykonanie
+    mode: goal
+    narration:
+      A: "Dołóż b na koniec a. Składowe na każdej osi dodajesz osobno. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a."
+      B: Sumę liczymy składowymi, każdą oś osobno. W metodzie trójkąta kładziemy początek b na końcu a. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a.
+      C: "Zaczynamy od składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Sumę liczymy osobno na każdej osi, tak jak na płaszczyźnie. Przesuń początek b na koniec a."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+          constraint: free
+      snaps:
+        - id: b-on-a
+          position:
+            - 2
+            - 1
+            - 1
+          forObject: b
+          anchor: tail
+          radius: 0.75
+      hideReadouts: true
+    goal:
+      type: snap
+      objectId: b
+      zoneId: b-on-a
+  - id: 2.3.06
+    section: 2.3 Działania
+    title: Wynik dodawania
+    mode: explore
+    narration:
+      A: Wynik prowadzi od startu pierwszej strzałki do końca drugiej. Tu (1, 3, 2). Kolejność nie szkodzi.
+      B: Wektor wynikowy a+b prowadzi od początku a do końca przesuniętego b. Otrzymujemy a+b = (1, 3, 2). Dodawanie jest przemienne.
+      C: Wektor wynikowy a+b prowadzi od początku wektora a do końca przesuniętego wektora b. Otrzymujemy a+b=(2−1,1+2,1+1)=(1,3,2). Zauważ, że to działanie jest przemienne.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 2
+            - 1
+            - 1
+          to:
+            - 1
+            - 3
+            - 2
+          color: "#66f0ff"
+          label: b
+        - id: sum
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 3
+            - 2
+          color: "#5dff8a"
+          label: a+b
+      snaps: []
+      formula: a + b = (1, 3, 2)
+      hideReadouts: true
+    goal:
+      type: continue
+  - id: 2.3.07
+    section: 2.3 Działania
+    title: Odejmowanie — wykonanie
+    mode: goal
+    narration:
+      A: "Odwróć b i dołóż. Wynik: (3, −1, 0). Zamiana kolejności odwraca wynik. Przesuń −b na koniec a."
+      B: "Różnica to suma z wektorem przeciwnym: a − b = a + (−b). Dostajemy a − b = (3, −1, 0). Odejmowanie czuje kolejność. Przesuń −b na koniec a."
+      C: "Wróćmy do składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Różnica a − b to suma a + (−b). Przesuń początek −b na koniec a."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: neg-b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - -1
+          color: "#ff6b6b"
+          label: −b
+          constraint: free
+      snaps:
+        - id: negb-on-a
+          position:
+            - 2
+            - 1
+            - 1
+          forObject: neg-b
+          anchor: tail
+          radius: 0.75
+    goal:
+      type: snap
+      objectId: neg-b
+      zoneId: negb-on-a
+  - id: 2.3.08
+    section: 2.3 Działania
+    title: Wynik odejmowania
+    mode: explore
+    narration:
+      A: "Wynik odejmowania: (3, −1, 0). Zamiana kolejności odwraca strzałkę."
+      B: Wektor a−b prowadzi od początku a do końca przesuniętego −b. Otrzymujemy a−b = (3, −1, 0). Odejmowanie czuje kolejność.
+      C: "Wektor a−b prowadzi od początku a do końca przesuniętego −b. Składowe: (2−(−1), 1−2, 1−1) = (3, −1, 0). Odejmowanie nie jest przemienne: b − a = −(a − b)."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: neg-b
+          from:
+            - 2
+            - 1
+            - 1
+          to:
+            - 3
+            - -1
+            - 0
+          color: "#ff6b6b"
+          label: −b
+        - id: diff
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - -1
+            - 0
+          color: "#5dff8a"
+          label: a−b
+        - id: other
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -3
+            - 1
+            - 0
+          color: "#9aa7c2"
+          label: b−a
+          opacity: 0.7
+      snaps: []
+      formula: a − b = (3, −1, 0)  ≠  b − a
+    goal:
+      type: continue
+  - id: 2.4.01
+    section: 2.4 Wersory osi
+    title: Czym jest wersor osi
+    mode: explore
+    narration:
+      A: "Trzy klocki długości 1: czerwony i, zielony j, niebieski k."
+      B: Wersor osi ma długość jeden i dodatni zwrot osi. Oznaczamy je î, ĵ i k̂.
+      C: "Wersor to wektor o długości dokładnie 1 zwrócony w dodatnim kierunku osi. Wersory dodatnich osi układu współrzędnych oznaczamy i, j i k. Można o nich myśleć jak o trzech małych, kolorowych strzałkach: każda skierowana w inną stronę i mająca swój kolor (i – czerwony, j – zielony, k – niebieski). Są one jak cegiełki — podstawowe elementy, z których zbudujemy dowolny wektor w przestrzeni."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: i
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
+      snaps: []
+      formula: "|i| = |j| = |k| = 1"
+    goal:
+      type: continue
+  - id: 2.4.02
+    section: 2.4 Wersory osi
+    title: Wersor i
+    mode: goal
+    narration:
+      A: Dotknij czerwonego klocka. To i — krok długości 1 w prawo.
+      B: Dotknij wersora î. Ma długość jeden i dodatni zwrot osi X.
+      C: Dotknij czerwonej cegiełki – wersora i = (1, 0, 0). Wskazuje on dodatni kierunek osi X i ma długość 1.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: i
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+          opacity: 0.35
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
+          opacity: 0.35
+      snaps: []
+    goal:
+      type: touch
+      id: i
+  - id: 2.4.03
+    section: 2.4 Wersory osi
+    title: Wersor j
+    mode: goal
+    narration:
+      A: Dotknij zielonego klocka — to j, krok długości 1 w górę.
+      B: Dotknij wersora ĵ. Ma długość jeden i dodatni zwrot osi Y.
+      C: Dotknij zielonej cegiełki – wersora j = (0, 1, 0). Wskazuje on dodatni kierunek osi Y i ma długość 1.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: i
+          opacity: 0.35
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
+          opacity: 0.35
+      snaps: []
+    goal:
+      type: touch
+      id: j
+  - id: 2.4.04
+    section: 2.4 Wersory osi
+    title: Wersor k
+    mode: goal
+    narration:
+      A: Dotknij niebieskiego klocka — to k, krok długości 1 w głąb.
+      B: Dotknij wersora k̂. Ma długość jeden i dodatni zwrot osi Z.
+      C: Dotknij niebieskiej cegiełki – wersora k = (0, 0, 1). Wskazuje on dodatni kierunek osi Z i ma długość 1.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: i
+          opacity: 0.35
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+          opacity: 0.35
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
+      snaps: []
+    goal:
+      type: touch
+      id: k
+  - id: 2.4.05
+    section: 2.4 Wersory osi
+    title: Przypisz etykiety i, j, k
+    mode: goal
+    narration:
+      A: "Przypisz klocki do osi: czerwony i, zielony j, niebieski k."
+      B: Przypisz oznaczenia î, ĵ i k̂ do właściwych osi. Każdy kolorowy wersor musi trafić na swoją oś.
+      C: Przypisz oznaczenia i, j i k do właściwych osi. Każdy kolorowy wersor musi trafić na swoją oś.
+    hint: "Dotknij kolejno: czerwonego i, zielonego j, niebieskiego k."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: "?"
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: "?"
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: "?"
+      snaps: []
+    goal:
+      type: touch-all
+      ids:
+        - i
+        - j
+        - k
+  - id: 2.4.06
+    section: 2.4 Wersory osi
+    title: Budowa z klocków-wersorów
+    mode: explore
+    narration:
+      A: "Złóż z klocków a = (2, 1, 3): dwa czerwone, jeden zielony, trzy niebieskie."
+      B: "Złóż wektor a = (2, 1, 3) z klocków 2î, ĵ oraz 3k̂. Ten sam wektor: a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂."
+      C: Zbudujemy wektor a = (2, 1, 3) z wersorów-cegiełek. Najpierw pojawia się 2·i – dwa czerwone wersory ułożone wzdłuż osi X. Potem dokładamy 1·j – jeden zielony wersor w kierunku Y. Na końcu 3·k – trzy niebieskie wersory wzdłuż Z. Wersory układają się jeden za drugim jak cegiełki budujące wektor. Gdy wszystkie będą na miejscu, powstaje wektor wynikowy a.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors: []
+      snaps: []
+      bricks:
+        i: 2
+        j: 1
+        k: 3
+      formula: a = 2i + j + 3k
+    goal:
+      type: continue
+  - id: 2.4.07
+    section: 2.4 Wersory osi
+    title: Rozkład na wersory
+    mode: explore
+    narration:
+      A: "Ten sam wektor: składowe (2, 1, 3) albo klocki — dwa czerwone, jeden zielony, trzy niebieskie."
+      B: "Ten sam wektor: składowe a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂. Pierwszy zapis podaje składowe wzdłuż osi, drugi — współczynniki przy wersorach."
+      C: "Każdy wektor w R³ zapisujemy na dwa równoważne sposoby: składowymi a = (2, 1, 3) albo kombinacją wersorów a = 2i + j + 3k. Oba opisy niosą tę samą informację. Te składowe są współrzędnymi końca wtedy i tylko wtedy, gdy początek leży w O. Na tej scenie początek jest w O."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 3
+          color: "#ffd166"
+          label: a
+      snaps: []
+      bricks:
+        i: 2
+        j: 1
+        k: 3
+        merge: true
+      formula: a = (2, 1, 3) = 2i + j + 3k
+    goal:
+      type: continue
+    celebrate: true
+  - id: 2.5.01
+    section: 2.5 Suma w R³
+    title: Dodawanie współczynników
+    mode: explore
+    narration:
+      A: "To samo dodawanie co składanie strzałek. Dokładasz klocki tego samego koloru: czerwone do czerwonych, zielone do zielonych, niebieskie do niebieskich."
+      B: "To samo dodawanie co w metodzie trójkąta: osobno składowe wzdłuż każdej osi. Teraz widać je jako współczynniki przy wersorach i, j, k."
+      C: "To ten sam rachunek co przy składaniu strzałek. Dodajemy odpowiadające sobie składowe, czyli współczynniki przy tych samych wersorach. Wektor zapisujemy jako a = aₓ i + aᵧ j + a_z k."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+      snaps: []
+      formula: a + b = (aₓ+bₓ)i + (aᵧ+bᵧ)j + (a_z+b_z)k
+      hideReadouts: true
+    goal:
+      type: continue
+  - id: 2.5.02
+    section: 2.5 Suma w R³
+    title: Metoda trójkąta
+    mode: goal
+    narration:
+      A: Dołóż drugą strzałkę na koniec pierwszej. Powstaje jeden duży krok. Przesuń początek b na koniec a.
+      B: W metodzie trójkąta kładziemy początek jednego wektora na końcu drugiego. Przesuń początek b na koniec a.
+      C: Aby dodać wektory metodą trójkąta, przesuwamy początek jednego wektora na koniec drugiego. Powstaje łańcuch przemieszczeń. Wektor wynikowy prowadzi od początku pierwszego do końca drugiego. Przesuń początek wektora b na koniec wektora a.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+          constraint: free
+      snaps:
+        - id: tri
+          position:
+            - 2
+            - 1
+            - 1
+          forObject: b
+          anchor: tail
+          radius: 0.75
+      hideReadouts: true
+    goal:
+      type: snap
+      objectId: b
+      zoneId: tri
+  - id: 2.5.03
+    section: 2.5 Suma w R³
+    title: Wynik a + b
+    mode: explore
+    narration:
+      A: "Suma to jeden duży krok: jeden czerwony, trzy zielone, dwa niebieskie."
+      B: Wektor a+b prowadzi od początku a do końca przesuniętego b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a+b=(1,3,2). Dodałeś klocki osobno.
+      C: Wektor a+b prowadzi od początku a do końca przesuniętego b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a+b=(1,3,2), czyli 1·i + 3·j + 2·k. Zauważ, że dodaliśmy osobno klocki czerwone, zielone i niebieskie. To to samo dodawanie składowych co w metodzie trójkąta.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: b
+          from:
+            - 2
+            - 1
+            - 1
+          to:
+            - 1
+            - 3
+            - 2
+          color: "#66f0ff"
+          label: b
+        - id: sum
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 3
+            - 2
+          color: "#5dff8a"
+          label: a+b
+      snaps: []
+      bricks:
+        i: 1
+        j: 3
+        k: 2
+        merge: true
+      formula: a + b = 1 i + 3 j + 2 k
+      hideReadouts: true
+    goal:
+      type: continue
+  - id: 2.5.04
+    section: 2.5 Suma w R³
+    title: Dodanie wektora przeciwnego
+    mode: goal
+    narration:
+      A: Krok wstecz ma klocki z minusem. Przenieś początek −b na koniec b.
+      B: Wektor przeciwny −b ma przeciwne współczynniki. Przenieś początek −b na koniec b.
+      C: Wektor przeciwny −b ma przeciwne wartości współczynników przy wersorach. Przenieś początek −b na koniec b.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+        - id: neg-b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - -1
+          color: "#ff6b6b"
+          label: −b
+          constraint: free
+      snaps:
+        - id: opp
+          position:
+            - -1
+            - 2
+            - 1
+          forObject: neg-b
+          anchor: tail
+          radius: 0.75
+    goal:
+      type: snap
+      objectId: neg-b
+      zoneId: opp
+  - id: 2.5.05
+    section: 2.5 Suma w R³
+    title: Wektor zerowy jako suma
+    mode: explore
+    narration:
+      A: Krok w przód i taki sam wstecz — wracasz na start. To wektor zerowy.
+      B: "Suma wektora i wektora przeciwnego to wektor zerowy: b + (−b) = 0."
+      C: "b + (−b) = 0. Współczynniki przy tych samych wersorach sumują się do zera."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - -1
+            - 2
+            - 1
+          color: "#66f0ff"
+          label: b
+        - id: neg-b
+          from:
+            - -1
+            - 2
+            - 1
+          to:
+            - 0
+            - 0
+            - 0
+          color: "#ff6b6b"
+          label: −b
+      snaps: []
+      formula: b + (−b) = 0
+    goal:
+      type: continue
+  - id: 2.5.06
+    section: 2.5 Suma w R³
+    title: Odejmowanie
+    mode: goal
+    narration:
+      A: Żeby odjąć, odwróć drugi krok i dołóż. Przenieś −b na koniec a.
+      B: Odejmowanie to suma z wektorem przeciwnym. Przenieś początek −b na koniec a.
+      C: "Odejmowanie to dodanie wektora przeciwnego: a − b = a + (−b). Przesuń początek −b na koniec a."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: neg-b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - -2
+            - -1
+          color: "#ff6b6b"
+          label: −b
+          constraint: free
+      snaps:
+        - id: sub
+          position:
+            - 2
+            - 1
+            - 1
+          forObject: neg-b
+          anchor: tail
+          radius: 0.75
+    goal:
+      type: snap
+      objectId: neg-b
+      zoneId: sub
+  - id: 2.5.07
+    section: 2.5 Suma w R³
+    title: Wynik a − b
+    mode: explore
+    narration:
+      A: "Wynik: trzy czerwone i jeden zielony wstecz. Zamiana kolejności odwraca strzałkę."
+      B: Wektor a−b prowadzi od początku a do końca przesuniętego −b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a−b=(3,−1,0).
+      C: "Wektor a−b prowadzi od początku a do końca przesuniętego −b. Dla składowych a = (2, 1, 1) i b = (−1, 2, 1) wychodzi a−b = (3, −1, 0), czyli 3i − j. Odejmujemy współczynniki przy tych samych wersorach."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 1
+            - 1
+          color: "#ffd166"
+          label: a
+        - id: neg-b
+          from:
+            - 2
+            - 1
+            - 1
+          to:
+            - 3
+            - -1
+            - 0
+          color: "#ff6b6b"
+          label: −b
+        - id: diff
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 3
+            - -1
+            - 0
+          color: "#5dff8a"
+          label: a−b
+      snaps: []
+      formula: a − b = 3i − j
+    goal:
+      type: continue
+  - id: 2.5.08
+    section: 2.5 Suma w R³
+    title: Łączność dodawania
+    mode: explore
+    narration:
+      A: "Najpierw sklejasz dwie pierwsze strzałki albo dwie ostatnie. Wynik ten sam."
+      B: "Dodawanie wektorów jest łączne: (a+b)+c = a+(b+c). Zmiana nawiasów nie zmienia sumy."
+      C: "Dodawanie jest łączne: (a+b)+c = a+(b+c). Jest też przemienne, dlatego (a+b)+c = (a+c)+b."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: a
+        - id: b
+          from:
+            - 2
+            - 0
+            - 0
+          to:
+            - 2
+            - 2
+            - 0
+          color: "#5dff8a"
+          label: b
+        - id: c
+          from:
+            - 2
+            - 2
+            - 0
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#5aa7ff"
+          label: c
+        - id: sum
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 2
+            - 2
+            - 2
+          color: "#ffd166"
+          label: a+b+c
+      snaps: []
+      formula: (a+b)+c = a+(b+c)
+      hideReadouts: true
+    goal:
+      type: continue
+  - id: 2.6.01
+    section: 2.6 Wersor wektora
+    title: Wersor dowolnego wektora
+    mode: explore
+    narration:
+      A: "Podziel strzałkę przez jej długość. Zostaje ta sama prosta i ta sama strona, a długość wynosi 1."
+      B: "Wersor â ma długość jeden oraz ten sam kierunek i zwrot co a: â = a/|a|. Dzielimy przez |a|, więc długość staje się 1, a pierwotna długość znika z wyniku."
+      C: Dla każdego niezerowego wektora możemy wyznaczyć wersor o tym samym kierunku i zwrocie. Wersor to „uniwersalna strzałka” o długości dokładnie 1, skierowana tak samo jak oryginalny wektor. Normalizacja zastępuje długość jedynką i zostawia kierunek oraz zwrot.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: a
+      snaps: []
+      formula: a = (1, 2, 2),  |a| = 3
+    goal:
+      type: continue
+  - id: 2.6.02
+    section: 2.6 Wersor wektora
+    title: Długość a
+    mode: explore
+    narration:
+      A: Dla a = (1, 2, 2) długość wynosi 3. Przez tę trójkę będziemy dzielić.
+      B: Dla a=(1,2,2) długość wynosi |a|=3. Przez tę wartość dzielimy, aby dostać długość 1.
+      C: Dla a=(1,2,2) długość wynosi |a|=√(1²+2²+2²)=3. To właśnie przez tę wartość będziemy dzielić, aby otrzymać klocek o długości 1.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: a
+      snaps: []
+      formula: "|a| = 3"
+    goal:
+      type: continue
+  - id: 2.6.03
+    section: 2.6 Wersor wektora
+    title: Normalizacja
+    mode: goal
+    narration:
+      A: "Skróć strzałkę tak, żeby miała długość 1. Zostaje ta sama prosta i ta sama strona."
+      B: Pomnóż a przez 1/|a| = 1/3, aby długość stała się 1. Skróć a do długości 1.
+      C: "Pomnóż a przez 1/|a| = 1/3. Składowe â to składowe a podzielone przez |a|. Długość staje się 1, kierunek i zwrot zostają. Skróć a do długości 1."
+    hint: Chwyć grot i skróć strzałkę do długości 1 (λ = 1/3).
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: original-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#9aa7c2"
+          label: a
+          dashed: true
+        - id: scaled-a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#66f0ff"
+          label: λa
+          constraint: scale
+          grabAnchor: tip
+      snaps:
+        - id: unit-tip
+          position:
+            - 0.3333333333333333
+            - 0.6666666666666666
+            - 0.6666666666666666
+          forObject: scaled-a
+          anchor: tip
+          radius: 0.28
+      lambdaControl: true
+      formula: â = a / |a|
+    goal:
+      type: lambda
+      value: 0.3333333333333333
+      tolerance: 0.08
+  - id: 2.6.04
+    section: 2.6 Wersor wektora
+    title: Wynik normalizacji
+    mode: explore
+    narration:
+      A: "Zostają składowe (1/3, 2/3, 2/3). Ta sama prosta, ta sama strona, długość 1."
+      B: "Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Ten sam kierunek i zwrot co a, długość 1."
+      C: "Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Wektor â ma ten sam kierunek i zwrot co a, ale długość 1. Możemy go zapisać na dwa równoważne sposoby: przez składowe oraz jako kombinację wersorów osi. To uniwersalny klocek w kierunku wektora a."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#9aa7c2"
+          label: a
+          opacity: 0.45
+        - id: ahat
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0.3333333333333333
+            - 0.6666666666666666
+            - 0.6666666666666666
+          color: "#ffd166"
+          label: â
+      snaps: []
+      formula: â = (1/3)i + (2/3)j + (2/3)k
+    goal:
+      type: continue
+  - id: 2.6.05
+    section: 2.6 Wersor wektora
+    title: "Wyjątek: zero"
+    mode: explore
+    narration:
+      A: Kropki nie da się podzielić — nie ma strony świata. Wektora zerowego nie skracamy do 1.
+      B: "Wektora zerowego nie można znormalizować: |0| = 0, a dzielić przez zero nie wolno."
+      C: "Wektora zerowego nie można znormalizować: |0| = 0, a dzielenie przez zero nie jest określone. Wektor zerowy nie wyznacza kierunku ani zwrotu."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: 0 / |0|  —  niedozwolone
+    goal:
+      type: continue
+  - id: 2.6.06
+    section: 2.6 Wersor wektora
+    title: Koniec Modułu 2
+    mode: explore
+    narration:
+      A: "Umiesz już chodzić po pokoju, składać klocki i skracać strzałkę do 1. Dalej: ile dwie strzałki idą w tę samą stronę."
+      B: Potrafisz opisywać punkty i wektory w R³, rozróżniać typy, składać wersory i normalizować. Fundament pod iloczyn skalarny.
+      C: Potrafisz opisywać punkty i wektory w R³, rozróżniać typy wektorów (zaczepiony, ślizgowy, swobodny), posługiwać się wersorami osi, dodawać wektory jako składanie współczynników przy wersorach oraz normalizować dowolny niezerowy wektor. Te umiejętności będą fundamentem do analizy iloczynu skalarnego, wektorowego i mieszanego.
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: true
+      showY: true
+      showZ: true
+      ticksX: true
+      ticksY: true
+      ticksZ: true
+      origin: true
+      originId: origin
+      originLabel: O
+      xyPlane: false
+      points: []
+      vectors:
+        - id: i
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 0
+            - 0
+          color: "#ff5a5a"
+          label: i
+        - id: j
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 1
+            - 0
+          color: "#5dff8a"
+          label: j
+        - id: k
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 0
+            - 0
+            - 1
+          color: "#5aa7ff"
+          label: k
+        - id: a
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 2
+          color: "#ffd166"
+          label: a
+      snaps: []
+    goal:
+      type: continue
+    celebrate: true

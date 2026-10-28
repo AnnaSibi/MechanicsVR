@@ -5,17 +5,19 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MODULES, PATHS } from '../src/curriculum'
+import { PATHS } from '../src/curriculum/paths'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../src/curriculum/types'
 import { APP_NAME, ATTRIBUTION, ANNOTATION } from '../src/content/credits'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../src/exam/difficulty'
 import { buildExam } from '../src/exam/buildExam'
 import { buildPractice } from '../src/exercises'
 import { goalCaption } from '../src/ui/goalCopy'
+import { loadKursDir } from './loadKursFs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'docs')
 const EXAMPLE_SEED = 7
+const MODULES = loadKursDir(join(root, 'docs', 'lekcje'))
 
 function esc(s: string): string {
   return s.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim()
@@ -41,6 +43,12 @@ function constraintLabel(c: VectorSpec['constraint']): string | null {
       return 'przenieś całą strzałkę'
     case 'line':
       return 'ślizg wzdłuż linii działania'
+    case 'carry':
+      return 'chwyć koniec: przesunięcie równoległe'
+    case 'spin':
+      return 'chwyć środek: obrót'
+    case 'pivot':
+      return 'koniec przesuwa, środek obraca'
     default:
       return null
   }
@@ -153,7 +161,7 @@ function mdCard(step: Step, index: number, total: number): string {
     `| Wzór na tablicy | ${esc(formula.replace(/\n/g, ' / '))} |`,
     `| Po błędzie | ${esc(step.wrongText ?? '—')} |`,
     '',
-    '**A — dzieci**',
+    '**A — młodzież**',
     '',
     `> ${step.narration.A.replace(/\n/g, '\n> ')}`,
     '',
@@ -194,7 +202,7 @@ function writeLekcje(): { steps: number; splitAb: number; splitBc: number } {
     '',
     'Dokument do korekty ze studentami. Każdy krok ma **tę samą scenę i ten sam gest**, inne słowa na ścieżkach A / B / C.',
     '',
-    '- **A — dzieci:** plansza, strzałka, klocek, ramka, pudełko; bez wzorów i żargonu tomu.',
+    '- **A — młodzież:** plansza, strzałka, klocek, ramka, pudełko; bez wzorów i żargonu tomu.',
     '- **B — student:** TTS ze scenariusza v4.0 słowo w słowo. W module 3: „tabela dziewięciu iloczynów”, **bez słowa „tensor”**. Nigdy „odwrotny” — tylko **przeciwny**.',
     '- **C — student+:** język tomu (wersory, a⊗b i ślad, biwektor a∧b, Sarrus, iloczyn mieszany).',
     '',
@@ -261,7 +269,7 @@ function writeCsv(): void {
     'tryb',
     'cel',
     'interakcja',
-    'A_dzieci',
+    'A_mlodziez',
     'B_student',
     'C_student_plus',
     'hint',
@@ -426,7 +434,7 @@ function writeEgzamin(): void {
     '',
     '## Szablon pytań (generator `buildExam`)',
     '',
-    '| # | ID | Temat | A (dzieci) | B (student) | C (student+) |',
+    '| # | ID | Temat | A (młodzież) | B (student) | C (student+) |',
     '|---|---|---|---|---|---|',
     '| 1 | e1 | punkt | 6 kropek w R², 1…3 | 8 punktów w R³, −2…2 | 8 punktów, −3…3, język „wektor wodzący OP” |',
     '| 2 | e2 | kombinacja | „n w prawo i m w górę” | wskaż wektor combo | wskaż kombinację wersorów |',
@@ -466,40 +474,31 @@ function writeEgzamin(): void {
 }
 
 function writeIndex(stats: { steps: number; splitAb: number; splitBc: number }): void {
-  const attribution = ATTRIBUTION.replace(/^Autorka:/, 'Autor:')
-  const annotation = ANNOTATION.replaceAll('autorce', 'autorze')
   const text = `# Dokumentacja ${APP_NAME}
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). W aplikacji i w eksporcie poniżej działają preliminaria matematyczne: pięć modułów algebry wektorowej (R², R³, iloczyn skalarny, wektorowy i mieszany). Lekcje 6–7 preliminariów oraz statyka, kinematyka i dynamika są scenariuszami DOCX i nie wchodzą do \`src/\`. ${attribution}.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. ${ATTRIBUTION}.
 
-${annotation}
+${ANNOTATION}
 
 ## Spis dokumentów
 
 | Plik | Dla kogo | Treść |
 |---|---|---|
 | [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
-| [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | **korekta ze studentami** | wszystkie kroki lekcji, A/B/C i gest |
+| [kurs/README.md](kurs/README.md) | **redakcja lekcji** | YAML: scena, interakcja, narracja A/B/C — to czyta aplikacja |
+| [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | szablony 1.1–5.6 + przykładowy zestaw |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
-| [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
-| [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |
-| [docx/24-kratownica-metoda-wezlow.docx](docx/24-kratownica-metoda-wezlow.docx) | dydaktyka / wydruk | Statyka lekcja 7 · zadanie 5 (kratownica) |
-| [docx/25-rama-ciecie-w-przegubach.docx](docx/25-rama-ciecie-w-przegubach.docx) | dydaktyka / wydruk | Statyka lekcja 8 · zadanie 6 (rama) |
-| [docx/26-redukcja-w-3d.docx](docx/26-redukcja-w-3d.docx) | dydaktyka / wydruk | Statyka lekcja 9 · zadanie 4 (redukcja w 3D) |
-| [docx/27-rownowaga-bryly-3d.docx](docx/27-rownowaga-bryly-3d.docx) | dydaktyka / wydruk | Statyka lekcja 10 · zadanie 5 (równowaga bryły 3D) |
-| [most-zadanie-21.md](most-zadanie-21.md) | dydaktyka / korekta | karty kroków zadania 21 |
 
 ## Liczby (stan eksportu)
 
 - Kroków lekcji: **${stats.steps}**
 - Z różnym tekstem A i B: **${stats.splitAb}**
 - Z różnym tekstem B i C: **${stats.splitBc}**
-- Moduły w aplikacji: 5 (R², R³, skalarny, wektorowy, mieszany)
+- Moduły: 5 (R², R³, skalarny, wektorowy, mieszany)
 - Ćwiczenia: 5 na moduł 1–4, 6 na moduł 5
 - Egzamin: ${EXAM_LENGTH} pytań, trudność A łagodny / B standard / C wymagający
-- Poza tym eksportem: scenariusze DOCX (preliminaria, lekcje 6–7; statyka; kinematyka; dynamika) — [docx/README.md](docx/README.md)
 
 ## Regeneracja
 
@@ -507,7 +506,7 @@ ${annotation}
 npx --yes tsx scripts/export-docs.ts
 \`\`\`
 
-Eksport czyta wyłącznie \`src/curriculum\`, \`src/exercises\` i \`src/exam\` — nie przepisuj ręcznie tabel A/B/C, zmień źródło i odpal skrypt.
+Eksport czyta kroki z \`docs/lekcje/*-teoria.yaml\`, a ćwiczenia i egzamin z \`src/exercises\` i \`src/exam\`. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML teorii i odpal skrypt.
 `
   writeFileSync(join(outDir, 'README.md'), text)
 }

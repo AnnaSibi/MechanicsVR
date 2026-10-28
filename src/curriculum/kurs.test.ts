@@ -1,0 +1,330 @@
+import { describe, expect, it } from 'vitest'
+import { buildModule1 } from '../exercises/module1'
+import { mulberry32 } from '../exercises/rng'
+import { cross, dot, sub } from '../lib/vec'
+import { getModule } from './index'
+import { parseKursDocument } from './parseKurs'
+import type { ModuleId, VectorSpec } from './types'
+
+describe('kroki z docs/kurs', () => {
+  it('moduł 1 zaczyna się od aktywacji i dotknięcia O', () => {
+    const steps = getModule(1).steps
+    expect(steps.length).toBeGreaterThan(10)
+    expect(steps[0]?.id).toBe('1.1.01')
+    expect(steps[0]?.goal).toEqual({ type: 'none' })
+    expect(steps[1]?.goal).toEqual({ type: 'touch', id: 'origin' })
+    expect(steps[1]?.narration.A).toMatch(/Dotknij/)
+    expect(steps[1]?.narration.A).toMatch(/punkt, od którego mierzymy/)
+    expect(steps[1]?.narration.A).not.toBe(steps[1]?.narration.C)
+    expect(steps[1]?.narration.B).toMatch(/dwuwymiarowego układu współrzędnych/)
+    expect(steps[1]?.narration.C).toMatch(/wirtualnym laboratorium/)
+    const skladowe = steps.find((s) => s.section === 'Ćwiczenia' && s.title === 'Składowe')
+    expect(skladowe?.narration.A).toMatch(/Q − P/)
+    expect(skladowe?.narration.A).toMatch(/miejsca/)
+    expect(skladowe?.narration.C).toMatch(/x_Q − x_P/)
+    const para = steps.find((s) => s.id === '1.4.02b')
+    const b = para?.scene.vectors.find((v) => v.id === 'b')
+    expect(b?.from).toEqual([0, 0, 0])
+    expect(b?.to).toEqual([1, 2, 0])
+    const practice = steps.filter((s) => s.section === 'Ćwiczenia')
+    expect(practice.map((s) => s.goal.type)).toEqual([
+      'touch', 'quiz', 'quiz',
+      'touch', 'quiz', 'quiz',
+      'snap', 'quiz', 'quiz',
+      'snap', 'quiz', 'quiz',
+      'touch', 'quiz', 'quiz',
+      'snap', 'quiz', 'quiz',
+    ])
+  })
+
+  it('skrót narracji kopiuje ten sam tekst na A, B i C', () => {
+    const step = parseKursDocument(
+      `
+id: 1
+title: Moduł 1
+subtitle: próba
+color: "#fff"
+kroki:
+  - id: t.1
+    section: próba
+    title: Jeden tekst
+    narration: Wspólne zdanie.
+    scene: { dim: 2 }
+    goal: { type: continue }
+`,
+      'proba.yaml',
+    ).steps[0]
+    expect(step?.narration).toEqual({ A: 'Wspólne zdanie.', B: 'Wspólne zdanie.', C: 'Wspólne zdanie.' })
+    expect(step?.mode).toBe('explore')
+    expect(step?.scene.points).toEqual([])
+  })
+
+  it('quizy preliminariów rysują wektory z pytania', () => {
+    const dummy = (vectors: VectorSpec[]) =>
+      vectors.some((vector) => Math.abs(vector.to[0] - 1.8) < 1e-6 && Math.abs(vector.to[1] - 0.9) < 1e-6)
+
+    for (const id of [1, 2, 3, 4, 5, 29] as const satisfies readonly ModuleId[]) {
+      const quizzes = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia' && step.goal.type === 'quiz')
+      expect(quizzes.length).toBeGreaterThanOrEqual(12)
+      for (const quiz of quizzes) {
+        expect(dummy(quiz.scene.vectors), quiz.id).toBe(false)
+        expect(quiz.scene.hideReadouts, quiz.id).toBe(true)
+        const drawn = quiz.scene.vectors.length + quiz.scene.points.length + (quiz.scene.cube ? 1 : 0)
+        expect(drawn, quiz.id).toBeGreaterThan(0)
+      }
+    }
+
+    for (const id of [2, 3, 4, 5] as const) {
+      const practice = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia')
+      expect(practice, `moduł ${id}`).toHaveLength(18)
+      const types = practice.map((step) => step.goal.type)
+      for (let i = 0; i < types.length; i += 3) {
+        expect(types[i], `moduł ${id}, krok ${i}`).not.toBe('quiz')
+        expect(types[i + 1]).toBe('quiz')
+        expect(types[i + 2]).toBe('quiz')
+      }
+      for (const step of practice) {
+        if (step.goal.type !== 'touch') continue
+        if (step.goal.id === 'origin') continue
+        const target = step.goal.id
+        const vector = step.scene.vectors.find((item) => item.id === target)
+        const point = step.scene.points.find((item) => item.id === target)
+        expect(vector ?? point, step.id).toBeTruthy()
+        expect((vector ?? point)?.label, step.id).toBeUndefined()
+      }
+    }
+
+    expect(getModule(2).steps.find((step) => step.id === '2.c.02')?.scene.vectors[0]?.to).toEqual([1, 2, 2])
+    expect(getModule(3).steps.find((step) => step.id === '3.c.02')?.scene.vectors.map((vector) => vector.to)).toEqual([
+      [1, 2, 0],
+      [3, 4, 0],
+    ])
+    expect(getModule(4).steps.find((step) => step.id === '4.c.11')?.scene.vectors.map((vector) => vector.to)).toEqual([
+      [2, 0, 0],
+      [0, 3, 0],
+    ])
+    expect(getModule(4).steps.find((step) => step.id === '4.c.05')?.scene.parallelogram).toMatchObject({ aId: 'i', bId: 'j' })
+
+    const box = getModule(5).steps.find((step) => step.id === '5.c.01')!
+    const [a, b, c] = box.scene.vectors.map((vector) => sub(vector.to, vector.from))
+    expect(dot(a, cross(b, c))).toBeCloseTo(6)
+    expect(getModule(5).steps.find((step) => step.id === '5.c.08')?.scene.parallelepiped).toMatchObject({
+      aId: 'i',
+      bId: 'j',
+      cId: 'k',
+    })
+
+    const flat = getModule(5).steps.find((step) => step.id === '5.i.04')!
+    const edge = (name: string) => {
+      const vector = flat.scene.vectors.find((item) => item.id === name)!
+      return sub(vector.to, vector.from)
+    }
+    expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('cel'))))).toBeLessThan(1e-9)
+    expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('wys'))))).toBeGreaterThan(1)
+  })
+
+  it('moduł 2 czyta narrację z dokumentacji, a każdy quiz ma własne zdania', () => {
+    const steps = getModule(2).steps
+    expect(steps.find((s) => s.id === '2.1.01')?.narration.B).toMatch(/trzeciej współrzędnej/)
+    expect(steps.find((s) => s.id === '2.2.03')?.narration.B).toMatch(/dualna zorientowana płaszczyzna/)
+    expect(steps.find((s) => s.id === '2.6.06')?.narration.C).not.toMatch(/Tekst objaśniający/)
+    const quizzes = steps.filter((s) => /^2\.c\.\d+$/.test(s.id))
+    expect(quizzes).toHaveLength(12)
+    for (const quiz of quizzes) {
+      expect(quiz.narration.A.trim(), quiz.id).not.toBe('')
+      expect(quiz.narration.B.trim(), quiz.id).not.toBe('')
+      expect(quiz.narration.C.trim(), quiz.id).not.toBe('')
+      expect(quiz.narration.A, quiz.id).not.toBe(quiz.narration.B)
+    }
+    expect(quizzes[0]?.narration.A).toMatch(/P = \(1, 0, 2\)/)
+    expect(quizzes[0]?.narration.A).toMatch(/Q − P/)
+    expect(quizzes[0]?.narration.B).toMatch(/Q − P/)
+  })
+
+  it('moduły 3–5 czytają narrację z dokumentacji, a każdy quiz ma własne zdania', () => {
+    const filled = (id: ModuleId, prefix: string) => {
+      const quizzes = getModule(id).steps.filter((step) => new RegExp(`^${prefix}\\.c\\.\\d+$`).test(step.id))
+      expect(quizzes, `moduł ${id}`).toHaveLength(12)
+      for (const quiz of quizzes) {
+        expect(quiz.narration.A.trim(), quiz.id).not.toBe('')
+        expect(quiz.narration.B.trim(), quiz.id).not.toBe('')
+        expect(quiz.narration.C.trim(), quiz.id).not.toBe('')
+      }
+      return quizzes
+    }
+
+    expect(getModule(3).steps.find((s) => s.id === '3.2.05')?.narration.C).toMatch(/część antysymetryczna/)
+    const naZywo = getModule(3).steps.find((s) => s.id === '3.2.04')!
+    const ax = naZywo.scene.vectors.find((v) => v.id === 'ta')!
+    const bx = naZywo.scene.vectors.find((v) => v.id === 'tb')!
+    expect((ax.to[0] - ax.from[0]) * (bx.to[0] - bx.from[0])).toBe(4)
+    expect(naZywo.scene.snaps[0]?.position).toEqual([3, 0, 0])
+    expect(naZywo.scene.snaps[0]?.position[0]! * (bx.to[0] - bx.from[0])).toBe(6)
+    expect(filled(3, '3')[0]?.narration.A).toMatch(/kąt prosty/)
+    expect(getModule(4).steps.find((s) => s.id === '4.1.01')?.narration.A).toMatch(/skosie kratki/)
+    expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)
+    expect(getModule(5).steps.find((s) => s.id === '5.2.01')?.narration.A).toMatch(/dnem pudełka/)
+    const mixed = getModule(5).steps
+    const s1 = mixed.find((step) => step.id === '5.1.01')!
+    expect(s1.scene.sumGhost).toBe(false)
+    expect(s1.scene.hideReadouts).toBe(true)
+    expect(s1.scene.formula).toBeUndefined()
+    expect(s1.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'c'])
+    const s2 = mixed.find((step) => step.id === '5.1.02')!
+    expect(s2.narration.B).toMatch(/zorientowana objętość/)
+    expect(s2.narration.B).toMatch(/Który zapis podaje/)
+    expect(s2.goal).toMatchObject({ type: 'quiz', correct: 0 })
+    const s3 = mixed.find((step) => step.id === '5.2.01')!
+    expect(s3.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'axb'])
+    const axb = s3.scene.vectors.find((vector) => vector.id === 'axb')!
+    expect(axb.color).toBe('#ffb020')
+    expect([axb.to[0] - axb.from[0], axb.to[1] - axb.from[1], axb.to[2] - axb.from[2]]).toEqual([0, 3, 0])
+    expect(axb.from[0]).not.toBe(0)
+    expect(s3.narration.B).toMatch(/Wskaż a×b/)
+    expect(s3.goal).toMatchObject({ type: 'quiz', correct: 0 })
+    const s4 = mixed.find((step) => step.id === '5.2.02')!
+    const axbCard = s4.scene.vectors.find((vector) => vector.id === 'axb')!
+    expect(axbCard.bivector).toBe(true)
+    expect(axbCard.color).toBe('#ffb020')
+    expect(axbCard.from[0]).toBe(axb.from[0])
+    expect(s4.goal).toEqual({ type: 'touch-all', ids: ['axb', 'bivector-axb'], ordered: true })
+    expect(s4.narration.B).toMatch(/biwektor/)
+    const s5 = mixed.find((step) => step.id === '5.2.03')!
+    expect(s5.scene.points.find((point) => point.id === 'lid-handle')?.marker).toBe('none')
+    expect(s5.narration.B).toMatch(/kopię podstawy/)
+    const s6 = mixed.find((step) => step.id === '5.2.04')!
+    expect(s6.narration.B).not.toMatch(/12/)
+    expect(s6.goal).toMatchObject({ type: 'quiz', correct: 0 })
+    expect(s6.scene.hideReadouts).toBe(true)
+    const s7 = mixed.find((step) => step.id === '5.3.01')!
+    expect(s7.goal).toEqual({ type: 'triple-volume', mode: 'half' })
+    expect(s7.scene.vectors.find((vector) => vector.id === 'c')?.constraint).toBe('orbit')
+    expect(s7.scene.parallelepiped).toBeTruthy()
+    expect(s7.narration.B).toMatch(/połow/)
+    const s8 = mixed.find((step) => step.id === '5.3.02')!
+    expect(s8.scene.vectors.map((vector) => vector.constraint)).toEqual(['tip', 'tip', 'tip'])
+    expect(s8.narration.B).toMatch(/długość i kierunek/)
+    expect(filled(5, '5')[0]?.narration.A).toMatch(/Jaka jest objętość/)
+  })
+
+  it('moduł 1 chowa iloczyn skalarny i rysuje wektor b przy odejmowaniu', () => {
+    const steps = getModule(1).steps
+    for (const id of ['1.4.02', '1.4.02b', '1.4.07']) {
+      expect(steps.find((step) => step.id === id)?.scene.hideReadouts, id).toBe(true)
+    }
+    const odejmowanie = steps.find((step) => step.id === '1.4.05')
+    const b = odejmowanie?.scene.vectors.find((vector) => vector.id === 'b')
+    expect(b?.to).toEqual([1, 2, 0])
+    expect(b?.label).toBe('b')
+    expect(odejmowanie?.scene.hideReadouts).toBe(true)
+    expect(odejmowanie?.scene.sumGhost).toBe(false)
+    const roznica = steps.find((step) => step.id === '1.e.10')
+    expect(roznica?.scene.vectors.find((vector) => vector.id === 'b')?.to).toEqual([1, 1, 0])
+    expect(roznica?.scene.sumGhost).toBe(false)
+
+    const wskaz = steps.find((step) => step.id === '1.4.06')!
+    expect(wskaz.scene.vectors.find((vector) => vector.id === 'a')?.pick).toBe(false)
+    expect(wskaz.scene.vectors.find((vector) => vector.id === 'neg-b')?.pick).toBe(false)
+    expect(wskaz.scene.vectors.find((vector) => vector.id === 'diff')?.label).toBe('a−b')
+    const decoys = wskaz.scene.vectors.filter((vector) => vector.id !== 'diff' && vector.pick !== false)
+    expect(decoys.length).toBeGreaterThanOrEqual(3)
+
+    const para = steps.find((step) => step.id === '1.e.02')!
+    expect(para.narration.C).not.toMatch(/\(3,\s*1\)/)
+    expect(para.narration.A).toMatch(/trzy kroki w prawo/)
+
+    const prosty = steps.find((step) => step.id === '1.e.05')!
+    const pytanie = [prosty.narration.A, prosty.narration.B, prosty.narration.C, prosty.scene.board?.text ?? ''].join(' ')
+    expect(pytanie).toMatch(/prostopad/)
+    expect(pytanie).not.toMatch(/iloczyn skalarny/i)
+    expect(pytanie).not.toMatch(/·/)
+    expect(prosty.goal).toMatchObject({ type: 'quiz', correct: 0 })
+
+    const pozniej = steps.find((step) => step.id === '1.e.15')!
+    const tekst = [pozniej.narration.A, pozniej.narration.B, pozniej.narration.C, pozniej.scene.board?.text ?? ''].join(' ')
+    expect(tekst).toMatch(/prostopad/)
+    expect(tekst).not.toMatch(/iloczyn skalarny/i)
+    expect(tekst).not.toMatch(/·/)
+
+    for (const id of [1, 2] as const) {
+      const labels = getModule(id).steps.flatMap((step) => step.scene.vectors.map((vector) => vector.label))
+      expect(labels, `moduł ${id}`).not.toContain('zaczepiony')
+      expect(labels, `moduł ${id}`).not.toContain('ślizgowy')
+      expect(labels, `moduł ${id}`).not.toContain('swobodny')
+      expect(labels).toContain('a(p)')
+      expect(labels).toContain('a(ℓ)')
+      expect(labels).not.toContain('a•')
+      expect(labels).not.toContain('a‖')
+      expect(labels).not.toContain('a′')
+    }
+
+    const przestrzen = getModule(2).steps
+    expect(przestrzen.find((step) => step.id === '2.1.09')?.scene.rightHand).toBeUndefined()
+    expect(przestrzen.find((step) => step.id === '2.1.02')?.scene.rightHand).toBe(true)
+    const ustaw = przestrzen.find((step) => step.id === '2.1.08')!
+    expect(ustaw.scene.points.find((point) => point.id === 'R-handle')?.label).toBeUndefined()
+    expect(ustaw.scene.integerSnap).toBe(true)
+    expect(ustaw.scene.snaps.length).toBeGreaterThanOrEqual(4)
+    expect(ustaw.goal).toMatchObject({ type: 'snap', zoneId: 'R-ok' })
+    expect(przestrzen.find((step) => step.id === '2.2.01')?.scene.vectors[0]?.constraint).toBe('carry')
+    expect(przestrzen.find((step) => step.id === '2.2.02')?.scene.vectors[0]?.constraint).toBe('spin')
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.title).toBe('Składowe wektora')
+    expect(przestrzen.find((step) => step.id === '2.2.03')?.narration.C).toMatch(/a×b/)
+    expect(przestrzen.find((step) => step.id === '2.2.12')?.scene.vectors.map((vector) => vector.label)).toEqual(['a(p)', 'a(ℓ)', 'a'])
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/składowe/)
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.narration.B).toMatch(/początku układu/)
+    expect(przestrzen.find((step) => step.id === '2.2.05')?.scene.formula).toMatch(/B − A/)
+    const wPlaszczyznie = getModule(1).steps
+    const modul = wPlaszczyznie.find((step) => step.id === '1.2.07')!
+    expect(modul.scene.vectors.find((vector) => vector.id === 'v')?.from).toEqual([1, -1, 0])
+    expect(modul.scene.vectors.find((vector) => vector.id === 'v')?.to).toEqual([3, 2, 0])
+    expect(wPlaszczyznie.find((step) => step.id === '1.2.04')?.scene.formula).toBe('a = B − O = (2, 3)')
+    expect(wPlaszczyznie.find((step) => step.id === '1.2.05')?.scene.vectors.map((vector) => vector.label)).toEqual(['a', 'aᵧ', 'aₓ'])
+    const skok = (vector: { from: number[]; to: number[] }) => vector.to.map((value, index) => value - vector.from[index])
+    const teSame = wPlaszczyznie.find((step) => step.id === '1.2.10')!
+    expect(teSame.scene.vectors.map((vector) => vector.label)).toEqual(['a(p)', 'a(ℓ)', 'a'])
+    expect(teSame.scene.vectors.map(skok)).toEqual([[2, 3, 0], [2, 3, 0], [2, 3, 0]])
+    expect(skok(wPlaszczyznie.find((step) => step.id === '1.2.09')!.scene.vectors[0]!)).toEqual(
+      skok(wPlaszczyznie.find((step) => step.id === '1.2.08')!.scene.vectors[0]!),
+    )
+    const wZerze = przestrzen.find((step) => step.id === '2.2.11')!
+    expect(wZerze.scene.formula).toBe('v = B − O = (1, 2, 2)')
+    expect(wZerze.narration.B).toMatch(/składowe/)
+    expect(wZerze.narration.B).toMatch(/współrzędnym punktu B/)
+    const dlugosc = przestrzen.find((step) => step.id === '2.2.07')!
+    expect(dlugosc.goal).toEqual({ type: 'touch', id: 'v' })
+    expect(dlugosc.scene.vectors.length).toBeGreaterThanOrEqual(4)
+    expect(przestrzen.find((step) => step.id === '2.2.08')?.narration.B).not.toMatch(/nieskończon/)
+    expect(przestrzen.find((step) => step.id === '2.2.08')?.scene.vectors[0]?.constraint).toBe('pivot')
+    expect(przestrzen.find((step) => step.id === '2.2.08')?.goal).toEqual({ type: 'touch', id: 'line-free' })
+    const slizg = przestrzen.find((step) => step.id === '2.2.09')!
+    expect(slizg.narration.B).toMatch(/początek układu/)
+    expect(slizg.scene.snaps[0]?.position).toEqual([0, 0, 0])
+    const typy = przestrzen.find((step) => step.id === '2.2.12')!
+    expect(typy.scene.vectors.map((vector) => vector.constraint)).toEqual([undefined, 'line', 'free'])
+    expect(typy.scene.vectors.map((vector) => vector.to.map((value, index) => value - vector.from[index]))).toEqual([
+      [1, 2, 2],
+      [1, 2, 2],
+      [1, 2, 2],
+    ])
+    for (const id of ['2.3.04', '2.3.05', '2.3.06', '2.5.01', '2.5.02', '2.5.03', '2.5.08']) {
+      expect(przestrzen.find((step) => step.id === id)?.scene.hideReadouts, id).toBe(true)
+    }
+    expect(przestrzen.find((step) => step.id === '2.3.05')?.narration.B).not.toMatch(/\(1,\s*3,\s*2\)/)
+    const q = przestrzen.find((step) => step.id === '2.1.06')!.scene.points[0]!
+    expect(q.position).toEqual([-1, 2, -2])
+    expect(q.drop).toBe(true)
+
+    for (const step of steps.filter((item) => item.section === 'Ćwiczenia')) {
+      const napis = [step.narration.A, step.narration.B, step.narration.C, step.scene.board?.text ?? ''].join(' ')
+      expect(napis, step.id).not.toMatch(/iloczyn skalarny/i)
+    }
+    for (let seed = 1; seed <= 6; seed++) {
+      for (const step of buildModule1(mulberry32(seed)).steps) {
+        const napis = `${step.title} ${step.narration.A} ${step.narration.B} ${step.narration.C}`
+        expect(napis, `${step.id}@${seed}`).not.toMatch(/iloczyn skalarny/i)
+        expect(napis, `${step.id}@${seed}`).not.toMatch(/a ·/)
+      }
+    }
+  })
+})
