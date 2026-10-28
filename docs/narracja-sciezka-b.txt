@@ -1,0 +1,770 @@
+Witaj na wirtualnej lekcji algebry wektorowej. Na wstępie zagłębimy się w tajemnice dwuwymiarowego układu współrzędnych, oznaczanego jako R².
+Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów w tej przestrzeni.
+Przez punkt O przechodzi oś X. Jest to pozioma oś układu współrzędnych.
+Dotknij osi X.
+Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
+Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
+Dotknij osi Y.
+Położenie dowolnego punktu w układzie zdefiniowane jest przez dwie liczby, współrzędną poziomą iks i pionową igrek.
+Pierwsza liczba to współrzędna na osi X, np. x równe dwa. Wybierz odpowiadający temu punkt.
+Kolejność jest ustalona: pierwsza liczba to x = −2, druga to y = −1. Dotknij ten punkt.
+Brawo, mamy już za sobą podstawy. Przejdziemy teraz do definicji wektorów.
+Zlokalizuj punkt o współrzędnych dwa i trzy.
+Punkt B = (2, 3) to miejsce końca. Składowe wektora a = B − O wynoszą (2, 3). Liczby są te same, bo początek leży w O. Dotknij wektor.
+Składowe aₓ i aᵧ to koniec minus początek, tu (2, 3). Współrzędne punktu B są takie same tylko dlatego, że początek leży w O. Dotknij pionowej składowej aᵧ.
+Dotknij poziomej składowej aₓ.
+Długość liczymy ze składowych: |a| = √(aₓ² + aᵧ²). Złota strzałka startuje w O, więc jej składowe są równe współrzędnym końca B. Błękitna ma te same składowe (2, 3), więc |v| = |a|, a współrzędne jej końca Q to (3, 2).
+Wektor przesuwny, po angielsku sliding, nazywamy też ślizgowym. Wolno go przesuwać tylko wzdłuż jednej prostej, czyli linii działania. Długość, kierunek i zwrot zostają. Przesuń a(ℓ) po tej prostej.
+To ta sama strzałka co a(ℓ), o składowych (2, 1). Wektor swobodny wolno przenieść równolegle: długość, kierunek i zwrot zostają. Złap a i przesuń go do pierścienia.
+a(p) ma ustalony punkt zaczepienia, a(ℓ) ustaloną prostą, a przenosisz równolegle. Na tej scenie składowe wszystkich trzech to (2, 3). Dalej: mnożenie przez skalar i suma.
+W tej części nauczymy się skalowania wektorów.
+Dla λ > 0 mnożymy każdą składową przez λ. Kierunek i zwrot zostają, a długość staje się λ|a|. Przy λ = 1 długość się nie zmienia. Ustaw λ = 2.
+Gdy λ jest ujemna, zwrot odwraca się, ale prosta zostaje ta sama. Ustaw wartość ujemną na suwaku.
+Wektor przeciwny to wektor pomnożony przez −1. Ma tę samą długość i ten sam kierunek, a zwrot przeciwny.
+W tym rozdziale nauczyliśmy się skalowania wektora. Dalej czeka nas dodawanie i odejmowanie wektorów.
+W tej części nauczymy się dodawania i odejmowania wektorów.
+Dodając wektory, sumujemy osobno ich poziome i pionowe składowe. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem. Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi X i Y. Graficznie widać to w metodzie trójkąta: początek wektora b zaczepiamy na końcu wektora a.
+Ta sama suma jest też przekątną równoległoboku zbudowanego na wektorach a i b.
+Suma wektora i wektora do niego przeciwnego jest wektorem zerowym: a + (−a) = 0.
+Wektor zerowy ma początek i koniec w tym samym punkcie. Jego składowe to (0, 0), długość wynosi zero i nie wyznacza kierunku ani zwrotu. Dotknij O.
+Odejmowanie wektorów jest równoważne dodaniu wektora przeciwnego.
+Zlokalizuj i dotknij wektor będący różnicą wektorów a i b.
+Na tym kończymy wprowadzenie do R² i podstaw wektorów. W kolejnym module — układ trójwymiarowy i wersory. Gratulacje!
+Dotknij punkt o współrzędnych (−2, −1).
+Która para opisuje punkt trzy jednostki w prawo i jedną w górę?
+Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
+Wskaż wektor o składowych (2, 1).
+Który wektor jest prostopadły do (3, 0)?
+Oblicz |(3, 4)|.
+Przeciągnij b tak, aby jego początek znalazł się na końcu a. Suma to (2, 2).
+Oblicz (1, 0) + (0, 2).
+Metoda trójkąta: (2, 0) + (0, 2). Wskaż sumę.
+Przeciągnij −b na koniec a. Dostaniesz różnicę a − b.
+Oblicz (4, 1) − (1, 1).
+Oblicz −1 · (2, 0).
+Złoty wektor to (2, 0). Dotknij wektor do niego równoległy.
+Który wektor jest równoległy do (2, 0)?
+Który wektor stoi pod kątem prostym do (2, 0)?
+Przeciągnij grot tak, aby otrzymać wektor przeciwny, λ = −1.
+Który wektor jest wektorem zerowym?
+|(2a)| przy |a| = 3. Wskaż wynik.
+W układzie R² położenie punktu opisują dwie współrzędne. Aby opisać przestrzeń, potrzebujemy trzeciej osi i trzeciej współrzędnej. Taki układ oznaczamy jako R³.
+Przez punkt O przechodzi trzecia oś, oznaczana literą Z. Jest ona prostopadła zarówno do osi X, jak i do osi Y. Trzy osie tworzą prostokątny układ współrzędnych w przestrzeni. Zwróć uwagę: oś Z może być skierowana w dwóch przeciwnych kierunkach. Wybór kierunku osi Z determinuje tzw. skrętność układu. W matematyce klasycznej i w naszej symulacji standardem jest układ prawoskrętny (gdy palce prawej dłoni wskazują od X do Y, kciuk pokazuje dodatnią oś Z).
+Dotknij osi Z.
+Położenie punktu w R³ opisujemy trzema liczbami zapisanymi w ustalonej kolejności: x, y, z. Punkt P=(2,1,3) ma współrzędną x równą 2, współrzędną y równą 1 i współrzędną z równą 3.
+Wskaż punkt o współrzędnych P=(2,1,3).
+Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q=(-1,2,-2) leży po ujemnej stronie osi X, po dodatniej stronie osi Y i po ujemnej stronie osi Z.
+Wskaż punkt o współrzędnych Q=(-1,2,-2).
+Przenieś punkt do położenia R=(1,-2,2).
+W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Standardem w matematyce i fizyce jest układ prawoskrętny. W układzie lewoskrętnym wzór na iloczyn wektorowy ze składowych daje wektor przeciwny do reguły prawej dłoni, a iloczyn mieszany zmienia znak. Dalej liczymy w układzie prawoskrętnym.
+Strzałkę można przenieść w całości, bez obrotu. Chwyć biały grot i nakieruj go na oznaczony okrąg.
+Wektor z poprzedniego kroku obracasz, łapiąc za środkowy punkt. Długość zostaje, początek stoi w miejscu, zmienia się kierunek. Ustaw strzałkę tak jak jasny wzór.
+Długość, kierunek i zwrot są już ustalone. Zostaje przesuwanie strzałki równolegle: trzy przesunięcia. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miara to |v|. To nie jest pole |a×b|.
+Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna — biwektor. Orientacja wektora i biwektora pozostają stałe; zmienia się tylko położenie. To właśnie te 3 translacyjne stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku.
+Składowe wektora liczymy jako koniec minus początek. A = (−1, 0, 0), B = (0, 2, 2), więc v = B − A = (1, 2, 2). Te składowe opisują krok, a współrzędne punktu B opisują miejsce. Te trójki są równe tylko wtedy, gdy początek leży w początku układu.
+Dotknij kolejno składowej X, składowej Y i składowej Z wektora v.
+Długość liczymy z twierdzenia Pitagorasa w przestrzeni. Dotknij wektor, którego długość wynosi 3. Pozostałe strzałki są krótsze albo dłuższe.
+Linia działania to prosta wyznaczona przez kierunek wektora i dowolny jego punkt. Zwrot mówi, w którą stronę tej prostej idzie strzałka, ale prostej nie zmienia. Koniec strzałki przesuwa ją równolegle, środek ją obraca. Krok kończy samo dotknięcie tej prostej.
+Kierunek jest już ustalony. Teraz wybierasz prostą: przesuń strzałkę równolegle, aż linia działania przejdzie przez początek układu O. Potem wektor ślizgowy ma jeden stopień swobody, ruch wzdłuż tej prostej.
+Ostatni więź, jaki możemy nałożyć na wektor, to ustalenie punktu zaczepienia. Odbieramy mu pozostały stopień swobody: nie wolno już nawet ślizgać się po prostej. Linia działania przechodzi przez wybrany punkt, a początek wektora zostaje w tym punkcie unieruchomiony. To odpowiednik bryły całkowicie unieruchomionej — zero stopni swobody ruchu. Powstał wektor zaczepiony. Umieść jego początek w punkcie A.
+Umowa wygodna: wektor zaczepiony często startuje w O. Wtedy v = B − O, więc składowe vₓ, vᵧ, v_z równają się współrzędnym punktu B. Definicja zostaje ta sama: składowe to zawsze koniec minus początek. Przy starcie w początku układu początek ma same zera, stąd równość liczb.
+Rodzaje wektorów różnią się więzami. Wektor swobodny a: ustalone są długość, kierunek i zwrot; wolno go przenieść równolegle i nie ma jednej stałej prostej. Kartka przy nim jest obrazem tego jednego wektora, nie iloczynem dwóch. Wektor ślizgowy a(ℓ) jedzie tylko wzdłuż ustalonej prostej. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Składowe równają się współrzędnym końca tylko wtedy, gdy początek leży w O. Na tej scenie składowe wszystkich trzech to (1, 2, 2).
+Mając te podstawy, przechodzimy do dodawania i odejmowania wektorów.
+Na każdej osi dodajemy składowe osobno, oś po osi. W trójkącie początek b kładziemy na końcu a. Suma nie zależy od kolejności. Przesuń początek b na koniec a.
+Równoległobok pokazuje obie kolejności. Jedna droga to a, potem b. Druga to b, potem a. Przekątna a+b = (1, 3, 2) jest wspólna, więc dodawanie jest przemienne.
+Różnica to suma z wektorem przeciwnym: a − b = a + (−b). Cyjanowa strzałka to b, czerwona to −b. Przesuń −b na koniec a.
+Odejmowanie nie jest przemienne. Wektory a−b i b−a mają tę samą długość i ten sam kierunek, ale przeciwny zwrot. Na scenie widać to wprost: jedna strzałka jest odbiciem drugiej.
+Wersor osi ma długość jeden i dodatni zwrot osi. Oznaczamy je î, ĵ i k̂.
+Dotknij wersora î. Ma długość jeden i dodatni zwrot osi X.
+Dotknij wersora ĵ. Ma długość jeden i dodatni zwrot osi Y.
+Dotknij wersora k̂. Ma długość jeden i dodatni zwrot osi Z.
+Położenie dowolnego punktu w przestrzeni zapisujemy jako kombinację liniową wersorów. Dla P = (2, 1, 3) jest P = 2î + ĵ + 3k̂. Współrzędne punktu są współczynnikami tej kombinacji, gdy początek leży w O.
+Złóż wektor a = (2, 1, 3) z klocków 2î, ĵ oraz 3k̂. Ten sam wektor: a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂.
+Ten sam wektor: składowe a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂. Pierwszy zapis podaje składowe wzdłuż osi, drugi — współczynniki przy wersorach.
+Wersory układają się w schodki od O do końca a i od O do końca b. a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k.
+Dwie reprezentacje: a = (2, 1, 1) oraz a = 2î + ĵ + k̂; b = (−1, 2, 1) oraz b = −î + 2ĵ + k̂. Animacja dokłada po kolei wersory a, a potem wersory b, aż powstanie suma. W metodzie trójkąta kładziemy początek b na końcu a. Przesuń początek b na koniec a.
+Najpierw pojawiają się wersory a, potem wersory b, aż powstaje suma. a = (2, 1, 1) = 2î + ĵ + k̂, b = (−1, 2, 1) = −î + 2ĵ + k̂, a + b = (1, 3, 2) = î + 3ĵ + 2k̂.
+Wektor przeciwny −b ma przeciwne współczynniki. Przenieś początek −b na koniec b.
+Suma wektora i wektora przeciwnego to wektor zerowy: b + (−b) = 0.
+Cyjanowe b oraz schodki 2i, j, k i −i, 2j, k. Odejmowanie to a + (−b). Przenieś początek −b na koniec a.
+Odejmujemy współczynniki przy tych samych wersorach. 2i − (−i) = 3i, j − 2j = −j, k − k = 0. Złota strzałka a−b = (3, −1, 0) = 3i − j zbiera to, co zostało.
+Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Biała strzałka to wspólna suma (2, 2, 2).
+Wersor â ma długość jeden oraz ten sam kierunek i zwrot co a: â = a/|a|. Dzielimy przez |a|, więc długość staje się 1, a pierwotna długość znika z wyniku.
+Dla a=(1,2,2) długość wynosi |a|=3. Przez tę wartość dzielimy, aby dostać długość 1.
+Pomnóż a przez 1/|a| = 1/3, aby długość stała się 1. Skróć a do długości 1.
+Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Ten sam kierunek i zwrot co a, długość 1.
+Wektora zerowego nie można znormalizować: |0| = 0, a dzielić przez zero nie wolno.
+Potrafisz opisywać punkty i wektory w R³, rozróżniać typy, składać wersory i normalizować. Fundament pod iloczyn skalarny.
+Dotknij punkt P = (1, 0, 2).
+Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P.
+Oblicz |(1, 2, 2)|.
+Wskaż wektor k, wersor osi Z.
+Który wektor jest równy k?
+Zapisz 2i − k.
+Złóż i = (1, 0, 0) oraz b = (0, 1, 1). Przeciągnij początek niebieskiej strzałki na koniec złotej.
+Dodaj składowe złotej (1, 0, 0) i niebieskiej (0, 1, 1). Niebieska to j + k, złota to i.
+Oblicz |i|.
+Wektor zerowy ma początek i koniec w jednym punkcie. Dotknij O.
+Wskaż 0.
+Która baza jest prawoskrętna w kolejności i, j, k?
+Przeciągnij grot a = (0, 3, 0) do (0, 1, 0). To a/|a|.
+Oblicz a/|a| dla a = (0, 3, 0).
+Oblicz (2, 2, 2) − (2, 0, 1).
+a = (1, −2, 3) jest złote i bez napisu. Wskaż −a: ta sama długość, przeciwny zwrot.
+a = (1, −2, 3). Wskaż wektor przeciwny. Napisy a i −a zostały zdjęte, na scenie jest kilka strzałek.
+Oblicz |(0, 1, 2)|.
+Wiesz już, jak pomnożyć wektor przez liczbę. Dwa wektory też da się pomnożyć, na kilka sposobów. Najpełniejsze mnożenie daje tablicę 3×3, dziewięć liczb zamiast jednej. Tu a = (4, 0, 0) i b = (2, 0, 0), więc zostaje tylko aₓ bₓ = 8. Reszta gaśnie, bo pozostałe składowe są zerowe.
+Każde okienko jest iloczynem jednej składowej a i jednej składowej b. Wiersz bierze składową a, kolumna składową b. Tu a = (4, 0, 0) i b = (0, 3, 0), więc zostaje aₓ bᵧ = 12, już poza przekątną.
+a = b = (1, 2, 3). Przekątna to kwadraty składowych: 1, 4 i 9. Komórka na przecięciu wiersza aᵧ i kolumny b_z jest równa 2·3 = 6. Kratka jest symetryczna, bo oba wektory mają te same składowe.
+a = (1, 2, 0), b = (−2, 1, 0). Suma przekątnej to −2 + 2 = 0, więc strzałki są prostopadłe. Okienka aₓ bᵧ = 1 i aᵧ bₓ = −4 zostają. Prostopadłość gasi sumę przekątnej, a nie sprzężenia między osiami.
+Porusz wektorem b. Tablica przelicza się na żywo i pokazuje, jak zmienia się relacja strzałek. a = (3, 1, 0) stoi, a b startuje jako (2, 0, 0). Dociągnij grot b do (2, 4, 0). Nowa składowa zapala całą kolumnę: aₓ bᵧ = 12 i aᵧ bᵧ = 4. Pierwsza kolumna zostaje 6 i 2.
+a = b = (5, 0,2, 0). Duże składowe na X dają 25. Małe składowe na Y dają sprzężenie 1 i kwadrat 0,04. Przeciek na inną oś widać, ale jest o rząd mniejszy.
+a = (1, 0, 2), b = (0, 3, 1). Na przekątnej zostaje tylko a_z b_z = 2. Reszta aktywności jest poza przekątną, bo strzałki nie mają wspólnej osi X ani wspólnej osi Y.
+Ta tablica pokazuje pełną relację dwóch wektorów, wszystkie pary składowych. Zmiana składowej a przepisuje cały jej wiersz, zmiana składowej b całą kolumnę. Ta sama oś daje przekątną, różne osie dają okienka obok.
+Norma Frobeniusa to długość całej tabeli: pierwiastek z sumy kwadratów wszystkich dziewięciu komórek. a i b są krótkie i równoległe. Wybierz rząd wielkości.
+a leży na X, a b idzie w bok i w górę. Okienka poza skosem ożyły. Oszacuj normę Frobeniusa co do rzędu, nie co do jedności.
+a i b są długie i ustawione skośnie. Dużo okienek jest głośnych naraz. Oszacuj normę Frobeniusa rzędem wielkości.
+Włącz normalizację. Tak jak wektor dzielimy przez jego długość, tablicę dzielimy przez normę Frobeniusa. Po tym wszystkie okienka mieszczą się od −1 do 1, suma ich kwadratów wynosi 1, a całkowita intensywność jest ustalona. Zostaje struktura relacji.
+Znormalizowane okienka pokazujemy kolorami. Czerwony oznacza wartość dodatnią, niebieski ujemną. Intensywność koloru jest proporcjonalna do wartości bezwzględnej.
+Zmień kąt między wektorami. Ustaw je równolegle: cała moc skupia się na przekątnej. Potem prostopadle: przekątna gaśnie, bo wektory nie mają zgodnych składowych w tych samych kierunkach.
+Po znormalizowaniu znamy relacje pomiędzy wszystkimi parami składowych. Możemy z niej wyłuskać różne informacje. Zaczniemy od iloczynu skalarnego.
+Iloczyn skalarny to ślad tablicy, suma trzech okienek na przekątnej. Od angielskiego trace piszemy tr(A) = Aₓₓ + Aᵧᵧ + A_zz. Bierzemy część relacji, która mierzy współliniowość: na ile kierunek i zwrot się pokrywają. Współliniowość nazywamy kolinearnością.
+Wskaż trzy komórki na przekątnej: Aₓₓ = aₓ bₓ, Aᵧᵧ = aᵧ bᵧ oraz A_zz = a_z b_z.
+Dodaj trzy liczby z przekątnej. Wynik, który otrzymasz, to właśnie iloczyn skalarny. Wybierz właściwą odpowiedź.
+Porównaj mapę intensywności z podświetloną przekątną. Iloczyn skalarny bierze tylko trzy komórki na skosie. Nie opisuje całej relacji, tylko jej część współbieżną.
+Na co dzień piszemy a·b = aₓ bₓ + aᵧ bᵧ + a_z b_z. Tutaj 2·3 + 1·2 + 3·1 = 11.
+Wektory są prostopadłe wtedy i tylko wtedy, gdy a·b wynosi 0. Obróć b, aż ta suma zaniknie. Zobacz, że wektory mają zupełnie różne składowe.
+W przestrzeni jest nieskończenie wiele kierunków prostopadłych do danego wektora. Ich końce tworzą okrąg w płaszczyźnie prostopadłej do a.
+Wektor prostopadły do płaszczyzny nazywamy jej wektorem normalnym. n = (3, 3, 3), p = (3, −3, 0), q = (3, 0, −3). Ze składowych n·p = 9−9+0 = 0 oraz n·q = 9+0−9 = 0, więc p i q leżą w płaszczyźnie prostopadłej do n.
+Dwa wektory zaczepione w jednym punkcie wyznaczają płaszczyznę i w niej mierzymy kąt alfa. Im mniejszy kąt, tym większe a·b. Kąt ostry daje plus, prosty zero, rozwarty minus. Ustaw suwak z powrotem na 60°.
+Jeżeli pomnożymy cosinus alfa przez długość b, dostaniemy rzut b na kierunek wersora a. Iloczyn skalarny b i tego wersora jest długością cienia. Przy kącie prostym cienia nie ma i wynik jest zerem. Przy rozwartym cień pada na drugą stronę i wynik jest ujemny. Ustaw 120°.
+Rzut razy długość a daje a·b = |a| |b| cos α. Tu a = (3, 3, 0), b = (3, 0, 3), a·b = 9, a |a| = |b| = √18. Stąd 18 cos α = 9 i cos α = 1/2, więc α = 60°. Gdy skrócimy obie strzałki do wersorów, ślad staje się samym cosinusem.
+Zaczęliśmy od przekątnej, potem był wzór ze składowych, a na końcu cosinus. Wszystkie dają tę samą liczbę. Dla siły i drogi nazywamy ją pracą: zależy od zgodności siły i przesunięcia. Tym samym wzorem szukamy kąta. Zawsze pytamy o kolinearność, czyli na ile wektory wskazują ten sam kierunek.
+Wskaż wektor prostopadły do a = (2, 0).
+a · b przy kącie 90°. Wskaż wartość.
+a · b = a_x b_x + a_y b_y. Wskaż (1, 2) · (3, 4).
+Wskaż wektor o tym samym kierunku i zwrocie co a.
+sgn(a · b) przy θ = 0 i a, b ≠ 0.
+sgn(a · b) przy θ = 180°.
+Wskaż rzut a = (3, 4) na oś X.
+Oblicz 2 · 3 · cos 60°.
+Rzut (3, 4) na i = (1, 0). Wskaż a · i.
+Wskaż j. Wiadomo, że i · j = 0.
+i · j dla prostopadłych wersorów. Wskaż wartość.
+Oblicz a · a.
+Wskaż wektor prostopadły do a = (2, 0). Ich iloczyn skalarny wynosi zero.
+Oblicz iloczyn tych dwóch wektorów.
+Wyciągnij stałą przed iloczyn.
+Wskaż wektor, który z a = (2, 0) tworzy kąt ostry.
+θ przy a · b > 0.
+sgn(F · dr) przy zgodnych zwrotach.
+Suwakiem λ zmieniasz długość wektora i pole biwektora. Kierunek zostaje, dopóki λ jest różne od zera.
+Suwakiem λ zmieniasz długość wektora. Ustaw λ = 2. Kierunek zostaje.
+Ustaw λ = 0,5. Wektor jest o połowę krótszy. Kierunek i zwrot zostają.
+Ustaw λ = −1. Dostajesz wektor przeciwny −a. Zwrot się odwraca.
+Ustaw λ = 0. Zostaje wektor zerowy — punkt, który nie wyznacza kierunku.
+Skalowanie to suwak intensywności: λ = 2 wydłuża, 1/2 skraca, −1 odwraca, 0 gasi. Kierunek zostaje, gdy λ jest różne od zera.
+W poprzednim module braliśmy trzy komórki na przekątnej tabeli dziewięciu iloczynów. Teraz reszta tabeli. Kolejność wektorów ma znaczenie. Sprawdźmy, co się zmieni, gdy zamienimy a i b miejscami.
+Po zamianie porównaj obie tabele. Odejmując jedną od drugiej, usuwamy część wspólną i zostawiamy to, co zależy od kolejności. Włącz obliczenia.
+Przekątna zniknęła. Pozostałe komórki są swoim przeciwnym odbiciem względem przekątnej.
+Dwa wektory rozpinają płaszczyznę i równoległobok. Szukamy strzałki prostopadłej do obu.
+Ta strzałka to iloczyn wektorowy a×b. Stoi prostopadle do płaszczyzny rozpiętej na a i b.
+Zobacz, jak zmieniają się strzałka i równoległobok, gdy zmieniamy wzajemne położenie wektorów.
+Porusz końcem wektora a i końcem wektora b. Obserwuj, jak zmienia się równoległobok i długość a×b.
+Długość iloczynu zależy od kąta: |a×b| = |a| |b| sinθ. Jest największa przy kącie prostym, a znika przy 0° i 180°. Ustaw ekstremum.
+Zamień kolejność czynników. Wektor obraca się o sto osiemdziesiąt stopni, bo b×a = −(a×b).
+Równoległobok rzuca trzy cienie na ściany YZ, XZ i XY. Każdy cień to jedna składowa a×b.
+Obok każdego cienia leży minor 2×2 ze składowych a i b, w symbolach i w liczbach. Wyznacznik tej kratki jest zorientowanym polem cienia, a trzy pola są składowymi a×b. Wynikiem jest wektor, nie liczba.
+Ściana YZ. Minor ze składowych Y i Z ma wyznacznik aᵧb_z − a_zbᵧ = 4. Ta liczba jest zorientowanym polem cienia i składową (a×b)ₓ.
+Ściana XZ. Minor ze składowych X i Z ma wyznacznik aₓb_z − a_zbₓ = 2. Para osi X, Z patrzy przeciwnie do osi Y, więc pole cienia i (a×b)ᵧ są równe −det, czyli −2.
+Ściana XY. Minor ze składowych X i Y ma wyznacznik aₓbᵧ − aᵧbₓ = 1. Ta liczba jest zorientowanym polem cienia i składową (a×b)_z.
+Każda strzałka stoi prostopadle do swojej ściany. Jej długość to wartość bezwzględna pola cienia, a zwrot bierze się ze znaku. Stąd składowe 4, −2 i 1.
+Dla a = (1, 2, 0) i b = (0, 1, 2) wskaż kolejno trzy składowe wyniku (4, −2, 1).
+Dodaj trzy składowe. Żółta strzałka to a×b = (4, −2, 1).
+Ten sam wektor dostajemy z jednej tabeli, której wiersze to wersory, a i b. To ten sam wynik co trzy cienie.
+Na tablicy widać rozwinięcie tabeli. W sali v4.0 nie układamy tego rachunku jako osobnego toku — to ten sam wektor (4, −2, 1).
+Zielone iloczyny dają część plus wyniku. To wciąż ten sam wektor a×b.
+Czerwone iloczyny dają część minus wyniku.
+Różnica obu części to a×b = (4, −2, 1). To ten sam wektor co z trzech cieni.
+Długość a×b to √(16+4+1) = √21. To samo wychodzi z P = |a|·|b|·sin α, bo sin α = √21/5. Pole równoległoboku równa się długości a×b.
+a×b jest prostopadły do a i do b. Iloczyn skalarny z każdym z nich wynosi zero.
+Zwrot ustalamy regułą prawej dłoni: palce zawijamy od a do b, a kciuk wskazuje a×b. Niezerowe wektory są równoległe wtedy i tylko wtedy, gdy a×b = 0.
+Zapamiętaj trzy fakty: długość to pole, a×b jest prostopadły do a i do b, a zwrot daje prawa dłoń.
+Wskaż wektor prostopadły do ramki rozpiętej przez a i b.
+|a × b| przy |a| = 2, |b| = 3, θ = 90°.
+a × b przy sin θ = 0.
+Wskaż wektor równoległy do a. Ich iloczyn wektorowy jest zerem.
+Zwrot a × b dla ramki w płaszczyźnie xy.
+Użyj antysymetrii iloczynu wektorowego.
+Wskaż i × j.
+Oblicz i × j.
+Oblicz |a × b|.
+a × a = 0. Dotknij O.
+Iloczyn wektorowy wektora przez siebie.
+Wyciągnij skalar przed iloczyn wektorowy.
+Wskaż a × b. Sprawdź, że jest prostopadły do a.
+Sprawdź a · (a × b).
+Zamień kolejność w i × j = k.
+Wskaż kierunek (2, 0, 0) × (0, 3, 0).
+Oblicz |(2, 0, 0) × (0, 3, 0)|.
+a × b jest wektorem. Wskaż typ.
+Iloczyn mieszany dotyczy trzech wektorów i zapisujemy go jako (a×b)·c. Najpierw iloczyn wektorowy, potem mnożenie skalarne przez trzeci wektor. Dotknij kolejno a, b i c.
+Trzy wektory wyznaczają równoległościan. Jeżeli nie leżą w jednej płaszczyźnie, objętość jest niezerowa. Z a i b powstaje podstawa, a c wyznacza trzeci kierunek. Ta liczba to zorientowana objętość równoległościanu, a geometryczna jest jej wartością bezwzględną. Który zapis podaje wektory a, b i c?
+Na wektorach a i b rozpięty jest równoległobok — podstawa bryły. Wektor a×b stoi do niej prostopadle. Wskaż a×b.
+Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to geometryczne pole równoległoboku, a zwrot odpowiada orientacji. Najpierw dotknij a×b, potem jego biwektor.
+Przenieś kopię podstawy na drugi koniec wektora c. Powstaje równoległościan. Gdy c jest prostopadłe do podstawy, jest to graniastosłup prosty, a długość c jest jego wysokością.
+Pole podstawy razy wysokość to zorientowana objętość. Geometryczna objętość jest jej wartością bezwzględną. Wskaż wartość iloczynu mieszanego.
+Dla nachylonych wektorów iloczyn mieszany nadal oznacza objętość. Obróć wektor c tak, żeby ta objętość spadła o połowę.
+Chwyć grot a, b albo c. Możesz zmienić długość i kierunek każdej z trzech strzałek. Bryła podąża za nimi.
+c nie jest już wysokością, tylko nachyloną krawędzią. Rzut c na a×b to wysokość. Narysuj ją na podstawę.
+Iloczyn skalarny łączy pole podstawy z rzutem c. Dostajemy zorientowaną objętość. Tu V = 15.
+Długości zostają stałe. Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy i cosinus kąta wynosi 1.
+Teraz obróć c tak, żeby geometryczna objętość bryły spadła o połowę.
+Obróć wektor c tak, aby znalazł się w płaszczyźnie rozpiętej przez a i b. Wysokość spada do zera, więc iloczyn mieszany też wynosi zero. Wektory są wtedy komplanarne.
+Obróć c na drugą stronę płaszczyzny podstawy. Kąt z kierunkiem a×b robi się rozwarty, cosinus jest ujemny i iloczyn mieszany zmienia znak. Geometryczna objętość zostaje wartością bezwzględną.
+Wróćmy do dodatniego znaku. Przekątna podstawy łączy groty a i b. Dotknij ich po kolei: płaszczyzna cięcia pójdzie wzdłuż tej przekątnej i wzdłuż c, a równoległościan rozdzieli się na dwa graniastosłupy.
+Przekątna dzieli równoległobok podstawy na dwa trójkąty o równym polu. Oba graniastosłupy mają tę samą wysokość, więc każdy ma połowę objętości równoległościanu.
+Zostaje graniastosłup o trójkątnej podstawie. Jego objętość to pole podstawy razy wysokość, czyli połowa równoległościanu. Ostrosłup o tej samej podstawie i tej samej wysokości ma jedną trzecią tej objętości. Dlatego ma jedną szóstą równoległościanu.
+Graniastosłup dzieli się na trzy ostrosłupy o tej samej objętości. Jeden z nich jest zbudowany bezpośrednio na wektorach a, b i c. Dotknij jego wierzchołków: O oraz końców a, b i c.
+Najpierw całość, potem połowa graniastosłupa, na końcu ostrosłup. Dotknij kolejno 1, 1/2 i 1/6.
+Iloczyn mieszany [a, b, c] jest równy wyznacznikowi macierzy, której wiersze to a, b i c.
+Wynik to ta sama zorientowana objętość: 15. Oba zapisy dają tę samą liczbę.
+Przy przestawieniu cyklicznym znak zostaje. Dwie zamiany dają plus, jedna — minus. Wypróbuj cztery konfiguracje.
+Koplanarność trzech wektorów oznacza, że leżą w jednej płaszczyźnie. Ustaw c w płaszczyźnie wyznaczonej przez a i b. Objętość bryły i iloczyn mieszany wynoszą wtedy zero.
+Jedna liczba opisuje trójkę wektorów. Jej wartość bezwzględna to objętość, a zero oznacza, że wektory leżą w jednej płaszczyźnie. Na tym kończymy kurs algebry wektorowej. Gratulacje!
+Wskaż krawędź c = (0, 0, 3) pudełka o podstawie a i b.
+Oblicz [a, b, c] = a · (b × c).
+[a, b, c] przy c w płaszczyźnie a, b.
+Wskaż wektor leżący w płaszczyźnie a i b. Objętość pudełka z nim wynosi zero.
+Użyj antysymetrii iloczynu mieszanego.
+Objętość czworościanu to jedna szósta |[a, b, c]|.
+Wskaż k takie, że [i, j, k] = 1.
+Cykliczne przestawienie zachowuje znak.
+Podstaw wektor zerowy do iloczynu skalarnego.
+Wskaż c współpłaszczyznowe z a i b.
+Warunek współpłaszczyznowości a, b, c.
+Baza prawoskrętna. Wskaż [i, j, k].
+Wskaż −k. Przy kolejności i, k, j objętość zmienia znak.
+Zamień j z k względem poprzedniego zadania.
+a · (b × c) jest skalarem. Wskaż typ.
+Przeciągnij grot a = (2, 0, 0) do (4, 0, 0).
+|[a, b, c]| = pole podstawy razy wysokość. Wskaż objętość.
+Skalar wolno wyjąć z iloczynu mieszanego.
+Skalar jest wielkością określoną przez wartość oraz jednostkę, gdy ją podano. Masie 5 kg nie przypisuje się kierunku ani zwrotu. Ciężar tej samej masy byłby już wektorem. Proszę dotknąć punktu S.
+Wektor charakteryzują wartość, kierunek oraz zwrot. Wartość odczytuje się z długości odcinka skierowanego, zwrot — z położenia grota. Trzy składowe w układzie XYZ opisują tę samą strzałę. Proszę dotknąć wektora V.
+Sześcian służy wyłącznie za ilustrację. Przedstawia wielkość, której składowe zależą od kierunku ścianki: składowe normalne σ są prostopadłe do ściany, styczne τ leżą w jej płaszczyźnie. Siła takiej struktury nie posiada — siła to jedna strzała. Proszę dotknąć ściany.
+Który z podanych obiektów przedstawia wektor? Masa jest skalarem, sześcian naprężeń tensorem rzędu drugiego. Wektor to odcinek skierowany V. Proszę go dotknąć.
+Wskaż kolejność według rzędu: zero, jeden, dwa wskaźniki.
+Masa jest skalarem. Wskaż opis.
+Siła jest wektorem. Wskaż rysunek.
+Tensor naprężenia jest rzędu drugiego. Wskaż opis.
+Wskaż skalar wśród pary masa i siła.
+Ilustracja tensora rzędu drugiego. Wskaż nazwę.
+Siła jest wektorem, naprężenie tensorem. Wskaż zdanie.
+Wskaż jednostkę SI masy.
+dim R³ = 3. Wskaż liczbę składowych.
+Macierz 3×3. Wskaż liczbę pól.
+T jest polem skalarnym w jednym punkcie: skalarem. Wskaż typ.
+M = r × F jest wektorem. Wskaż rząd.
+Kolejność według rzędu. Wskaż ją.
+Dotknij n_200. φ = x maluje płaszczyzny stałej wartości prostopadle do X.
+Dosuń Q na izopowierzchnię φ = 0.
+Chwyć probe. φ(probe) = x_probe.
+Dotknij F_10. F(1, 0, 0) = (0, 1, 0).
+F(1, 0) = (0, 1). Dosuń grot.
+W (0, 1, 0) pole daje (−1, 0, 0). Przenieś sample.
+∇φ = (1, 0, 0). Dotknij grad_000.
+Dosuń ∇φ do normalnej izopowierzchni.
+φ = x. Ile wynosi φ(2, 0, 0)?
+Izopowierzchnia φ = x to…
+Ile wynosi φ(0, 1, 1)?
+∇φ dla φ = x. Wskaż wektor.
+F(1, 0, 0) dla F = (−y, x, 0). Wskaż wartość.
+F(0, 1, 0). Wskaż wartość.
+φ przypisuje punktowi liczbę. Jak nazywasz to pole?
+F przypisuje punktowi wektor. Jak nazywasz to pole?
+Barwa czyta φ. Wskaż, czym jest ten odczyt.
+∇φ względem izopowierzchni jest…
+Translacja próbki bez przeliczenia F(r)…
+F(−1, 0, 0). Wskaż wartość.
+div F = 2. Dotknij F_10.
+Znak div jest dodatni.
+Suma trzech pochodnych wynosi 2.
+Znak div w ścieku jest ujemny.
+rot F = (0, 0, 2), div F = 0. Dotknij Ft.
+Cyrkulacja jest dodatnia, gdy zwrot pola zgadza się z obiegiem.
+(rot F)_z = 1 − (−1) = 2.
+Suma pochodnych jest zerem.
+F = (x, y, 0). Ile wynosi div F?
+Znak div w źródle jest…
+Suma trzech pochodnych F = (x, y, 0). Wskaż ją.
+Znak div w ścieku jest…
+rot F dla F = (−y, x, 0). Wskaż wektor.
+div F przy F = (−y, x, 0). Wskaż wartość.
+Cyrkulacja, gdy zwrot pola zgadza się z obiegiem, jest…
+(rot F)_z. Wskaż liczbę.
+Suma pochodnych wiru. Wskaż ją.
+Barwa ciepła przy źródle czyta div…
+Cyrkulacja po okręgu czyta…
+Pole o div F = 0 i rot F różnym od zera. Co jest zerem?
+Rzut prostokątny wektora a na oś to składowa równoległa do tej osi. Dotknij a.
+Dotknij rzutu a na oś X, czyli a_x i.
+Zadanie. Dane a = (3, 4). Krok 1: odczytaj |a|. Krok 2: wskaż rzut na oś X. Krok 3: wskaż składową prostopadłą. Przeczytaj treść i idź dalej.
+Krok 1. Wybierz |a| = √(3²+4²).
+Krok 2. Dotknij rzutu a na oś X.
+Krok 3. Dotknij składowej prostopadłej do osi X.
+Krok 4. Czy a = a_∥ + a_⊥?
+Wersory i, j to baza R². Każdy wektor v = v_x i + v_y j. Dotknij i.
+Dotknij wersora j.
+Zadanie. Dane v = (2, 3). Krok 1: wskaż 2i. Krok 2: wskaż 3j. Krok 3: zapisz kombinację. Idź dalej.
+Krok 1. Dotknij wektora 2i.
+Krok 2. Dotknij 3j.
+Krok 3. Wybierz poprawny rozkład v.
+Masa jest skalarem. Nie składa się jak siła i nie ma linii działania. Proszę dotknąć punktu M.
+Siła jest wektorem. Jej wartość wyraża się w niutonach. Dwie siły o jednakowej wartości i przeciwnym zwrocie nie są tą samą siłą. Proszę dotknąć F i zmienić zwrot.
+Które trzy cechy przysługują sile jako wektorowi?
+Jeżeli siła wypadkowa jest wektorem zerowym, punkt materialny spoczywa albo porusza się ruchem jednostajnym prostoliniowym. Siła nie podtrzymuje ruchu; zmienia pęd. Proszę ustawić F = 0, potem F ≠ 0.
+Gdy F = 0, punkt materialny:
+Przy masie stałej obowiązuje F = m a. Większa masa daje mniejsze przyspieszenie. Wektor przyspieszenia jest równoległy do siły. Proszę zmienić m₂ oraz |F|.
+Dane: F = 20 N, m = 4 kg. Przyspieszenie wynosi:
+Siły wzajemnego oddziaływania spełniają F₁₂ = −F₂₁ i są przyłożone do dwóch różnych ciał. Równość sił nie pociąga równości przyspieszeń. Proszę dotknąć obu sił, następnie zmienić masę.
+W parze oddziaływania siły są:
+Wskaż podsumowanie trzech zasad dla punktu.
+I zasada dynamiki. Wskaż ruch.
+Oblicz F = ma.
+Wskaż N.
+III zasada. Wskaż reakcję.
+Wskaż, na jakie ciała działają.
+Wskaż skalar m.
+a = F/m. Wskaż zmianę |a|.
+F = 0 dopuszcza spoczynek. Wskaż zdanie.
+a ∥ F_wyp. Wskaż zwrot.
+I zasada: pęd punktu. Wskaż wielkość.
+|a| = |F|/m. Wskaż zmianę.
+Na FBD ciała zostaje reakcja podpory, nie akcja ciała. Wskaż zdanie.
+Moment siły względem O budujemy z wektora wodzącego r (od bieguna do linii działania) i z siły F. Dotknij r.
+Iloczyn wektorowy r × F to moment. Kierunek: prostopadły do płaszczyzny r i F, zwrot z reguły prawej dłoni. Dotknij M.
+Ramię h to odległość bieguna od linii działania. Moment ginie, gdy linia przechodzi przez O (h = 0).
+Para: dwie siły F i −F na równoległych nośnych. Wypadkowa R = 0, moment M = F · d (swobodny). Dotknij jednej siły pary.
+Dla r = (2, 0, 0), F = (0, 3, 0) zwrot M_O = r × F jest zgodny z +z (do nas) czy z −z?
+M_O = r × F, para to czysty moment. Równowaga bryły potrzebuje ΣF = 0 i ΣM = 0.
+Translacja i obrót. Ruch sztywny jest ich złożeniem. Idź dalej.
+Wskaż nazwę.
+v = ω × r. Wskaż nazwę.
+a_C ≠ 0, M_C = 0. Wskaż opis.
+R ≠ 0 i M_C ≠ 0. Wskaż opis.
+a_C = 0. Wskaż ruch środka.
+Wskaż zestaw.
+Wskaż M_O.
+|M| = |r| |F| sin θ. Wskaż |M|.
+r równoległe do F albo ramię zero. Wskaż M_O.
+Zwrot M przy dodatniej orientacji płaszczyzny. Wskaż go.
+Para sił. Wskaż redukcję.
+Translacja. Wskaż nazwę.
+v = ω × r. Wskaż nazwę.
+M_C = 0. Wskaż ruch.
+M_C ≠ 0 oraz R ≠ 0. Wskaż opis.
+Wskaż jednostkę M.
+|M| ∝ h. Wskaż zmianę.
+R = 0 ⇒ a_C = 0. Wskaż ruch środka.
+Praca elementarna δW = F · dr. To iloczyn skalarny z modułu 3. Dotknij F i przesunięcia dr.
+Twierdzenie o energii kinetycznej: W_Σ = ΔE_k, gdzie E_k = ½ m v² (punkt).
+Siła ciężkości jest zachowawcza: E_p = m g h (przy stałym g, oś w górę). W = −ΔE_p.
+Zasada zachowania energii mechanicznej: E_k + E_p = const, gdy pracują wyłącznie siły zachowawcze.
+F ⟂ dr. Ile wynosi δW = F · dr?
+W = F·dr, E_k, E_p, zachowanie gdy brak pracy niezachowawczej. Kurs: preliminaria → statyka → kinematyka → dynamika.
+W_net = ΔE_k. Wskaż wielkość.
+P = F · v. Wskaż iloczyn.
+Wskaż E_k(p).
+W = −Δ(mgy). Wskaż wielkość.
+Wskaż zestaw.
+Oblicz W = F · dr.
+F · dr = 0 przy kącie prostym. Wskaż pracę.
+Oblicz E_k = mv²/2.
+Oblicz E_p = mgy.
+Wskaż twierdzenie o pracy i energii.
+Zasada zachowania energii mechanicznej. Wskaż ΔE_k.
+W_tarc < 0. Wskaż znak.
+Oblicz P = F · v.
+Wskaż J.
+E_k + E_p. Wskaż wielkość.
+W_ty = ΔE_p przy ΔE_k = 0. Wskaż związek.
+Wskaż E_k(p).
+Pęd punktu p = m v. Ma kierunek prędkości. Dotknij p.
+II zasada w postaci pędu: ΣF = dp/dt. Popęd ∫F dt = Δp. Dotknij F.
+Gdy ΣF_zewn = 0, pęd układu jest zachowany. Wewnętrzne akcja–reakcja znoszą się (III zasada). Dotknij p₁ i p₂.
+Układ izolowany dwóch punktów. Która wielkość wektorowa jest stała?
+p = mv, F = ṗ, zachowanie przy F_zewn = 0. Następna lekcja: praca F·dr i energia.
+J = F Δt = Δp. Wskaż nazwę.
+Wskaż wielkość.
+Wskaż E_k.
+F = dp/dt, W = ∫ F·dr, P = F·v. Idź dalej.
+Zasada zachowania pędu. Wskaż los pędu.
+Oblicz p = mv.
+Wskaż II zasadę w postaci pędu.
+Oblicz J = F Δt.
+J = Δp. Wskaż p_2.
+Zasada zachowania pędu. Wskaż wielkość.
+Oblicz p²/(2m).
+Wskaż parę całek.
+J = ∫ F dt. Wskaż zmianę.
+Δp = −p − (+p) = −2p. Wskaż popęd.
+Zderzenie niesprężyste izolowane. Wskaż zachowaną wielkość.
+P = F · v = v · dp/dt. Wskaż równość.
+Wskaż jednostkę p.
+Wybrane siły daje się przedstawić jako minus gradient energii potencjalnej. Gradient wskazuje kierunek najszybszego wzrostu V, siła — kierunek spadku V. Dla V = m g y siła ciężkości ma zwrot przeciwny do osi y. Proszę dotknąć izolinii, wektora ∇V oraz F.
+Znak minus w zapisie F = −∇V oznacza, że siła jest skierowana:
+F = mg w dół. Dotknij G.
+Pole wektorowe przyspieszenia. Wskaż typ.
+g = F/m. Wskaż los g.
+Gradient V wskazuje w górę. Wskaż zwrot F.
+Pole zachowawcze. Wskaż cechę.
+Wskaż zależność od odległości.
+g ∥ −e_r. Wskaż zwrot.
+Wskaż podsumowanie.
+Oblicz G = mg.
+g jest polem wektorowym. Wskaż opis.
+Gradient V wskazuje w górę, siła przeciwnie. Wskaż zwrot F.
+W = −ΔV = mg(y1 − y2)? Przy spadku praca ciężaru jest dodatnia.
+Pole zachowawcze. Wskaż cechę pracy.
+∮ F·dr = 0. Wskaż pracę.
+Wskaż zależność |g| od r.
+g = −(GM/r²) e_r. Wskaż zwrot.
+g = F/m_próbna. Wskaż g.
+F = −∇V. Wskaż warunek.
+ΔV > 0. Wskaż zmianę.
+Pole jednorodne jako przybliżenie. Wskaż zdanie.
+Punkt materialny w przestrzeni ma trzy stopnie swobody — trzy składowe przemieszczenia. Obrót punktu nie jest osobnym ruchem. Proszę dotknąć punktu P.
+Bryła sztywna w przestrzeni ma sześć stopni swobody — trzy translacje i trzy obroty. Więzy podpór odejmują część z nich.
+Bryła sztywna w ruchu płaskim ma trzy stopnie swobody — dwie translacje i jeden obrót. Dlatego na płaszczyźnie są trzy niezależne równania równowagi.
+Zasady dynamiki dotyczą punktu. Moment siły to M_O = r × F. Liczba stopni swobody mówi, ile niezależnych więzów potrzeba, by ruch odebrać.
+Wskaż liczbę współrzędnych.
+dim SE(2). Wskaż liczbę.
+3 translacje + 3 obroty. Wskaż sumę.
+Liczba stopni swobody maleje o liczbę niezależnych więzów. Idź dalej.
+s = 3 − 3. Wskaż s.
+s > 0. Wskaż nazwę.
+s < 0. Wskaż skutek.
+Wskaż temat.
+Wskaż liczbę współrzędnych punktu w R².
+Wskaż dim R³ dla punktu.
+Dwa przesunięcia i jeden obrót. Wskaż sumę.
+Trzy translacje i trzy obroty. Wskaż sumę.
+Jeden niezależny więz. Wskaż zmianę s.
+s = 3 − 3. Wskaż s.
+Zostaje kinematyka. Wskaż nazwę.
+Więzy nadliczbowe. Wskaż opis.
+Wskaż współrzędne.
+Brak rozciągłości. Wskaż powód.
+Przed więzami, SE(3). Wskaż liczbę.
+Tyle, ile stopni swobody ciała swobodnego na płaszczyźnie. Wskaż liczbę.
+Free body diagram: ciało, obciążenia i reakcje więzów. Idź dalej.
+Wskaż, co robisz z podporą.
+Podpora przesuwna. Wskaż liczbę niewiadomych.
+Podpora cylindryczna na płaszczyźnie. Wskaż liczbę.
+Utwierdzenie. Wskaż liczbę.
+Wskaż podporę o momencie zerowym i dwóch siłach.
+Jak punkt C skrzynki. Wskaż liczbę.
+Dwie składowe, brak siły wzdłuż osi. Wskaż liczbę.
+Trzy siły i trzy momenty. Wskaż liczbę.
+Jedna składowa wzdłuż nici. Wskaż liczbę.
+Wskaż kolejność.
+Wskaż nazwę free body diagram.
+Rolka: jedna składowa. Wskaż liczbę.
+Dwie składowe siły, moment zerowy. Wskaż liczbę.
+Dwie siły i moment. Wskaż liczbę.
+Wskaż podporę o dwóch reakcjach siłowych.
+Trzy siły, bez momentu. Wskaż liczbę.
+Dwie składowe. Wskaż liczbę.
+Trzy siły i trzy momenty. Wskaż liczbę.
+Jedna, wzdłuż nici. Wskaż liczbę.
+2 + 1. Wskaż sumę.
+Wskaż, co zostaje poza ciałem.
+Zakładasz zwrot i czytasz znak wyniku. Wskaż praktykę.
+Punkt materialny (lub ciało, przy którym siły są zbieżne) jest w równowadze, gdy ΣF = 0. Dotknij obu sił.
+Jeśli F₁ + F₂ + R = 0, to R = −(F₁ + F₂). Reakcja domyka wielobok sił. Dotknij R.
+Ciało sztywne: ΣF = 0 nie wystarcza. Potrzeba jeszcze ΣM_O = 0 (w płaszczyźnie jeden moment). Inaczej para ruszy obrót.
+Podpory wprowadzają reakcje: przegub (dwie składowe), ślizg bez tarcia (jedna normalna), utwierdzenie (siła i moment). Niewiadome liczymy z ΣF = 0, ΣM = 0.
+Ciało sztywne, para sił (R = 0, M ≠ 0). Czy jest w równowadze?
+Punkt: ΣF = 0. Bryła: ΣF = 0 i ΣM = 0. Dalej kinematyka — gdy równowagi nie ma i zaczyna się ruch.
+ΣF = 0. Wskaż warunek.
+ΣF_x = 0, ΣF_y = 0, ΣM = 0. Wskaż zestaw.
+3 + 3. Wskaż liczbę.
+R = 0, M ≠ 0. Wskaż odpowiedź.
+Gdy R = 0, M_A = M_O. Wskaż zdanie.
+R ≠ 0. Wskaż odpowiedź.
+Reakcje są niewiadomymi siłami. Wskaż rolę.
+Wskaż 3.
+M_O = 0 i R = 0. Wskaż stan.
+Żeby wyrzucić niewiadome z równania momentów. Wskaż cel.
+G w dół, w środku ciężkości. Wskaż rolę.
+Wskaż trzy równania.
+Układ sił redukujemy do bieguna O: R = ΣF oraz M_O = Σ (r_i × F_i). Dotknij R.
+Zadanie. F₁ = (3, 0) na prostej y = 1, F₂ = (0, 2) na prostej x = 2. Wyznacz R oraz M_O. Idź do kroku 1.
+Krok 1. Dotknij R = F₁ + F₂ = (3, 2).
+Krok 2. r₁=(0,1), F₁=(3,0) → r₁×F₁ = −3 k. r₂=(2,0), F₂=(0,2) → +4 k. Wybierz M_O · k.
+Krok 3. R ≠ 0 i M_O ≠ 0. Czym jest redukcja?
+W statyce ciała sztywnego siła zewnętrzna jest wektorem przesuwnym. Przesunięcie wzdłuż linii działania nie narusza statycznej równoważności układu. Przesunięcie prostopadłe do tej linii zmienia moment siły. Proszę dotknąć linii działania, potem przesunąć F do B.
+Przesunięcie siły wzdłuż linii działania, rozważane w statyce ciała sztywnego:
+Siły zbieżne dodaje się według reguły równoległoboku. Dwie siły o wartości 10 N, tworzące kąt prosty, dają |R| = √200 ≈ 14,1 N, nie zaś 20 N. Proszę dotknąć F₁ i F₂, a następnie zmienić kąt.
+Dwie siły o wartości 5 N tworzą kąt 90°. Moduł wypadkowej wynosi:
+Zasady statyki: siła na ciele sztywnym jest wektorem przesuwnym, siły zbieżne sumuje równoległobok. Dalej są warunki równowagi.
+R jest wspólne. M_A = M_O + r × R, gdzie r biegnie od A do O. Idź dalej.
+r × R dokłada 1·(−2). Wskaż M_A.
+r × R = 0. Wskaż los momentu.
+R = ΣF. Wskaż R.
+Wskaż parę (R, M_O).
+R jest niezmiennikiem. Wskaż ją.
+M_A = M_O + r × R, r od nowego bieguna do starego. Wskaż wzór.
+r × R = 1·(−2) = −2, M_A = 4 − 2. Wskaż składową.
+Wektor przesuwny. Wskaż dozwolony ruch.
+Reguła równoległoboku. Wskaż konstrukcję.
+Czysta para. Wskaż nazwę.
+Oś centralna. Wskaż odpowiedź.
+Ramię wypadkowej względem A jest zero, zostaje tylko to, co nie jest parą od R. Jeśli redukcja jest równoważna samej R na tej linii, M_A = 0. Wskaż moment.
+R = 6 N, zwrot zgodny. Wskaż R.
+R = 0. Wskaż R.
+Belka AB, podpory w A i B, ciężar G pośrodku. Reakcje R_A, R_B. Dotknij G.
+Zadanie. Belka L = 4, G = 10 w środku, podpory A i B na końcach. Wyznacz R_A, R_B. Idź do kroku 1.
+Krok 1. Dotknij G — jedyne obciążenie dane.
+Krok 2. ΣM_A = 0: G · 2 − R_B · 4 = 0. Wybierz R_B.
+Krok 3. ΣF_y = 0: R_A + R_B − G = 0. Wybierz R_A.
+Krok 4. Dotknij R_A i R_B. Sprawdzenie: 5+5=10.
+Q = qL w środku ciężkości prostokąta obciążenia. Idź dalej.
+Oblicz qL.
+Wskaż punkt zaczepienia.
+Wskaż nazwy.
+2 + 1. Wskaż sumę.
+|M| = FL. Wskaż wartość.
+Równania równowagi. Wskaż kolejny krok.
+2 + 1. Wskaż liczbę.
+Wskaż 3.
+Z symetrii po 5 kN. Wskaż parę.
+Wyrzucić reakcje przechodzące przez A. Wskaż cel.
+Q = qL. Wskaż wypadkową.
+W środku odcinka. Wskaż punkt.
+Prostopadłą do toru, zwykle pionową przy poziomym torze. Wskaż opis.
+Dwa przesunięcia, puszcza obrót. Wskaż opis.
+|M| = F L. Wskaż wartość.
+ΣF_y = 0 ⇒ R = F. Wskaż R.
+Piszesz ΣF i ΣM. Wskaż kolejność.
+Wskaż zestaw.
+Most ma dwa identyczne przęsła połączone przegubem cylindrycznym w C. Przegub przenosi siłę, nie przenosi momentu. Dotknij C.
+Podpory w O₁ i O₂ to przeguby cylindryczne: w każdej po dwie niewiadome (Rₓ, Rᵧ). Dotknij O₁ i O₂.
+Lewe przęsło: obciążenie ciągłe q i ciężar G (przesunięty o e). Prawe: G, moment M i siła pozioma P w odległości 2a/3 od O₂. Dotknij P.
+Cały most jako jedno ciało sztywne. Dwa przeguby cylindryczne O₁, O₂. Ile niewiadomych reakcji?
+Zadanie 21. Most: dwa przęsła ciężaru G, przegub C, podpory cylindryczne O₁, O₂. Lewe: q. Prawe: M oraz P w 2a/3 od O₂. Ciężar przesunięty o e. Wyznacz równania równowagi. Idź do kroku 1.
+Krok 1. Na schemacie całego mostu zastąp przeguby O₁, O₂ dwiema składowymi. Niewiadome: RₓO₁, RᵧO₁, RₓO₂, RᵧO₂. Dotknij czterech reakcji.
+Krok 2. Bryła sztywna na płaszczyźnie ma 3 stopnie swobody, więc tylko 3 liniowo niezależne równania równowagi. Wybierz ile.
+Krok 3. Wybierz ΣFₓ całego mostu (zwroty jak na schemacie: RₓO₂ w lewo, P w prawo).
+Krok 4. Wybierz ΣFᵧ całego mostu. Wypadkowa q to qa w dół, plus 2G.
+Krok 5. ΣM_C: ramiona a przy reakcjach O₁, O₂; qa²/2 od obciążenia; Pa/3 od P; plus M. Ciężary G wypadają. Idź dalej.
+Krok 6. ΣM_O₁ wynika z (1.21.1)–(1.21.3) przez podstawienie. Czy jest liniowo niezależne od tej trójki?
+Krok 7. 4 niewiadome, 3 równania — układ nie domknięty. Rozdziel most w przegubie C: pojawią się RₓC, RᵧC. Dotknij C.
+Krok 8. FBD lewego przęsła: reakcje O₁ oraz RₓC, RᵧC (odcięte prawe). Dotknij RₓC.
+Krok 9. Wybierz ΣFₓ lewego przęsła.
+Krok 10. FBD prawego: RₓC, RᵧC o zwrotach przeciwnych niż z lewej (akcja–reakcja). Plus P, M, G. Dotknij P.
+Krok 11. Reakcje cięcia w C na obu FBD mają przeciwne zwroty. Suma po złączeniu wynosi 0. Wybierz.
+Krok 12. 6 niewiadomych (RₓO₁, RᵧO₁, RₓO₂, RᵧO₂, RₓC, RᵧC) i 6 niezależnych równań (3+3 albo 3 na całość i 3 na jedną stronę). Wybierz.
+4. Wskaż liczbę.
+3. Wskaż liczbę.
+Jednego niezależnego równania. Wskaż diagnozę.
+Dwie siły, moment zerowy. Wskaż opis.
+2 · 3 = 6. Wskaż liczbę.
+6. Wskaż liczbę.
+III zasada. Wskaż zwroty.
+Ramię zerowe. Wskaż wartość.
+Wypadkowa qa w dół. Wskaż wkład.
+Ramiona znoszą się. Wskaż moment.
+ΣF_x = 0. Wskaż równanie.
+Wewnętrzne, znoszą się. Wskaż los.
+Kratownica płaska: pięć węzłów A, B, C, D, E. Pręty przenoszą tylko siły osiowe. Dotknij C.
+W A przegub (RₓA, RᵧA), w B łożysko przesuwne (tylko RᵧB). Dotknij A i B.
+Obciążenia: 2P poziomo w A, 3P pionowo w D, P pionowo w E. Dane: a, P. Dotknij 3P.
+Metoda węzłów: w każdym węźle ΣFₓ = 0 i ΣFᵧ = 0. Pięć węzłów. Ile niezależnych równań?
+Zadanie 5. Metodą węzłów napisz równania równowagi. Dane: a, P. Idź do kroku 1.
+Krok 1. FBD: RₓA, RᵧA, RᵧB. Dotknij trzech reakcji podpór.
+Krok 2. Siedem prętów: N₁…N₇ (założone rozciąganie). Ile sił osiowych?
+Krok 3. 3 reakcje + 7 sił prętów. Ile niewiadomych razem?
+Krok 4. Węzeł A: pięć sił (RₓA, RᵧA, 2P, N₁, N₃). Dotknij A.
+Krok 5. Wybierz ΣFₓ węzła A (N₃ pod 60°).
+Krok 6. Wybierz ΣFᵧ węzła A.
+Krok 7. Wybierz ΣFₓ węzła B.
+Krok 8. Wybierz ΣFᵧ węzła C.
+Krok 9. Wybierz ΣFᵧ węzła D.
+Krok 10. Wybierz ΣFₓ węzła E.
+Krok 11. 10 niewiadomych i 10 niezależnych równań (2.5.1)–(2.5.10). Wybierz.
+Metoda Rittera: równowaga części po jednej stronie cięcia. Idź dalej.
+Wskaż liczbę.
+Wskaż pręt.
+Wskaż metodę.
+Dwa równania, dwie niewiadome. Wskaż metodę.
+Wskaż zdanie.
+Punkt, w którym schodzą się pręty. Wskaż obiekt.
+Siła osiowa. Wskaż opis.
+ΣF_x i ΣF_y. Wskaż liczbę.
+5 · 2 = 10. Wskaż liczbę z lekcji.
+Jednej części. Wskaż obiekt.
+3. Wskaż liczbę.
+Siłę trzeciego pręta. Wskaż niewiadomą.
+Rozciągany. Wskaż stan.
+Metodę sekcji. Wskaż ją.
+Metoda węzłów. Wskaż metodę.
+Reakcje i siły prętów. Wskaż zestaw.
+Z sumy prostopadłej. Wskaż siłę.
+W A i B przeguby cylindryczne: po dwie składowe reakcji. Dotknij A i B.
+W C łożysko przesuwne: tylko RᵧC. Dotknij C.
+Cała rama bez cięcia: RₓA, RᵧA, RₓB, RᵧB, RᵧC. Ile niewiadomych podpór?
+Cięcie w przegubach E i D rozdziela ramę na AE, EB i DC. Dotknij E i D.
+Zadanie 6. Napisz równania równowagi ramy. Dane: a, q, P = 2qa, M = qa². Idź do kroku 1.
+Krok 1. Po cięciu: rama AE, rama EB, rama DC. Ile ciał sztywnych?
+Krok 2. 5 reakcji podpór + RₓE, RᵧE, RₓD, RᵧD. Ile niewiadomych?
+Krok 3. FBD AE: RₓA, RᵧA oraz RₓE, RᵧE; wypadkowa q to 2qa w lewo. Dotknij RₓE.
+Krok 4. Wybierz ΣM_A ramy AE.
+Krok 5. FBD EB: reakcje B, cięcia E i D (zwroty przeciwne niż na AE/DC), para M. Dotknij M.
+Krok 6. Wybierz ΣM_B ramy EB.
+Krok 7. FBD DC: RₓD, RᵧD, RᵧC oraz P = 2qa. Dotknij P.
+Krok 8. Wybierz ΣM_C ramy DC.
+Krok 9. 9 niewiadomych i 9 niezależnych równań (2.6.1)–(2.6.9). Wybierz.
+s = 3 − r dla jednej bryły i niezależnych więzów. Idź dalej.
+s > 0. Wskaż nazwę.
+s < 0. Wskaż skutek.
+Wskaż nazwę.
+4 − 3. Wskaż nadwyżkę.
+s = 3 − 2. Wskaż s.
+Wskaż zdanie.
+Układ statycznie wyznaczalny. Wskaż cechę.
+Dwie siły, moment zero. Wskaż opis.
+Mechanizm. Wskaż nazwę.
+Więzy nadliczbowe. Wskaż skutek.
+Statycznie wyznaczalny. Wskaż nazwę.
+3 = 3. Wskaż ocenę.
+Jedna reakcja ponad trzy równania. Wskaż nadwyżkę.
+s = 3 − 2 = 1. Wskaż opis.
+Dostać mniejsze FBD. Wskaż cel.
+Ramię zero. Wskaż wkład.
+Nie trzyma przesuwu poziomego i bywa chwilowo zmienny w poziomie, a pionowo reakcje mogą być zależne. Wskaż ostrzeżenie.
+Więzy nadliczbowe. Wskaż dokończenie.
+Bryła w R³. Biegun O jest początkiem układu. Dane: a, b, c, P. Dotknij O.
+C leży na +x w odległości b. A jest na górnej ścianie, w odległości a wzdłuż y. Dotknij C i A.
+Układ sił: 2P ê_z w O, P ê_y w A, 3P ê_y, 3P (−ê_x) i P ê_x oraz −P ê_z w C, 2P ê_z pod A. Dotknij 2P w O.
+R = Σ F jest niezmiennikiem redukcji. Czy R w biegunie O równa się R w biegunie A?
+Zadanie 4. Zredukuj układ do wypadkowej R i momentu względem O oraz A. Dane: a, b, c, P. Idź do kroku 1.
+Krok 1. Wybierz Fₓ = Σ F · i.
+Krok 2. Wybierz Fᵧ.
+Krok 3. Wybierz F_z.
+Krok 4. R = (−2P, 4P, 3P). Dotknij wypadkowej w O.
+Krok 5. Wybierz M_{xO}.
+Krok 6. Wybierz M_{yO}.
+Krok 7. Wybierz M_{zO}.
+Krok 8. r_{A/O} = (−b, −a, −c). Dotknij A.
+Krok 9. Wybierz M_A (3.4.13).
+Krok 10. R jest niezmiennikiem, M zależy od bieguna. Wybierz.
+ΣF, trzy składowe. Wskaż operację.
+Σ r × F. Wskaż definicję.
+3 + 3. Wskaż liczbę.
+Zostaje. Wskaż los R.
+M_A = M_O + r × R. Wskaż wzór.
+Wyznacznik. Wskaż wektor.
+Jest zerem. Wskaż wkład.
+Parą. Wskaż nazwę.
+Oś centralna. Wskaż nazwę.
+Nie, inny wymiar. Wskaż odpowiedź.
+Jest ten sam, bo R = 0. Wskaż cechę.
+R, potem M_O. Wskaż kolejność z lekcji redukcji.
+W C podpora kulista: trzy składowe reakcji (blokuje 3 stopnie swobody). Dotknij C.
+W B podpora cylindryczna: dwie składowe (blokuje 2 stopnie swobody). Dotknij B.
+W A nić: jedna składowa RᵧA (blokuje 1 stopień swobody). Dotknij A.
+Trzy + dwie + jedna składowa więzów. Ile niewiadomych reakcji?
+Bryła w R³: ΣF = 0 (3) i ΣM = 0 (3). Ile niezależnych równań?
+Zadanie 5. Napisz równania równowagi skrzynki. Dane: a, b, c, P₁, P₂, P₃, M, α, β, γ. Idź do kroku 1.
+Krok 1. Podpora kulista w C: RₓC, RᵧC, R_zC. Dotknij trzech reakcji.
+Krok 2. Podpora cylindryczna: RₓB, R_zB. Dotknij obu reakcji w B.
+Krok 3. Nić: RᵧA. Dotknij RᵧA.
+Krok 4. Wybierz ΣFₓ (3.5.1).
+Krok 5. Wybierz ΣFᵧ (3.5.2).
+Krok 6. Wybierz ΣF_z (3.5.3).
+Krok 7. Wybierz ΣMₓ (3.5.4).
+Krok 8. (3.5.13) ΣF = R_A+R_B+R_C+P₁+P₂+P₃ = 0. Ile składowych?
+Krok 9. 6 niewiadomych i 6 niezależnych równań (3.5.1)–(3.5.6) albo (3.5.13), (3.5.27). Wybierz.
+3. Wskaż liczbę.
+2. Wskaż liczbę.
+1. Wskaż liczbę.
+6. Wskaż liczbę.
+6. Wskaż liczbę.
+Statycznie wyznaczalny. Wskaż ocenę.
+Znikają, zostają reakcje. Wskaż praktykę.
+3. Wskaż liczbę.
+3. Wskaż liczbę.
+Nie wchodzi do ΣM. Wskaż skutek.
+Ciągnąć. Wskaż ograniczenie modelu.
+Da się rozwiązać z równowagi. Wskaż wniosek.
+Położenie punktu to wektor wodzący r = OP. Dotknij punktu P.
+Tor jest krzywą geometryczną. Przesunięcie Δr = r₂ − r₁ to wektor cięciwy, nie długość drogi. Dotknij Δr.
+Prędkość v = dr/dt jest styczna do toru. Grot pokazuje zwrot ruchu, długość — wartość v. Dotknij v.
+Przyspieszenie a = dv/dt. Ma część wzdłuż v (zmiana wartości) i w poprzek (zmiana kierunku). Dotknij a.
+Który wektor jest zawsze styczny do toru punktu?
+Punkt: r(t), tor, v styczna, a = dv/dt. Dalej: składowe styczna i normalna.
+Ruch po okręgu to najprostszy ruch krzywoliniowy. Promień ρ jest stały. Dotknij P.
+Wersor styczny e_t wskazuje zwrot ruchu. v = v e_t. Dotknij v.
+Składowa normalna przyspieszenia a_n = v²/ρ skierowana jest do środka krzywizny (główna normalna). Dotknij a_n.
+a_t = dv/dt leży wzdłuż v. Zmienia wartość prędkości, nie kierunek. Dotknij a_t.
+W ruchu jednostajnym po okręgu wektor a ma kierunek:
+ρ = v²/a_n. Na okręgu ρ jest stałe, więc gdy v rośnie, a_n musi rosnąć jak v². Inaczej punkt zejdzie z okręgu.
+Przy stałym a_n i a_t ≠ 0 prędkość rośnie, więc ρ = v²/a_n rośnie. Tor jest spiralą. W laboratorium: a_t = 0 → okrąg, a_t ≠ 0 → spirala, a_n = 0 → prosta.
+Najpierw a_t = 0, a_n ≠ 0. v jest stałe, więc ρ stałe. Naciśnij Start — punkt jedzie po okręgu.
+Ta sama a_n, ale a_t ≠ 0. v rośnie, ρ = v²/a_n rośnie. Naciśnij Start — spirala.
+a_n = 0. Krzywizna κ = 0, więc tor jest prostą. a_t tylko przyspiesza wzdłuż v. Naciśnij Start.
+Chwyć groty v, a_t i a_n. Tor rysuje się na żywo z ρ = v²/a_n. Zgaś a_t — okrąg; wydłuż a_t — spirala; zgaś a_n — prosta. Naciśnij Start.
+Przy stałych wartościach a_t i a_n tor punktu to:
+a_t = 0 i a_n ≠ 0 dają okrąg; a_t ≠ 0 i a_n ≠ 0 — spiralę; a_n = 0 — prostą. ρ = v²/a_n. Następna lekcja: ciało sztywne.
+W translacji wszystkie punkty ciała mają tę samą prędkość v. Dotknij v przy A albo przy B.
+Obrót opisuje wektor prędkości kątowej ω — wzdłuż osi, zwrot z prawej dłoni. Dotknij ω.
+Prędkość punktu ciała sztywnego w obrocie wokół stałej osi: v = ω × r. Dotknij v.
+Chasles: ruch ciała sztywnego = translacja bieguna A plus obrót wokół A. v_P = v_A + ω × r_AP.
+Przy obrocie wokół stałej osi przez O prędkość punktu o wektorze wodzącym r to:
+Translacja, ω, v = ω × r, Chasles. Dynamika odpowie, skąd a i ε: z sił i momentów.
+Rzut ukośny: v₀ rozkładamy na v₀x (poziomo) i v₀y (pionowo). Dotknij v₀.
+Bez oporu v_x = v₀x = const. Dotknij składowej poziomej.
+Przyspieszenie to (0, −g). Dotknij a.
+Zadanie. v₀x = 6, v₀y = 10, g = 10. Wyznacz t_wzn, H, t_lot, Z. Idź do kroku 1.
+Krok 1. t_wzn = v₀y / g. Wybierz.
+Krok 2. H = v₀y² / (2g) = 100 / 20. Wybierz.
+Krok 3. Przy lądowaniu na tej samej wysokości t_lot = 2 t_wzn. Wybierz.
+Krok 4. Z = v₀x · t_lot = 6 · 2. Wybierz.
+Toczenie: v_C środka plus obrót ω. Bez poślizgu v_C = ω R. Dotknij v_C.
+Bez poślizgu prędkość punktu styku jest zerowa. Tam jest chwilowy środek obrotu (ICR). Dotknij styku.
+Na szczycie v = 2 v_C, bo odległość od ICR wynosi 2R. Dotknij v na szczycie.
+Zadanie. R = 2, v_C = 2, toczenie bez poślizgu. Wyznacz ω, v_szczyt, v_styk. Idź do kroku 1.
+Krok 1. ω = v_C / R. Wybierz.
+Krok 2. v_szczyt = 2 v_C. Wybierz.
+Krok 3. v styku = 0 — to definicja toczenia bez poślizgu. Wybierz.
+I zasada Newtona: w układzie inercjalnym, gdy ΣF = 0, punkt spoczywa albo porusza się ruchem jednostajnym prostoliniowym. Dotknij v.
+II zasada: ΣF = m a. Siła wypadkowa jest równoległa do przyspieszenia. Dotknij F i a.
+III zasada: siły wzajemnego oddziaływania dwóch punktów są równe, przeciwne i leżą na wspólnej nośnej. Dotknij F i −F.
+Dla punktu materialnego, czy wektor a może być nierównoległy do ΣF?
+I: inercja. II: F = ma. III: akcja–reakcja na jednej nośnej. Następna lekcja: pęd p = m v.
+Pęd punktu p = m v. Ma kierunek prędkości. Dotknij p.
+II zasada w postaci pędu: ΣF = dp/dt. Popęd ∫F dt = Δp. Dotknij F.
+Gdy ΣF_zewn = 0, pęd układu jest zachowany. Wewnętrzne akcja–reakcja znoszą się (III zasada). Dotknij p₁ i p₂.
+Układ izolowany dwóch punktów. Która wielkość wektorowa jest stała?
+p = mv, F = ṗ, zachowanie przy F_zewn = 0. Następna lekcja: praca F·dr i energia.
+Praca elementarna δW = F · dr. To iloczyn skalarny z modułu 3. Dotknij F i przesunięcia dr.
+Twierdzenie o energii kinetycznej: W_Σ = ΔE_k, gdzie E_k = ½ m v² (punkt).
+Siła ciężkości jest zachowawcza: E_p = m g h (przy stałym g, oś w górę). W = −ΔE_p.
+Zasada zachowania energii mechanicznej: E_k + E_p = const, gdy pracują wyłącznie siły zachowawcze.
+F ⟂ dr. Ile wynosi δW = F · dr?
+W = F·dr, E_k, E_p, zachowanie gdy brak pracy niezachowawczej. Kurs: preliminaria → statyka → kinematyka → dynamika.
+Moment pędu punktu: L_O = r × p. Dotknij wektora wodzącego r.
+Kolejność jak w M = r × F: pierwszy r, drugi p. Dotknij p.
+M_O = 0 ⇒ L_O = const. Siła wzdłuż r (centralna) nie zmienia L. Dotknij L.
+Zadanie. r = (3, 0), p = (0, 2). Wyznacz |L_O|. Idź do kroku 1.
+Krok 1. Dotknij r.
+Krok 2. Dotknij p.
+Krok 3. |L| = |r| |p| sin 90° = 3 · 2. Wybierz.
+Zderzenie: impuls wewnętrzny ≫ impuls sił zewnętrznych, więc p_przed = p_po. Dotknij A i B.
+Zderzenie plastyczne (e = 0): wspólne V, pęd zachowany, energia kinetyczna — nie. Dotknij V.
+Zadanie. m₁ = m₂ = 2, u₁ = 4, u₂ = 0, zderzenie całkowicie niesprężyste. Wyznacz P, V, T_przed − T_po. Idź do kroku 1.
+Krok 1. P = m₁ u₁ + m₂ u₂. Wybierz.
+Krok 2. V = P / (m₁+m₂) = 8 / 4. Wybierz.
+Krok 3. T_przed = ½·2·16 = 16, T_po = ½·4·4 = 8. Wybierz różnicę.
