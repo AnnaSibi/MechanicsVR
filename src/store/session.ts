@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { getModule, type ModuleId, type PathId } from '../curriculum'
 import { lessonStepsForPath } from '../curriculum/forPath'
+import { shuffleQuizOptions } from '../curriculum/shuffleQuiz'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
 import { buildPractice } from '../exercises'
 import { buildExam } from '../exam/buildExam'
@@ -389,7 +390,8 @@ export const useSession = create<SessionState>((set, get) => ({
   setPath: (path) => set({ path }),
 
   enterLab: (moduleId) => {
-    const steps = lessonStepsForPath(getModule(moduleId).steps, get().path)
+    const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
+    const steps = shuffleQuizOptions(lessonStepsForPath(getModule(moduleId).steps, get().path), seed)
     const first = steps[0]
     cancelPending()
     stopSpeech()
@@ -408,14 +410,15 @@ export const useSession = create<SessionState>((set, get) => ({
   enterPractice: (moduleId) => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
     const bank = buildPractice(moduleId, seed)
-    const first = bank.steps[0]
+    const steps = shuffleQuizOptions(bank.steps, seed)
+    const first = steps[0]
     cancelPending()
     stopSpeech()
     set({
       screen: 'lab',
       track: 'practice',
       moduleId,
-      steps: bank.steps,
+      steps,
       practiceSeed: seed,
       exerciseStarts: bank.starts,
       ...runtimeFrom(first, 0),
@@ -425,7 +428,7 @@ export const useSession = create<SessionState>((set, get) => ({
 
   enterExam: () => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
-    const steps = buildExam(get().path, seed)
+    const steps = shuffleQuizOptions(buildExam(get().path, seed), seed)
     const first = steps[0]
     cancelPending()
     stopSpeech()
@@ -470,12 +473,13 @@ export const useSession = create<SessionState>((set, get) => ({
     }
     const seed = practiceSeed + 17 + current * 997
     const bank = buildPractice(moduleId, seed)
+    const shuffled = shuffleQuizOptions(bank.steps, seed)
     const start = bank.starts[current] ?? 0
-    const first = bank.steps[start]
+    const first = shuffled[start]
     cancelPending()
     stopSpeech()
     set({
-      steps: bank.steps,
+      steps: shuffled,
       practiceSeed: seed,
       exerciseStarts: bank.starts,
       ...runtimeFrom(first, start),
