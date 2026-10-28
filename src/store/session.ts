@@ -7,6 +7,7 @@ import { buildPractice } from '../exercises'
 import { buildExam } from '../exam/buildExam'
 import type { ExamAnswer } from '../exam/types'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
+import { PRACTICE_VOICE_SEED, practiceNarrationClip } from '../content/cwiczeniaNarracja'
 import { narrationClip } from '../content/modul1SciezkaB'
 import { speakNarration, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
@@ -409,7 +410,8 @@ export const useSession = create<SessionState>((set, get) => ({
 
   enterPractice: (moduleId) => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
-    const bank = buildPractice(moduleId, seed)
+    const voiceSeed = moduleId <= 5 ? PRACTICE_VOICE_SEED : seed
+    const bank = buildPractice(moduleId, voiceSeed)
     const steps = shuffleQuizOptions(bank.steps, seed)
     const first = steps[0]
     cancelPending()
@@ -472,7 +474,8 @@ export const useSession = create<SessionState>((set, get) => ({
       return
     }
     const seed = practiceSeed + 17 + current * 997
-    const bank = buildPractice(moduleId, seed)
+    const voiceSeed = moduleId <= 5 ? PRACTICE_VOICE_SEED : seed
+    const bank = buildPractice(moduleId, voiceSeed)
     const shuffled = shuffleQuizOptions(bank.steps, seed)
     const start = bank.starts[current] ?? 0
     const first = shuffled[start]
@@ -587,7 +590,9 @@ export const useSession = create<SessionState>((set, get) => ({
       set({ speechEnded: true })
       return
     }
-    speakNarration(text, narrationClip(moduleId, path, track, step.id), () => {
+    const clip =
+      narrationClip(moduleId, path, track, step.id) ?? practiceNarrationClip(moduleId, track, step.id)
+    speakNarration(text, clip, () => {
       if (get().screen !== 'lab') return
       set({ speechEnded: true })
     })
