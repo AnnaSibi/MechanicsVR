@@ -305,6 +305,7 @@ kroki:
     expect(wskaz.scene.vectors.find((vector) => vector.id === 'a')?.pick).toBe(false)
     expect(wskaz.scene.vectors.find((vector) => vector.id === 'neg-b')?.pick).toBe(false)
     expect(wskaz.scene.vectors.find((vector) => vector.id === 'diff')?.label ?? '').toBe('')
+    expect(wskaz.scene.sumGhost).toBe(false)
     const decoys = wskaz.scene.vectors.filter((vector) => vector.id !== 'diff' && vector.pick !== false)
     expect(decoys.length).toBeGreaterThanOrEqual(3)
 

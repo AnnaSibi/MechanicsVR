@@ -1740,6 +1740,7 @@ kroki:
           color: "#d7c4a8"
           label: f
       snaps: []
+      sumGhost: false
       formula: a − b = (2−1, 1−2) = (1, −1)
     goal:
       type: touch
