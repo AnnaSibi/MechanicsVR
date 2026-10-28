@@ -11,7 +11,7 @@ describe('kroki z docs/kurs', () => {
     const steps = getModule(1).steps
     expect(steps.length).toBeGreaterThan(10)
     expect(steps[0]?.id).toBe('1.1.01')
-    expect(steps[0]?.goal).toEqual({ type: 'none' })
+    expect(steps[0]?.goal).toEqual({ type: 'continue' })
     expect(steps[1]?.goal).toEqual({ type: 'touch', id: 'origin' })
     expect(steps[1]?.narration.A).toMatch(/Dotknij/)
     expect(steps[1]?.narration.A).toMatch(/punkt, od którego mierzymy/)
@@ -363,7 +363,7 @@ kroki:
     const skok = (vector: { from: number[]; to: number[] }) => vector.to.map((value, index) => value - vector.from[index])
     const teSame = wPlaszczyznie.find((step) => step.id === '1.2.10')!
     expect(teSame.scene.vectors.map((vector) => vector.label)).toEqual(['a(p)', 'a(ℓ)', 'a'])
-    expect(teSame.scene.vectors.map((vector) => vector.constraint)).toEqual(['place', 'line', 'free'])
+    expect(teSame.scene.vectors.map((vector) => vector.constraint)).toEqual([undefined, 'line', 'free'])
     expect(teSame.scene.vectors.map(skok)).toEqual([[2, 3, 0], [2, 3, 0], [2, 3, 0]])
     expect(skok(wPlaszczyznie.find((step) => step.id === '1.2.09')!.scene.vectors[0]!)).toEqual(
       skok(wPlaszczyznie.find((step) => step.id === '1.2.08')!.scene.vectors[0]!),

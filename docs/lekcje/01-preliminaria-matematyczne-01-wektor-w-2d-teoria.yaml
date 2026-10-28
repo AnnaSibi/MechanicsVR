@@ -11,8 +11,8 @@ blurb: "Wektor na płaszczyźnie: składowe, długość, skalowanie i suma metod
 kroki:
   - id: 1.1.01
     section: 1.1 Układ R²
-    title: Aktywacja laboratorium
-    mode: auto
+    title: Układ na planszy
+    mode: explore
     narration:
       A: ""
       B: ""
@@ -43,7 +43,7 @@ kroki:
           label: v
       snaps: []
     goal:
-      type: none
+      type: continue
   - id: 1.1.02
     section: 1.1 Układ R²
     title: Dotknij początku układu
@@ -193,7 +193,7 @@ kroki:
     mode: explore
     narration:
       A: Oś Y stoi pionowo, prostopadle do osi X. Razem tworzą kratkę planszy.
-      B: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
+      B: Oś igrek jest prostopadła do osi iks. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych, układ kartezjański.
       C: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
     scene:
       dim: 2
@@ -610,7 +610,7 @@ kroki:
     mode: goal
     narration:
       A: "Krok dzieli się na składowe: aₓ = 2 w prawo i aᵧ = 3 w górę. Zgadzają się ze współrzędnymi końca B, bo start jest w O. Dotknij pionowej składowej aᵧ."
-      B: "Składowe aₓ i aᵧ to koniec minus początek, tu (2, 3). Współrzędne punktu B są takie same tylko dlatego, że początek leży w O. Dotknij pionowej składowej aᵧ."
+      B: "Składowe a iks i a igrek to koniec minus początek, tu dwa i trzy. Współrzędne punktu B są takie same tylko dlatego, że początek leży w O. Dotknij pionowej składowej a igrek."
       C: "Składowe to przesunięcia wzdłuż osi: aₓ = 2, aᵧ = 3. Równają się współrzędnym końca, ponieważ początek wektora leży w O. Dotknij składowej aᵧ."
     scene:
       dim: 2
@@ -734,7 +734,7 @@ kroki:
     mode: explore
     narration:
       A: "Długość liczymy ze składowych. Złota ma aₓ = 2 i aᵧ = 3. Błękitna ma te same składowe, więc tę samą długość, ale startuje w P i jej koniec Q = (3, 2) to inne miejsce."
-      B: "Długość liczymy ze składowych: |a| = √(aₓ² + aᵧ²). Złota strzałka startuje w O, więc jej składowe są równe współrzędnym końca B. Błękitna ma te same składowe (2, 3), więc |v| = |a|, a współrzędne jej końca Q to (3, 2)."
+      B: "Długość liczymy ze składowych. Długość wektora a to pierwiastek z sumy: a iks do kwadratu plus a igrek do kwadratu. Złota strzałka startuje w O, więc jej składowe są równe współrzędnym końca B. Błękitna ma te same składowe, dwa i trzy, więc długość wektora v równa się długości wektora a, a współrzędne jej końca Q to trzy, dwa."
       C: "Moduł zależy tylko od składowych. Równość składowych i współrzędnych końca zachodzi dla strzałki z O: a = B − O. Dla v = Q − P składowe to (2, 3), więc |v| = |a| = √13, a punkt Q leży w (3, 2)."
     scene:
       dim: 2
@@ -934,7 +934,7 @@ kroki:
       A: "a(p) zostaje przy punkcie, a(ℓ) jedzie po prostej, a przenosisz równolegle. Tu wszystkie trzy mają tę samą długość. Dalej: wydłużanie i dokładanie kroków."
       B: "a(p) ma ustalony punkt zaczepienia, a(ℓ) ustaloną prostą, a przenosisz równolegle. Na tej scenie składowe wszystkich trzech to (2, 3). Dalej: mnożenie przez skalar i suma."
       C: "Więzy rozróżniają typy: a(p) jest zaczepione w punkcie, a(ℓ) ślizga się po prostej, a jest swobodne. Na tej scenie składowe wszystkich trzech to (2, 3), więc typ nie wynika ze składowych. Dalej: mnożenie przez skalar i suma."
-    hint: Chwyć strzałkę i zmień jej położenie. a(p) przenosisz w całości, a(ℓ) jedzie po swojej prostej, a przenosisz równolegle.
+    hint: a(p) zostaje na miejscu. Chwyć a(ℓ), żeby jechał po prostej, albo a, żeby przenieść je równolegle.
     scene:
       dim: 2
       axisRange: 4
@@ -961,7 +961,6 @@ kroki:
             - 0
           color: "#ffd166"
           label: "a(p)"
-          constraint: place
         - id: sliding
           from:
             - -2
@@ -1328,7 +1327,7 @@ kroki:
     mode: goal
     narration:
       A: Dołóż drugi krok na koniec pierwszego. Razem dają jeden duży krok — sumę. Przeciągnij b na koniec a.
-      B: "Dodając wektory, sumujemy osobno ich poziome i pionowe składowe. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem. Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi X i Y. Graficznie widać to w metodzie trójkąta: początek wektora b zaczepiamy na końcu wektora a."
+      B: "Dodając wektory, sumujemy osobno ich poziome i pionowe składowe. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem. Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi iks i osi igrek. Graficznie widać to w metodzie trójkąta: początek wektora b zaczepiamy na końcu wektora a."
       C: Rachunkowo dodawanie polega na dodaniu odpowiednich składowych, a graficznie korzystamy z metody trójkąta. Chwyć wektor b i przeciągnij go na koniec wektora a.
     hint: Chwyć jasną kulkę na wektorze b i dociągnij ogon do grotu a (świecący pierścień). Zielona strzałka pokazuje sumę.
     scene:
