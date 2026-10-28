@@ -20,17 +20,27 @@ kroki:
     scene:
       dim: 2
       axisRange: 4
-      showX: false
-      showY: false
+      showX: true
+      showY: true
       showZ: false
       ticksX: true
       ticksY: true
       ticksZ: false
       origin: true
       originId: origin
+      originLabel: O
       xyPlane: true
-      points: []
-      vectors: []
+      points:
+        - id: p
+          position: [3, -2, 0]
+          color: "#ffd166"
+          label: P
+      vectors:
+        - id: v
+          from: [-2, 1, 0]
+          to: [1, 3, 0]
+          color: "#5dff8a"
+          label: v
       snaps: []
     goal:
       type: none
@@ -46,18 +56,27 @@ kroki:
     scene:
       dim: 2
       axisRange: 4
-      showX: false
-      showY: false
+      showX: true
+      showY: true
       showZ: false
-      ticksX: false
-      ticksY: false
+      ticksX: true
+      ticksY: true
       ticksZ: false
       origin: true
       originId: origin
       originLabel: O
       xyPlane: true
-      points: []
-      vectors: []
+      points:
+        - id: p
+          position: [3, -2, 0]
+          color: "#ffd166"
+          label: P
+      vectors:
+        - id: v
+          from: [-2, 1, 0]
+          to: [1, 3, 0]
+          color: "#5dff8a"
+          label: v
       snaps: []
     goal:
       type: touch
@@ -915,6 +934,7 @@ kroki:
       A: "a(p) zostaje przy punkcie, a(ℓ) jedzie po prostej, a przenosisz równolegle. Tu wszystkie trzy mają tę samą długość. Dalej: wydłużanie i dokładanie kroków."
       B: "a(p) ma ustalony punkt zaczepienia, a(ℓ) ustaloną prostą, a przenosisz równolegle. Na tej scenie składowe wszystkich trzech to (2, 3). Dalej: mnożenie przez skalar i suma."
       C: "Więzy rozróżniają typy: a(p) jest zaczepione w punkcie, a(ℓ) ślizga się po prostej, a jest swobodne. Na tej scenie składowe wszystkich trzech to (2, 3), więc typ nie wynika ze składowych. Dalej: mnożenie przez skalar i suma."
+    hint: Chwyć strzałkę i zmień jej położenie. a(p) przenosisz w całości, a(ℓ) jedzie po swojej prostej, a przenosisz równolegle.
     scene:
       dim: 2
       axisRange: 4
@@ -941,6 +961,7 @@ kroki:
             - 0
           color: "#ffd166"
           label: "a(p)"
+          constraint: place
         - id: sliding
           from:
             - -2
@@ -952,6 +973,7 @@ kroki:
             - 0
           color: "#ff4dcd"
           label: "a(ℓ)"
+          constraint: line
           lineOfAction: true
         - id: free
           from:
@@ -964,6 +986,7 @@ kroki:
             - 0
           color: "#66f0ff"
           label: a
+          constraint: free
       snaps: []
     goal:
       type: continue
@@ -1673,7 +1696,6 @@ kroki:
             - -1
             - 0.06
           color: "#5dff8a"
-          label: a−b
         - id: decoy
           from:
             - 0

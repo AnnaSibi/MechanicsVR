@@ -18,6 +18,10 @@ describe('kroki z docs/kurs', () => {
     expect(steps[1]?.narration.A).not.toBe(steps[1]?.narration.C)
     expect(steps[1]?.narration.B).toMatch(/dwuwymiarowego układu współrzędnych/)
     expect(steps[1]?.narration.C).toMatch(/wirtualnym laboratorium/)
+    expect(steps[1]?.scene.showX).toBe(true)
+    expect(steps[1]?.scene.showY).toBe(true)
+    expect(steps[1]?.scene.points.length).toBe(1)
+    expect(steps[1]?.scene.vectors.length).toBe(1)
     const skladowe = steps.find((s) => s.section === 'Ćwiczenia' && s.title === 'Składowe')
     expect(skladowe?.narration.A).toMatch(/Q − P/)
     expect(skladowe?.narration.A).toMatch(/miejsca/)
@@ -300,7 +304,7 @@ kroki:
     const wskaz = steps.find((step) => step.id === '1.4.06')!
     expect(wskaz.scene.vectors.find((vector) => vector.id === 'a')?.pick).toBe(false)
     expect(wskaz.scene.vectors.find((vector) => vector.id === 'neg-b')?.pick).toBe(false)
-    expect(wskaz.scene.vectors.find((vector) => vector.id === 'diff')?.label).toBe('a−b')
+    expect(wskaz.scene.vectors.find((vector) => vector.id === 'diff')?.label ?? '').toBe('')
     const decoys = wskaz.scene.vectors.filter((vector) => vector.id !== 'diff' && vector.pick !== false)
     expect(decoys.length).toBeGreaterThanOrEqual(3)
 
@@ -359,6 +363,7 @@ kroki:
     const skok = (vector: { from: number[]; to: number[] }) => vector.to.map((value, index) => value - vector.from[index])
     const teSame = wPlaszczyznie.find((step) => step.id === '1.2.10')!
     expect(teSame.scene.vectors.map((vector) => vector.label)).toEqual(['a(p)', 'a(ℓ)', 'a'])
+    expect(teSame.scene.vectors.map((vector) => vector.constraint)).toEqual(['place', 'line', 'free'])
     expect(teSame.scene.vectors.map(skok)).toEqual([[2, 3, 0], [2, 3, 0], [2, 3, 0]])
     expect(skok(wPlaszczyznie.find((step) => step.id === '1.2.09')!.scene.vectors[0]!)).toEqual(
       skok(wPlaszczyznie.find((step) => step.id === '1.2.08')!.scene.vectors[0]!),
