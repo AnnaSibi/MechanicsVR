@@ -129,9 +129,11 @@ export function parseStep(raw: unknown, file: string, index: number): Step {
     goal,
   }
   const hint = optText(s.hint)
+  const goalLabel = optText(s.goalLabel)
   const wrongText = optText(s.wrongText ?? s.po_bledzie)
   const expectedText = optText(s.expectedText ?? s.oczekiwane)
   if (hint) step.hint = hint
+  if (goalLabel) step.goalLabel = goalLabel
   if (wrongText) step.wrongText = wrongText
   if (expectedText) step.expectedText = expectedText
   if (s.celebrate === true) step.celebrate = true

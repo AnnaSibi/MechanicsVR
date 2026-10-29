@@ -362,7 +362,9 @@ export function LessonHUD() {
                   ))}
                 </div>
               )}
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Cel: {goalCaption(step.goal, areaPhase)}</p>
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                Cel: {step.goalLabel ?? goalCaption(step.goal, areaPhase)}
+              </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {track !== 'exam' && (
                   <Button variant="ghost" size="sm" onClick={prev}>

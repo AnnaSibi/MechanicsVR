@@ -133,7 +133,6 @@ kroki:
       A: Wskaż pole (−2, −1). Ujemne liczby są na lewo i w dół od O.
       B: Dotknij punkt o współrzędnych (−2, −1).
       C: Wskaż punkt (x, y) = (−2, −1).
-    hint: Dwie kratki w lewo i jedna w dół.
     wrongText: To inny punkt. Policz kratki od O.
     goal:
       type: touch
@@ -226,10 +225,6 @@ kroki:
       vectors: []
       snaps: []
       sumGhost: false
-      board:
-        id: board
-        title: Współrzędne
-        text: Trzy w prawo i jeden w górę. Która para?
       hideReadouts: true
   - id: 1.e.03
     section: Ćwiczenia
@@ -281,10 +276,6 @@ kroki:
           label: v
       snaps: []
       sumGhost: false
-      board:
-        id: board
-        title: Składowe
-        text: Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
       hideReadouts: true
     wrongText: Odejmij współrzędne początku od końca.
     expectedText: (3, 4)
@@ -304,7 +295,6 @@ kroki:
       A: Która strzałka robi dwa kroki w bok i jeden w górę?
       B: Wskaż wektor o składowych (2, 1).
       C: Wskaż wektor (2, 1) zaczepiony w początku układu.
-    hint: Dwie kratki w prawo, jedna w górę.
     wrongText: "Porównaj grot z kratkami: szukamy (2, 1)."
     goal:
       type: touch
@@ -447,10 +437,6 @@ kroki:
           label: (−2, 1)
       snaps: []
       sumGhost: false
-      board:
-        id: board
-        title: Kąt prosty
-        text: Który wektor jest prostopadły do (3, 0)?
       hideReadouts: true
     wrongText: Kąt prosty rozpoznasz po strzałce pionowej względem złotej.
     expectedText: (0, 2)
@@ -498,10 +484,6 @@ kroki:
           label: a
       snaps: []
       sumGhost: false
-      board:
-        id: board
-        title: Długość
-        text: Oblicz |(3, 4)|.
       hideReadouts: true
     wrongText: Trójkąt 3-4-5. Długość wynosi 5.
     expectedText: "5"
@@ -621,10 +603,6 @@ kroki:
           label: b
       snaps: []
       sumGhost: true
-      board:
-        id: board
-        title: Suma
-        text: Oblicz (1, 0) + (0, 2).
       hideReadouts: true
     wrongText: Dodaj x do x oraz y do y.
     expectedText: (1, 2)
@@ -706,7 +684,6 @@ kroki:
       A: Czerwona strzałka to krok wstecz. Dołóż ją na koniec złotej.
       B: Przeciągnij −b na koniec a. Dostaniesz różnicę a − b.
       C: a − b = a + (−b). Zaczep ogon −b na grocie a.
-    hint: Ogon czerwonej strzałki ma trafić w pierścień na grocie a.
     goal:
       type: snap
       objectId: neg-b
@@ -904,7 +881,6 @@ kroki:
       A: Złota strzałka idzie w prawo. Dotknij drugą, która idzie tak samo.
       B: Złoty wektor to (2, 0). Dotknij wektor do niego równoległy.
       C: Równoległy wektor jest liczbową krotnością (2, 0). Wskaż go.
-    hint: Szukaj strzałki wzdłuż poziomego kierunku, przesuniętej w górę.
     wrongText: Ta strzałka skręca. Równoległa zostaje w poziomie.
     goal:
       type: touch

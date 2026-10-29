@@ -246,6 +246,8 @@ export type Step = {
   mode: 'auto' | 'explore' | 'goal'
   narration: Narration
   hint?: string
+  /** Zastępuje automatyczny podpis „Cel:” na karcie. */
+  goalLabel?: string
   scene: SceneSpec
   goal: Goal
   wrongText?: string

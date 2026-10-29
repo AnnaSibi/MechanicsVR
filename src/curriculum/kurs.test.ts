@@ -316,6 +316,38 @@ kroki:
     const decoys = wskaz.scene.vectors.filter((vector) => vector.id !== 'diff' && vector.pick !== false)
     expect(decoys.length).toBeGreaterThanOrEqual(3)
 
+    const witaj = steps.find((step) => step.id === '1.1.02')!
+    expect(witaj.narration.B).toMatch(/Dotknij złotej sfery/)
+    expect(witaj.hint).toBeUndefined()
+    expect(witaj.scene.points.find((point) => point.id === 'p')?.color).toBe('#ff5a5a')
+    expect(steps.find((step) => step.id === '1.1.05')?.hint).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.1.07')?.narration.B).toBe(
+      'Oś igrek jest prostopadła do osi iks. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych, układ kartezjański.',
+    )
+    expect(steps.find((step) => step.id === '1.1.10')?.scene.formula).toBe('x = 2')
+    expect(steps.find((step) => step.id === '1.2.05')?.scene.points.find((point) => point.label === 'B')?.position).toEqual([
+      2, 3, 0,
+    ])
+    expect(steps.find((step) => step.id === '1.2.08')?.goalLabel).toBe('przeciągnij początek wektora do zaznaczonego punktu')
+    expect(steps.find((step) => step.id === '1.2.10')?.hint).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.2.10')?.scene.formula).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.3.03')?.goalLabel).toBe('przeciągnij koniec wektora do zaznaczonego punktu')
+    expect(steps.find((step) => step.id === '1.3.03')?.hint).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.3.03')?.scene.formula).toBe('λa = (λ aₓ, λ aᵧ)')
+    expect(steps.find((step) => step.id === '1.3.04')?.scene.formula).toBe('(-1)a = (- aₓ, - aᵧ)')
+    const wprowadzenie = steps.find((step) => step.id === '1.4.01')!
+    expect(wprowadzenie.scene.vectors.find((vector) => vector.id === 'b')?.to).toEqual([1, 2, 0])
+    expect(wprowadzenie.scene.sumGhost).toBe(false)
+    expect(wprowadzenie.scene.formula).toBe('a = (2, 1)\nb = (1, 2)')
+    expect(steps.find((step) => step.id === '1.4.02')?.goalLabel).toBe('przeciągnij wektor b w zaznaczone miejsce')
+    expect(steps.find((step) => step.id === '1.4.02')?.hint).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.4.04')?.scene.formula).toBe('O = (0, 0)')
+    expect(steps.find((step) => step.id === '1.4.04')?.scene.formulaTitle).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.e.01')?.hint).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.e.08')?.scene.board).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.e.10')?.hint).toBeUndefined()
+    expect(steps.find((step) => step.id === '1.e.13')?.hint).toBeUndefined()
+
     const para = steps.find((step) => step.id === '1.e.02')!
     expect(para.narration.C).not.toMatch(/\(3,\s*1\)/)
     expect(para.narration.A).toMatch(/trzy kroki w prawo/)
@@ -366,7 +398,9 @@ kroki:
     const modul = wPlaszczyznie.find((step) => step.id === '1.2.07')!
     expect(modul.scene.vectors.find((vector) => vector.id === 'v')?.from).toEqual([1, -1, 0])
     expect(modul.scene.vectors.find((vector) => vector.id === 'v')?.to).toEqual([3, 2, 0])
-    expect(wPlaszczyznie.find((step) => step.id === '1.2.04')?.scene.formula).toBe('a = B − O = (2, 3)')
+    expect(wPlaszczyznie.find((step) => step.id === '1.2.04')?.scene.formula).toBe(
+      'B = (2, 3)\nO = (0, 0)\na = B − O = (2, 3) - (0, 0) = (2, 3)',
+    )
     expect(wPlaszczyznie.find((step) => step.id === '1.2.05')?.scene.vectors.map((vector) => vector.label)).toEqual(['a', 'aᵧ', 'aₓ'])
     const skok = (vector: { from: number[]; to: number[] }) => vector.to.map((value, index) => value - vector.from[index])
     const teSame = wPlaszczyznie.find((step) => step.id === '1.2.10')!
