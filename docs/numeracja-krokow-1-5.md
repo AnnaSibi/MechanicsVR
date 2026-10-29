@@ -6,7 +6,7 @@ Numer **N** w nagłówku („Krok N / …”) i na liście w menu jest tym samym
 
 Identyfikator w YAML zostaje kluczem technicznym. Na ekranie widać numer kroku.
 
-Krok 47 modułu 1 (`1.e.15`) nie ma pliku lektora i idzie syntezą mowy.
+Każdy krok modułów 1–5 na ścieżce B ma plik lektora o tym samym numerze.
 
 ## Moduł 1 · lekcja, ścieżka B
 
@@ -58,7 +58,7 @@ Krok 47 modułu 1 (`1.e.15`) nie ma pliku lektora i idzie syntezą mowy.
 | 44 | `1.e.12` | Skalar ujemny | `044.mp3` |
 | 45 | `1.e.13` | Strzałka równoległa | `045.mp3` |
 | 46 | `1.e.14` | Równoległe | `046.mp3` |
-| 47 | `1.e.15` | Prostopadłe | — |
+| 47 | `1.e.15` | Prostopadłe | `047.mp3` |
 | 48 | `1.e.16` | Wektor przeciwny | `048.mp3` |
 | 49 | `1.e.17` | Wektor zerowy | `049.mp3` |
 | 50 | `1.e.18` | Długość po skalowaniu | `050.mp3` |

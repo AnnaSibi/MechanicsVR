@@ -1,4 +1,4 @@
-/** Nagrania ścieżki B w lekcji modułu 1. Numer pliku to numer kroku na liście (Krok N). Krok 47 (1.e.15) nie ma nagrania. */
+/** Nagrania ścieżki B w lekcji modułu 1. Numer pliku to numer kroku na liście (Krok N). */
 const CLIPS: readonly (readonly [string, string])[] = [
   ['1.1.02', '001'],
   ['1.1.03', '002'],
@@ -46,6 +46,7 @@ const CLIPS: readonly (readonly [string, string])[] = [
   ['1.e.12', '044'],
   ['1.e.13', '045'],
   ['1.e.14', '046'],
+  ['1.e.15', '047'],
   ['1.e.16', '048'],
   ['1.e.17', '049'],
   ['1.e.18', '050'],

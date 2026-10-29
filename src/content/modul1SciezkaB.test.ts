@@ -6,11 +6,10 @@ import { modul1SciezkaBClips, narrationClip } from './modul1SciezkaB'
 describe('nagrania ścieżki B w module 1', () => {
   const spoken = lessonStepsForPath(getModule(1).steps, 'B').filter((step) => step.narration.B.trim())
 
-  it('podkłada plik pod każdą wypowiedź poza krokiem 47', () => {
-    const covered = spoken.filter((step) => step.id !== '1.e.15').map((step) => step.id)
-    expect(modul1SciezkaBClips.map(([id]) => id)).toEqual(covered)
-    expect(narrationClip(1, 'B', 'lesson', '1.e.15')).toBeNull()
-    expect(modul1SciezkaBClips).toHaveLength(49)
+  it('podkłada plik pod każdą wypowiedź', () => {
+    expect(modul1SciezkaBClips.map(([id]) => id)).toEqual(spoken.map((step) => step.id))
+    expect(narrationClip(1, 'B', 'lesson', '1.e.15')).toBe('/narracja/modul-1/047.mp3')
+    expect(modul1SciezkaBClips).toHaveLength(50)
   })
 
   it('zostawia inne ścieżki, moduły i ćwiczenia losowane przy syntezie', () => {
