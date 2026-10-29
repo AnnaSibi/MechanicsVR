@@ -302,6 +302,14 @@ function maybeAdvanceFromLive(
       if (Math.abs(Math.abs(S) - goal.value) <= 0.4) succeed(get, set)
       return
     }
+    if (goal.mode === 'band' && goal.min != null && goal.max != null) {
+      const volume = Math.abs(S)
+      const inside = goal.closed
+        ? volume >= goal.min - 1e-6 && volume <= goal.max + 1e-6
+        : volume > goal.min && volume < goal.max
+      if (inside) succeed(get, set)
+      return
+    }
     const vmax = length(cross(da, db)) * length(dc)
     if (vmax < 0.4) return
     const ratio = Math.abs(S) / vmax

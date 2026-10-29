@@ -379,10 +379,9 @@ describe('lekcja modułu 5', () => {
     expect(handle.axis).toEqual([0, 4, 0])
     expect(dist(handle.position, [0, 4, 0])).toBeGreaterThan(0.5)
     const height = steps.find((s) => s.id === '5.3.03')!
-    const h = height.scene.points.find((p) => p.id === 'height-handle')!
-    expect(h.axis).toEqual([0, -3, 0])
-    expect(h.axisOrigin).toEqual([-1, 3, 0])
-    expect(height.goal.type).toBe('place')
-    if (height.goal.type === 'place') expect(height.goal.position).toEqual([-1, 0, 0])
+    expect(height.scene.points.find((p) => p.id === 'height-handle')).toBeUndefined()
+    expect(height.scene.heightLine).toBe(true)
+    expect(height.scene.angleMark).toBe(true)
+    expect(height.goal).toEqual({ type: 'touch', id: 'height' })
   })
 })

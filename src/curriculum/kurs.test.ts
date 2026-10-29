@@ -3,6 +3,7 @@ import { buildModule1 } from '../exercises/module1'
 import { mulberry32 } from '../exercises/rng'
 import { cross, dot, sub } from '../lib/vec'
 import { getModule } from './index'
+import { shuffleQuizOptions } from './shuffleQuiz'
 import { parseKursDocument } from './parseKurs'
 import type { ModuleId, VectorSpec } from './types'
 
@@ -239,7 +240,11 @@ kroki:
     const s2 = mixed.find((step) => step.id === '5.1.02')!
     expect(s2.narration.B).toMatch(/zorientowana objętość/)
     expect(s2.narration.B).toMatch(/Który zapis podaje/)
-    expect(s2.goal).toMatchObject({ type: 'quiz', correct: 0 })
+    expect(s2.goal).toMatchObject({ type: 'quiz', correct: 3, locked: true })
+    expect(s2.goal.type === 'quiz' ? s2.goal.options : []).toHaveLength(6)
+    expect(s2.goal.type === 'quiz' ? s2.goal.options[3] : '').toMatch(/a = \(0, 0, 1\)/)
+    const locked = shuffleQuizOptions([s2], 3)[0]!
+    expect(locked.goal).toMatchObject({ type: 'quiz', correct: 3 })
     const s3 = mixed.find((step) => step.id === '5.2.01')!
     expect(s3.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'axb'])
     const axb = s3.scene.vectors.find((vector) => vector.id === 'axb')!
@@ -251,7 +256,9 @@ kroki:
     const s4 = mixed.find((step) => step.id === '5.2.02')!
     const axbCard = s4.scene.vectors.find((vector) => vector.id === 'axb')!
     expect(axbCard.bivector).toBe(true)
-    expect(axbCard.bivectorAnchor).toBe('center')
+    expect(axbCard.bivectorAnchor).toBeUndefined()
+    expect(s4.scene.parallelogram).toBeUndefined()
+    expect(s4.scene.formula).toBe('a×b = (0, 3, 0)\n|a×b| = 3')
     expect(axbCard.color).toBe('#ffb020')
     expect(axbCard.from).toEqual([1.5, 0, 0.5])
     expect(axbCard.to).toEqual([1.5, 3, 0.5])
@@ -259,6 +266,7 @@ kroki:
     expect(s4.narration.B).toMatch(/biwektor/)
     const s5 = mixed.find((step) => step.id === '5.2.03')!
     expect(s5.scene.bivectorToBase).toBe(true)
+    expect(s5.scene.formula).toMatch(/V = 12/)
     expect(s5.scene.vectors.find((vector) => vector.id === 'axb')?.from).toEqual([1.5, 0, 0.5])
     expect(s5.scene.points.find((point) => point.id === 'lid-handle')?.marker).toBe('none')
     expect(s5.narration.B).toMatch(/kopię podstawy/)
@@ -267,13 +275,23 @@ kroki:
     expect(s6.goal).toMatchObject({ type: 'quiz', correct: 0 })
     expect(s6.scene.hideReadouts).toBe(true)
     const s7 = mixed.find((step) => step.id === '5.3.01')!
-    expect(s7.goal).toEqual({ type: 'triple-volume', mode: 'half' })
-    expect(s7.scene.vectors.find((vector) => vector.id === 'c')?.constraint).toBe('orbit')
+    expect(s7.goal).toEqual({ type: 'triple-volume', mode: 'band', min: 7, max: 8, closed: true })
+    expect(s7.scene.vectors.map((vector) => vector.constraint)).toEqual(['tip', 'tip', 'tip'])
+    expect(s7.scene.releaseIntegerSnap).toBe(true)
+    expect(s7.scene.tripleReadout).toBe('components')
     expect(s7.scene.parallelepiped).toBeTruthy()
     expect(s7.narration.B).toMatch(/połow/)
     const s8 = mixed.find((step) => step.id === '5.3.02')!
     expect(s8.scene.vectors.map((vector) => vector.constraint)).toEqual(['tip', 'tip', 'tip'])
+    expect(s8.scene.releaseIntegerSnap).toBe(true)
+    expect(s8.goal).toMatchObject({ type: 'triple-volume', mode: 'band', min: 24, max: 26 })
     expect(s8.narration.B).toMatch(/długość i kierunek/)
+    const s9 = mixed.find((step) => step.id === '5.3.03')!
+    expect(s9.goal).toEqual({ type: 'touch', id: 'height' })
+    expect(s9.scene.points).toEqual([])
+    expect(s9.scene.angleMark).toBe(true)
+    expect(mixed.find((step) => step.id === '5.3.04')?.scene.angleMark).toBe(true)
+    expect(mixed.find((step) => step.id === '5.3.08')?.scene.tripleReadout).toBe('angle')
     const cut = mixed.find((step) => step.id === '5.4.01')!
     expect(cut.scene.division).toBe('cut')
     expect(cut.goal).toMatchObject({ type: 'touch-all', ids: ['a', 'b'], ordered: true })

@@ -195,6 +195,12 @@ export type SceneSpec = {
   hideReadouts?: boolean
   /** Pokaż w panelu żywą wartość a·b. Bez tej flagi liczba pojawia się tylko przy celu dot-zero / dot-value. */
   showScalar?: boolean
+  /** Zaokrąglenie grotu do kratki całkowitej dopiero po puszczeniu. */
+  releaseIntegerSnap?: boolean
+  /** Łuk kąta między c a a×b. */
+  angleMark?: boolean
+  /** Żywa niebieska ramka iloczynu mieszanego. */
+  tripleReadout?: 'components' | 'angle'
   /** Przełącznik dzielenia tablicy przez normę Frobeniusa. Przed lekcją o tej normie zostaje wyłączony. */
   normalizeToggle?: boolean
   /** Kreski składowych a i b na osiach, żeby komórka kratki była iloczynem dwóch kresek. */
@@ -220,7 +226,7 @@ export type Goal =
   | { type: 'snap'; objectId: string; zoneId: string }
   | { type: 'lambda'; value: number; tolerance: number }
   | { type: 'place'; objectId: string; position: Vec3; tolerance: number }
-  | { type: 'quiz'; options: string[]; correct: number }
+  | { type: 'quiz'; options: string[]; correct: number; locked?: boolean }
   | { type: 'dot-zero'; aId: string; bId: string; tolerance: number }
   | { type: 'angle'; value: number; tolerance: number }
   | { type: 'product-xx'; value: number; row?: 0 | 1 | 2; col?: 0 | 1 | 2 }
@@ -229,7 +235,7 @@ export type Goal =
   | { type: 'moved-both'; ids: string[] }
   | { type: 'area-extrema' }
   | { type: 'swap-cross' }
-  | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' | 'abs'; value?: number }
+  | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' | 'abs' | 'band'; value?: number; min?: number; max?: number; closed?: boolean }
   | { type: 'permutation'; count: number }
   | { type: 'length'; objectId: string; value: number; tolerance: number }
   | { type: 'components'; objectId: string; to: Vec3; from?: Vec3; tolerance: number }

@@ -123,6 +123,7 @@ export function VectorArrow({
   dim,
   active,
   integerSnap = false,
+  releaseIntegerSnap = false,
   tipLift = 0.08,
 }: {
   spec: VectorSpec
@@ -130,6 +131,7 @@ export function VectorArrow({
   dim: 2 | 3
   active: boolean
   integerSnap?: boolean
+  releaseIntegerSnap?: boolean
   /** Przesunięcie grota ku kamerze w R², żeby nie chował się w duchu sumy ani w pierścieniu. */
   tipLift?: number
 }) {
@@ -188,7 +190,7 @@ export function VectorArrow({
     const hit = acceptDragHit(world, prevAnchor)
     if (!hit) return
     let next = applyConstraint(spec, poseRef.current, kind, hit, dim, offsetRef.current)
-    if (integerSnap) {
+    if (integerSnap && !releaseIntegerSnap) {
       if (kind === 'tip') {
         next = { from: next.from, to: snapIntegerTip(next.from, next.to, dim) }
       } else {
@@ -266,6 +268,13 @@ export function VectorArrow({
 
   function finish(e?: ThreeEvent<PointerEvent>) {
     if (!grabbingRef.current) return
+    if (releaseIntegerSnap) {
+      const poseNow = poseRef.current
+      const to = snapIntegerTip(poseNow.from, poseNow.to, dim)
+      const snapped = { from: poseNow.from, to }
+      poseRef.current = snapped
+      updateVectorPose(spec.id, snapped)
+    }
     if (e) {
       try {
         e.object.releasePointerCapture(e.pointerId)
@@ -306,7 +315,7 @@ export function VectorArrow({
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
     }
-  }, [grabbing, spec, dim, snaps, integerSnap])
+  }, [grabbing, spec, dim, snaps, integerSnap, releaseIntegerSnap])
 
   useFrame(({ clock, camera }) => {
     if (shaft.current) {

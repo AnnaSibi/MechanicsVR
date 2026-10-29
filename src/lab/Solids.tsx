@@ -6,8 +6,10 @@ import type { PairRef, SarrusKind, SolidKind, TripleRef } from '../curriculum/ty
 import {
   add,
   cross,
+  dot,
   fmt,
   length,
+  scale,
   projectOnDir,
   sarrusCrossMinus,
   sarrusCrossPlus,
@@ -550,6 +552,7 @@ export function ComponentChain({ poses, dim }: { poses: Record<string, Pose>; di
 }
 
 export function HeightLine({ spec, poses }: { spec: TripleRef; poses: Record<string, Pose> }) {
+  const touch = useSession((s) => s.touch)
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
   const cP = poses[spec.cId]
@@ -562,14 +565,87 @@ export function HeightLine({ spec, poses }: { spec: TripleRef; poses: Record<str
   const quat = lookAlong(v3(sub(tip, foot)))
   const h = length(sub(tip, foot))
   if (h < 0.05) return null
+  const mid = v3(foot).add(v3(sub(tip, foot)).multiplyScalar(0.5)).toArray()
   return (
     <group>
-      <mesh position={v3(foot).add(v3(sub(tip, foot)).multiplyScalar(0.5)).toArray()} quaternion={quat}>
+      <mesh
+        position={mid}
+        quaternion={quat}
+        onClick={(e) => {
+          e.stopPropagation()
+          touch('height')
+        }}
+      >
+        <cylinderGeometry args={[0.16, 0.16, h, 8]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <mesh position={mid} quaternion={quat} raycast={() => null}>
         <cylinderGeometry args={[0.025, 0.025, h, 8]} />
         <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.4} wireframe />
       </mesh>
-      <WorldLabel position={v3(foot).toArray()} fontSize={0.16} color="#f8fafc">
+      <WorldLabel position={v3(foot).toArray()} fontSize={0.16} color="#f8fafc" onClick={() => touch('height')}>
         h
+      </WorldLabel>
+    </group>
+  )
+}
+
+/** Łuk kąta między c a a×b, zaczepiony w początku podstawy. */
+export function AngleMark({ spec, poses }: { spec: TripleRef; poses: Record<string, Pose> }) {
+  const aP = poses[spec.aId]
+  const bP = poses[spec.bId]
+  const cP = poses[spec.cId]
+  if (!aP || !bP || !cP) return null
+  const o = poseOrigin(aP)
+  const n = cross(poseVec(aP), poseVec(bP))
+  const c = poseVec(cP)
+  const ln = length(n)
+  const lc = length(c)
+  if (ln < 0.15 || lc < 0.15) return null
+  const u = scale(n, 1 / ln)
+  const w = scale(c, 1 / lc)
+  const cos = Math.min(1, Math.max(-1, dot(u, w)))
+  const ang = Math.acos(cos)
+  if (ang < 0.08) return null
+  const reject = sub(w, scale(u, cos))
+  const pr = length(reject)
+  if (pr < 1e-4) return null
+  const p = scale(reject, 1 / pr)
+  const radius = 1.85
+  const steps = 28
+  const pts: Vec3[] = []
+  for (let i = 0; i <= steps; i++) {
+    const t = (ang * i) / steps
+    pts.push(add(o, scale(add(scale(u, Math.cos(t)), scale(p, Math.sin(t))), radius)))
+  }
+  const mid = pts[Math.floor(steps / 2)] ?? pts[0]!
+  const fan = new Float32Array(steps * 9)
+  for (let i = 0; i < steps; i++) {
+    const a = pts[i]!
+    const b = pts[i + 1]!
+    fan.set([...o, ...a, ...b], i * 9)
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new BufferAttribute(fan, 3))
+  return (
+    <group>
+      <mesh geometry={geometry} raycast={() => null}>
+        <meshBasicMaterial color="#ffd166" transparent opacity={0.38} side={DoubleSide} depthWrite={false} />
+      </mesh>
+      {pts.slice(0, -1).map((from, i) => {
+        const to = pts[i + 1]!
+        const dir = v3(sub(to, from))
+        const span = dir.length()
+        if (span < 1e-4) return null
+        return (
+          <mesh key={i} position={v3(from).add(dir.clone().multiplyScalar(0.5)).toArray()} quaternion={lookAlong(dir)} raycast={() => null}>
+            <cylinderGeometry args={[0.03, 0.03, span, 6]} />
+            <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.7} />
+          </mesh>
+        )
+      })}
+      <WorldLabel position={v3(add(mid, scale(p, 0.45))).toArray()} fontSize={0.28} color="#ffd166">
+        α
       </WorldLabel>
     </group>
   )
@@ -935,9 +1011,7 @@ export function BivectorToBase({
   const ease = u * u * (3 - 2 * u)
   const base = pairCorners(a, b)
   const arrowDir = arrow ? sub(arrow.to, arrow.from) : cross(poseVec(a), poseVec(b))
-  const startCenter = arrow
-    ? v3(arrow.from).add(v3(arrow.to)).multiplyScalar(0.5)
-    : base[0].clone().add(base[2]).multiplyScalar(0.5)
+  const startCenter = arrow ? v3(arrow.from) : base[0].clone().add(base[2]).multiplyScalar(0.5)
   const endCenter = base[0].clone().add(base[2]).multiplyScalar(0.5)
   const { x, y } = bivectorAxes(v3(arrowDir))
   const side = Math.sqrt(Math.max(length(arrowDir), 0.2))

@@ -146,16 +146,19 @@ kroki:
         id: board
         title: Wektory
         text: Który zapis podaje a, b i c?
-    wrongText: Porównaj każdą strzałkę z osiami.
-    expectedText: "(0, 0, 1), (3, 0, 0), (0, 4, 0)"
+    wrongText: Porównaj każdą strzałkę z osiami. Najpierw a, potem b, na końcu c.
+    expectedText: "a = (0, 0, 1), b = (3, 0, 0), c = (0, 4, 0)"
     goal:
       type: quiz
+      locked: true
       options:
-        - "(0, 0, 1), (3, 0, 0), (0, 4, 0)"
-        - "(0, 0, 1), (0, 4, 0), (3, 0, 0)"
-        - "(1, 0, 0), (0, 3, 0), (0, 0, 4)"
-        - "(0, 1, 0), (3, 0, 0), (0, 0, 4)"
-      correct: 0
+        - "a = (1, 0, 0), b = (0, 3, 0), c = (0, 0, 4)"
+        - "a = (0, 0, 1), b = (0, 4, 0), c = (3, 0, 0)"
+        - "a = (0, 1, 0), b = (3, 0, 0), c = (0, 0, 4)"
+        - "a = (0, 0, 1), b = (3, 0, 0), c = (0, 4, 0)"
+        - "a = (0, 0, 1), b = (3, 0, 0), c = (0, −4, 0)"
+        - "a = (0, 0, −1), b = (−3, 0, 0), c = (0, 4, 0)"
+      correct: 3
   - id: 5.2.01
     section: 5.2 Równoległościan — kąty proste
     title: Zbuduj podstawę
@@ -299,13 +302,12 @@ kroki:
           color: "#ffb020"
           label: a×b
           bivector: true
-          bivectorAnchor: center
       snaps: []
-      parallelogram:
-        aId: a
-        bId: b
-      formula: a×b = (0, 3, 0),  |a×b| = 3
-    hint: Najpierw strzałka a×b, potem płaszczyzna biwektora.
+      hideReadouts: true
+      formula: |-
+        a×b = (0, 3, 0)
+        |a×b| = 3
+    goalLabel: najpierw dotknij a×b, potem biwektor
     wrongText: Najpierw a×b, potem biwektor.
     goal:
       type: touch-all
@@ -410,6 +412,12 @@ kroki:
         aId: a
         bId: b
       bivectorToBase: true
+      hideReadouts: true
+      formula: |-
+        a×b = (0, 3, 0)
+        c = (0, 4, 0)
+        (a×b) · c = 0 + 12 + 0 = 12
+        V = 12
     goal:
       type: place
       objectId: lid-handle
@@ -504,9 +512,9 @@ kroki:
     mode: goal
     narration:
       A: Pociągnij grot. Pudełko powiększa się albo spłaszcza — liczba zmienia się od razu. Teraz trzecia strzałka jest nachylona.
-      B: "Dla nachylonych wektorów iloczyn mieszany nadal oznacza objętość. Obróć wektor c tak, żeby ta objętość spadła o połowę."
+      B: Iloczyn mieszany oznacza objętość, również dla wektorów nie prostopadłych. Zmień położenie dowolnego wektora tak, aby ta objętość spadła o połowę.
       C: "Dla pochyłych wektorów iloczyn mieszany nadal oznacza objętość: pole podstawy razy rzut c na kierunek a×b. Porusz wektorami; V liczy się na żywo."
-    hint: Obróć grot c. Przejście następuje, gdy objętość jest około połowy wartości początkowej.
+    goalLabel: ustaw objętość 7 albo 8
     scene:
       dim: 3
       axisRange: 6
@@ -533,6 +541,8 @@ kroki:
             - 1
           color: "#ffd166"
           label: a
+          constraint: tip
+          grabAnchor: tip
         - id: b
           from:
             - 0
@@ -544,6 +554,8 @@ kroki:
             - -1
           color: "#66f0ff"
           label: b
+          constraint: tip
+          grabAnchor: tip
         - id: c
           from:
             - 0
@@ -555,7 +567,7 @@ kroki:
             - 0
           color: "#ff8ad4"
           label: c
-          constraint: orbit
+          constraint: tip
           grabAnchor: tip
       snaps: []
       parallelogram:
@@ -566,18 +578,23 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      releaseIntegerSnap: true
+      tripleReadout: components
     goal:
       type: triple-volume
-      mode: half
+      mode: band
+      min: 7
+      max: 8
+      closed: true
   - id: 5.3.02
     section: 5.3 Nachylone wektory
     title: Długość i kierunek
-    mode: explore
+    mode: goal
     narration:
       A: Znowu budujemy ramkę z dwóch strzałek. Wystająca strzałka ma długość 5.
-      B: Chwyć grot a, b albo c. Możesz zmienić długość i kierunek każdej z trzech strzałek. Bryła podąża za nimi.
+      B: Możesz zmienić długość i kierunek każdego z trzech wektorów. Znajdź ich konfigurację, dla której wartość iloczynu mieszanego wynosi około 25.
       C: Znowu zacznij od podstawy — równoległoboku rozpiętego na wektorach a i b. Jego zorientowane pole nadal jest wyrażone przez iloczyn wektorowy a×b.
-    hint: Pociągnij grot. Długość i kierunek zmieniają się razem.
+    goalLabel: ustaw iloczyn mieszany około 25
     scene:
       dim: 3
       axisRange: 6
@@ -641,17 +658,22 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      releaseIntegerSnap: true
+      tripleReadout: components
     goal:
-      type: continue
+      type: triple-volume
+      mode: band
+      min: 24
+      max: 26
   - id: 5.3.03
     section: 5.3 Nachylone wektory
     title: Narysuj wysokość
     mode: goal
     narration:
       A: Trzecia strzałka jest nachylona, więc wysokość to jej cień na wystającą strzałkę. Narysuj ten cień na dno.
-      B: c nie jest już wysokością, tylko nachyloną krawędzią. Rzut c na a×b to wysokość. Narysuj ją na podstawę.
+      B: Rzut wektora c na iloczyn wektorowy a×b to nic innego jak wysokość równoległościanu. Jej wartość wyliczamy korzystając z cosinusa kąta zawartego pomiędzy wektorem c i a×b. Wskaż odpowiedni odcinek.
       C: Wektor c nie jest już wysokością tej bryły, ale jej nachyloną krawędzią boczną. Dlatego korzystamy z iloczynu skalarnego i otrzymujemy rzut wektora c na kierunek a×b, czyli prostopadły do podstawy. Narysuj wysokość biegnącą z końca c prostopadle na podstawę.
-    hint: Chwyć punkt h albo biały słup i przesuń prostopadle na podstawę — do świecącego pierścienia.
+    goalLabel: dotknij wysokość
     scene:
       dim: 3
       axisRange: 6
@@ -665,22 +687,7 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: false
-      points:
-        - id: height-handle
-          position:
-            - -1
-            - 3
-            - 0
-          label: h
-          color: "#ffffff"
-          axis:
-            - 0
-            - -3
-            - 0
-          axisOrigin:
-            - -1
-            - 3
-            - 0
+      points: []
       vectors:
         - id: a
           from:
@@ -715,15 +722,7 @@ kroki:
             - 0
           color: "#ff8ad4"
           label: c
-      snaps:
-        - id: foot
-          position:
-            - -1
-            - 0
-            - 0
-          forObject: height-handle
-          anchor: tail
-          radius: 0.5
+      snaps: []
       parallelogram:
         aId: a
         bId: b
@@ -733,21 +732,18 @@ kroki:
         cId: c
       crossProduct: true
       heightLine: true
+      angleMark: true
+      tripleReadout: components
     goal:
-      type: place
-      objectId: height-handle
-      position:
-        - -1
-        - 0
-        - 0
-      tolerance: 0.5
+      type: touch
+      id: height
   - id: 5.3.04
     section: 5.3 Nachylone wektory
     title: V = (a×b)·c
     mode: explore
     narration:
       A: "Ta sama liczba: pole ramki razy wysokość (cień). Tu pudełko ma objętość 15."
-      B: Iloczyn skalarny łączy pole podstawy z rzutem c. Dostajemy zorientowaną objętość. Tu V = 15.
+      B: "Reasumując, iloczyn mieszany mnoży pole podstawy i wysokość, będącą rzutem wektora c na kierunek prostopadły do podstawy. Wartość ta zależy od cosinusa kąta. Tu V = 15."
       C: Iloczyn skalarny łączy zorientowane pole podstawy z rzutem wektora c na kierunek normalny. Otrzymujemy S, czyli zorientowaną objętość równoległościanu. Jej wartość bezwzględna jest geometryczną objętością bryły.
     scene:
       dim: 3
@@ -807,7 +803,8 @@ kroki:
         cId: c
       crossProduct: true
       heightLine: true
-      formula: S = (a×b)·c = 15,   V = |S| = 15
+      angleMark: true
+      tripleReadout: angle
     goal:
       type: continue
   - id: 5.3.05
@@ -816,7 +813,7 @@ kroki:
     mode: goal
     narration:
       A: Obróć trzecią strzałkę, aż pudełko będzie największe. Największe jest, gdy stoi prosto na ramce.
-      B: "Długości zostają stałe. Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy i cosinus kąta wynosi 1."
+      B: Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy i kosynus kąta wynosi 1.
       C: Długości wektorów pozostają stałe. Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy jest on prostopadły do podstawy — cos α wynosi wtedy 1. Gdy c przechyla się od kierunku prostopadłego w stronę płaszczyzny podstawy, α rośnie od 0° do 90°, a geometryczna objętość maleje do zera.
     hint: Chwyć grot c i obracaj, aż strzałka a×b i c będą prawie równoległe.
     scene:
@@ -878,6 +875,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      tripleReadout: angle
     goal:
       type: triple-volume
       mode: max
@@ -949,6 +947,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      tripleReadout: angle
     goal:
       type: triple-volume
       mode: half
@@ -1020,6 +1019,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      tripleReadout: angle
     goal:
       type: triple-volume
       mode: zero
@@ -1091,6 +1091,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      tripleReadout: angle
     goal:
       type: triple-volume
       mode: negative

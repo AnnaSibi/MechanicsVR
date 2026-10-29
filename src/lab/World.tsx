@@ -15,6 +15,7 @@ import {
   FaceShadows,
   FractionSolids,
   BivectorToBase,
+  AngleMark,
   HeightLine,
   LidCopy,
   LiveCross,
@@ -128,6 +129,7 @@ export function World() {
           dim={scene.dim}
           active={touched.includes(v.id)}
           integerSnap={Boolean(scene.integerSnap)}
+          releaseIntegerSnap={Boolean(scene.releaseIntegerSnap)}
         />
       ))}
       {scene.crossProduct && !hasStaticCross && (
@@ -151,6 +153,7 @@ export function World() {
       )}
       {scene.sarrus && <SarrusBoard kind={scene.sarrus} poses={poses} />}
       {scene.heightLine && scene.parallelepiped && <HeightLine spec={scene.parallelepiped} poses={poses} />}
+      {scene.angleMark && scene.parallelepiped && <AngleMark spec={scene.parallelepiped} poses={poses} />}
       {scene.bivectorToBase && pair && (
         <BivectorToBase
           spec={pair}

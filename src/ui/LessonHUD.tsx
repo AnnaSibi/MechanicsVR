@@ -17,6 +17,7 @@ import { useSession } from '../store/session'
 import { Button } from './Button'
 import { EXAM_DIFFICULTY } from '../exam/difficulty'
 import { JumpList } from './JumpList.tsx'
+import { tripleCard } from '../lib/tripleCard'
 import { dalejEnabled, equationCard, goalLine } from './lessonCard'
 
 export function LessonHUD() {
@@ -103,7 +104,8 @@ export function LessonHUD() {
   const modTitle =
     track === 'exam' ? 'Egzamin' : currentModule.dzial ? `${currentModule.dzial} · ${currentModule.subtitle}` : currentModule.subtitle
   const showFormulas = path !== 'A'
-  const equationText = equationCard(step, showFormulas, [
+  const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout) : null
+  const equationText = tripleText ?? equationCard(step, showFormulas, [
     liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
     liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
     liveCross && (moduleId === 4 || moduleId === 5)
@@ -325,7 +327,12 @@ export function LessonHUD() {
               {step.goal.type === 'quiz' && (
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {step.goal.options.map((opt, i) => (
-                    <Button key={opt} variant="outline" onClick={() => answerQuiz(i)}>
+                    <Button
+                      key={opt}
+                      variant="outline"
+                      className="h-auto whitespace-normal px-2 py-2 text-left text-xs leading-snug"
+                      onClick={() => answerQuiz(i)}
+                    >
                       {opt}
                     </Button>
                   ))}

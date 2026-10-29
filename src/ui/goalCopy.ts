@@ -44,6 +44,10 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
     case 'swap-cross':
       return 'włącz b×a'
     case 'triple-volume':
+      if (goal.mode === 'band') {
+        if (goal.closed) return `ustaw objętość od ${goal.min ?? 0} do ${goal.max ?? 0}`
+        return `ustaw ${goal.min ?? 0} < V < ${goal.max ?? 0}`
+      }
       if (goal.mode === 'max') return 'obróć c aż V = Vmax'
       if (goal.mode === 'half') return 'obróć c aż V ≈ Vmax/2'
       if (goal.mode === 'zero') return 'ustaw S ≈ 0 (koplanarność)'

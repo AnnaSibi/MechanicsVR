@@ -12,6 +12,7 @@ import { toVec3, yawTowardXZ } from './math3'
 import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpGroups.ts'
+import { tripleCard } from '../lib/tripleCard'
 import { dalejEnabled, equationCard, goalLine } from '../ui/lessonCard'
 
 const PANEL_W = 1.24
@@ -201,7 +202,8 @@ export function XrHud() {
             : 'student+'
   const mod = getModule(moduleId)
   const showFormulas = path !== 'A'
-  const equationText = equationCard(step, showFormulas, [
+  const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout) : null
+  const equationText = tripleText ?? equationCard(step, showFormulas, [
     liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
     liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
     liveCross && (moduleId === 4 || moduleId === 5)
