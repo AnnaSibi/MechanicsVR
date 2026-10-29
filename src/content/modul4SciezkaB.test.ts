@@ -8,9 +8,9 @@ describe('nagrania ścieżki B w module 4', () => {
 
   it('pokrywa każdą wypowiedź lekcji, także suwak 4.0', () => {
     expect(modul4SciezkaBClips.map(([id]) => id)).toEqual(spoken.map((step) => step.id))
-    expect(modul4NarrationClip(4, 'B', 'lesson', '4.0.01')).toBe('/narracja/modul-4/161.mp3')
-    expect(modul4NarrationClip(4, 'B', 'lesson', '4.1.01')).toBe('/narracja/modul-4/167.mp3')
-    expect(modul4NarrationClip(4, 'B', 'lesson', '4.c.12')).toBe('/narracja/modul-4/210.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.0.01')).toBe('/narracja/modul-4/001.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.1.01')).toBe('/narracja/modul-4/007.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.c.12')).toBe('/narracja/modul-4/050.mp3')
   })
 
   it('nie gra na innej ścieżce ani w ćwiczeniach losowanych', () => {

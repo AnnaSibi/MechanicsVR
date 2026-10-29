@@ -23,6 +23,8 @@ Egzamin nie jest lekcją rozdziału: [00-egzamin-cwiczenia.yaml](00-egzamin-cwic
 
 Pole `id` wewnątrz YAML zostaje identyfikatorem sali. Od niego zależą banki w kodzie. Nazwa pliku go nie zastępuje.
 
+Na ekranie krok ma numer swojej pozycji na liście lekcji: „Krok N”. Ten sam N jest na liście w menu i w nazwie pliku lektora `NNN.mp3`. Zestawienie modułów 1–5: [numeracja-krokow-1-5.md](../numeracja-krokow-1-5.md).
+
 Wykaz lekcji matematyki, fizyki i statyki ma w pliku ćwiczeń co najmniej 12 kroków pod kluczem `kroki`. Rzut wektora i rozkład w bazie zostają jako lekcje 9 i 10 preliminariów matematycznych. Kinematyka i dynamika mają dotychczasowy układ.
 
 | Dokument | RR | Rozdział | LL | Lekcja |
