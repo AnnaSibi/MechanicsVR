@@ -229,6 +229,9 @@ kroki:
     expect(getModule(5).steps.find((s) => s.id === '5.2.01')?.narration.A).toMatch(/dnem pudełka/)
     const mixed = getModule(5).steps
     const s1 = mixed.find((step) => step.id === '5.1.01')!
+    expect(s1.narration.A.trim().endsWith('i c.')).toBe(true)
+    expect(s1.narration.B.trim().endsWith('i c.')).toBe(true)
+    expect(s1.narration.C.trim().endsWith('i c.')).toBe(true)
     expect(s1.scene.sumGhost).toBe(false)
     expect(s1.scene.hideReadouts).toBe(true)
     expect(s1.scene.formula).toBeUndefined()
@@ -241,18 +244,22 @@ kroki:
     expect(s3.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'axb'])
     const axb = s3.scene.vectors.find((vector) => vector.id === 'axb')!
     expect(axb.color).toBe('#ffb020')
-    expect([axb.to[0] - axb.from[0], axb.to[1] - axb.from[1], axb.to[2] - axb.from[2]]).toEqual([0, 3, 0])
-    expect(axb.from[0]).not.toBe(0)
+    expect(axb.from).toEqual([1.5, 0, 0.5])
+    expect(axb.to).toEqual([1.5, 3, 0.5])
     expect(s3.narration.B).toMatch(/Wskaż a×b/)
     expect(s3.goal).toMatchObject({ type: 'quiz', correct: 0 })
     const s4 = mixed.find((step) => step.id === '5.2.02')!
     const axbCard = s4.scene.vectors.find((vector) => vector.id === 'axb')!
     expect(axbCard.bivector).toBe(true)
+    expect(axbCard.bivectorAnchor).toBe('center')
     expect(axbCard.color).toBe('#ffb020')
-    expect(axbCard.from[0]).toBe(axb.from[0])
+    expect(axbCard.from).toEqual([1.5, 0, 0.5])
+    expect(axbCard.to).toEqual([1.5, 3, 0.5])
     expect(s4.goal).toEqual({ type: 'touch-all', ids: ['axb', 'bivector-axb'], ordered: true })
     expect(s4.narration.B).toMatch(/biwektor/)
     const s5 = mixed.find((step) => step.id === '5.2.03')!
+    expect(s5.scene.bivectorToBase).toBe(true)
+    expect(s5.scene.vectors.find((vector) => vector.id === 'axb')?.from).toEqual([1.5, 0, 0.5])
     expect(s5.scene.points.find((point) => point.id === 'lid-handle')?.marker).toBe('none')
     expect(s5.narration.B).toMatch(/kopię podstawy/)
     const s6 = mixed.find((step) => step.id === '5.2.04')!

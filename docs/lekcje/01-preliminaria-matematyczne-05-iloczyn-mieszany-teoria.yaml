@@ -16,7 +16,7 @@ kroki:
     narration:
       A: "Trzem strzałkom dajemy jedną liczbę: najpierw wystająca z dwóch, potem „ile trzecia idzie w tę stronę”. Dotknij kolejno a, b i c."
       B: "Iloczyn mieszany dotyczy trzech wektorów i zapisujemy go jako (a×b)·c. Najpierw iloczyn wektorowy, potem mnożenie skalarne przez trzeci wektor. Dotknij kolejno a, b i c."
-      C: Iloczyn mieszany dotyczy trzech wektorów w R³ i zapisujemy go jako (a×b)·c. Najpierw tworzymy iloczyn wektorowy, a potem mnożymy go skalarnie przez trzeci wektor. Dotknij kolejno trzech wektorów.
+      C: Iloczyn mieszany dotyczy trzech wektorów w R³ i zapisujemy go jako (a×b)·c. Najpierw tworzymy iloczyn wektorowy, a potem mnożymy go skalarnie przez trzeci wektor. Dotknij kolejno a, b i c.
     hint: "Kolejność: a, potem b, na końcu c."
     wrongText: Dotykaj kolejno a, b i c.
     scene:
@@ -203,13 +203,13 @@ kroki:
           label: b
         - id: axb
           from:
-            - 0.55
+            - 1.5
             - 0
-            - 0
+            - 0.5
           to:
-            - 0.55
+            - 1.5
             - 3
-            - 0
+            - 0.5
           color: "#ffb020"
           label: a×b
       snaps: []
@@ -289,16 +289,17 @@ kroki:
           label: c
         - id: axb
           from:
-            - 0.55
+            - 1.5
             - 0
-            - 0
+            - 0.5
           to:
-            - 0.55
+            - 1.5
             - 3
-            - 0
+            - 0.5
           color: "#ffb020"
           label: a×b
           bivector: true
+          bivectorAnchor: center
       snaps: []
       parallelogram:
         aId: a
@@ -338,7 +339,7 @@ kroki:
         - id: lid-handle
           position:
             - 0
-            - 0.12
+            - 0
             - 0
           marker: none
           color: "#5dff8a"
@@ -384,6 +385,18 @@ kroki:
             - 0
           color: "#ff8ad4"
           label: c
+        - id: axb
+          from:
+            - 1.5
+            - 0
+            - 0.5
+          to:
+            - 1.5
+            - 3
+            - 0.5
+          color: "#ffb020"
+          label: a×b
+          pick: false
       snaps:
         - id: lid-on-c
           position:
@@ -396,6 +409,7 @@ kroki:
       parallelogram:
         aId: a
         bId: b
+      bivectorToBase: true
     goal:
       type: place
       objectId: lid-handle

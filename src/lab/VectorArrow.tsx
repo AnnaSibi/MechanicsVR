@@ -7,6 +7,8 @@ import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { DragSpaceCatcher } from './Interactives'
 import { AXIS, lookAlong, v3 } from './math3'
+import { bivectorAxes } from './bivectorAxes'
+import { OrientedEdges } from './orientedEdges'
 import { WorldLabel } from './WorldLabel'
 import { DragPlane } from './dragPlane'
 
@@ -367,7 +369,15 @@ export function VectorArrow({
           <LineHit y0={len + 0.42} y1={12} onTouch={() => touch(`line-${spec.id}`)} />
         </group>
       )}
-      {bivector && <Bivector from={from} dir={dir} color={spec.color} id={`bivector-${spec.id}`} />}
+      {bivector && (
+        <Bivector
+          from={from}
+          dir={dir}
+          color={spec.color}
+          id={`bivector-${spec.id}`}
+          anchor={spec.bivectorAnchor}
+        />
+      )}
       {grabbing && <DragSpaceCatcher handlers={dragHandlers} />}
       {zero ? (
         <mesh
@@ -523,41 +533,50 @@ function Bivector({
   dir,
   color,
   id,
+  anchor = 'tail',
 }: {
   from: Vector3
   dir: Vector3
   color: string
   id: string
+  anchor?: 'tail' | 'center'
 }) {
   const touch = useSession((s) => s.touch)
-  const n = dir.clone().normalize()
-  const helper = Math.abs(n.y) < 0.85 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0)
-  const x = new Vector3().crossVectors(n, helper).normalize()
-  const y = new Vector3().crossVectors(n, x).normalize()
+  const { x, y, n } = bivectorAxes(dir)
   const side = Math.sqrt(Math.max(dir.length(), 0.2))
   const m = new Matrix4().makeBasis(x, y, n)
   const q = new Quaternion().setFromRotationMatrix(m)
-  // Środek kartki na początku wektora. Strzałka wychodzi ze środka płaszczyzny.
-  const pos = from.clone()
+  const pos = anchor === 'center' ? from.clone().addScaledVector(dir, 0.5) : from.clone()
+  const half = side / 2
+  const corners = [
+    pos.clone().addScaledVector(x, -half).addScaledVector(y, -half),
+    pos.clone().addScaledVector(x, half).addScaledVector(y, -half),
+    pos.clone().addScaledVector(x, half).addScaledVector(y, half),
+    pos.clone().addScaledVector(x, -half).addScaledVector(y, half),
+  ]
+  const touchPlane = () => touch(id)
   return (
-    <mesh
-      position={pos.toArray()}
-      quaternion={q}
-      onClick={(e) => {
-        e.stopPropagation()
-        touch(id)
-      }}
-    >
-      <planeGeometry args={[side, side]} />
-      <meshStandardMaterial
-        color={color}
-        transparent
-        opacity={0.28}
-        depthWrite={false}
-        side={DoubleSide}
-        emissive={color}
-        emissiveIntensity={0.2}
-      />
-    </mesh>
+    <group>
+      <mesh
+        position={pos.toArray()}
+        quaternion={q}
+        onClick={(e) => {
+          e.stopPropagation()
+          touchPlane()
+        }}
+      >
+        <planeGeometry args={[side, side]} />
+        <meshStandardMaterial
+          color={color}
+          transparent
+          opacity={0.28}
+          depthWrite={false}
+          side={DoubleSide}
+          emissive={color}
+          emissiveIntensity={0.2}
+        />
+      </mesh>
+      <OrientedEdges corners={corners} onTouch={touchPlane} />
+    </group>
   )
 }

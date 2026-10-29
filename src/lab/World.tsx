@@ -14,6 +14,7 @@ import {
   DemoOrbitB,
   FaceShadows,
   FractionSolids,
+  BivectorToBase,
   HeightLine,
   LidCopy,
   LiveCross,
@@ -96,7 +97,7 @@ export function World() {
         dim={scene.dim}
         gridTone={envGridTone(vrEnv)}
       />
-      {pair && (
+      {pair && !scene.bivectorToBase && (
         <ParallelogramFill spec={pair} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : pair.color} />
       )}
       {scene.snaps.map((z) =>
@@ -150,7 +151,16 @@ export function World() {
       )}
       {scene.sarrus && <SarrusBoard kind={scene.sarrus} poses={poses} />}
       {scene.heightLine && scene.parallelepiped && <HeightLine spec={scene.parallelepiped} poses={poses} />}
-      {pointPos['lid-handle'] && pair && <LidCopy spec={pair} poses={poses} lid={pointPos['lid-handle']} />}
+      {scene.bivectorToBase && pair && (
+        <BivectorToBase
+          spec={pair}
+          poses={poses}
+          lid={pointPos['lid-handle'] ?? scene.points.find((point) => point.id === 'lid-handle')?.position}
+        />
+      )}
+      {pointPos['lid-handle'] && pair && !scene.bivectorToBase && (
+        <LidCopy spec={pair} poses={poses} lid={pointPos['lid-handle']} />
+      )}
       {scene.solids && scene.parallelepiped && (
         <FractionSolids kinds={scene.solids} spec={scene.parallelepiped} poses={poses} />
       )}

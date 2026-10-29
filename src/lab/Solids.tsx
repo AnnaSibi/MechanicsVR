@@ -1,6 +1,6 @@
 import { Billboard, Text } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { BufferAttribute, BufferGeometry, DoubleSide, Quaternion, Vector3 } from 'three'
 import type { PairRef, SarrusKind, SolidKind, TripleRef } from '../curriculum/types'
 import {
@@ -18,6 +18,8 @@ import {
 import { useSession, type Pose } from '../store/session'
 import { FONT } from './font'
 import { AXIS, lookAlong, v3 } from './math3'
+import { bivectorAxes } from './bivectorAxes'
+import { OrientedEdges } from './orientedEdges'
 import { VectorArrow } from './VectorArrow'
 import { WorldLabel } from './WorldLabel'
 import { TENSOR_ANCHOR, usePointDrag } from './Interactives'
@@ -54,40 +56,51 @@ function tri(p0: Vector3, p1: Vector3, p2: Vector3): BufferGeometry {
   return g
 }
 
+function pairCorners(a: Pose, b: Pose): [Vector3, Vector3, Vector3, Vector3] {
+  const o = poseOrigin(a)
+  const ua = poseVec(a)
+  const vb = poseVec(b)
+  return [v3(o), v3(add(o, ua)), v3(add(o, add(ua, vb))), v3(add(o, vb))]
+}
+
 export function ParallelogramFill({
   spec,
   poses,
   color,
   opacity = 0.28,
+  arrows = false,
 }: {
   spec: PairRef
   poses: Record<string, Pose>
   color?: string
   opacity?: number
+  arrows?: boolean
 }) {
   const a = poses[spec.aId]
   const b = poses[spec.bId]
   const geometry = useMemo(() => {
     if (!a || !b) return new BufferGeometry()
-    const o = poseOrigin(a)
-    const ua = poseVec(a)
-    const vb = poseVec(b)
-    return quad(v3(o), v3(add(o, ua)), v3(add(o, add(ua, vb))), v3(add(o, vb)))
+    const [p0, p1, p2, p3] = pairCorners(a, b)
+    return quad(p0, p1, p2, p3)
   }, [a, b])
   if (!a || !b) return null
+  const corners = pairCorners(a, b)
   const fill = color ?? spec.color ?? '#ff8ad4'
   return (
-    <mesh geometry={geometry} raycast={() => null}>
-      <meshStandardMaterial
-        color={fill}
-        emissive={fill}
-        emissiveIntensity={0.22}
-        transparent
-        opacity={opacity}
-        side={DoubleSide}
-        depthWrite={false}
-      />
-    </mesh>
+    <group>
+      <mesh geometry={geometry} raycast={() => null}>
+        <meshStandardMaterial
+          color={fill}
+          emissive={fill}
+          emissiveIntensity={0.22}
+          transparent
+          opacity={opacity}
+          side={DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+      {arrows && <OrientedEdges corners={corners} />}
+    </group>
   )
 }
 
@@ -632,6 +645,7 @@ export function LidCopy({
           </mesh>
         )
       })}
+      <OrientedEdges corners={edges} color="#fff6d8" />
       <mesh position={p0.toArray()} quaternion={ringQuat} {...handlers}>
         <torusGeometry args={[0.16, 0.018, 10, 28]} />
         <meshStandardMaterial color="#e7fff2" emissive="#5dff8a" emissiveIntensity={drag ? 0.9 : 0.55} />
@@ -877,6 +891,80 @@ export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<s
           {result}
         </WorldLabel>
       )}
+    </group>
+  )
+}
+
+function hexMix(from: string, to: string, t: number): string {
+  const channel = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
+  const a = channel(from)
+  const b = channel(to)
+  const u = Math.min(1, Math.max(0, t))
+  return `#${a.map((v, i) => Math.round(v + ((b[i] ?? v) - v) * u).toString(16).padStart(2, '0')).join('')}`
+}
+
+/** Kwadrat na środku strzałki a×b schodzi i rozciąga się w równoległobok podstawy. Potem tę podstawę można podnieść. */
+export function BivectorToBase({
+  spec,
+  poses,
+  lid,
+}: {
+  spec: PairRef
+  poses: Record<string, Pose>
+  lid?: Vec3
+}) {
+  const a = poses[spec.aId]
+  const b = poses[spec.bId]
+  const arrow = poses.axb
+  const [u, setU] = useState(0)
+  const uRef = useRef(0)
+  useFrame((_, dt) => {
+    if (uRef.current >= 1) return
+    uRef.current = Math.min(1, uRef.current + dt / 2.2)
+    setU(uRef.current)
+  })
+  if (!a || !b) return null
+  if (u >= 1 && lid) {
+    return (
+      <group>
+        <ParallelogramFill spec={spec} poses={poses} color="#ffb020" opacity={0.16} />
+        <LidCopy spec={spec} poses={poses} lid={lid} />
+      </group>
+    )
+  }
+  const ease = u * u * (3 - 2 * u)
+  const base = pairCorners(a, b)
+  const arrowDir = arrow ? sub(arrow.to, arrow.from) : cross(poseVec(a), poseVec(b))
+  const startCenter = arrow
+    ? v3(arrow.from).add(v3(arrow.to)).multiplyScalar(0.5)
+    : base[0].clone().add(base[2]).multiplyScalar(0.5)
+  const endCenter = base[0].clone().add(base[2]).multiplyScalar(0.5)
+  const { x, y } = bivectorAxes(v3(arrowDir))
+  const side = Math.sqrt(Math.max(length(arrowDir), 0.2))
+  const ea = x.clone().multiplyScalar(side).lerp(v3(poseVec(a)), ease)
+  const eb = y.clone().multiplyScalar(side).lerp(v3(poseVec(b)), ease)
+  const center = startCenter.lerp(endCenter, ease)
+  const corners = [
+    center.clone().addScaledVector(ea, -0.5).addScaledVector(eb, -0.5),
+    center.clone().addScaledVector(ea, 0.5).addScaledVector(eb, -0.5),
+    center.clone().addScaledVector(ea, 0.5).addScaledVector(eb, 0.5),
+    center.clone().addScaledVector(ea, -0.5).addScaledVector(eb, 0.5),
+  ]
+  const fill = hexMix('#ffb020', '#5dff8a', ease)
+  return (
+    <group>
+      <mesh geometry={quad(corners[0]!, corners[1]!, corners[2]!, corners[3]!)}>
+        <meshStandardMaterial
+          color={fill}
+          emissive={fill}
+          emissiveIntensity={0.28}
+          transparent
+          opacity={0.34}
+          side={DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+      <OrientedEdges corners={corners} />
     </group>
   )
 }

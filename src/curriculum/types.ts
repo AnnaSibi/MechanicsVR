@@ -91,6 +91,8 @@ export type VectorSpec = {
   grabAnchor?: 'body' | 'tip' | 'tail'
   lineOfAction?: boolean
   bivector?: boolean
+  /** 'center': środek kartki w połowie strzałki. Domyślnie kartka siedzi na początku. */
+  bivectorAnchor?: 'tail' | 'center'
   opacity?: number
   dashed?: boolean
   hiddenShaft?: boolean
@@ -171,6 +173,8 @@ export type SceneSpec = {
   versorMovie?: VersorMovieSpec
   rightHand?: boolean
   parallelogram?: PairRef
+  /** Kwadrat biwektora a×b schodzi na równoległobok podstawy, który potem się podnosi. */
+  bivectorToBase?: boolean
   parallelepiped?: TripleRef
   crossProduct?: boolean
   faceShadows?: boolean
