@@ -1,6 +1,7 @@
 import { add, cross, length, scale, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_K, r3, st } from './helpers'
-import { combo, decoys, fmtV, ivec, key, notCollinear, type Rng, shuffle, uniqueVecs } from './rng'
+import { combo, decoys, ivec, key, notCollinear, type Rng, shuffle, uniqueVecs } from './rng'
+import { speakCombo, speakLambda, speakVec } from './speak'
 
 function collinear(a: Vec3, b: Vec3): boolean {
   return length(cross(a, b)) < 1e-6
@@ -38,7 +39,7 @@ function ex21(rng: Rng) {
       '2.1a',
       'Ćwiczenie 2.1 — punkt i wektor wodzący',
       'Wskaż punkt',
-      `W przestrzeni punkt ma trzy współrzędne. Na tablicy widzisz ${fmtV(P)}. Wskaż odpowiadający jej punkt. Ujemna współrzędna to strona przeciwna do kierunku osi.`,
+      `W przestrzeni punkt ma trzy współrzędne. Na tablicy widzisz ${speakVec(P)}. Wskaż odpowiadający jej punkt. Ujemna współrzędna to strona przeciwna do kierunku osi.`,
       r3({ points, integerSnap: true }),
       { type: 'touch', id: tid },
       { wrongText: 'To inny punkt.' },
@@ -47,7 +48,7 @@ function ex21(rng: Rng) {
       '2.1b',
       'Ćwiczenie 2.1 — punkt i wektor wodzący',
       'Wektor wodzący',
-      'Po wyborze punktu powstaje wektor zaczepiony w początku układu — od O do wybranego punktu. Jego składowe to właśnie współrzędne tego punktu.',
+      'Po wyborze punktu powstaje wektor zaczepiony w początku układu, od O do wybranego punktu. Jego składowe to właśnie współrzędne tego punktu.',
       r3({
         points: [{ id: 'P', position: P, label: 'P' }],
         vectors: [arrow('a', P, C_A, { label: 'OP' })],
@@ -66,7 +67,7 @@ function ex22(rng: Rng) {
       '2.2',
       'Ćwiczenie 2.2 — kombinacja i, j, k',
       'Wskaż kombinację',
-      `Na tablicy widzisz ${combo(t)}. Współczynniki przy i, j i k to składowe. Wskaż wektor równy tej kombinacji liniowej wersorów.`,
+      `Na tablicy widzisz ${speakCombo(t)}. Współczynniki przy i, j i k to składowe. Wskaż wektor równy tej kombinacji liniowej wersorów.`,
       r3({
         vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K)),
         hideReadouts: true,
@@ -90,7 +91,7 @@ function ex23(rng: Rng) {
       'Ćwiczenie 2.3 — suma i różnica',
       say,
       say === 'a plus b'
-        ? 'Wskaż wektor będący sumą a i b — składowe dodane osobno w każdej osi. Zielony to a, niebieski to b.'
+        ? 'Wskaż wektor będący sumą a i b. Składowe dodane osobno w każdej osi. Zielony to a, niebieski to b.'
         : 'Teraz wskaż różnicę a minus b. To to samo, co dodać do a wektor przeciwny do b.',
       r3({
         vectors: [
@@ -143,7 +144,7 @@ function ex24(rng: Rng) {
       '2.4',
       'Ćwiczenie 2.4 — skalowanie',
       `λ = ${lamText}`,
-      `Dany jest wektor a i współczynnik λ = ${lamText}. Skalowanie mnoży każdą składową przez λ. Wskaż wektor równy λa. Przy λ dodatnim zwrot jest ten sam, przy ujemnym przeciwny.`,
+      `Dany jest wektor a i współczynnik lambda równa się ${speakLambda(lam)}. Skalowanie mnoży każdą składową przez lambda. Wskaż wektor równy lambda a. Przy lambda dodatnim zwrot jest ten sam, przy ujemnym przeciwny.`,
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -186,7 +187,7 @@ function ex25(rng: Rng) {
       '2.5',
       'Ćwiczenie 2.5 — normalna do płaszczyzny',
       'Wskaż normalną',
-      'Na scenie widzisz płaszczyznę. Wskaż wektor do niej prostopadły — normalną. Dopuszczalny jest też zwrot przeciwny. Strzałka leżąca na płaszczyźnie albo skośna do niej nie jest normalną.',
+      'Na scenie widzisz płaszczyznę. Wskaż wektor do niej prostopadły, normalną. Dopuszczalny jest też zwrot przeciwny. Strzałka leżąca na płaszczyźnie albo skośna do niej nie jest normalną.',
       r3({
         vectors: pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `n${i + 1}` })),
         plane: { u, w, color: '#5aa7ff' },

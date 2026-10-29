@@ -1,6 +1,7 @@
 import { almostEqual, cross, length, scale, sub, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_K, C_R, r2, r3, st, startTip } from './helpers'
 import { decoys, fmtV, ivec, key, notCollinear, pick, quiz, type Rng, shuffle } from './rng'
+import { speakNum, speakVec } from './speak'
 
 export function buildModule4(rng: Rng) {
   return assemble('m4', [ex41(rng), ex42(rng), ex43(rng), ex44(rng), ex45(rng)])
@@ -18,7 +19,7 @@ function ex41(rng: Rng) {
       '4.1',
       'Ćwiczenie 4.1 — wskaż a × b',
       'Iloczyn wektorowy',
-      'Przed tobą dwa wektory: zielone a i niebieskie b. Wskaż ich iloczyn wektorowy — wektor prostopadły do obu, o zwrocie zgodnym z regułą prawej dłoni. Wektor przeciwny nie jest poprawny.',
+      'Przed tobą dwa wektory: zielone a i niebieskie b. Wskaż ich iloczyn wektorowy, wektor prostopadły do obu, o zwrocie zgodnym z regułą prawej dłoni. Wektor przeciwny nie jest poprawny.',
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -91,7 +92,7 @@ function ex43(rng: Rng) {
       '4.3a',
       'Ćwiczenie 4.3 — wyznacznik i Sarrus',
       'Wypełnij macierz',
-      `Iloczyn wektorowy zapiszesz jako wyznacznik: w pierwszym wierszu wersory, pod spodem składowe a i b. a = ${fmtV(a)}, b = ${fmtV(b)}. Dotykaj etykiet w kolejności podświetlanego pola: najpierw wiersz a, potem wiersz b.`,
+      `Iloczyn wektorowy zapiszesz jako wyznacznik: w pierwszym wierszu wersory, pod spodem składowe a i b. a równa się ${speakVec(a)}. b równa się ${speakVec(b)}. Dotykaj etykiet w kolejności podświetlanego pola: najpierw wiersz a, potem wiersz b.`,
       r3({
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' })],
         sarrus: 'cross-frame',
@@ -106,7 +107,7 @@ function ex43(rng: Rng) {
       '4.3b',
       'Ćwiczenie 4.3 — wynik Sarrusa',
       'Odczytaj a × b',
-      'Macierz jest gotowa. Reguła Sarrusa zbiera iloczyny przy wersorach. Wynikiem jest wektor, nie liczba. Który zapis to a × b?',
+      'Macierz jest gotowa. Reguła Sarrusa zbiera iloczyny przy wersorach. Wynikiem jest wektor, nie liczba. Który zapis to a krzyżyk b?',
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -130,7 +131,7 @@ function ex44(rng: Rng) {
       '4.4a',
       'Ćwiczenie 4.4 — siatka całkowita',
       'Ustaw a',
-      `Ustaw zielony wektor a według tablicy docelowej ${fmtV(a)}. Gdy składowa jest poprawna, grot siada na siatce całkowitej.`,
+      `Ustaw zielony wektor a według tablicy docelowej ${speakVec(a)}. Gdy składowa jest poprawna, grot siada na siatce całkowitej.`,
       r3({
         vectors: [arrow('a', startTip(a, [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
         integerSnap: true,
@@ -141,7 +142,7 @@ function ex44(rng: Rng) {
       '4.4b',
       'Ćwiczenie 4.4 — siatka całkowita',
       'Ustaw b',
-      `Teraz niebieski wektor b według tablicy ${fmtV(b)}. Te same zasady: docelowe składowe i snap do siatki.`,
+      `Teraz niebieski wektor b według tablicy ${speakVec(b)}. Te same zasady: docelowe składowe i przyciągnięcie do siatki.`,
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -155,7 +156,7 @@ function ex44(rng: Rng) {
       '4.4c',
       'Ćwiczenie 4.4 — siatka całkowita',
       'Ustaw a × b',
-      `a i b są ustawione. Ustaw pomarańczowy wektor wyniku w a × b = ${fmtV(r)}. Kierunek i zwrot zgodne z regułą prawej dłoni, długość równa polu równoległoboku.`,
+      `a i b są ustawione. Ustaw pomarańczowy wektor wyniku w a krzyżyk b równa się ${speakVec(r)}. Kierunek i zwrot zgodne z regułą prawej dłoni, długość równa polu równoległoboku.`,
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -189,7 +190,7 @@ function ex45(rng: Rng) {
       '4.5a',
       'Ćwiczenie 4.5 — pole równoległoboku',
       `P = ${Pstar}`,
-      `Długości a i b są ustalone: |a| = ${la}, |b| = ${lb}. Możesz tylko zmieniać kąt. Pierwszy cel: pole równoległoboku ma wynosić ${Pstar}.`,
+      `Długości a i b są ustalone: moduł a równa się ${speakNum(la)}, moduł b równa się ${speakNum(lb)}. Możesz tylko zmieniać kąt. Pierwszy cel: pole równoległoboku ma wynosić ${speakNum(Pstar)}.`,
       scene([0, lb, 0]),
       { type: 'area-value', aId: 'a', bId: 'b', value: Pstar, tolerance: 0.35 },
     ),
@@ -213,7 +214,7 @@ function ex45(rng: Rng) {
       '4.5d',
       'Ćwiczenie 4.5 — pole zero',
       'P = 0',
-      'Czwarty cel: sprowadź pole do zera. Ustaw wektory równolegle — kąt zero albo sto osiemdziesiąt stopni.',
+      'Czwarty cel: sprowadź pole do zera. Ustaw wektory równolegle, kąt zero albo sto osiemdziesiąt stopni.',
       scene([0, lb, 0]),
       { type: 'area-value', aId: 'a', bId: 'b', value: 0, tolerance: 0.28 },
     ),

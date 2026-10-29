@@ -1,6 +1,7 @@
 import { add, scale, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_K, r2, st } from './helpers'
-import { decoys, fmtV, ivec, notCollinear, pick, type Rng, shuffle, uniqueVecs } from './rng'
+import { decoys, ivec, notCollinear, pick, type Rng, shuffle, uniqueVecs } from './rng'
+import { speakNum, speakVec } from './speak'
 
 export function buildModule1(rng: Rng) {
   return assemble('m1', [ex11(rng), ex12(rng), ex13(rng), ex14(rng), ex15(rng)])
@@ -19,7 +20,7 @@ function ex11(rng: Rng) {
       '1.1',
       'Ćwiczenie 1.1 — punkt w R²',
       'Wskaż punkt',
-      `Na tablicy widzisz współrzędne ${fmtV(target, 2)} — najpierw x, potem y. Na scenie jest dziesięć punktów. Wskaż ten właściwy. Ujemne x lub y to strona przeciwna do kierunku osi.`,
+      `Na tablicy widzisz współrzędne ${speakVec(target, 2)}. Najpierw iks, potem igrek. Na scenie jest dziesięć punktów. Wskaż ten właściwy. Ujemne iks lub igrek to strona przeciwna do kierunku osi.`,
       r2({ points, integerSnap: true }),
       { type: 'touch', id: tid },
       { wrongText: 'To inny punkt. Szukaj podanych współrzędnych.' },
@@ -79,7 +80,7 @@ function ex12(rng: Rng) {
       '1.2a',
       'Ćwiczenie 1.2 — wektor zaczepiony',
       'Początek wektora',
-      `Na tablicy początek to ${fmtV(P, 2)}, a koniec ${fmtV(Q, 2)}. Chwyć początek wektora i ustaw go w pierwszym punkcie. Siatka przyciąga do całkowitych współrzędnych.`,
+      `Na tablicy początek to ${speakVec(P, 2)}, a koniec ${speakVec(Q, 2)}. Chwyć początek wektora i ustaw go w pierwszym punkcie. Siatka przyciąga do całkowitych współrzędnych.`,
       r2({
         points,
         vectors: [arrow('hooked', add(start, [2, 1, 0]), C_A, { from: start, label: 'v', constraint: 'place' })],
@@ -93,7 +94,7 @@ function ex12(rng: Rng) {
       '1.2b',
       'Ćwiczenie 1.2 — wektor zaczepiony',
       'Koniec wektora',
-      `Teraz chwyć grot i ustaw go w punkcie końcowym ${fmtV(Q, 2)}. Początek zostaje na miejscu — to wektor zaczepiony od pierwszego punktu do drugiego.`,
+      `Teraz chwyć grot i ustaw go w punkcie końcowym ${speakVec(Q, 2)}. Początek zostaje na miejscu. To wektor zaczepiony od pierwszego punktu do drugiego.`,
       r2({
         points,
         vectors: [
@@ -114,7 +115,7 @@ function ex12(rng: Rng) {
       '1.2c',
       'Ćwiczenie 1.2 — wektor zaczepiony',
       'Składowe',
-      `Wektor jest zaczepiony we właściwych punktach. Jego składowe to różnica współrzędnych końca i początku: (${dx}, ${dy}).`,
+      `Wektor jest zaczepiony we właściwych punktach. Jego składowe to różnica współrzędnych końca i początku: ${speakVec([dx, dy, 0], 2)}.`,
       r2({
         points,
         vectors: [arrow('hooked', Q, C_A, { from: P, label: 'v' })],
@@ -132,7 +133,7 @@ function ex13(rng: Rng) {
       '1.3',
       'Ćwiczenie 1.3 — długość',
       'Ustaw długość',
-      `Wektor jest zaczepiony w początku układu. Ustaw grot tak, by długość strzałki wynosiła ${L}. Kierunek możesz wybrać dowolnie. Początek zostaje w O.`,
+      `Wektor jest zaczepiony w początku układu. Ustaw grot tak, by długość strzałki wynosiła ${speakNum(L)}. Kierunek możesz wybrać dowolnie. Początek zostaje w punkcie O.`,
       r2({
         vectors: [arrow('a', [1.2, 0.8, 0], C_A, { label: 'v', constraint: 'tip', grabAnchor: 'tip' })],
         guideRadius: L,
@@ -150,7 +151,7 @@ function ex14(rng: Rng) {
       `1.4.${i}`,
       'Ćwiczenie 1.4 — skalar',
       `λ = ${lam}`,
-      `Na tablicy docelowe λ wynosi ${lam}. Chwyć grot i przeciągnij go wzdłuż linii wektora, aż etykieta λ wskaże tę wartość. Wydłużenie to λ większe od jednego, druga strona linii to λ ujemne.`,
+      `Na tablicy docelowe lambda wynosi ${speakNum(lam)}. Chwyć grot i przeciągnij go wzdłuż linii wektora, aż etykieta lambda wskaże tę wartość. Wydłużenie to lambda większe od jednego, druga strona linii to lambda ujemne.`,
       r2({
         vectors: [
           arrow('original-a', a, C_K, { label: 'a', opacity: 0.45, dashed: true }),
@@ -171,7 +172,7 @@ function ex15(rng: Rng) {
   const two = scale(a, 2)
   const tasks: { name: string; say: string; target: Vec3 }[] = [
     { name: 'a+b', say: 'Wskaż wektor będący sumą a i b.', target: sum },
-    { name: 'a−b', say: 'Teraz wskaż różnicę a minus b — to jak dodać do a wektor przeciwny do b.', target: dif },
+    { name: 'a−b', say: 'Teraz wskaż różnicę a minus b. To jak dodać do a wektor przeciwny do b.', target: dif },
     { name: '−a', say: 'Wskaż wektor przeciwny do a: ta sama długość, przeciwny zwrot.', target: neg },
     { name: '2a', say: 'Na koniec wskaż podwojenie a: ten sam zwrot, dwa razy dłuższy.', target: two },
   ]

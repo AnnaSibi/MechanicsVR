@@ -1,6 +1,7 @@
 import { dot, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, r2, r3, st } from './helpers'
 import { notCollinear, pick, type Rng, shuffle } from './rng'
+import { speakClassify, speakNum } from './speak'
 
 const BINS3 = ['−24 … −20', '−19 … −15', '−14 … −10', '−9 … −5', '−4 … −1', '0', '1 … 5', '6 … 10', '11 … 15', '16 … 20', '21 … 24']
 
@@ -33,7 +34,7 @@ function ex31(rng: Rng) {
       '3.1',
       'Ćwiczenie 3.1 — ustaw iloczyn skalarny',
       `a · b = ${S}`,
-      `Masz dany wektor a i docelową wartość iloczynu skalarnego S* = ${S}. Na tablicy widać a ⊗ b, a ślad tej macierzy to a · b. Ustaw niebieski wektor b tak, by ślad miał zadaną wartość.`,
+      `Masz dany wektor a i docelową wartość iloczynu skalarnego S gwiazdka równa się ${speakNum(S)}. Na tablicy widać a tensor b, a ślad tej macierzy to a kropka b. Ustaw niebieski wektor b tak, by ślad miał zadaną wartość.`,
       r3({
         vectors: [
           arrow('ta', a, C_A, { label: 'a' }),
@@ -60,7 +61,7 @@ function ex32(rng: Rng) {
       '3.2a',
       'Ćwiczenie 3.2 — położenie B',
       'Znak iloczynu',
-      `Widzisz wektor A. Wektor B jest ukryty. Iloczyn skalarny a · b wynosi ${product}. Czy B jest prostopadły do A, równoległy o tym samym zwrocie, czy równoległy o przeciwnym zwrocie? Zero oznacza prostopadłość, znak dodatni przy równoległości ten sam zwrot, znak ujemny zwrot przeciwny.`,
+      `Widzisz wektor A. Wektor B jest ukryty. Iloczyn skalarny a kropka b wynosi ${speakNum(product)}. Czy B jest prostopadły do A, równoległy o tym samym zwrocie, czy równoległy o przeciwnym zwrocie? Zero oznacza prostopadłość, znak dodatni przy równoległości ten sam zwrot, znak ujemny zwrot przeciwny.`,
       r2({
         vectors: [arrow('a', a, C_A, { label: 'A' })],
         formula: `a · b = ${product}`,
@@ -92,7 +93,7 @@ function ex33(rng: Rng) {
       '3.3',
       'Ćwiczenie 3.3 — kąt przy stałych długościach',
       `a · b = ${S}`,
-      `Długości obu wektorów są ustalone: |a| = ${la}, |b| = ${lb}. Możesz zmieniać tylko kąt. Ustaw wektory tak, aby iloczyn skalarny wynosił ${S}.`,
+      `Długości obu wektorów są ustalone: moduł a równa się ${speakNum(la)}, moduł b równa się ${speakNum(lb)}. Możesz zmieniać tylko kąt. Ustaw wektory tak, aby iloczyn skalarny wynosił ${speakNum(S)}.`,
       r2({
         vectors: [
           arrow('ta', [la, 0, 0], C_A, { label: 'a' }),
@@ -134,7 +135,7 @@ function ex34(rng: Rng) {
       '3.4b',
       'Ćwiczenie 3.4 — odsłona',
       'Wartość',
-      `Oto dokładna wartość iloczynu skalarnego: a · b = ${S}. Porównaj ją z przedziałem, który wybrałeś.`,
+      `Oto dokładna wartość iloczynu skalarnego: a kropka b równa się ${speakNum(S)}. Porównaj ją z przedziałem, który wybrałeś.`,
       r3({
         vectors: [arrow('ta', a, C_A, { label: 'a' }), arrow('tb', b, C_B, { label: 'b' })],
         formula: `a · b = ${S}`,
@@ -161,7 +162,7 @@ function ex35(rng: Rng) {
       `3.5.${i}`,
       'Ćwiczenie 3.5 — liczba, wektor, niewykonalne',
       c.expr,
-      `Sklasyfikuj wyrażenie ${c.expr}. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.`,
+      speakClassify(c.expr, 'Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.'),
       r2({ formula: c.expr, formulaTitle: 'Wyrażenie' }),
       { type: 'quiz', options: kinds, correct: kinds.indexOf(c.kind) },
       { wrongText: `${c.expr} to ${c.kind}.` },

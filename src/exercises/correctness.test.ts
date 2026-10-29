@@ -12,7 +12,8 @@ import {
   type Vec3,
 } from '../lib/vec'
 import { buildPractice } from './index'
-import { combo, fmtV } from './rng'
+import { fmtV } from './rng'
+import { speakCombo, speakVec } from './speak'
 import { startTip } from './helpers'
 
 function covers(label: string, value: number): boolean {
@@ -144,7 +145,7 @@ describe('poprawność merytoryczna ćwiczeń', () => {
       const dx = vector.to[0] - vector.from[0]
       const dy = vector.to[1] - vector.from[1]
       expect(confirm.goal.type).toBe('continue')
-      expect(confirm.narration.B).toContain(`(${dx}, ${dy})`)
+      expect(confirm.narration.B).toContain(speakVec([dx, dy, 0], 2))
       expect(confirm.scene.formula).toBe(`v = (${dx}, ${dy})`)
     }
   })
@@ -197,7 +198,7 @@ describe('poprawność merytoryczna ćwiczeń', () => {
       expect(step.goal.type).toBe('touch')
       if (step.goal.type === 'touch') {
         const target = disp(step, step.goal.id)
-        expect(step.narration.B).toContain(combo(target))
+        expect(step.narration.B).toContain(speakCombo(target))
         expect(step.narration.B).toContain('kombinacji liniowej')
         expect(step.scene.vectors.filter((vector) => almostEqual(sub(vector.to, vector.from), target))).toHaveLength(1)
       }
