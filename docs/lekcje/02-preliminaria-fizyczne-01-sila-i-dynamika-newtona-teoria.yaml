@@ -9,32 +9,6 @@ subtitle: "Siła i dynamika Newtona"
 color: "#7eb6ff"
 blurb: "Siła jako wektor, masa jako liczba oraz trzy zasady dynamiki punktu."
 kroki:
-  - id: 28.0.00
-    section: Wprowadzenie
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: true
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: false
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 6.1.01
     section: "Siła i masa"
     title: Masa

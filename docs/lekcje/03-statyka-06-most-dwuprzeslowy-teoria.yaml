@@ -9,31 +9,6 @@ subtitle: "Most dwuprzęsłowy"
 color: "#7bed9f"
 blurb: "Dwa przęsła, przegub, cztery reakcje na całości i rozcięcie układu w przegubie."
 kroki:
-  - id: 23.1.01
-    section: 23.1 Most
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 23.1.02
     section: 23.1 Most
     title: Dwa przęsła i zawias

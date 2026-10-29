@@ -9,31 +9,6 @@ subtitle: "Belka i reakcje"
 color: "#eccc68"
 blurb: "Reakcje belki, obciążenie ciągłe oraz podpory przesuwna, cylindryczna i zamurowanie."
 kroki:
-  - id: 18.1.01
-    section: 18.1 Belka
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 18.1.02
     section: 18.1 Belka
     title: Dwie podpory

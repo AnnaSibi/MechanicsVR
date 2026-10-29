@@ -9,31 +9,6 @@ subtitle: Zderzenia
 color: "#2ed573"
 blurb: Zachowanie pędu, sklejenie, strata T — zadanie niesprężyste krok po kroku.
 kroki:
-  - id: 22.1.01
-    section: 22.1 Zderzenia
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 22.1.02
     section: 22.1 Zderzenia
     title: Krótki kontakt

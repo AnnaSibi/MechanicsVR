@@ -9,41 +9,6 @@ color: "#66f0ff"
 dzial: I. Preliminaria matematyczne
 blurb: "Wektor na płaszczyźnie: składowe, długość, skalowanie i suma metodą trójkąta."
 kroki:
-  - id: 1.1.01
-    section: 1.1 Układ R²
-    title: Układ na planszy
-    mode: explore
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: true
-      points:
-        - id: p
-          position: [3, -2, 0]
-          color: "#ffd166"
-          label: P
-      vectors:
-        - id: v
-          from: [-2, 1, 0]
-          to: [1, 3, 0]
-          color: "#5dff8a"
-          label: v
-      snaps: []
-    goal:
-      type: continue
   - id: 1.1.02
     section: 1.1 Układ R²
     title: Dotknij początku układu
@@ -443,62 +408,6 @@ kroki:
     goal:
       type: continue
     celebrate: true
-  - id: 1.2.01
-    section: 1.2 Definicja wektora
-    title: Aktywacja 1.2
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: true
-      points:
-        - id: p1
-          position:
-            - 2
-            - 3
-            - 0
-        - id: p2
-          position:
-            - 2
-            - 0
-            - 0
-        - id: p3
-          position:
-            - 0
-            - 2
-            - 0
-        - id: p4
-          position:
-            - 1
-            - -2
-            - 0
-        - id: p5
-          position:
-            - -2
-            - -1
-            - 0
-        - id: p6
-          position:
-            - -1
-            - 2
-            - 0
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 1.2.02
     section: 1.2 Definicja wektora
     title: Zlokalizuj punkt (2, 3)

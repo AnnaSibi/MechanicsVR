@@ -4,66 +4,64 @@ Numer **N** w nagłówku („Krok N / …”) i na liście w menu jest tym samym
 
 Ćwiczenia losowane (ziarno 7) mają ten sam numer: krok N lekcji ćwiczeń to `public/narracja/cwiczenia/mM/NNN.mp3`.
 
-Identyfikator w YAML (`4.1.01`, `1.e.15`) zostaje kluczem technicznym. Na ekranie widać numer kroku.
+Identyfikator w YAML zostaje kluczem technicznym. Na ekranie widać numer kroku.
 
-Krok 49 modułu 1 (`1.e.15`) nie ma pliku lektora i idzie syntezą mowy.
+Krok 47 modułu 1 (`1.e.15`) nie ma pliku lektora i idzie syntezą mowy.
 
 ## Moduł 1 · lekcja, ścieżka B
 
 | Krok | Id | Tytuł | Plik lektora |
 |---|---|---|---|
-| 1 | `1.1.01` | Układ na planszy | — |
-| 2 | `1.1.02` | Dotknij początku układu | `002.mp3` |
-| 3 | `1.1.03` | Początek O | `003.mp3` |
-| 4 | `1.1.04` | Oś X | `004.mp3` |
-| 5 | `1.1.05` | Dotknij osi X | `005.mp3` |
-| 6 | `1.1.06` | Podziałka osi X | `006.mp3` |
-| 7 | `1.1.07` | Oś Y | `007.mp3` |
-| 8 | `1.1.08` | Dotknij osi Y | `008.mp3` |
-| 9 | `1.1.09` | Współrzędne punktu | `009.mp3` |
-| 10 | `1.1.10` | Wybierz punkt x = 2 | `010.mp3` |
-| 11 | `1.1.11` | Wskaż punkt (−2, −1) | `011.mp3` |
-| 12 | `1.1.12` | Koniec 1.1 | `012.mp3` |
-| 13 | `1.2.01` | Aktywacja 1.2 | — |
-| 14 | `1.2.02` | Zlokalizuj punkt (2, 3) | `014.mp3` |
-| 15 | `1.2.04` | Wektor zaczepiony | `015.mp3` |
-| 16 | `1.2.05` | Składowa Y | `016.mp3` |
-| 17 | `1.2.06` | Składowa X | `017.mp3` |
-| 18 | `1.2.07` | Moduł wektora | `018.mp3` |
-| 19 | `1.2.08` | Wektor ślizgowy | `019.mp3` |
-| 20 | `1.2.09` | Wektor swobodny | `020.mp3` |
-| 21 | `1.2.10` | Koniec 1.2 | `021.mp3` |
-| 22 | `1.3.01` | Wprowadzenie do skalowania | `022.mp3` |
-| 23 | `1.3.02` | Skalowanie λ > 0 | `023.mp3` |
-| 24 | `1.3.03` | Liczba ujemna | `024.mp3` |
-| 25 | `1.3.04` | Wektor przeciwny | `025.mp3` |
-| 26 | `1.3.05` | Koniec 1.3 | `026.mp3` |
-| 27 | `1.4.01` | Wprowadzenie | `027.mp3` |
-| 28 | `1.4.02` | Metoda trójkąta | `028.mp3` |
-| 29 | `1.4.02b` | Wynik a + b | `029.mp3` |
-| 30 | `1.4.03` | a + (−a) → zero | `030.mp3` |
-| 31 | `1.4.04` | Wektor zerowy | `031.mp3` |
-| 32 | `1.4.05` | Odejmowanie = dodaj przeciwny | `032.mp3` |
-| 33 | `1.4.06` | Wskaż a − b | `033.mp3` |
-| 34 | `1.4.07` | Koniec Modułu 1 | `034.mp3` |
-| 35 | `1.e.01` | Punkt (−2, −1) | `035.mp3` |
-| 36 | `1.e.02` | Para współrzędnych | `036.mp3` |
-| 37 | `1.e.03` | Składowe | `037.mp3` |
-| 38 | `1.e.04` | Wektor (2, 1) | `038.mp3` |
-| 39 | `1.e.05` | Kąt prosty | `039.mp3` |
-| 40 | `1.e.06` | Długość | `040.mp3` |
-| 41 | `1.e.07` | Złóż sumę | `041.mp3` |
-| 42 | `1.e.08` | Suma | `042.mp3` |
-| 43 | `1.e.09` | Trójkąt | `043.mp3` |
-| 44 | `1.e.10` | Złóż różnicę | `044.mp3` |
-| 45 | `1.e.11` | Różnica | `045.mp3` |
-| 46 | `1.e.12` | Skalar ujemny | `046.mp3` |
-| 47 | `1.e.13` | Strzałka równoległa | `047.mp3` |
-| 48 | `1.e.14` | Równoległe | `048.mp3` |
-| 49 | `1.e.15` | Prostopadłe | — |
-| 50 | `1.e.16` | Wektor przeciwny | `050.mp3` |
-| 51 | `1.e.17` | Wektor zerowy | `051.mp3` |
-| 52 | `1.e.18` | Długość po skalowaniu | `052.mp3` |
+| 1 | `1.1.02` | Dotknij początku układu | `001.mp3` |
+| 2 | `1.1.03` | Początek O | `002.mp3` |
+| 3 | `1.1.04` | Oś X | `003.mp3` |
+| 4 | `1.1.05` | Dotknij osi X | `004.mp3` |
+| 5 | `1.1.06` | Podziałka osi X | `005.mp3` |
+| 6 | `1.1.07` | Oś Y | `006.mp3` |
+| 7 | `1.1.08` | Dotknij osi Y | `007.mp3` |
+| 8 | `1.1.09` | Współrzędne punktu | `008.mp3` |
+| 9 | `1.1.10` | Wybierz punkt x = 2 | `009.mp3` |
+| 10 | `1.1.11` | Wskaż punkt (−2, −1) | `010.mp3` |
+| 11 | `1.1.12` | Koniec 1.1 | `011.mp3` |
+| 12 | `1.2.02` | Zlokalizuj punkt (2, 3) | `012.mp3` |
+| 13 | `1.2.04` | Wektor zaczepiony | `013.mp3` |
+| 14 | `1.2.05` | Składowa Y | `014.mp3` |
+| 15 | `1.2.06` | Składowa X | `015.mp3` |
+| 16 | `1.2.07` | Moduł wektora | `016.mp3` |
+| 17 | `1.2.08` | Wektor ślizgowy | `017.mp3` |
+| 18 | `1.2.09` | Wektor swobodny | `018.mp3` |
+| 19 | `1.2.10` | Koniec 1.2 | `019.mp3` |
+| 20 | `1.3.01` | Wprowadzenie do skalowania | `020.mp3` |
+| 21 | `1.3.02` | Skalowanie λ > 0 | `021.mp3` |
+| 22 | `1.3.03` | Liczba ujemna | `022.mp3` |
+| 23 | `1.3.04` | Wektor przeciwny | `023.mp3` |
+| 24 | `1.3.05` | Koniec 1.3 | `024.mp3` |
+| 25 | `1.4.01` | Wprowadzenie | `025.mp3` |
+| 26 | `1.4.02` | Metoda trójkąta | `026.mp3` |
+| 27 | `1.4.02b` | Wynik a + b | `027.mp3` |
+| 28 | `1.4.03` | a + (−a) → zero | `028.mp3` |
+| 29 | `1.4.04` | Wektor zerowy | `029.mp3` |
+| 30 | `1.4.05` | Odejmowanie = dodaj przeciwny | `030.mp3` |
+| 31 | `1.4.06` | Wskaż a − b | `031.mp3` |
+| 32 | `1.4.07` | Koniec Modułu 1 | `032.mp3` |
+| 33 | `1.e.01` | Punkt (−2, −1) | `033.mp3` |
+| 34 | `1.e.02` | Para współrzędnych | `034.mp3` |
+| 35 | `1.e.03` | Składowe | `035.mp3` |
+| 36 | `1.e.04` | Wektor (2, 1) | `036.mp3` |
+| 37 | `1.e.05` | Kąt prosty | `037.mp3` |
+| 38 | `1.e.06` | Długość | `038.mp3` |
+| 39 | `1.e.07` | Złóż sumę | `039.mp3` |
+| 40 | `1.e.08` | Suma | `040.mp3` |
+| 41 | `1.e.09` | Trójkąt | `041.mp3` |
+| 42 | `1.e.10` | Złóż różnicę | `042.mp3` |
+| 43 | `1.e.11` | Różnica | `043.mp3` |
+| 44 | `1.e.12` | Skalar ujemny | `044.mp3` |
+| 45 | `1.e.13` | Strzałka równoległa | `045.mp3` |
+| 46 | `1.e.14` | Równoległe | `046.mp3` |
+| 47 | `1.e.15` | Prostopadłe | — |
+| 48 | `1.e.16` | Wektor przeciwny | `048.mp3` |
+| 49 | `1.e.17` | Wektor zerowy | `049.mp3` |
+| 50 | `1.e.18` | Długość po skalowaniu | `050.mp3` |
 
 ## Moduł 2 · lekcja, ścieżka B
 

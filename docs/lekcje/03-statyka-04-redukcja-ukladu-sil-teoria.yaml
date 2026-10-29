@@ -9,31 +9,6 @@ subtitle: "Redukcja układu sił"
 color: "#ff7f50"
 blurb: "Wypadkowa i moment w biegunie, linia działania, równoległobok oraz przeniesienie momentu do innego bieguna."
 kroki:
-  - id: 17.1.01
-    section: 17.1 Redukcja
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 17.1.02
     section: 17.1 Redukcja
     title: Wypadkowa i kręcenie

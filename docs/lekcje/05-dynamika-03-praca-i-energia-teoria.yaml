@@ -9,31 +9,6 @@ subtitle: Praca i energia
 color: "#00d2d3"
 blurb: δW = F · dr, energia kinetyczna i potencjalna, zachowanie E_k + E_p.
 kroki:
-  - id: 14.1.01
-    section: 14.3 Energia
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 14.1.02
     section: 14.3 Energia
     title: Praca jako iloczyn skalarny

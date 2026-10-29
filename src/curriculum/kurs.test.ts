@@ -7,21 +7,21 @@ import { parseKursDocument } from './parseKurs'
 import type { ModuleId, VectorSpec } from './types'
 
 describe('kroki z docs/kurs', () => {
-  it('moduł 1 zaczyna się od aktywacji i dotknięcia O', () => {
+  it('moduł 1 zaczyna się od dotknięcia O', () => {
     const steps = getModule(1).steps
     expect(steps.length).toBeGreaterThan(10)
-    expect(steps[0]?.id).toBe('1.1.01')
-    expect(steps[0]?.goal).toEqual({ type: 'continue' })
-    expect(steps[1]?.goal).toEqual({ type: 'touch', id: 'origin' })
-    expect(steps[1]?.narration.A).toMatch(/Dotknij/)
-    expect(steps[1]?.narration.A).toMatch(/punkt, od którego mierzymy/)
-    expect(steps[1]?.narration.A).not.toBe(steps[1]?.narration.C)
-    expect(steps[1]?.narration.B).toMatch(/dwuwymiarowego układu współrzędnych/)
-    expect(steps[1]?.narration.C).toMatch(/wirtualnym laboratorium/)
-    expect(steps[1]?.scene.showX).toBe(true)
-    expect(steps[1]?.scene.showY).toBe(true)
-    expect(steps[1]?.scene.points.length).toBe(1)
-    expect(steps[1]?.scene.vectors.length).toBe(1)
+    expect(steps.some((step) => step.id === '1.1.01' || step.id === '1.2.01')).toBe(false)
+    expect(steps[0]?.id).toBe('1.1.02')
+    expect(steps[0]?.goal).toEqual({ type: 'touch', id: 'origin' })
+    expect(steps[0]?.narration.A).toMatch(/Dotknij/)
+    expect(steps[0]?.narration.A).toMatch(/punkt, od którego mierzymy/)
+    expect(steps[0]?.narration.A).not.toBe(steps[0]?.narration.C)
+    expect(steps[0]?.narration.B).toMatch(/dwuwymiarowego układu współrzędnych/)
+    expect(steps[0]?.narration.C).toMatch(/wirtualnym laboratorium/)
+    expect(steps[0]?.scene.showX).toBe(true)
+    expect(steps[0]?.scene.showY).toBe(true)
+    expect(steps[0]?.scene.points.length).toBe(1)
+    expect(steps[0]?.scene.vectors.length).toBe(1)
     const skladowe = steps.find((s) => s.section === 'Ćwiczenia' && s.title === 'Składowe')
     expect(skladowe?.narration.A).toMatch(/Q − P/)
     expect(skladowe?.narration.A).toMatch(/miejsca/)
