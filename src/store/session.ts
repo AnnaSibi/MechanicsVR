@@ -9,6 +9,7 @@ import type { ExamAnswer } from '../exam/types'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { PRACTICE_VOICE_SEED, practiceNarrationClip } from '../content/cwiczeniaNarracja'
 import { modul4NarrationClip } from '../content/modul4SciezkaB'
+import { modul5NarrationClip } from '../content/modul5SciezkaB'
 import { narrationClip } from '../content/modul1SciezkaB'
 import { speakNarration, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
@@ -594,6 +595,7 @@ export const useSession = create<SessionState>((set, get) => ({
     const clip =
       narrationClip(moduleId, path, track, step.id) ??
       modul4NarrationClip(moduleId, path, track, step.id) ??
+      modul5NarrationClip(moduleId, path, track, step.id) ??
       practiceNarrationClip(moduleId, track, step.id)
     speakNarration(text, clip, () => {
       if (get().screen !== 'lab') return
