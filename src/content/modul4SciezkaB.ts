@@ -1,5 +1,11 @@
-/** Nagrania ścieżki B w lekcji modułu 4, od 4.1.01. Kroki 4.0.01–4.0.06 nie mają pliku. */
+/** Nagrania ścieżki B w lekcji modułu 4, od suwaka 4.0.01 do 4.c.12. */
 const CLIPS: readonly (readonly [string, string])[] = [
+  ['4.0.01', '161'],
+  ['4.0.02', '162'],
+  ['4.0.03', '163'],
+  ['4.0.04', '164'],
+  ['4.0.05', '165'],
+  ['4.0.06', '166'],
   ['4.1.01', '167'],
   ['4.1.02', '168'],
   ['4.1.03', '169'],
