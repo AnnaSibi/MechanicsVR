@@ -17,7 +17,7 @@ import { useSession } from '../store/session'
 import { Button } from './Button'
 import { EXAM_DIFFICULTY } from '../exam/difficulty'
 import { JumpList } from './JumpList.tsx'
-import { goalCaption } from './goalCopy'
+import { dalejEnabled, equationCard, goalLine } from './lessonCard'
 
 export function LessonHUD() {
   const path = useSession((s) => s.path)
@@ -103,6 +103,15 @@ export function LessonHUD() {
   const modTitle =
     track === 'exam' ? 'Egzamin' : currentModule.dzial ? `${currentModule.dzial} · ${currentModule.subtitle}` : currentModule.subtitle
   const showFormulas = path !== 'A'
+  const equationText = equationCard(step, showFormulas, [
+    liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
+    liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
+    liveCross && (moduleId === 4 || moduleId === 5)
+      ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)}) · |a×b| = ${fmt(length(liveCross), 2)}`
+      : '',
+    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)} · V = ${fmt(Math.abs(liveTriple), 2)}` : '',
+  ])
+  const canNext = dalejEnabled(step.goal)
   const antisymLabel =
     path === 'A' ? 'Włącz lustrzane odbicie kratki' : path === 'B' ? 'Włącz różnicę tabel (kolejność a, b)' : 'Włącz antysymetrię a⊗b − b⊗a'
   const normalizeLabel = path === 'A' ? 'Wyrównaj kolory kratki' : path === 'B' ? 'Normalizacja tabeli' : 'Normalizacja Frobeniusa'
@@ -200,14 +209,13 @@ export function LessonHUD() {
                 <div className="h-full rounded-full bg-cyan-300" style={{ width: `${(current / total) * 100}%` }} />
               </div>
               {step.goal.type === 'touch-all' && (
-                <p className="mb-2 text-xs text-cyan-200">
+                <p className="mb-2 text-xs text-slate-400">
                   Zaznaczono {touched.length} / {step.goal.ids.length}
                 </p>
               )}
               <p className="max-h-[7.5rem] overflow-y-auto font-serif text-[14px] leading-relaxed text-slate-100 hud-scroll">
                 {text || '—'}
               </p>
-              {step.hint && <p className="mt-2 text-xs text-cyan-200/90">{step.hint}</p>}
               {step.scene.lambdaControl && (
                 <label className="mt-2 block text-sm">
                   <span className="text-slate-400">λ = {fmt(lambda, 2)}</span>
@@ -290,36 +298,10 @@ export function LessonHUD() {
                   ))}
                 </div>
               )}
-              {step.scene.formula && showFormulas && (
-                <p className="mt-2 whitespace-pre-line rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-2.5 py-1.5 font-serif text-sm text-cyan-100">
-                  {step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}
-                  {step.scene.formula}
+              {equationText && (
+                <p className="mt-2 whitespace-pre-line rounded-xl border border-sky-300/55 bg-sky-400/10 px-2.5 py-1.5 font-serif text-sm text-sky-50">
+                  {equationText}
                 </p>
-              )}
-              {step.scene.board && (
-                <div className="mt-2 whitespace-pre-line rounded-xl border border-amber-300/25 bg-amber-300/8 px-2.5 py-1.5 text-sm text-amber-50">
-                  <div className="text-[11px] uppercase tracking-[0.16em] text-amber-200/80">{step.scene.board.title}</div>
-                  {step.scene.board.text}
-                </div>
-              )}
-              {showFormulas && (liveLen != null || liveDot != null || liveCross || liveTriple != null) && (
-                <div className="mt-2 space-y-0.5 font-serif text-xs text-cyan-100">
-                  {liveLen != null && <p>|v| = {fmt(liveLen, 2)}</p>}
-                  {liveDot != null && <p>a · b = {fmt(liveDot, 2)}</p>}
-                  {liveCross && (moduleId === 4 || moduleId === 5) && (
-                    <p className="text-amber-100">
-                      {swapCross ? 'b×a' : 'a×b'} = (
-                      {fmt(swapCross ? -liveCross[0] : liveCross[0], 1)},{' '}
-                      {fmt(swapCross ? -liveCross[1] : liveCross[1], 1)},{' '}
-                      {fmt(swapCross ? -liveCross[2] : liveCross[2], 1)}) · |a×b| = {fmt(length(liveCross), 2)}
-                    </p>
-                  )}
-                  {liveTriple != null && moduleId === 5 && (
-                    <p className="text-pink-100">
-                      S = {fmt(liveTriple, 2)} · V = {fmt(Math.abs(liveTriple), 2)}
-                    </p>
-                  )}
-                </div>
               )}
               {step.scene.chips && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -362,8 +344,8 @@ export function LessonHUD() {
                   ))}
                 </div>
               )}
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-                Cel: {step.goalLabel ?? goalCaption(step.goal, areaPhase)}
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+                Cel: {goalLine(step, areaPhase)}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {track !== 'exam' && (
@@ -380,7 +362,12 @@ export function LessonHUD() {
                   </Button>
                 ) : (
                   !isMenu && (
-                    <Button className="ml-auto" size="sm" onClick={next}>
+                    <Button
+                      className="ml-auto disabled:border-slate-600 disabled:bg-slate-700 disabled:text-slate-400"
+                      size="sm"
+                      onClick={next}
+                      disabled={!canNext}
+                    >
                       {last ? 'Zakończ' : 'Dalej'}
                       <ChevronRight size={14} />
                     </Button>
