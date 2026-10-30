@@ -926,42 +926,53 @@ export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<s
   const result = isCross
     ? `S₊ − S₋ = ${cell(n[0])}î ${n[1] < 0 ? '−' : '+'} ${cell(Math.abs(n[1]))}ĵ ${n[2] < 0 ? '−' : '+'} ${cell(Math.abs(n[2]))}k̂`
     : `S₊ − S₋ = ${cell(S)}`
+  const rowName = ['a', 'b', 'c']
   return (
-    <group position={[5.4, 2.6, 0]}>
-      <mesh position={[1.1, -0.15, -0.04]}>
-        <boxGeometry args={[3.4, 2.4, 0.06]} />
-        <meshStandardMaterial color="#0b1220" transparent opacity={0.92} />
+    <group position={[-7.2, 2.35, 0.4]}>
+      <mesh position={[1.35, -0.2, -0.05]}>
+        <boxGeometry args={[4.6, 3.7, 0.08]} />
+        <meshStandardMaterial color="#10192b" />
       </mesh>
-      <WorldLabel position={[1.1, 0.95, 0.04]} fontSize={0.13} color="#67e8f9">
+      <mesh position={[1.35, -0.2, -0.02]}>
+        <boxGeometry args={[4.42, 3.52, 0.02]} />
+        <meshStandardMaterial color="#1a2740" />
+      </mesh>
+      <WorldLabel position={[1.35, 1.22, 0.06]} fontSize={0.18} color="#d6ecff">
         {title}
       </WorldLabel>
+      {!isCross &&
+        rowName.map((name, i) => (
+          <WorldLabel key={name} position={[-0.55, 0.52 - i * 0.42, 0.06]} fontSize={0.18} color="#9ecbff">
+            {name}
+          </WorldLabel>
+        ))}
       {rows.map((row, i) =>
-        row.map((cell, j) => (
-          <WorldLabel key={`${i}${j}`} position={[j * 0.42, 0.45 - i * 0.32, 0.04]} fontSize={0.14} color="#e8eef8">
-            {cell}
+        row.map((value, j) => (
+          <WorldLabel key={`${i}${j}`} position={[j * 0.55, 0.52 - i * 0.42, 0.06]} fontSize={0.2} color="#f8fafc">
+            {value}
           </WorldLabel>
         )),
       )}
       {copy &&
         extra.map((row, i) =>
-          row.map((cell, j) => (
-            <WorldLabel key={`e${i}${j}`} position={[1.4 + j * 0.42, 0.45 - i * 0.32, 0.04]} fontSize={0.14} color="#9aa7c2">
-              {cell}
+          row.map((value, j) => (
+            <WorldLabel key={`e${i}${j}`} position={[1.85 + j * 0.5, 0.52 - i * 0.42, 0.06]} fontSize={0.18} color="#94a3b8">
+              {value}
             </WorldLabel>
           )),
         )}
       {plus && (
-        <WorldLabel position={[1.1, -0.6, 0.04]} fontSize={0.11} color="#5dff8a">
+        <WorldLabel position={[1.35, -1.05, 0.06]} fontSize={0.13} color="#86efac">
           {plusText}
         </WorldLabel>
       )}
       {minus && (
-        <WorldLabel position={[1.1, -0.82, 0.04]} fontSize={0.11} color="#ff6b6b">
+        <WorldLabel position={[1.35, -1.42, 0.06]} fontSize={0.13} color="#fca5a5">
           {minusText}
         </WorldLabel>
       )}
       {(kind === 'cross-result' || kind === 'triple') && (
-        <WorldLabel position={[1.1, -1.08, 0.04]} fontSize={0.12} color="#ffd166">
+        <WorldLabel position={[1.35, -1.78, 0.06]} fontSize={0.16} color="#fde68a">
           {result}
         </WorldLabel>
       )}

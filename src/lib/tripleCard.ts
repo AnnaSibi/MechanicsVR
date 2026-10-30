@@ -1,3 +1,4 @@
+import { permuteTriple } from '../curriculum/permutations'
 import { cross, dot, length, sub } from './vec'
 import type { Pose } from '../store/session'
 
@@ -19,7 +20,8 @@ function term(n: number): string {
 /** Żywy zapis iloczynu mieszanego do niebieskiej ramki. */
 export function tripleCard(
   poses: Record<string, Pose>,
-  mode: 'components' | 'angle' | 'half' | 'sixth',
+  mode: 'components' | 'angle' | 'vectors' | 'perm' | 'half' | 'sixth',
+  permutation = 'abc',
 ): string | null {
   const a = poses.a
   const b = poses.b
@@ -30,10 +32,18 @@ export function tripleCard(
   const dc = sub(c.to, c.from)
   const n = cross(da, db)
   const product = dot(n, dc)
-  const volume = Math.abs(product)
+  const absV = `V = |${num(product)}|`
+  if (mode === 'vectors') {
+    return [`a = ${vec(da)}`, `b = ${vec(db)}`, `c = ${vec(dc)}`, `(a×b) · c = ${num(product)}`, absV].join('\n')
+  }
+  if (mode === 'perm') {
+    const picked = permuteTriple(permutation, da, db, dc)
+    const value = dot(cross(picked.u, picked.v), picked.w)
+    return [`${picked.label} = ${num(value)}`, `V = |${num(value)}|`].join('\n')
+  }
   if (mode === 'half' || mode === 'sixth') {
-    const lines = [`V = (a×b) · c = ${num(product)}`, `V' = V/2 = ${num(product / 2)}`]
-    if (mode === 'sixth') lines.push(`V'' = V'/3 = V/6 = ${num(product / 6)}`)
+    const lines = [`V = |(a×b) · c| = |${num(product)}|`, `V' = V/2 = ${num(Math.abs(product) / 2)}`]
+    if (mode === 'sixth') lines.push(`V'' = V'/3 = V/6 = ${num(Math.abs(product) / 6)}`)
     return lines.join('\n')
   }
   if (mode === 'components') {
@@ -43,7 +53,7 @@ export function tripleCard(
       `a×b = ${vec(n)}`,
       `c = ${vec(dc)}`,
       `(a×b) · c = ${term(n[0] * dc[0])} + ${term(n[1] * dc[1])} + ${term(n[2] * dc[2])} = ${num(product)}`,
-      `V = ${num(volume)}`,
+      absV,
     ].join('\n')
   }
   const base = length(n)
@@ -56,6 +66,6 @@ export function tripleCard(
     `alpha = ${num(alpha)}°`,
     `cos(alpha) = ${num(cos)}`,
     `(a×b) · c = |a×b| |c| cos(alpha) = ${num(product)}`,
-    `V = ${num(volume)}`,
+    absV,
   ].join('\n')
 }

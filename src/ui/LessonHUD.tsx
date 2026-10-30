@@ -105,14 +105,14 @@ export function LessonHUD() {
   const modTitle =
     track === 'exam' ? 'Egzamin' : currentModule.dzial ? `${currentModule.dzial} · ${currentModule.subtitle}` : currentModule.subtitle
   const showFormulas = path !== 'A'
-  const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout) : null
+  const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout, permutation) : null
   const equationText = tripleText ?? equationCard(step, showFormulas, [
     liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
     liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
     liveCross && (moduleId === 4 || moduleId === 5)
       ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)}) · |a×b| = ${fmt(length(liveCross), 2)}`
       : '',
-    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)} · V = ${fmt(Math.abs(liveTriple), 2)}` : '',
+    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)} · V = |${fmt(liveTriple, 2)}|` : '',
   ])
   const canNext = dalejEnabled(step.goal, verdict === 'ok')
   const antisymLabel =

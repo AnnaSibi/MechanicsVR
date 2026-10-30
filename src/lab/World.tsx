@@ -76,7 +76,7 @@ export function World() {
     remapped.a && remapped.b && remapped.c
       ? scalarTriple(poseVec(remapped.a), poseVec(remapped.b), poseVec(remapped.c))
       : 0
-  const planeColor = S >= 0 ? '#ff6b6b' : '#5aa7ff'
+  const planeColor = S >= 0 ? '#ff3b4e' : '#3d8dff'
   const hasStaticCross = scene.vectors.some((v) => v.id === 'cross-fixed' || v.id === 'axb' || v.id === 'cross')
   const pair = scene.parallelogram
 
@@ -99,7 +99,12 @@ export function World() {
         gridTone={envGridTone(vrEnv)}
       />
       {pair && !scene.bivectorToBase && (
-        <ParallelogramFill spec={pair} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : pair.color} />
+        <ParallelogramFill
+          spec={pair}
+          poses={scene.permutationBoard ? remapped : poses}
+          color={scene.permutationBoard ? planeColor : pair.color}
+          opacity={scene.permutationBoard ? 0.42 : undefined}
+        />
       )}
       {scene.snaps.map((z) =>
         z.marker === false ? null : <SnapRing key={z.id} spec={z} dim={scene.dim} />,
@@ -116,7 +121,7 @@ export function World() {
         <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
       )}
       {scene.parallelepiped && !scene.solids && !scene.division && (
-        <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />
+        <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} />
       )}
       {scene.division && scene.parallelepiped && (
         <VolumeDivision key={scene.division} mode={scene.division} spec={scene.parallelepiped} poses={poses} />

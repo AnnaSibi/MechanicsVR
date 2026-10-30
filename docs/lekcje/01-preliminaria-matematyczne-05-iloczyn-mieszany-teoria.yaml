@@ -1413,6 +1413,7 @@ kroki:
         cId: c
       crossProduct: true
       sarrus: triple
+      tripleReadout: vectors
     goal:
       type: continue
   - id: 5.5.02
@@ -1481,10 +1482,7 @@ kroki:
         cId: c
       crossProduct: true
       sarrus: triple
-      formula: |-
-        (a×b)·c = S = 15
-        det = 15
-        |S| = V = 15
+      tripleReadout: vectors
     goal:
       type: continue
   - id: 5.5.03
@@ -1554,6 +1552,7 @@ kroki:
         cId: c
       crossProduct: true
       permutationBoard: true
+      tripleReadout: perm
     goal:
       type: permutation
       count: 4
@@ -1563,7 +1562,7 @@ kroki:
     mode: goal
     narration:
       A: Cztery pinezki leżą na jednej kartce, gdy trzy kroki między nimi dają puste pudełko. Połóż c na ramce a i b.
-      B: "Koplanarność trzech wektorów oznacza, że leżą w jednej płaszczyźnie. Ustaw c w płaszczyźnie wyznaczonej przez a i b. Objętość bryły i iloczyn mieszany wynoszą wtedy zero."
+      B: "Komplanarność trzech wektorów oznacza, że leżą w jednej płaszczyźnie, czyli są współpłaszczyznowe. Ustaw c w płaszczyźnie wyznaczonej przez a i b. Objętość bryły i iloczyn mieszany wynoszą wtedy zero."
       C: Współpłaszczyznowość punktów A, B, C, D jest równoważna komplanarności wektorów AB, AC i AD, czyli [AB, AC, AD] = 0. Ustaw c w płaszczyźnie a i b — objętość i iloczyn mieszany wynoszą wtedy zero.
     scene:
       dim: 3

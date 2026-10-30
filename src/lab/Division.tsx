@@ -114,6 +114,7 @@ type Bundle = {
   tetBEdges: [Vec3, Vec3][]
   tetCEdges: [Vec3, Vec3][]
   tips: BufferGeometry
+  boxEdges: [Vec3, Vec3][]
   diagonal: [Vec3, Vec3][]
   height: [Vec3, Vec3]
   dir: Vec3
@@ -225,6 +226,20 @@ function build(a: Vec3, b: Vec3, c: Vec3): Bundle {
       [4, 3],
     ]),
     tips: triGeo(P(A), P(B), P(C)),
+    boxEdges: edgePairs(pts, [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 6],
+      [2, 6],
+      [1, 4],
+      [2, 5],
+      [3, 4],
+      [3, 5],
+      [6, 7],
+      [4, 7],
+      [5, 7],
+    ]),
     diagonal: [
       [A, B],
       [AC, BC],
@@ -446,7 +461,7 @@ function FractionRow({ geo, elapsed }: { geo: Bundle; elapsed: number }) {
     geos: BufferGeometry[]
     edges: [Vec3, Vec3][]
   }[] = [
-    { id: 'solid-1', at: [-1.35, 0, -0.4], delay: 0.05, label: '1', color: '#ffd166', geos: geo.box, edges: [...geo.nearEdges, ...geo.farEdges] },
+    { id: 'solid-1', at: [-1.6, 0.35, 5.6], delay: 0.05, label: '1', color: '#ffd166', geos: geo.box, edges: geo.boxEdges },
     { id: 'solid-half', at: [-3.15, 0.15, 2.35], delay: 0.55, label: '1/2', color: '#7ee7ff', geos: geo.near, edges: geo.nearEdges },
     { id: 'solid-sixth', at: [3.15, 0.15, 2.35], delay: 1.05, label: '1/6', color: '#ff8ad4', geos: geo.tetA, edges: geo.tetAEdges },
   ]
