@@ -314,6 +314,11 @@ kroki:
     expect(polowki.goal).toMatchObject({ type: 'moved-any', ids: ['a', 'b', 'c'] })
     expect(ostroslup.goal).toEqual({ type: 'touch', id: 'tips' })
     expect(ostroslup.scene.vectors.map((vector) => vector.pick)).toEqual([false, false, false])
+    const sarrusRuch = mixed.find((step) => step.id === '5.5.02')!
+    expect(sarrusRuch.scene.sarrus).toBe('triple')
+    expect(sarrusRuch.scene.integerSnap).toBe(true)
+    expect(sarrusRuch.scene.vectors.map((vector) => vector.constraint)).toEqual(['tip', 'tip', 'tip'])
+    expect(sarrusRuch.goalLabel).toBe('przesuń groty a, b albo c')
     const ulamki = mixed.find((step) => step.id === '5.4.05')!
     expect(ulamki.scene.division).toBe('fractions')
     expect(ulamki.goal).toMatchObject({ type: 'touch-all', ids: ['solid-1', 'solid-half', 'solid-sixth'], ordered: true })

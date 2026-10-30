@@ -1453,6 +1453,8 @@ kroki:
             - 1
           color: "#ffd166"
           label: a
+          constraint: tip
+          grabAnchor: tip
         - id: b
           from:
             - 0
@@ -1464,6 +1466,8 @@ kroki:
             - -1
           color: "#66f0ff"
           label: b
+          constraint: tip
+          grabAnchor: tip
         - id: c
           from:
             - 0
@@ -1475,6 +1479,8 @@ kroki:
             - 0
           color: "#ff8ad4"
           label: c
+          constraint: tip
+          grabAnchor: tip
       snaps: []
       parallelogram:
         aId: a
@@ -1484,8 +1490,10 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      integerSnap: true
       sarrus: triple
       tripleReadout: vectors
+    goalLabel: przesuń groty a, b albo c
     goal:
       type: continue
   - id: 5.5.03
