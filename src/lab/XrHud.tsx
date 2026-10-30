@@ -211,7 +211,7 @@ export function XrHud() {
       : '',
     liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)}` : '',
   ])
-  const canNext = dalejEnabled(step.goal)
+  const canNext = dalejEnabled(step.goal, verdict === 'ok')
   const antisymLabel = path === 'A' ? 'Lustro kratki' : path === 'B' ? 'Różnica tabel' : 'Antysymetria'
   const normalizeLabel = path === 'A' ? 'Wyrównaj kolory' : 'Normalizacja'
 
@@ -465,8 +465,19 @@ export function XrHud() {
       <group position={[0, navY, 0.02]}>
         {track === 'exam' ? (
           <>
-            <XrBtn position={[-0.22, 0, 0]} w={0.36} h={0.11} label="Reset" onClick={reset} />
-            <XrBtn position={[0.28, 0, 0]} w={0.42} h={0.11} label="Pomiń" onClick={skipExamQuestion} />
+            <XrBtn position={[-0.36, 0, 0]} w={0.3} h={0.11} label="Reset" onClick={reset} />
+            <XrBtn position={[0.02, 0, 0]} w={0.34} h={0.11} label="Pomiń" onClick={skipExamQuestion} />
+            {!isMenu && (
+              <XrBtn
+                position={[0.4, 0, 0]}
+                w={0.34}
+                h={0.11}
+                label={last ? 'Zakończ' : 'Dalej'}
+                active={canNext}
+                disabled={!canNext}
+                onClick={next}
+              />
+            )}
           </>
         ) : (
           <>

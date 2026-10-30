@@ -20,12 +20,13 @@ const scene = (partial: Partial<SceneSpec>): SceneSpec =>
   }) as SceneSpec
 
 describe('karta lekcji', () => {
-  it('włącza Dalej tylko przy czytaniu', () => {
+  it('włącza Dalej po poprawnym geście, a przy czytaniu od razu', () => {
     expect(dalejEnabled({ type: 'continue' })).toBe(true)
     expect(dalejEnabled({ type: 'none' })).toBe(true)
     expect(dalejEnabled({ type: 'touch', id: 'origin' })).toBe(false)
+    expect(dalejEnabled({ type: 'touch', id: 'origin' }, true)).toBe(true)
     expect(dalejEnabled({ type: 'snap', objectId: 'b', zoneId: 'z' })).toBe(false)
-    expect(dalejEnabled({ type: 'quiz', options: ['a'], correct: 0 })).toBe(false)
+    expect(dalejEnabled({ type: 'quiz', options: ['a'], correct: 0 }, true)).toBe(true)
   })
 
   it('szary cel bierze podpis kroku albo opis gestu', () => {

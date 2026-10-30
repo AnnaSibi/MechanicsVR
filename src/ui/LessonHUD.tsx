@@ -56,6 +56,7 @@ export function LessonHUD() {
   const vrEnv = useSession((s) => s.vrEnv)
   const setVrEnv = useSession((s) => s.setVrEnv)
   const skipExamQuestion = useSession((s) => s.skipExamQuestion)
+  const verdict = useSession((s) => s.verdict)
   const [vrError, setVrError] = useState<string | null>(null)
   const [taskOpen, setTaskOpen] = useState(() =>
     typeof window === 'undefined' ? true : window.matchMedia('(min-width: 768px)').matches,
@@ -113,7 +114,7 @@ export function LessonHUD() {
       : '',
     liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)} · V = ${fmt(Math.abs(liveTriple), 2)}` : '',
   ])
-  const canNext = dalejEnabled(step.goal)
+  const canNext = dalejEnabled(step.goal, verdict === 'ok')
   const antisymLabel =
     path === 'A' ? 'Włącz lustrzane odbicie kratki' : path === 'B' ? 'Włącz różnicę tabel (kolejność a, b)' : 'Włącz antysymetrię a⊗b − b⊗a'
   const normalizeLabel = path === 'A' ? 'Wyrównaj kolory kratki' : path === 'B' ? 'Normalizacja tabeli' : 'Normalizacja Frobeniusa'
@@ -364,9 +365,22 @@ export function LessonHUD() {
                   <RotateCcw size={14} /> Reset
                 </Button>
                 {track === 'exam' ? (
-                  <Button className="ml-auto" variant="outline" size="sm" onClick={skipExamQuestion}>
-                    Pomiń
-                  </Button>
+                  <>
+                    <Button className="ml-auto" variant="outline" size="sm" onClick={skipExamQuestion}>
+                      Pomiń
+                    </Button>
+                    {!isMenu && (
+                      <Button
+                        className="disabled:border-slate-600 disabled:bg-slate-700 disabled:text-slate-400"
+                        size="sm"
+                        onClick={next}
+                        disabled={!canNext}
+                      >
+                        {last ? 'Zakończ' : 'Dalej'}
+                        <ChevronRight size={14} />
+                      </Button>
+                    )}
+                  </>
                 ) : (
                   !isMenu && (
                     <Button

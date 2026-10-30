@@ -258,6 +258,8 @@ kroki:
     expect(axbCard.bivector).toBe(true)
     expect(axbCard.bivectorAnchor).toBeUndefined()
     expect(s4.scene.parallelogram).toBeUndefined()
+    expect(s4.scene.vectors.map((vector) => vector.id)).toEqual(['c', 'axb'])
+    expect(s4.scene.sumGhost).toBe(false)
     expect(s4.scene.formula).toBe('a×b = (0, 3, 0)\n|a×b| = 3')
     expect(axbCard.color).toBe('#ffb020')
     expect(axbCard.from).toEqual([1.5, 0, 0.5])

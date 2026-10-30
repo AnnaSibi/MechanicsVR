@@ -678,7 +678,6 @@ export function LidCopy({
     normal.lengthSq() > 1e-8
       ? new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), normal.normalize())
       : new Quaternion()
-  const mid = p0.clone().add(p2).multiplyScalar(0.5)
   return (
     <group>
       {drag && (
@@ -726,9 +725,6 @@ export function LidCopy({
         <torusGeometry args={[0.16, 0.018, 10, 28]} />
         <meshStandardMaterial color="#e7fff2" emissive="#5dff8a" emissiveIntensity={drag ? 0.9 : 0.55} />
       </mesh>
-      <WorldLabel position={mid.toArray()} fontSize={0.13} color="#d8ffe8">
-        podstawa
-      </WorldLabel>
     </group>
   )
 }

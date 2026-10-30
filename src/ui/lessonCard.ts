@@ -1,9 +1,10 @@
 import type { Goal, Step } from '../curriculum/types'
 import { goalCaption } from './goalCopy'
 
-/** Dalej prowadzi dalej tylko wtedy, gdy krok nie wymaga gestu na scenie. */
-export function dalejEnabled(goal: Goal): boolean {
-  return goal.type === 'continue' || goal.type === 'none'
+/** Dalej jest od razu przy czytaniu. Przy geście włącza się dopiero po poprawnym wykonaniu. */
+export function dalejEnabled(goal: Goal, solved = false): boolean {
+  if (goal.type === 'continue' || goal.type === 'none') return true
+  return solved
 }
 
 export function goalLine(step: Pick<Step, 'goal' | 'goalLabel'>, areaPhase: 0 | 1 = 0): string {

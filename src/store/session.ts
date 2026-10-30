@@ -148,10 +148,9 @@ function scheduleNext(get: () => SessionState, ms = SUCCEED_MS) {
 }
 
 function succeed(get: () => SessionState, set: SetState) {
-  if (liveLock) return
+  if (get().verdict === 'ok') return
   noteExam(get, set, true)
   set({ verdict: 'ok', feedback: null })
-  scheduleNext(get, SUCCEED_MS)
 }
 
 function fail(get: () => SessionState, set: SetState, text: string, extra?: { chosen?: string }) {
