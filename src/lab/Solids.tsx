@@ -887,11 +887,191 @@ function poseDisp(pose?: Pose): Vec3 {
   return sub(pose.to, pose.from)
 }
 
+function prettyNum(n: number): string {
+  const text = cell(n)
+  return text.startsWith('-') ? `−${text.slice(1)}` : text
+}
+
+function joinTerms(terms: number[]): string {
+  return terms
+    .map((term, index) => {
+      const abs = prettyNum(Math.abs(term))
+      if (index === 0) return term < -1e-8 ? `−${abs}` : prettyNum(term)
+      return term < -1e-8 ? `− ${abs}` : `+ ${prettyNum(term)}`
+    })
+    .join(' ')
+}
+
+function shiftLine(from: [number, number], to: [number, number], amount: number, pad: number): [[number, number], [number, number]] {
+  const dx = to[0] - from[0]
+  const dy = to[1] - from[1]
+  const len = Math.hypot(dx, dy) || 1
+  const ox = (-dy / len) * amount
+  const oy = (dx / len) * amount
+  const ux = (dx / len) * pad
+  const uy = (dy / len) * pad
+  return [
+    [from[0] + ox - ux, from[1] + oy - uy],
+    [to[0] + ox + ux, to[1] + oy + uy],
+  ]
+}
+
+function BoardText({
+  position,
+  children,
+  color,
+  fontSize,
+  anchorX = 'center',
+}: {
+  position: [number, number, number]
+  children: string
+  color: string
+  fontSize: number
+  anchorX?: 'center' | 'left' | 'right'
+}) {
+  return (
+    <Text
+      position={position}
+      font={FONT}
+      fontSize={fontSize}
+      color={color}
+      anchorX={anchorX}
+      anchorY="middle"
+      outlineWidth={fontSize * 0.045}
+      outlineColor="#10192b"
+    >
+      {children}
+    </Text>
+  )
+}
+
+function BoardStroke({ from, to, color }: { from: [number, number]; to: [number, number]; color: string }) {
+  const dir = new Vector3(to[0] - from[0], to[1] - from[1], 0)
+  const len = dir.length()
+  if (len < 1e-4) return null
+  const mid: [number, number, number] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, 0.06]
+  return (
+    <mesh position={mid} quaternion={lookAlong(dir)}>
+      <cylinderGeometry args={[0.022, 0.022, len, 10]} />
+      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.65} />
+    </mesh>
+  )
+}
+
+const ROW_COLORS = ['#ffd166', '#66f0ff', '#ff8ad4']
+const PLUS_LINE = '#3ddc84'
+const MINUS_LINE = '#ff4b5c'
+
+/** Tablica wyznacznika 3×3: siatka, powtórzone kolumny, przekątne Sarrusa i wyniki na końcu wierszy. */
+function TripleSarrus({ a, b, c }: { a: Vec3; b: Vec3; c: Vec3 }) {
+  const rows = [a, b, c]
+  const colW = 0.74
+  const rowH = 0.64
+  const x0 = 0.35
+  const y0 = 0.58
+  const copyGap = 0.26
+  const xOf = (col: number) => x0 + col * colW + (col >= 3 ? copyGap : 0)
+  const yOf = (row: number) => y0 - row * rowH
+  const at = (row: number, col: number): [number, number] => [xOf(col), yOf(row)]
+  const plusTerms = [a[0] * b[1] * c[2], a[1] * b[2] * c[0], a[2] * b[0] * c[1]]
+  const minusTerms = [a[2] * b[1] * c[0], a[0] * b[2] * c[1], a[1] * b[0] * c[2]]
+  const plusSum = plusTerms.reduce((sum, term) => sum + term, 0)
+  const minusSum = minusTerms.reduce((sum, term) => sum + term, 0)
+  const plusLines: [[number, number], [number, number]][] = [
+    [at(0, 0), at(2, 2)],
+    [at(0, 1), at(2, 3)],
+    [at(0, 2), at(2, 4)],
+  ]
+  const minusLines: [[number, number], [number, number]][] = [
+    [at(0, 2), at(2, 0)],
+    [at(0, 3), at(2, 1)],
+    [at(0, 4), at(2, 2)],
+  ]
+  const left = -0.95
+  const right = xOf(4) + 0.55
+  const top = 1.28
+  const bottom = -2.55
+  const cx = (left + right) / 2
+  const cy = (top + bottom) / 2
+  const formula = [
+    { label: 'S₊', expr: joinTerms(plusTerms), total: prettyNum(plusSum), color: PLUS_LINE },
+    { label: 'S₋', expr: joinTerms(minusTerms), total: prettyNum(minusSum), color: MINUS_LINE },
+  ]
+  return (
+    <group>
+      <mesh position={[cx, cy, -0.04]}>
+        <boxGeometry args={[right - left + 0.16, top - bottom + 0.16, 0.05]} />
+        <meshStandardMaterial color="#8eb4d4" emissive="#8eb4d4" emissiveIntensity={0.15} />
+      </mesh>
+      <mesh position={[cx, cy, -0.01]}>
+        <boxGeometry args={[right - left, top - bottom, 0.06]} />
+        <meshStandardMaterial color="#10192b" />
+      </mesh>
+      <BoardText position={[cx, 1.05, 0.08]} fontSize={0.22} color="#e7f2ff">
+        Sarrus
+      </BoardText>
+      <mesh position={[(xOf(2) + xOf(3)) / 2, yOf(1), 0.03]}>
+        <boxGeometry args={[0.025, rowH * 2.35, 0.02]} />
+        <meshStandardMaterial color="#7f9bb8" />
+      </mesh>
+      {rows.map((_, i) => (
+        <BoardText key={`name-${i}`} position={[-0.48, yOf(i), 0.08]} fontSize={0.22} color={ROW_COLORS[i] ?? '#fff'}>
+          {['a', 'b', 'c'][i] ?? ''}
+        </BoardText>
+      ))}
+      {rows.map((row, i) =>
+        [0, 1, 2, 3, 4].map((j) => {
+          const value = row[j < 3 ? j : j - 3] ?? 0
+          const copy = j >= 3
+          return (
+            <group key={`${i}-${j}`}>
+              <mesh position={[xOf(j), yOf(i), 0.025]}>
+                <boxGeometry args={[0.66, 0.5, 0.02]} />
+                <meshStandardMaterial color={copy ? '#1a2942' : '#243656'} />
+              </mesh>
+              <BoardText position={[xOf(j), yOf(i), 0.09]} fontSize={0.22} color={copy ? '#d5e0ee' : '#f8fafc'}>
+                {prettyNum(value)}
+              </BoardText>
+            </group>
+          )
+        }),
+      )}
+      {plusLines.map((line, index) => {
+        const [from, to] = shiftLine(line[0], line[1], 0.055, 0.12)
+        return <BoardStroke key={`p-${index}`} from={from} to={to} color={PLUS_LINE} />
+      })}
+      {minusLines.map((line, index) => {
+        const [from, to] = shiftLine(line[0], line[1], -0.055, 0.12)
+        return <BoardStroke key={`m-${index}`} from={from} to={to} color={MINUS_LINE} />
+      })}
+      <mesh position={[cx, -1.12, 0.03]}>
+        <boxGeometry args={[right - left - 0.35, 0.015, 0.015]} />
+        <meshStandardMaterial color="#7f9bb8" />
+      </mesh>
+      {formula.map((row, index) => (
+        <BoardText key={row.label} position={[left + 0.28, -1.42 - index * 0.46, 0.08]} fontSize={0.17} color={row.color} anchorX="left">
+          {`${row.label}   ${row.expr}   =  ${row.total}`}
+        </BoardText>
+      ))}
+      <BoardText position={[left + 0.28, -2.34, 0.08]} fontSize={0.18} color="#fde68a" anchorX="left">
+        {`S₊ − S₋   =  ${prettyNum(plusSum - minusSum)}`}
+      </BoardText>
+    </group>
+  )
+}
+
 export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<string, Pose> }) {
   const isCross = kind.startsWith('cross')
   const a = poseDisp(poses.a)
   const b = poseDisp(poses.b)
   const c = poseDisp(poses.c)
+  if (!isCross) {
+    return (
+      <group position={[-7.05, 2.85, 2.05]} rotation={[-0.16, 0.78, 0]}>
+        <TripleSarrus a={a} b={b} c={c} />
+      </group>
+    )
+  }
   const hasLive = Boolean(poses.a && poses.b && (isCross || poses.c))
   const rows = isCross
     ? hasLive
