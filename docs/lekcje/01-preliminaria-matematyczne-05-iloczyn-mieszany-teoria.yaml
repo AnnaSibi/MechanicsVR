@@ -854,6 +854,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      angleMark: true
       tripleReadout: angle
     goal:
       type: triple-volume
@@ -926,6 +927,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      angleMark: true
       tripleReadout: angle
     goal:
       type: triple-volume
@@ -998,6 +1000,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      angleMark: true
       tripleReadout: angle
     goal:
       type: triple-volume
@@ -1070,6 +1073,7 @@ kroki:
         bId: b
         cId: c
       crossProduct: true
+      angleMark: true
       tripleReadout: angle
     goal:
       type: triple-volume

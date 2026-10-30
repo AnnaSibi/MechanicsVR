@@ -293,6 +293,9 @@ kroki:
     expect(s9.scene.points).toEqual([])
     expect(s9.scene.angleMark).toBe(true)
     expect(mixed.find((step) => step.id === '5.3.04')?.scene.angleMark).toBe(true)
+    for (const id of ['5.3.05', '5.3.06', '5.3.07', '5.3.08']) {
+      expect(mixed.find((step) => step.id === id)?.scene.angleMark, id).toBe(true)
+    }
     expect(mixed.find((step) => step.id === '5.3.08')?.scene.tripleReadout).toBe('angle')
     const cut = mixed.find((step) => step.id === '5.4.01')!
     expect(cut.scene.division).toBe('cut')
