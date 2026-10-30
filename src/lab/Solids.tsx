@@ -1053,8 +1053,8 @@ function TripleSarrus({ a, b, c }: { a: Vec3; b: Vec3; c: Vec3 }) {
           {`${row.label}   ${row.expr}   =  ${row.total}`}
         </BoardText>
       ))}
-      <BoardText position={[left + 0.28, -2.34, 0.08]} fontSize={0.18} color="#fde68a" anchorX="left">
-        {`S₊ − S₋   =  ${prettyNum(plusSum - minusSum)}`}
+      <BoardText position={[left + 0.28, -2.34, 0.08]} fontSize={0.17} color="#fde68a" anchorX="left">
+        {`S₊ − S₋   =  ${prettyNum(plusSum)} − ${minusSum < -1e-8 ? `(${prettyNum(minusSum)})` : prettyNum(minusSum)}   =  ${prettyNum(plusSum - minusSum)}`}
       </BoardText>
     </group>
   )
