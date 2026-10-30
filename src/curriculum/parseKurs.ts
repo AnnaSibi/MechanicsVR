@@ -21,6 +21,7 @@ const GOAL_TYPES = new Set([
   'orientation',
   'toggle-antisym',
   'moved-both',
+  'moved-any',
   'area-extrema',
   'swap-cross',
   'triple-volume',

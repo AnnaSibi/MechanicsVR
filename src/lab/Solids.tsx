@@ -143,7 +143,9 @@ export function ParallelepipedFill({
     ]
   }, [aP, bP, cP])
   if (!aP || !bP || !cP) return null
-  const fill = color ?? (hot ? '#9af7ff' : '#66f0ff')
+  const signed = scalarTriple(poseVec(aP), poseVec(bP), poseVec(cP))
+  const fill = color ?? (signed < -0.05 ? '#3d8dff' : '#ff3b4e')
+  const glow = color ? 0.2 : signed < -0.05 ? 0.85 : signed > 0.05 ? 0.55 : 0.12
   return (
     <group>
       {faces.map((g, i) => (
@@ -151,7 +153,7 @@ export function ParallelepipedFill({
           <meshStandardMaterial
             color={fill}
             emissive={fill}
-            emissiveIntensity={hot ? 0.62 : 0.16}
+            emissiveIntensity={hot ? Math.max(glow, 0.5) : glow}
             transparent
             opacity={hot ? 0.38 : 0.18}
             side={DoubleSide}

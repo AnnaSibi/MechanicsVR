@@ -37,6 +37,8 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
       return 'włącz antysymetrię'
     case 'moved-both':
       return 'porusz grotami a i b'
+    case 'moved-any':
+      return 'zmień położenie dowolnego wektora'
     case 'area-extrema':
       return areaPhase === 0
         ? 'ustaw maksymalne pole, potem minimalne'
@@ -48,7 +50,7 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
         if (goal.closed) return `ustaw objętość od ${goal.min ?? 0} do ${goal.max ?? 0}`
         return `ustaw ${goal.min ?? 0} < V < ${goal.max ?? 0}`
       }
-      if (goal.mode === 'max') return 'obróć c aż V = Vmax'
+      if (goal.mode === 'max') return 'obróć c aż cosinus wynosi 1'
       if (goal.mode === 'half') return 'obróć c aż V ≈ Vmax/2'
       if (goal.mode === 'zero') return 'ustaw S ≈ 0 (koplanarność)'
       if (goal.mode === 'abs') return `ustaw |[a, b, c]| ≈ ${goal.value ?? 0}`

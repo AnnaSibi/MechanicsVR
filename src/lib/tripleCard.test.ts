@@ -16,6 +16,11 @@ describe('tripleCard', () => {
     )
   })
 
+  it('rozpisuje połowę i szóstą objętości', () => {
+    expect(tripleCard(poses, 'half')).toBe('V = (a×b) · c = 15\nV\' = V/2 = 7.5')
+    expect(tripleCard(poses, 'sixth')).toBe('V = (a×b) · c = 15\nV\' = V/2 = 7.5\nV\'\' = V\'/3 = V/6 = 2.5')
+  })
+
   it('liczy kąt między c a a×b', () => {
     const card = tripleCard(poses, 'angle') ?? ''
     expect(card).toMatch(/\|a×b\| = 5/)

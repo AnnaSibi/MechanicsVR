@@ -299,7 +299,8 @@ kroki:
     expect(mixed.find((step) => step.id === '5.3.08')?.scene.tripleReadout).toBe('angle')
     const cut = mixed.find((step) => step.id === '5.4.01')!
     expect(cut.scene.division).toBe('cut')
-    expect(cut.goal).toMatchObject({ type: 'touch-all', ids: ['a', 'b'], ordered: true })
+    expect(cut.goal).toEqual({ type: 'touch', id: 'cut' })
+    expect(cut.scene.tripleReadout).toBe('half')
     const polowki = mixed.find((step) => step.id === '5.4.02')!
     expect(polowki.scene.division).toBe('halves')
     expect(polowki.narration.B).toMatch(/połow/)
@@ -309,7 +310,9 @@ kroki:
     expect(ostroslup.narration.B).toMatch(/wysokość/)
     const trzy = mixed.find((step) => step.id === '5.4.04')!
     expect(trzy.scene.division).toBe('three')
-    expect(trzy.goal).toMatchObject({ type: 'touch-all', ids: ['origin', 'a', 'b', 'c'] })
+    expect(trzy.goal).toMatchObject({ type: 'touch-all', ids: ['solid-a', 'solid-b', 'solid-c'] })
+    expect(polowki.goal).toMatchObject({ type: 'moved-any', ids: ['a', 'b', 'c'] })
+    expect(ostroslup.goal).toEqual({ type: 'touch', id: 'tips' })
     const ulamki = mixed.find((step) => step.id === '5.4.05')!
     expect(ulamki.scene.division).toBe('fractions')
     expect(ulamki.goal).toMatchObject({ type: 'touch-all', ids: ['solid-1', 'solid-half', 'solid-sixth'], ordered: true })

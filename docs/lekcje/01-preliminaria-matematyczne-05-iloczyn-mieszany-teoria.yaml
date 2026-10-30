@@ -792,7 +792,7 @@ kroki:
     mode: goal
     narration:
       A: Obróć trzecią strzałkę, aż pudełko będzie największe. Największe jest, gdy stoi prosto na ramce.
-      B: Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy i kosynus kąta wynosi 1.
+      B: Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy c jest prostopadłe do podstawy i cosinus kąta wynosi 1.
       C: Długości wektorów pozostają stałe. Obróć c tak, żeby bryła miała jak największą objętość. Dzieje się tak, gdy jest on prostopadły do podstawy — cos α wynosi wtedy 1. Gdy c przechyla się od kierunku prostopadłego w stronę płaszczyzny podstawy, α rośnie od 0° do 90°, a geometryczna objętość maleje do zera.
     hint: Chwyć grot c i obracaj, aż strzałka a×b i c będą prawie równoległe.
     scene:
@@ -1011,7 +1011,7 @@ kroki:
     mode: goal
     narration:
       A: Zamień stronę trzeciej strzałki. Pudełko wygląda tak samo, liczba zmienia znak.
-      B: "Obróć c na drugą stronę płaszczyzny podstawy. Kąt z kierunkiem a×b robi się rozwarty, cosinus jest ujemny i iloczyn mieszany zmienia znak. Geometryczna objętość zostaje wartością bezwzględną."
+      B: "Obróć c na drugą stronę płaszczyzny podstawy. Kąt z kierunkiem a×b robi się rozwarty, cosinus jest ujemny i iloczyn mieszany zmienia znak. Geometryczna objętość zostaje wartością."
       C: Obróć wektor c tak, żeby przeszedł na drugą stronę płaszczyzny podstawy — kąt pomiędzy wektorem c a kierunkiem a×b będzie wtedy rozwarty, a cos α będzie ujemny. Cały iloczyn mieszany również zmienił znak na minus. Geometryczna objętość nadal jest wartością bezwzględną iloczynu mieszanego. Zmiana znaku oznacza zmianę orientacji uporządkowanej trójki wektorów.
     hint: Przenieś c pod płaszczyznę podstawy, aż S < 0.
     scene:
@@ -1084,7 +1084,7 @@ kroki:
     mode: goal
     narration:
       A: "Wróćmy do plusa. Przekątna łączy groty a i b. Dotknij ich po kolei, a pudełko przetnie się na pół."
-      B: "Wróćmy do dodatniego znaku. Przekątna podstawy łączy groty a i b. Dotknij ich po kolei: płaszczyzna cięcia pójdzie wzdłuż tej przekątnej i wzdłuż c, a równoległościan rozdzieli się na dwa graniastosłupy."
+      B: "Przekątna podstawy łączy groty wektorów a i b. Razem z krawędzią równoległościanu tworzy płaszczyznę przecięcia bryły na pół. Przecięcie tworzy dwa graniastosłupy. Dotknij płaszczyznę cięcia."
       C: "Wróćmy do przypadku dodatniego. Taką bryłę możemy podzielić na mniejsze części. Dotknij grotów a i b. Przekątna podstawy wyznacza cięcie, a równoległościan rozpada się na dwa graniastosłupy o trójkątnej podstawie."
     hint: "Najpierw grot a, potem grot b. Po obu dotknięciach bryła sama się rozsuwa."
     wrongText: "Najpierw a, potem b."
@@ -1124,20 +1124,19 @@ kroki:
         bId: b
         cId: c
       division: cut
+      tripleReadout: half
+    goalLabel: dotknij płaszczyznę cięcia
     goal:
-      type: touch-all
-      ids:
-        - a
-        - b
-      ordered: true
+      type: touch
+      id: cut
 
   - id: 5.4.02
     section: 5.4 Czworościan 1/6
     title: Dwie równe połówki
-    mode: explore
+    mode: goal
     narration:
       A: "Dwie połówki mają trójkątne dna o tym samym polu i tę samą wysokość. Każda to połowa pudełka."
-      B: "Przekątna dzieli równoległobok podstawy na dwa trójkąty o równym polu. Oba graniastosłupy mają tę samą wysokość, więc każdy ma połowę objętości równoległościanu."
+      B: "Przekątna dzieli równoległobok podstawy na dwa trójkąty o równym polu. Oba graniastosłupy mają tę samą wysokość, więc każdy ma połowę objętości równoległościanu. Zmień położenie wektorów i zaobserwuj zmiany objętości."
       C: "Przekątna podstawy przepoławia pole równoległoboku. Graniastosłup o trójkątnej podstawie ma objętość równą polu trójkąta razy wysokość, czyli połowę wartości bezwzględnej iloczynu mieszanego."
     scene:
       dim: 3
@@ -1159,25 +1158,36 @@ kroki:
           to: [2, 0, 1]
           color: "#ffd166"
           label: a
+          constraint: tip
+          grabAnchor: tip
         - id: b
           from: [0, 0, 0]
           to: [3, 0, -1]
           color: "#66f0ff"
           label: b
+          constraint: tip
+          grabAnchor: tip
         - id: c
           from: [0, 0, 0]
           to: [-1, 3, 0]
           color: "#ff8ad4"
           label: c
+          constraint: tip
+          grabAnchor: tip
       snaps: []
       parallelepiped:
         aId: a
         bId: b
         cId: c
       division: halves
-      formula: "V(graniastosłup) = ½ |(a×b)·c|"
+      tripleReadout: half
+    goalLabel: zmień położenie dowolnego wektora
     goal:
-      type: continue
+      type: moved-any
+      ids:
+        - a
+        - b
+        - c
 
   - id: 5.4.03
     section: 5.4 Czworościan 1/6
@@ -1185,7 +1195,7 @@ kroki:
     mode: explore
     narration:
       A: "Zostaje jedna połówka. Ostrosłup na tym samym trójkącie i o tej samej wysokości ma jedną trzecią tej połówki, czyli jedną szóstą pudełka."
-      B: "Zostaje graniastosłup o trójkątnej podstawie. Jego objętość to pole podstawy razy wysokość, czyli połowa równoległościanu. Ostrosłup o tej samej podstawie i tej samej wysokości ma jedną trzecią tej objętości. Dlatego ma jedną szóstą równoległościanu."
+      B: "Objętość graniastosłupa o trójkątnej podstawie to pole podstawy razy wysokość, czyli połowa objętości równoległościanu. Ostrosłup o tej samej podstawie i tej samej wysokości ma jedną trzecią tej objętości. Dlatego czworościan rozpięty na wektorach a, b i c ma jedną szóstą objętości równoległościanu."
       C: "Graniastosłup trójkątny ma objętość połowy |(a×b)·c|. Ostrosłup o podstawie tego trójkąta i o tej samej wysokości ma jedną trzecią objętości graniastosłupa, czyli jedną szóstą. To czworościan zbudowany na a, b i c."
     scene:
       dim: 3
@@ -1223,9 +1233,11 @@ kroki:
         bId: b
         cId: c
       division: pyramid
-      formula: "V(ostrosłup) = ⅓ · pole · h = ⅙ |(a×b)·c|"
+      tripleReadout: sixth
+    goalLabel: dotknij płaszczyznę przez groty a, b i c
     goal:
-      type: continue
+      type: touch
+      id: tips
 
   - id: 5.4.04
     section: 5.4 Czworościan 1/6
@@ -1233,7 +1245,7 @@ kroki:
     mode: goal
     narration:
       A: "Połówka rozpada się na trzy ostrosłupy o tej samej wielkości. Różowy stoi na a, b i c. Dotknij O oraz grotów."
-      B: "Graniastosłup dzieli się na trzy ostrosłupy o tej samej objętości. Jeden z nich jest zbudowany bezpośrednio na wektorach a, b i c. Dotknij jego wierzchołków: O oraz końców a, b i c."
+      B: "Widzimy podział graniastosłupa na trzy ostrosłupy o tej samej objętości. Jeden z nich jest zbudowany bezpośrednio na wektorach a, b i c. Wskaż 3 powstałe figury."
       C: "Trzy ostrosłupy wypełniają graniastosłup bez szczelin i mają tę samą objętość. Czworościan na a, b i c jest jednym z nich. Dotknij jego wierzchołków."
     hint: "Dotknij O oraz grotów a, b i c."
     scene:
@@ -1272,14 +1284,14 @@ kroki:
         bId: b
         cId: c
       division: three
-      formula: "3 × ⅙ = ½"
+      tripleReadout: sixth
+    goalLabel: dotknij trzy ostrosłupy
     goal:
       type: touch-all
       ids:
-        - origin
-        - a
-        - b
-        - c
+        - solid-a
+        - solid-b
+        - solid-c
 
   - id: 5.4.05
     section: 5.4 Czworościan 1/6

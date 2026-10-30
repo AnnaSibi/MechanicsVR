@@ -200,7 +200,7 @@ export type SceneSpec = {
   /** Łuk kąta między c a a×b. */
   angleMark?: boolean
   /** Żywa niebieska ramka iloczynu mieszanego. */
-  tripleReadout?: 'components' | 'angle'
+  tripleReadout?: 'components' | 'angle' | 'half' | 'sixth'
   /** Przełącznik dzielenia tablicy przez normę Frobeniusa. Przed lekcją o tej normie zostaje wyłączony. */
   normalizeToggle?: boolean
   /** Kreski składowych a i b na osiach, żeby komórka kratki była iloczynem dwóch kresek. */
@@ -233,6 +233,7 @@ export type Goal =
   | { type: 'orientation'; mode: 'parallel' | 'perpendicular'; aId: string; bId: string }
   | { type: 'toggle-antisym' }
   | { type: 'moved-both'; ids: string[] }
+  | { type: 'moved-any'; ids: string[] }
   | { type: 'area-extrema' }
   | { type: 'swap-cross' }
   | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' | 'abs' | 'band'; value?: number; min?: number; max?: number; closed?: boolean }

@@ -270,6 +270,10 @@ function maybeAdvanceFromLive(
     if (goal.ids.every((id) => get().movedIds.includes(id))) succeed(get, set)
     return
   }
+  if (goal.type === 'moved-any') {
+    if (goal.ids.some((id) => get().movedIds.includes(id))) succeed(get, set)
+    return
+  }
   if (goal.type === 'area-extrema') {
     const a = poses.a
     const b = poses.b
@@ -312,7 +316,10 @@ function maybeAdvanceFromLive(
     const vmax = length(cross(da, db)) * length(dc)
     if (vmax < 0.4) return
     const ratio = Math.abs(S) / vmax
-    if (goal.mode === 'max' && ratio >= 0.9) succeed(get, set)
+    if (goal.mode === 'max') {
+      if (get().movedIds.includes('c') && ratio >= 0.995) succeed(get, set)
+      return
+    }
     if (goal.mode === 'half' && Math.abs(ratio - 0.5) <= 0.12) succeed(get, set)
     if (goal.mode === 'zero' && ratio <= 0.08) succeed(get, set)
     if (goal.mode === 'negative' && S < -0.12 * vmax) succeed(get, set)

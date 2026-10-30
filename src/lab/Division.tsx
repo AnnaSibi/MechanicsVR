@@ -111,6 +111,9 @@ type Bundle = {
   nearEdges: [Vec3, Vec3][]
   farEdges: [Vec3, Vec3][]
   tetAEdges: [Vec3, Vec3][]
+  tetBEdges: [Vec3, Vec3][]
+  tetCEdges: [Vec3, Vec3][]
+  tips: BufferGeometry
   diagonal: [Vec3, Vec3][]
   height: [Vec3, Vec3]
   dir: Vec3
@@ -205,6 +208,23 @@ function build(a: Vec3, b: Vec3, c: Vec3): Bundle {
       [1, 3],
       [2, 3],
     ]),
+    tetBEdges: edgePairs(pts, [
+      [1, 2],
+      [2, 5],
+      [5, 1],
+      [1, 3],
+      [2, 3],
+      [5, 3],
+    ]),
+    tetCEdges: edgePairs(pts, [
+      [1, 5],
+      [5, 4],
+      [4, 1],
+      [1, 3],
+      [5, 3],
+      [4, 3],
+    ]),
+    tips: triGeo(P(A), P(B), P(C)),
     diagonal: [
       [A, B],
       [AC, BC],
@@ -250,44 +270,71 @@ export function VolumeDivision({
       geo.cut,
       geo.baseNear,
       geo.baseFar,
+      geo.tips,
     ]
     return () => all.forEach((g) => g.dispose())
   }, [geo])
 
-  const touched = useSession((s) => s.touched)
-  const armed = mode !== 'cut' || (touched.includes('a') && touched.includes('b'))
+  const touch = useSession((s) => s.touch)
+  const clickToPlay = mode === 'halves' || mode === 'pyramid'
+  const [started, setStarted] = useState(false)
+  const playing = mode === 'three' || mode === 'fractions' || (clickToPlay && started)
   const [elapsed, setElapsed] = useState(0)
   const start = useRef<number | null>(null)
-  const fired = useRef(false)
 
   useFrame(({ clock }) => {
-    if (!armed) {
+    if (!playing) {
       start.current = null
-      fired.current = false
-      setElapsed(clock.elapsedTime)
       return
     }
     if (start.current == null) start.current = clock.elapsedTime
-    const t = clock.elapsedTime - start.current
-    setElapsed(t)
-    if (mode === 'cut' && t > 3.45 && !fired.current) {
-      fired.current = true
-      useSession.getState().advanceAfterDivision()
-    }
+    setElapsed(clock.elapsedTime - start.current)
   })
 
-  if (mode === 'fractions') return <FractionRow geo={geo} elapsed={armed ? elapsed : 0} />
-  if (mode === 'pyramid' || mode === 'three') {
-    return <PyramidSplit geo={geo} elapsed={elapsed} fan={mode === 'three'} />
+  function cutClick() {
+    touch('cut')
+    if (clickToPlay) setStarted(true)
   }
 
-  const opening = mode === 'halves' ? ease(elapsed / 1.9) : ease((elapsed - 0.85) / 1.7)
-  const sep = mode === 'cut' && !armed ? 0 : opening
-  const plane = mode === 'cut' ? (armed ? Math.max(0, 1 - opening) * ease(elapsed / 0.7) : 0.22 + 0.18 * Math.sin(elapsed * 3)) : 0.15 * (1 - sep)
-  const showBox = sep < 0.04
-  const gap = 1.7 * sep
+  if (mode === 'fractions') return <FractionRow geo={geo} elapsed={playing ? elapsed : 0} />
+  if ((mode === 'pyramid' && started) || mode === 'three') {
+    return (
+      <PyramidSplit
+        geo={geo}
+        elapsed={elapsed}
+        fan={mode === 'three'}
+        onTips={() => touch('tips')}
+      />
+    )
+  }
+  if (mode === 'pyramid') {
+    return (
+      <group>
+        <Glass geos={geo.near} color="#9ad7ff" opacity={0.28} />
+        <Edges pairs={geo.nearEdges} color="#e7fbff" />
+        <group onClick={(e) => { e.stopPropagation(); cutClick() }}>
+          <Glass geos={[geo.cut]} color="#ffffff" opacity={0.55} pick />
+        </group>
+        <mesh
+          geometry={geo.tips}
+          onClick={(e) => {
+            e.stopPropagation()
+            touch('tips')
+            setStarted(true)
+          }}
+        >
+          <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.35} transparent opacity={0.45} side={DoubleSide} depthWrite={false} />
+        </mesh>
+      </group>
+    )
+  }
+
+  const opening = started ? ease(elapsed / 1.9) : 0
+  const showBox = opening < 0.04
+  const gap = 1.7 * opening
   const nearAt = shift([0, 0, 0], geo.dir, -gap)
   const farAt = shift([0, 0, 0], geo.dir, gap)
+  const marked = opening > 0.9
 
   return (
     <group>
@@ -303,69 +350,86 @@ export function VolumeDivision({
             <Glass geos={geo.near} color="#7ee7ff" opacity={0.34} />
             <Glass geos={[geo.baseNear]} color="#ffd166" opacity={0.55} />
             <Edges pairs={geo.nearEdges} color="#e7fbff" />
-            <WorldLabel position={shift(geo.labelNear, [0, 1, 0], 0.55)} fontSize={0.2} color="#bff6ff">
-              1/2
-            </WorldLabel>
+            {marked && (
+              <WorldLabel position={shift(geo.labelNear, [0, 1, 0], 0.55)} fontSize={0.22} color="#bff6ff">
+                V'
+              </WorldLabel>
+            )}
           </group>
           <group position={farAt}>
             <Glass geos={geo.far} color="#ffd166" opacity={0.3} />
             <Glass geos={[geo.baseFar]} color="#5dff8a" opacity={0.5} />
             <Edges pairs={geo.farEdges} color="#fff1c4" />
-            <WorldLabel position={shift(geo.labelFar, [0, 1, 0], 0.55)} fontSize={0.2} color="#ffe29a">
-              1/2
-            </WorldLabel>
+            {marked && (
+              <WorldLabel position={shift(geo.labelFar, [0, 1, 0], 0.55)} fontSize={0.22} color="#ffe29a">
+                V'
+              </WorldLabel>
+            )}
           </group>
         </>
       )}
-      <Glass geos={[geo.cut]} color="#ffffff" opacity={plane * 0.42} />
+      <group onClick={(e) => { e.stopPropagation(); cutClick() }}>
+        <Glass geos={[geo.cut]} color="#ffffff" opacity={showBox ? 0.62 : 0.2} pick />
+      </group>
       <Edges pairs={geo.diagonal} color="#ffffff" radius={0.028} />
     </group>
   )
 }
 
-function PyramidSplit({ geo, elapsed, fan }: { geo: Bundle; elapsed: number; fan: boolean }) {
-  const grow = fan ? 1 : ease((elapsed - 4) / 2.4)
-  const split = fan ? ease(elapsed / 2.4) : ease((elapsed - 8) / 2.8)
-  const shell = fan ? 0.05 : 0.3 * (1 - split)
-  const travel = (fan ? 2.5 : 2.15) * split
-  const caption = fan
-    ? 'trzy ostrosłupy o tej samej objętości'
-    : elapsed < 4
-      ? 'graniastosłup = pole × wysokość = 1/2'
-      : elapsed < 8
-        ? 'ta sama podstawa i ta sama wysokość'
-        : 'ostrosłup = 1/3 graniastosłupa = 1/6'
+function PyramidSplit({
+  geo,
+  elapsed,
+  fan,
+  onTips,
+}: {
+  geo: Bundle
+  elapsed: number
+  fan: boolean
+  onTips: () => void
+}) {
+  const touch = useSession((s) => s.touch)
+  const grow = fan ? 1 : ease(elapsed / 1.6)
+  const split = fan ? 1 : ease((elapsed - 1.8) / 2.2)
+  const shell = fan ? 0 : 0.28 * (1 - split)
+  const travel = 2.2 * split
+  const showMark = !fan && split > 0.85
+  const pieces: { id: string; geos: BufferGeometry[]; edges: [Vec3, Vec3][]; color: string; at: Vec3 }[] = [
+    { id: 'solid-a', geos: geo.tetA, edges: geo.tetAEdges, color: '#ff8ad4', at: [0, 0, 0] },
+    { id: 'solid-b', geos: geo.tetB, edges: geo.tetBEdges, color: '#5dff8a', at: scale(geo.slideA, travel) },
+    { id: 'solid-c', geos: geo.tetC, edges: geo.tetCEdges, color: '#66f0ff', at: scale(geo.slideB, travel) },
+  ]
   return (
     <group>
-      <Glass geos={geo.near} color="#9ad7ff" opacity={shell} />
-      <Glass geos={[geo.baseNear]} color="#ffd166" opacity={0.42 * (1 - 0.4 * split)} />
-      {split < 0.85 && <Edges pairs={[geo.height]} color="#ffffff" radius={0.022} />}
-      <group>
-        <Glass geos={geo.tetA} color="#ff8ad4" opacity={0.5 * grow} />
-        <Edges pairs={geo.tetAEdges} color="#ffd0ea" radius={0.022} />
-        <WorldLabel position={shift(geo.labelNear, [0, 1, 0], 0.85)} fontSize={0.16} color="#ffd0ea">
-          {fan ? '1/6 · a, b, c' : grow > 0.4 ? 'ostrosłup' : 'graniastosłup'}
-        </WorldLabel>
-      </group>
-      <group position={shift([0, 0, 0], geo.slideA, travel)}>
-        <Glass geos={geo.tetB} color="#5dff8a" opacity={0.5 * split} />
-        {split > 0.35 && (
-          <WorldLabel position={shift(geo.labelNear, geo.slideA, 0.2)} fontSize={0.16} color="#c8ffd8">
-            1/6
-          </WorldLabel>
-        )}
-      </group>
-      <group position={shift([0, 0, 0], geo.slideB, travel)}>
-        <Glass geos={geo.tetC} color="#66f0ff" opacity={0.5 * split} />
-        {split > 0.35 && (
-          <WorldLabel position={shift(geo.labelFar, geo.slideB, 0.15)} fontSize={0.16} color="#c9f7ff">
-            1/6
-          </WorldLabel>
-        )}
-      </group>
-      <WorldLabel position={[0.2, 3.45, 0.4]} fontSize={0.15} color="#f4f7ff">
-        {caption}
-      </WorldLabel>
+      {shell > 0.02 && <Glass geos={geo.near} color="#9ad7ff" opacity={shell} />}
+      {pieces.map((piece) => (
+        <group
+          key={piece.id}
+          position={piece.at}
+          onClick={(e) => {
+            e.stopPropagation()
+            touch(piece.id)
+          }}
+        >
+          <Glass geos={piece.geos} color={piece.color} opacity={0.45 * (fan ? 1 : grow)} pick />
+          <Edges pairs={piece.edges} color="#f7fbff" radius={0.028} />
+          {showMark && (
+            <WorldLabel position={[0.15, 0.85, 0.1]} fontSize={0.2} color={piece.color} onClick={() => touch(piece.id)}>
+              V''
+            </WorldLabel>
+          )}
+        </group>
+      ))}
+      {!fan && (
+        <mesh
+          geometry={geo.tips}
+          onClick={(e) => {
+            e.stopPropagation()
+            onTips()
+          }}
+        >
+          <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.25} transparent opacity={0.28} side={DoubleSide} depthWrite={false} />
+        </mesh>
+      )}
     </group>
   )
 }

@@ -17,7 +17,10 @@ function term(n: number): string {
 }
 
 /** Żywy zapis iloczynu mieszanego do niebieskiej ramki. */
-export function tripleCard(poses: Record<string, Pose>, mode: 'components' | 'angle'): string | null {
+export function tripleCard(
+  poses: Record<string, Pose>,
+  mode: 'components' | 'angle' | 'half' | 'sixth',
+): string | null {
   const a = poses.a
   const b = poses.b
   const c = poses.c
@@ -28,6 +31,11 @@ export function tripleCard(poses: Record<string, Pose>, mode: 'components' | 'an
   const n = cross(da, db)
   const product = dot(n, dc)
   const volume = Math.abs(product)
+  if (mode === 'half' || mode === 'sixth') {
+    const lines = [`V = (a×b) · c = ${num(product)}`, `V' = V/2 = ${num(product / 2)}`]
+    if (mode === 'sixth') lines.push(`V'' = V'/3 = V/6 = ${num(product / 6)}`)
+    return lines.join('\n')
+  }
   if (mode === 'components') {
     return [
       `a = ${vec(da)}`,
