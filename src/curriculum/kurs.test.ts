@@ -313,6 +313,7 @@ kroki:
     expect(trzy.goal).toMatchObject({ type: 'touch-all', ids: ['solid-a', 'solid-b', 'solid-c'] })
     expect(polowki.goal).toMatchObject({ type: 'moved-any', ids: ['a', 'b', 'c'] })
     expect(ostroslup.goal).toEqual({ type: 'touch', id: 'tips' })
+    expect(ostroslup.scene.vectors.map((vector) => vector.pick)).toEqual([false, false, false])
     const ulamki = mixed.find((step) => step.id === '5.4.05')!
     expect(ulamki.scene.division).toBe('fractions')
     expect(ulamki.goal).toMatchObject({ type: 'touch-all', ids: ['solid-1', 'solid-half', 'solid-sixth'], ordered: true })

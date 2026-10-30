@@ -327,7 +327,13 @@ export function VolumeDivision({
       <group>
         <Glass geos={geo.near} color="#9ad7ff" opacity={0.28} />
         <Edges pairs={geo.nearEdges} color="#e7fbff" />
-        <group onClick={(e) => { e.stopPropagation(); cutClick() }}>
+        <group
+          onClick={(e) => {
+            e.stopPropagation()
+            touch('tips')
+            setStarted(true)
+          }}
+        >
           <Glass geos={[geo.cut]} color="#ffffff" opacity={0.55} pick />
         </group>
         <mesh
