@@ -291,7 +291,7 @@ export function VolumeDivision({
   }, [geo])
 
   const touch = useSession((s) => s.touch)
-  const clickToPlay = mode === 'halves' || mode === 'pyramid'
+  const clickToPlay = mode === 'cut' || mode === 'halves' || mode === 'pyramid'
   const [started, setStarted] = useState(false)
   const playing = mode === 'three' || mode === 'fractions' || (clickToPlay && started)
   const [elapsed, setElapsed] = useState(0)
