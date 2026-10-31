@@ -329,16 +329,53 @@ describe('poprawność merytoryczna ćwiczeń', () => {
       }
       const actions = steps.filter((s) => s.id.startsWith('5.5q.'))
       expect(actions).toHaveLength(5)
-      const answers = actions.map((step) => {
+      for (const step of actions) {
         expect(step.goal.type).toBe('quiz')
-        if (step.goal.type !== 'quiz') return ''
+        if (step.goal.type !== 'quiz') continue
         expect(step.goal.options).toEqual(grid)
+        expect(grid, `seed ${seed}`).toContain(step.goal.options[step.goal.correct])
         expect(step.title, `seed ${seed}`).not.toBe(step.goal.options[step.goal.correct])
-        return step.goal.options[step.goal.correct]
-      })
-      const label = (k: number) => grid[[-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].indexOf(k)]
-      expect(answers.slice().sort()).toEqual([label(-M), label(-M), label(-M), label(2 * M), label(0)].sort())
+      }
+      for (const id of ['a', 'b', 'c'] as const) {
+        for (const n of disp(estimate, id)) expect(Math.abs(n), `seed ${seed}`).toBeLessThanOrEqual(3)
+      }
     }
+    const first = buildPractice(5, 1).steps.find((s) => s.id === '5.5d')!
+    const second = buildPractice(5, 2).steps.find((s) => s.id === '5.5d')!
+    const scales = (step: Step) => [disp(step, 'a'), disp(step, 'b'), disp(step, 'c')].flat().join(',')
+    expect(scales(first)).not.toBe(scales(second))
+  })
+
+  it('ćwiczenia 5.1–5.4 losują wektory z zakresu dokumentacji', () => {
+    const inRange = (step: Step, limit: number) => {
+      for (const id of ['a', 'b', 'c']) {
+        for (const n of disp(step, id)) expect(Math.abs(n)).toBeLessThanOrEqual(limit)
+      }
+    }
+    const draw = (seed: number, id: string) => buildPractice(5, seed).steps.find((s) => s.id === id)!
+    expect(draw(1, '5.1d').scene.vectorTargets).not.toEqual(draw(2, '5.1d').scene.vectorTargets)
+    let flat = 0
+    let thick = 0
+    for (let seed = 1; seed <= 24; seed++) {
+      const step = draw(seed, '5.1d')
+      inRange(step, 5)
+      if (Math.abs(scalarTriple(disp(step, 'a'), disp(step, 'b'), disp(step, 'c'))) < 0.001) flat += 1
+      else thick += 1
+    }
+    expect(flat).toBeGreaterThan(0)
+    expect(thick).toBeGreaterThan(0)
+    const boxA = draw(3, '5.2a')
+    const boxB = draw(9, '5.2a')
+    inRange(boxA, 5)
+    expect(disp(boxA, 'a').join(',')).not.toBe(disp(boxB, 'a').join(','))
+    const target = draw(3, '5.2b')
+    inRange(target, 5)
+    if (target.goal.type === 'triple-volume') expect(target.goal.value).toBeGreaterThan(0)
+    const shape = draw(4, '5.4a')
+    inRange(shape, 4)
+    const matrix = draw(8, '5.3b')
+    inRange(matrix, 5)
+    expect(Math.abs(scalarTriple(disp(matrix, 'a'), disp(matrix, 'b'), disp(matrix, 'c')))).toBeGreaterThanOrEqual(1)
   })
 
   it('w 4.4c a×b nie jest zerem — da się ustawić złoty wektor', () => {

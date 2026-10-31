@@ -727,10 +727,10 @@ export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) 
               <sphereGeometry args={[f.r * 0.95, 16, 12]} />
               <meshStandardMaterial color={SKIN} roughness={0.45} />
             </mesh>
-            <Bone from={[0.62, 0.06, f.z * 0.72]} to={[1.15, 0.07, f.z * 0.72]} radius={f.r * 0.92} />
-            <Bone from={[1.15, 0.07, f.z * 0.72]} to={[1.62, 0.07, f.z * 0.72]} radius={f.r * 0.78} />
-            <Bone from={[1.62, 0.07, f.z * 0.72]} to={[2.0, 0.07, f.z * 0.72]} radius={f.r * 0.64} />
-            <mesh position={[2.0, 0.07, f.z * 0.72]}>
+            <Bone from={[0.62, 0.06, f.z * 0.72]} to={[1.12, 0.1, f.z * 0.72]} radius={f.r * 0.92} />
+            <Bone from={[1.12, 0.1, f.z * 0.72]} to={[1.42, 0.1 + f.curl * 0.42, f.z * 0.72]} radius={f.r * 0.78} />
+            <Bone from={[1.42, 0.1 + f.curl * 0.42, f.z * 0.72]} to={[1.36, 0.1 + f.curl * 0.95, f.z * 0.72]} radius={f.r * 0.64} />
+            <mesh position={[1.36, 0.1 + f.curl * 0.95, f.z * 0.72]}>
               <sphereGeometry args={[f.r * 0.62, 12, 10]} />
               <meshStandardMaterial color={SKIN} roughness={0.4} />
             </mesh>

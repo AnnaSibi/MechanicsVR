@@ -72,24 +72,24 @@ Ustaw czerwony wektor c według tablicy. Na scenie widoczny jest wynikowy iloczy
 Czy wektory te są komplanarne? Wybierz tak albo nie.
 Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
 Dane są dwa wektory i docelowa objętość. Zanim trafisz w V gwiazdka, ustaw c tak, by V równało się 0. Trzeci wektor leży wtedy w płaszczyźnie dwóch pozostałych.
-Ustaw trzeci wektor tak, by objętość, moduł V, wynosiła 4. Znak wyniku może być dodatni albo ujemny. Ważna jest wartość bezwzględna.
-Ta sama objętość, inna niewiadoma. Tym razem dane są b i c, a szukasz a tak, by moduł iloczynu mieszanego a, b, c równał się 4.
+Ustaw trzeci wektor tak, by objętość, moduł V, równała się V* z tablicy. Znak wyniku może być dodatni albo ujemny. Ważna jest wartość bezwzględna.
+Teraz szukasz wektora b. Dane są dwa pozostałe. Ustaw go tak, by moduł iloczynu mieszanego równał się V* z tablicy. Znak może być dodatni albo ujemny.
 Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
-Ze składowych ułożysz macierz wyznacznika: wiersz to wektor, kolumna to oś. a równa się 0, 1, minus 1. b równa się minus 2, 1, 0. c równa się minus 2, minus 1, minus 1. W macierzy świeci się kolejne pole. Dotykaj etykiet w kolejności wierszy a, b i c.
+Ze składowych ułożysz macierz wyznacznika: wiersz to wektor, kolumna to oś. W macierzy świeci się kolejne pole. Dotykaj etykiet w kolejności wierszy a, b i c.
 Macierz gotowa. Reguła Sarrusa dopisze kolumny, zbierze iloczyny i pokaże wyznacznik. Ile wynosi iloczyn mieszany a, b, c? To ta sama liczba co wyznacznik.
 Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
 Przyjrzyj się układowi i bryle, bez odczytywania współrzędnych. Oceń grubość równoległościanu i orientację, a potem wskaż przedział iloczynu mieszanego. Zero oznacza układ komplanarny.
-Oto dokładna wartość: iloczyn mieszany a, b, c równa się 4. Porównaj ją z przedziałem, który wybrałeś.
+Oto dokładna wartość: iloczyn mieszany a, b, c równa się minus 4. Porównaj ją z przedziałem, który wybrałeś.
 Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
-Zaczynasz od wersorów osi i objętości M równa się 1. Ustaw a na 1, 0, 0. Każde skalowanie pomnoży objętość przez liczbę całkowitą.
-Ustaw b na 0, 1, 0.
-Ustaw c na 0, 0, minus 1.
+Zaczynasz od wersorów osi i objętości M równa się 1. Ustaw a według tablicy. Każde skalowanie pomnoży objętość przez liczbę całkowitą.
+Ustaw b według tablicy.
+Ustaw c według tablicy.
 Oszacuj objętość równoległościanu, iloczyn mieszany ustawionych wektorów. Wybierz wartość na siatce od minus 6 M do 6 M.
+Podwój długość b. Oszacuj wynik na siatce od minus 6 M do 6 M.
+Zamień kolejność a i c. Oszacuj wynik na siatce od minus 6 M do 6 M.
 Zamień kolejność b i c. Oszacuj wynik na siatce od minus 6 M do 6 M.
-Odwróć zwrot c. Oszacuj wynik na siatce od minus 6 M do 6 M.
-Ustaw c równolegle do a. Oszacuj wynik na siatce od minus 6 M do 6 M.
 Zamień kolejność a i b. Oszacuj wynik na siatce od minus 6 M do 6 M.
-Podwój długość a. Oszacuj wynik na siatce od minus 6 M do 6 M.
+Ustaw b równolegle do a. Oszacuj wynik na siatce od minus 6 M do 6 M.
 Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
 Sklasyfikuj wyrażenie: nawias a kółko b, krzyżyk c. Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.
 Sklasyfikuj wyrażenie: moduł a kropka, nawias b krzyżyk c. Skalar to liczba, wektor to strzałka, a bez sensu to zapis, którego się nie liczy.

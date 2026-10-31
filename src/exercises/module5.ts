@@ -1,7 +1,7 @@
 import { scalarTriple, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_C, r3, st, startTip } from './helpers'
 import { notCollinear, pick, quiz, thirdIndependent, type Rng, shuffle } from './rng'
-import { speakClassify, speakNum, speakVec } from './speak'
+import { speakClassify, speakNum } from './speak'
 
 const BINS5 = ['−16 … −13', '−12 … −9', '−8 … −5', '−4 … −1', '0', '1 … 4', '5 … 8', '9 … 12', '13 … 16']
 const GRID = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
@@ -29,30 +29,73 @@ export function buildModule5(rng: Rng) {
   return assemble('m5', [ex51(rng), ex52(rng), ex53(rng), ex54(rng), ex55(rng), ex56(rng)])
 }
 
-function inRange3(v: Vec3): boolean {
-  return v.every((n) => n >= -3 && n <= 3)
+function inside(v: Vec3, limit: number): boolean {
+  return v.every((n) => n >= -limit && n <= limit)
 }
 
-function coplanarPartner(a: Vec3, b: Vec3): Vec3 {
-  const options: Vec3[] = [
+function sameVec(p: Vec3, q: Vec3): boolean {
+  return p[0] === q[0] && p[1] === q[1] && p[2] === q[2]
+}
+
+function coplanarPartner(a: Vec3, b: Vec3, limit: number): Vec3 {
+  const options: Vec3[] = []
+  for (const k of [2, -2, 1, -1]) {
+    options.push([k * a[0], k * a[1], k * a[2]], [k * b[0], k * b[1], k * b[2]])
+  }
+  options.push(
     [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
     [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
     [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
-  ]
+  )
   for (const c of options) {
-    if (!inRange3(c)) continue
+    if (!inside(c, limit)) continue
     if (c[0] === 0 && c[1] === 0 && c[2] === 0) continue
-    if (c[0] === a[0] && c[1] === a[1] && c[2] === a[2]) continue
-    if (c[0] === b[0] && c[1] === b[1] && c[2] === b[2]) continue
+    if (sameVec(c, a) || sameVec(c, b)) continue
+    if (Math.abs(scalarTriple(a, b, c)) > 1e-6) continue
     return c
   }
   return a
 }
 
+function mix(slot: 'a' | 'b' | 'c', unknown: Vec3, first: Vec3, second: Vec3): number {
+  if (slot === 'a') return scalarTriple(unknown, first, second)
+  if (slot === 'b') return scalarTriple(first, unknown, second)
+  return scalarTriple(first, second, unknown)
+}
+
+function volumeCatalog(slot: 'a' | 'b' | 'c', first: Vec3, second: Vec3, limit: number): Map<number, Vec3> {
+  const found = new Map<number, Vec3>()
+  for (let x = -limit; x <= limit; x++) {
+    for (let y = -limit; y <= limit; y++) {
+      for (let z = -limit; z <= limit; z++) {
+        if (x === 0 && y === 0 && z === 0) continue
+        const abs = Math.abs(Math.round(mix(slot, [x, y, z], first, second)))
+        if (abs >= 1 && abs <= 12 && !found.has(abs)) found.set(abs, [x, y, z])
+      }
+    }
+  }
+  return found
+}
+
+function awayFrom(rng: Rng, slot: 'a' | 'b' | 'c', first: Vec3, second: Vec3, limit: number, goalAbs: number): Vec3 {
+  const options: Vec3[] = []
+  for (let x = -limit; x <= limit && options.length < 40; x++) {
+    for (let y = -limit; y <= limit && options.length < 40; y++) {
+      for (let z = -limit; z <= limit && options.length < 40; z++) {
+        if (x === 0 && y === 0 && z === 0) continue
+        const v: Vec3 = [x, y, z]
+        const abs = Math.abs(Math.round(mix(slot, v, first, second)))
+        if (Math.abs(abs - goalAbs) > 0.4) options.push(v)
+      }
+    }
+  }
+  return options.length ? pick(rng, options) : [1, 0, 0]
+}
+
 function ex51(rng: Rng) {
-  const [a, b] = notCollinear(rng, -3, 3, 3)
+  const [a, b] = notCollinear(rng, -5, 5, 3)
   const coplanar = rng() < 0.5
-  const c = coplanar ? coplanarPartner(a, b) : thirdIndependent(rng, a, b, -3, 3)
+  const c = coplanar ? coplanarPartner(a, b, 5) : thirdIndependent(rng, a, b, -5, 5)
   const S = scalarTriple(a, b, c)
   const targets = { a, b, c }
   return [
@@ -134,18 +177,42 @@ function ex51(rng: Rng) {
 }
 
 function ex52(rng: Rng) {
-  const a: [number, number, number] = [2, 0, 0]
-  const b: [number, number, number] = [0, 2, 0]
-  const V = pick(rng, [4, 8])
-  const startC: [number, number, number] = V === 4 ? [0, 0, 2] : [0, 0, 1]
-  const base = {
-    vectors: [
-      arrow('a', a, C_A, { label: 'a' }),
-      arrow('b', b, C_B, { label: 'b' }),
-      arrow('c', startC, C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
-    ],
+  const limit = 5
+  let a: Vec3 = [1, 0, 0]
+  let b: Vec3 = [0, 1, 0]
+  let vStar = 1
+  let solutionC: Vec3 = [0, 0, 1]
+  for (let i = 0; i < 40; i++) {
+    const pair = notCollinear(rng, -limit, limit, 3)
+    const vols = volumeCatalog('c', pair[0], pair[1], limit)
+    const keys = [...vols.keys()]
+    if (!keys.length) continue
+    a = pair[0]
+    b = pair[1]
+    vStar = pick(rng, keys)
+    solutionC = vols.get(vStar) ?? solutionC
+    break
+  }
+  const startC = awayFrom(rng, 'c', a, b, limit, 0)
+  const flatC = coplanarPartner(a, b, limit)
+  const role = pick(rng, ['a', 'b'] as const)
+  const fixedFirst = role === 'a' ? b : a
+  const fixedSecond = solutionC
+  const nextVols = volumeCatalog(role, fixedFirst, fixedSecond, limit)
+  const nextKeys = [...nextVols.keys()]
+  const vNext = nextKeys.length ? pick(rng, nextKeys) : vStar
+  const startUnknown = awayFrom(rng, role, fixedFirst, fixedSecond, limit, vNext)
+  const posed = {
+    a: role === 'a' ? startUnknown : a,
+    b: role === 'b' ? startUnknown : b,
+    c: solutionC,
+  }
+  const box = {
     integerSnap: true,
+    axisRange: 6,
     parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
+    formula: `V* = ${vStar}`,
+    formulaTitle: 'cel',
   }
   return [
     st(
@@ -153,46 +220,56 @@ function ex52(rng: Rng) {
       'Ćwiczenie 5.2 — zadana objętość',
       'V = 0',
       'Dane są dwa wektory i docelowa objętość. Zanim trafisz w V gwiazdka, ustaw c tak, by V równało się 0. Trzeci wektor leży wtedy w płaszczyźnie dwóch pozostałych.',
-      r3(base),
-      { type: 'triple-volume', mode: 'abs', value: 0 },
-    ),
-    st(
-      '5.2b',
-      'Ćwiczenie 5.2 — zadana objętość',
-      `V = ${V}`,
-      `Ustaw trzeci wektor tak, by objętość, moduł V, wynosiła ${speakNum(V)}. Znak wyniku może być dodatni albo ujemny. Ważna jest wartość bezwzględna.`,
       r3({
-        ...base,
+        ...box,
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
           arrow('b', b, C_B, { label: 'b' }),
           arrow('c', startC, C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
         ],
       }),
-      { type: 'triple-volume', mode: 'abs', value: V },
+      { type: 'triple-volume', mode: 'abs', value: 0 },
+    ),
+    st(
+      '5.2b',
+      'Ćwiczenie 5.2 — zadana objętość',
+      `V* = ${vStar}`,
+      'Ustaw trzeci wektor tak, by objętość, moduł V, równała się V* z tablicy. Znak wyniku może być dodatni albo ujemny. Ważna jest wartość bezwzględna.',
+      r3({
+        ...box,
+        vectors: [
+          arrow('a', a, C_A, { label: 'a' }),
+          arrow('b', b, C_B, { label: 'b' }),
+          arrow('c', flatC, C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
+        ],
+      }),
+      { type: 'triple-volume', mode: 'abs', value: vStar },
     ),
     st(
       '5.2c',
       'Ćwiczenie 5.2 — inna niewiadoma',
-      `Szukasz a, V = ${V}`,
-      `Ta sama objętość, inna niewiadoma. Tym razem dane są b i c, a szukasz a tak, by moduł iloczynu mieszanego a, b, c równał się ${speakNum(V)}.`,
+      `Szukasz ${role}, V* = ${vNext}`,
+      `Teraz szukasz wektora ${role}. Dane są dwa pozostałe. Ustaw go tak, by moduł iloczynu mieszanego równał się V* z tablicy. Znak może być dodatni albo ujemny.`,
       r3({
         vectors: [
-          arrow('a', [0, 0, 2], C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' }),
-          arrow('b', b, C_B, { label: 'b' }),
-          arrow('c', [0, 0, 1], C_C, { label: 'c' }),
+          arrow('a', posed.a, C_A, { label: 'a', ...(role === 'a' ? { constraint: 'tip' as const, grabAnchor: 'tip' as const } : {}) }),
+          arrow('b', posed.b, C_B, { label: 'b', ...(role === 'b' ? { constraint: 'tip' as const, grabAnchor: 'tip' as const } : {}) }),
+          arrow('c', posed.c, C_C, { label: 'c' }),
         ],
         integerSnap: true,
+        axisRange: 6,
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
+        formula: `V* = ${vNext}`,
+        formulaTitle: 'cel',
       }),
-      { type: 'triple-volume', mode: 'abs', value: V },
+      { type: 'triple-volume', mode: 'abs', value: vNext },
     ),
   ]
 }
 
 function ex53(rng: Rng) {
-  const [a, b] = notCollinear(rng, -2, 2, 3)
-  const c = thirdIndependent(rng, a, b, -2, 2)
+  const [a, b] = notCollinear(rng, -5, 5, 3)
+  const c = thirdIndependent(rng, a, b, -5, 5)
   const S = scalarTriple(a, b, c)
   const chips = shuffle(rng, [
     { id: 'ax', label: `aₓ = ${a[0]}` },
@@ -211,8 +288,9 @@ function ex53(rng: Rng) {
       '5.3a',
       'Ćwiczenie 5.3 — macierz 3×3 i Sarrus',
       'Wypełnij macierz',
-      `Ze składowych ułożysz macierz wyznacznika: wiersz to wektor, kolumna to oś. a równa się ${speakVec(a)}. b równa się ${speakVec(b)}. c równa się ${speakVec(c)}. W macierzy świeci się kolejne pole. Dotykaj etykiet w kolejności wierszy a, b i c.`,
+      'Ze składowych ułożysz macierz wyznacznika: wiersz to wektor, kolumna to oś. W macierzy świeci się kolejne pole. Dotykaj etykiet w kolejności wierszy a, b i c.',
       r3({
+        axisRange: 6,
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
         sarrus: 'triple',
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
@@ -229,6 +307,7 @@ function ex53(rng: Rng) {
       'Odczytaj S',
       'Macierz gotowa. Reguła Sarrusa dopisze kolumny, zbierze iloczyny i pokaże wyznacznik. Ile wynosi iloczyn mieszany a, b, c? To ta sama liczba co wyznacznik.',
       r3({
+        axisRange: 6,
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
         sarrus: 'triple',
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
@@ -240,11 +319,15 @@ function ex53(rng: Rng) {
 }
 
 function boundedTriple(rng: Rng): { a: Vec3; b: Vec3; c: Vec3; V: number } {
-  for (let i = 0; i < 40; i++) {
-    const [a, b] = notCollinear(rng, -2, 2, 3)
-    const c = thirdIndependent(rng, a, b, -2, 2)
-    const V = scalarTriple(a, b, c)
-    if (Math.abs(V) <= 16 && Number.isInteger(V)) return { a, b, c, V }
+  if (rng() < 0.2) {
+    const [a, b] = notCollinear(rng, -4, 4, 3)
+    return { a, b, c: coplanarPartner(a, b, 4), V: 0 }
+  }
+  for (let i = 0; i < 60; i++) {
+    const [a, b] = notCollinear(rng, -4, 4, 3)
+    const c = thirdIndependent(rng, a, b, -4, 4)
+    const V = Math.round(scalarTriple(a, b, c))
+    if (Math.abs(V) >= 1 && Math.abs(V) <= 15) return { a, b, c, V }
   }
   return { a: [2, 0, 0], b: [0, 2, 0], c: [0, 0, 2], V: 8 }
 }
@@ -258,6 +341,7 @@ function ex54(rng: Rng) {
       'Przedział',
       'Przyjrzyj się układowi i bryle, bez odczytywania współrzędnych. Oceń grubość równoległościanu i orientację, a potem wskaż przedział iloczynu mieszanego. Zero oznacza układ komplanarny.',
       r3({
+        axisRange: 6,
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
         hideReadouts: true,
@@ -281,12 +365,13 @@ function ex54(rng: Rng) {
 }
 
 function axisScales(rng: Rng): [number, number, number] {
-  for (let i = 0; i < 40; i++) {
-    const sa = pick(rng, [1, -1, 2])
-    const sb = pick(rng, [1, -1, 2])
-    const sc = pick(rng, [1, -1, 2])
+  const opts = [-3, -2, -1, 1, 2, 3]
+  for (let i = 0; i < 80; i++) {
+    const sa = pick(rng, opts)
+    const sb = pick(rng, opts)
+    const sc = pick(rng, opts)
     const product = sa * sb * sc
-    if (product !== 0 && Math.abs(product) <= 3) return [sa, sb, sc]
+    if (product !== 0 && Math.abs(product) <= 6) return [sa, sb, sc]
   }
   return [1, 1, 1]
 }
@@ -299,29 +384,43 @@ function ex55(rng: Rng) {
     b: arrow('b', [0, sb, 0], C_B, { label: 'b' }),
     c: arrow('c', [0, 0, sc], C_C, { label: 'c' }),
   }
+  const targets = { a: [sa, 0, 0] as Vec3, b: [0, sb, 0] as Vec3, c: [0, 0, sc] as Vec3 }
   const grid = GRID.map(mLabel)
   const onGrid = (value: number) => ({ type: 'quiz' as const, options: grid, correct: GRID.indexOf(value) })
-  const actions = shuffle(rng, [
-    { name: 'Kolejność a i b', q: 'Zamień kolejność a i b. Oszacuj wynik na siatce od minus 6 M do 6 M.', value: -M },
-    { name: 'Zwrot c', q: 'Odwróć zwrot c. Oszacuj wynik na siatce od minus 6 M do 6 M.', value: -M },
-    { name: 'Podwojenie a', q: 'Podwój długość a. Oszacuj wynik na siatce od minus 6 M do 6 M.', value: 2 * M },
-    { name: 'c równoległe do a', q: 'Ustaw c równolegle do a. Oszacuj wynik na siatce od minus 6 M do 6 M.', value: 0 },
-    { name: 'Kolejność b i c', q: 'Zamień kolejność b i c. Oszacuj wynik na siatce od minus 6 M do 6 M.', value: -M },
-  ])
+  const ask = (lead: string) => `${lead} Oszacuj wynik na siatce od minus 6 M do 6 M.`
+  const pool = [
+    { name: 'Kolejność a i b', q: ask('Zamień kolejność a i b.'), value: -M },
+    { name: 'Kolejność b i c', q: ask('Zamień kolejność b i c.'), value: -M },
+    { name: 'Kolejność a i c', q: ask('Zamień kolejność a i c.'), value: -M },
+    { name: 'Zwrot a', q: ask('Odwróć zwrot a.'), value: -M },
+    { name: 'Zwrot b', q: ask('Odwróć zwrot b.'), value: -M },
+    { name: 'Zwrot c', q: ask('Odwróć zwrot c.'), value: -M },
+    { name: 'c równoległe do a', q: ask('Ustaw c równolegle do a.'), value: 0 },
+    { name: 'b równoległe do a', q: ask('Ustaw b równolegle do a.'), value: 0 },
+  ]
+  if (Math.abs(2 * M) <= 6) {
+    pool.push(
+      { name: 'Podwojenie a', q: ask('Podwój długość a.'), value: 2 * M },
+      { name: 'Podwojenie b', q: ask('Podwój długość b.'), value: 2 * M },
+    )
+  }
+  if (Math.abs(3 * M) <= 6) pool.push({ name: 'Potrojenie c', q: ask('Wydłuż c trzykrotnie.'), value: 3 * M })
+  const actions = shuffle(rng, pool).slice(0, 5)
+  const place = { integerSnap: true, axisRange: 6, parallelepiped: { aId: 'a', bId: 'b', cId: 'c' }, vectorTargets: targets }
   return [
     st(
       '5.5a',
       'Ćwiczenie 5.5 — skale osi jednostkowych',
       'Skala a',
-      `Zaczynasz od wersorów osi i objętości M równa się 1. Ustaw a na ${speakNum(sa)}, 0, 0. Każde skalowanie pomnoży objętość przez liczbę całkowitą.`,
+      'Zaczynasz od wersorów osi i objętości M równa się 1. Ustaw a według tablicy. Każde skalowanie pomnoży objętość przez liczbę całkowitą.',
       r3({
+        ...place,
+        componentPad: 'a',
         vectors: [
           arrow('a', startTip([sa, 0, 0], [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' }),
           arrow('b', [0, 1, 0], C_B, { label: 'b' }),
           arrow('c', [0, 0, 1], C_C, { label: 'c' }),
         ],
-        integerSnap: true,
-        parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
       }),
       { type: 'place', objectId: 'a', position: [sa, 0, 0], tolerance: 0.3 },
     ),
@@ -329,15 +428,15 @@ function ex55(rng: Rng) {
       '5.5b',
       'Ćwiczenie 5.5 — skale osi jednostkowych',
       'Skala b',
-      `Ustaw b na 0, ${speakNum(sb)}, 0.`,
+      'Ustaw b według tablicy.',
       r3({
+        ...place,
+        componentPad: 'b',
         vectors: [
           pose.a,
           arrow('b', startTip([0, sb, 0], [0, 1, 0]), C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
           arrow('c', [0, 0, 1], C_C, { label: 'c' }),
         ],
-        integerSnap: true,
-        parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
       }),
       { type: 'place', objectId: 'b', position: [0, sb, 0], tolerance: 0.3 },
     ),
@@ -345,15 +444,15 @@ function ex55(rng: Rng) {
       '5.5c',
       'Ćwiczenie 5.5 — skale osi jednostkowych',
       'Skala c',
-      `Ustaw c na 0, 0, ${speakNum(sc)}.`,
+      'Ustaw c według tablicy.',
       r3({
+        ...place,
+        componentPad: 'c',
         vectors: [
           pose.a,
           pose.b,
           arrow('c', startTip([0, 0, sc], [0, 0, 1]), C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
         ],
-        integerSnap: true,
-        parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
       }),
       { type: 'place', objectId: 'c', position: [0, 0, sc], tolerance: 0.3 },
     ),
@@ -388,18 +487,18 @@ function ex55(rng: Rng) {
   ]
 }
 
-function ex56(rng: Rng) {
-  const cards = shuffle(rng, [
-    { expr: 'a ∘ (b × c)', kind: 'SKALAR' },
+function ex56(_rng: Rng) {
+  const cards = [
     { expr: '(a ∘ b) × c', kind: 'BEZ SENSU' },
-    { expr: '(a × b) ∘ c', kind: 'SKALAR' },
-    { expr: 'a × (b ∘ c)', kind: 'BEZ SENSU' },
     { expr: '|a| · (b × c)', kind: 'WEKTOR' },
-    { expr: 'a × (b × c)', kind: 'WEKTOR' },
+    { expr: 'a ∘ (b × c)', kind: 'SKALAR' },
+    { expr: '(a × b) ∘ c', kind: 'SKALAR' },
     { expr: '(|a| ∘ b) × c', kind: 'WEKTOR' },
+    { expr: 'a × (b × c)', kind: 'WEKTOR' },
     { expr: '|b| ∘ (a × c)', kind: 'WEKTOR' },
     { expr: 'a ∘ |b × c|', kind: 'SKALAR' },
-  ])
+    { expr: 'a × (b ∘ c)', kind: 'BEZ SENSU' },
+  ]
   const kinds = ['SKALAR', 'WEKTOR', 'BEZ SENSU']
   return cards.map((c, i) =>
     st(

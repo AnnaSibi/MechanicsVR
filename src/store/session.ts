@@ -429,7 +429,7 @@ export const useSession = create<SessionState>((set, get) => ({
 
   enterPractice: (moduleId) => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
-    const voiceSeed = moduleId <= 5 ? PRACTICE_VOICE_SEED : seed
+    const voiceSeed = moduleId <= 4 ? PRACTICE_VOICE_SEED : seed
     const bank = buildPractice(moduleId, voiceSeed)
     const steps = shuffleQuizOptions(bank.steps, seed)
     const first = steps[0]
@@ -493,7 +493,7 @@ export const useSession = create<SessionState>((set, get) => ({
       return
     }
     const seed = practiceSeed + 17 + current * 997
-    const voiceSeed = moduleId <= 5 ? PRACTICE_VOICE_SEED : seed
+    const voiceSeed = moduleId <= 4 ? PRACTICE_VOICE_SEED : seed
     const bank = buildPractice(moduleId, voiceSeed)
     const shuffled = shuffleQuizOptions(bank.steps, seed)
     const start = bank.starts[current] ?? 0
