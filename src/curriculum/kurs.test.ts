@@ -68,7 +68,7 @@ kroki:
     const dummy = (vectors: VectorSpec[]) =>
       vectors.some((vector) => Math.abs(vector.to[0] - 1.8) < 1e-6 && Math.abs(vector.to[1] - 0.9) < 1e-6)
 
-    for (const id of [1, 2, 3, 4, 5, 29] as const satisfies readonly ModuleId[]) {
+    for (const id of [1, 2, 3, 4, 29] as const satisfies readonly ModuleId[]) {
       const quizzes = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia' && step.goal.type === 'quiz')
       expect(quizzes.length).toBeGreaterThanOrEqual(12)
       for (const quiz of quizzes) {
@@ -79,7 +79,15 @@ kroki:
       }
     }
 
-    for (const id of [2, 3, 4, 5] as const) {
+    const module5Tasks = getModule(5).steps.filter((step) => step.section === 'Ćwiczenia')
+    expect(module5Tasks).toHaveLength(8)
+    expect(module5Tasks.every((step) => step.goal.type === 'quiz')).toBe(true)
+    for (const task of module5Tasks) {
+      expect(task.scene.hideReadouts, task.id).toBe(true)
+      expect(task.scene.vectors.length, task.id).toBe(3)
+    }
+
+    for (const id of [2, 3, 4] as const) {
       const practice = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia')
       expect(practice, `moduł ${id}`).toHaveLength(18)
       const types = practice.map((step) => step.goal.type)
@@ -113,19 +121,23 @@ kroki:
     const box = getModule(5).steps.find((step) => step.id === '5.c.01')!
     const [a, b, c] = box.scene.vectors.map((vector) => sub(vector.to, vector.from))
     expect(dot(a, cross(b, c))).toBeCloseTo(6)
-    expect(getModule(5).steps.find((step) => step.id === '5.c.08')?.scene.parallelepiped).toMatchObject({
-      aId: 'i',
-      bId: 'j',
-      cId: 'k',
-    })
+    expect(box.scene.parallelepiped).toBeTruthy()
+    expect(box.scene.tetrahedron).toBeUndefined()
+    const oblique = getModule(5).steps.find((step) => step.id === '5.t.01')!
+    const [oa, ob, oc] = oblique.scene.vectors.map((vector) => sub(vector.to, vector.from))
+    expect(dot(oa, cross(ob, oc))).toBeCloseTo(12)
+    const tet = getModule(5).steps.find((step) => step.id === '5.c.04')!
+    expect(tet.scene.tetrahedron).toMatchObject({ aId: 'a', bId: 'b', cId: 'c' })
+    expect(tet.scene.parallelepiped).toBeUndefined()
+    expect(getModule(5).steps.find((step) => step.id === '5.c.08')).toBeUndefined()
+    expect(getModule(5).steps.find((step) => step.id === '5.i.01')).toBeUndefined()
 
-    const flat = getModule(5).steps.find((step) => step.id === '5.i.04')!
+    const flat = getModule(5).steps.find((step) => step.id === '5.c.07')!
     const edge = (name: string) => {
       const vector = flat.scene.vectors.find((item) => item.id === name)!
       return sub(vector.to, vector.from)
     }
-    expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('cel'))))).toBeLessThan(1e-9)
-    expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('wys'))))).toBeGreaterThan(1)
+    expect(Math.abs(dot(edge('a'), cross(edge('b'), edge('c'))))).toBeLessThan(1e-9)
   })
 
   it('moduł 2 czyta narrację z dokumentacji, a każdy quiz ma własne zdania', () => {
@@ -147,9 +159,9 @@ kroki:
   })
 
   it('moduły 3–5 czytają narrację z dokumentacji, a każdy quiz ma własne zdania', () => {
-    const filled = (id: ModuleId, prefix: string) => {
+    const filled = (id: ModuleId, prefix: string, count = 12) => {
       const quizzes = getModule(id).steps.filter((step) => new RegExp(`^${prefix}\\.c\\.\\d+$`).test(step.id))
-      expect(quizzes, `moduł ${id}`).toHaveLength(12)
+      expect(quizzes, `moduł ${id}`).toHaveLength(count)
       for (const quiz of quizzes) {
         expect(quiz.narration.A.trim(), quiz.id).not.toBe('')
         expect(quiz.narration.B.trim(), quiz.id).not.toBe('')
@@ -319,10 +331,16 @@ kroki:
     expect(sarrusRuch.scene.integerSnap).toBe(true)
     expect(sarrusRuch.scene.vectors.map((vector) => vector.constraint)).toEqual(['tip', 'tip', 'tip'])
     expect(sarrusRuch.goalLabel).toBe('przesuń groty a, b albo c')
+    expect(sarrusRuch.goal).toMatchObject({ type: 'moved-any', ids: ['a', 'b', 'c'] })
+    expect(mixed.find((step) => step.id === '5.4.03')?.goalLabel).toBe(
+      'dotknij płaszczyznę rozpiętą przez groty wektorów a, b i c',
+    )
+    expect(mixed.find((step) => step.id === '5.5.04')?.scene.tripleReadout).toBe('perm')
+    expect(mixed.find((step) => step.id === '5.6.01')?.scene.tripleReadout).toBe('summary')
     const ulamki = mixed.find((step) => step.id === '5.4.05')!
     expect(ulamki.scene.division).toBe('fractions')
     expect(ulamki.goal).toMatchObject({ type: 'touch-all', ids: ['solid-1', 'solid-half', 'solid-sixth'], ordered: true })
-    expect(filled(5, '5')[0]?.narration.A).toMatch(/Jaka jest objętość/)
+    expect(filled(5, '5', 4)[0]?.narration.A).toMatch(/czworościanu/)
   })
 
   it('moduł 1 chowa iloczyn skalarny i rysuje wektor b przy odejmowaniu', () => {

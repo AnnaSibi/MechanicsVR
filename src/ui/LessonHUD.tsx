@@ -331,7 +331,7 @@ export function LessonHUD() {
                     <Button
                       key={opt}
                       variant="outline"
-                      className="h-auto whitespace-normal px-2 py-2 text-left text-xs leading-snug"
+                      className="h-auto whitespace-pre-line px-2 py-2 text-left text-xs leading-snug"
                       onClick={() => answerQuiz(i)}
                     >
                       {opt}

@@ -9,7 +9,8 @@ describe('nagrania ścieżki B w module 5', () => {
   it('pokrywa każdą wypowiedź lekcji', () => {
     expect(modul5SciezkaBClips.map(([id]) => id)).toEqual(spoken.map((step) => step.id))
     expect(modul5NarrationClip(5, 'B', 'lesson', '5.1.01')).toBe('/narracja/modul-5/001.mp3')
-    expect(modul5NarrationClip(5, 'B', 'lesson', '5.c.12')).toBe('/narracja/modul-5/042.mp3')
+    expect(modul5NarrationClip(5, 'B', 'lesson', '5.c.07')).toBe('/narracja/modul-5/032.mp3')
+    expect(modul5NarrationClip(5, 'B', 'lesson', '5.c.01')).toBe('/narracja/modul-5/025.mp3')
   })
 
   it('nie gra na innej ścieżce ani w ćwiczeniach losowanych', () => {

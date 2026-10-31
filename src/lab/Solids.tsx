@@ -165,6 +165,62 @@ export function ParallelepipedFill({
   )
 }
 
+/** Czworościan o wierzchołkach O, A, B, C. */
+export function TetrahedronFill({ spec, poses }: { spec: TripleRef; poses: Record<string, Pose> }) {
+  const aP = poses[spec.aId]
+  const bP = poses[spec.bId]
+  const cP = poses[spec.cId]
+  const faces = useMemo(() => {
+    if (!aP || !bP || !cP) return []
+    const o = poseOrigin(aP)
+    const O = v3(o)
+    const A = v3(add(o, poseVec(aP)))
+    const B = v3(add(o, poseVec(bP)))
+    const C = v3(add(o, poseVec(cP)))
+    return [tri(O, A, B), tri(O, A, C), tri(O, B, C), tri(A, B, C)]
+  }, [aP, bP, cP])
+  const edges = useMemo(() => {
+    if (!aP || !bP || !cP) return []
+    const o = poseOrigin(aP)
+    const O = v3(o)
+    const A = v3(add(o, poseVec(aP)))
+    const B = v3(add(o, poseVec(bP)))
+    const C = v3(add(o, poseVec(cP)))
+    return [
+      [O, A],
+      [O, B],
+      [O, C],
+      [A, B],
+      [A, C],
+      [B, C],
+    ] as [Vector3, Vector3][]
+  }, [aP, bP, cP])
+  if (!aP || !bP || !cP) return null
+  const signed = scalarTriple(poseVec(aP), poseVec(bP), poseVec(cP))
+  const fill = signed < -0.05 ? '#3d8dff' : '#ff3b4e'
+  return (
+    <group>
+      {faces.map((g, i) => (
+        <mesh key={i} geometry={g} raycast={() => null}>
+          <meshStandardMaterial color={fill} emissive={fill} emissiveIntensity={0.4} transparent opacity={0.22} side={DoubleSide} depthWrite={false} />
+        </mesh>
+      ))}
+      {edges.map(([from, to], i) => {
+        const dir = to.clone().sub(from)
+        const len = dir.length()
+        if (len < 1e-4) return null
+        const mid = from.clone().add(to).multiplyScalar(0.5)
+        return (
+          <mesh key={`e${i}`} position={mid} quaternion={lookAlong(dir)} raycast={() => null}>
+            <cylinderGeometry args={[0.02, 0.02, len, 8]} />
+            <meshStandardMaterial color="#f8fafc" emissive="#f8fafc" emissiveIntensity={0.25} />
+          </mesh>
+        )
+      })}
+    </group>
+  )
+}
+
 type WallId = 'yz' | 'xz' | 'xy'
 
 function boardNum(n: number): string {
@@ -892,14 +948,8 @@ function prettyNum(n: number): string {
   return text.startsWith('-') ? `−${text.slice(1)}` : text
 }
 
-function joinTerms(terms: number[]): string {
-  return terms
-    .map((term, index) => {
-      const abs = prettyNum(Math.abs(term))
-      if (index === 0) return term < -1e-8 ? `−${abs}` : prettyNum(term)
-      return term < -1e-8 ? `− ${abs}` : `+ ${prettyNum(term)}`
-    })
-    .join(' ')
+function factorTerm(factors: number[]): string {
+  return factors.map((n) => (n < -1e-8 ? `(${prettyNum(n)})` : prettyNum(n))).join('·')
 }
 
 function shiftLine(from: [number, number], to: [number, number], amount: number, pad: number): [[number, number], [number, number]] {
@@ -973,8 +1023,18 @@ function TripleSarrus({ a, b, c }: { a: Vec3; b: Vec3; c: Vec3 }) {
   const xOf = (col: number) => x0 + col * colW + (col >= 3 ? copyGap : 0)
   const yOf = (row: number) => y0 - row * rowH
   const at = (row: number, col: number): [number, number] => [xOf(col), yOf(row)]
-  const plusTerms = [a[0] * b[1] * c[2], a[1] * b[2] * c[0], a[2] * b[0] * c[1]]
-  const minusTerms = [a[2] * b[1] * c[0], a[0] * b[2] * c[1], a[1] * b[0] * c[2]]
+  const plusFactors: [number, number, number][] = [
+    [a[0], b[1], c[2]],
+    [a[1], b[2], c[0]],
+    [a[2], b[0], c[1]],
+  ]
+  const minusFactors: [number, number, number][] = [
+    [a[2], b[1], c[0]],
+    [a[0], b[2], c[1]],
+    [a[1], b[0], c[2]],
+  ]
+  const plusTerms = plusFactors.map(([x, y, z]) => x * y * z)
+  const minusTerms = minusFactors.map(([x, y, z]) => x * y * z)
   const plusSum = plusTerms.reduce((sum, term) => sum + term, 0)
   const minusSum = minusTerms.reduce((sum, term) => sum + term, 0)
   const plusLines: [[number, number], [number, number]][] = [
@@ -994,8 +1054,8 @@ function TripleSarrus({ a, b, c }: { a: Vec3; b: Vec3; c: Vec3 }) {
   const cx = (left + right) / 2
   const cy = (top + bottom) / 2
   const formula = [
-    { label: 'S₊', expr: joinTerms(plusTerms), total: prettyNum(plusSum), color: PLUS_LINE },
-    { label: 'S₋', expr: joinTerms(minusTerms), total: prettyNum(minusSum), color: MINUS_LINE },
+    { label: 'S₊', expr: plusFactors.map(factorTerm).join(' + '), total: prettyNum(plusSum), color: PLUS_LINE },
+    { label: 'S₋', expr: minusFactors.map(factorTerm).join(' + '), total: prettyNum(minusSum), color: MINUS_LINE },
   ]
   return (
     <group>
@@ -1049,7 +1109,7 @@ function TripleSarrus({ a, b, c }: { a: Vec3; b: Vec3; c: Vec3 }) {
         <meshStandardMaterial color="#7f9bb8" />
       </mesh>
       {formula.map((row, index) => (
-        <BoardText key={row.label} position={[left + 0.28, -1.42 - index * 0.46, 0.08]} fontSize={0.17} color={row.color} anchorX="left">
+        <BoardText key={row.label} position={[left + 0.22, -1.42 - index * 0.46, 0.08]} fontSize={0.135} color={row.color} anchorX="left">
           {`${row.label}   ${row.expr}   =  ${row.total}`}
         </BoardText>
       ))}

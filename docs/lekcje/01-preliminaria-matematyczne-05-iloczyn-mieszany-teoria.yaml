@@ -152,12 +152,12 @@ kroki:
       type: quiz
       locked: true
       options:
-        - "a = (1, 0, 0), b = (0, 3, 0), c = (0, 0, 4)"
-        - "a = (0, 0, 1), b = (0, 4, 0), c = (3, 0, 0)"
-        - "a = (0, 1, 0), b = (3, 0, 0), c = (0, 0, 4)"
-        - "a = (0, 0, 1), b = (3, 0, 0), c = (0, 4, 0)"
-        - "a = (0, 0, 1), b = (3, 0, 0), c = (0, −4, 0)"
-        - "a = (0, 0, −1), b = (−3, 0, 0), c = (0, 4, 0)"
+        - "a = (1, 0, 0)\nb = (0, 3, 0)\nc = (0, 0, 4)"
+        - "a = (0, 0, 1)\nb = (0, 4, 0)\nc = (3, 0, 0)"
+        - "a = (0, 1, 0)\nb = (3, 0, 0)\nc = (0, 0, 4)"
+        - "a = (0, 0, 1)\nb = (3, 0, 0)\nc = (0, 4, 0)"
+        - "a = (0, 0, 1)\nb = (3, 0, 0)\nc = (0, −4, 0)"
+        - "a = (0, 0, −1)\nb = (−3, 0, 0)\nc = (0, 4, 0)"
       correct: 3
   - id: 5.2.01
     section: 5.2 Równoległościan — kąty proste
@@ -1237,7 +1237,7 @@ kroki:
         cId: c
       division: pyramid
       tripleReadout: sixth
-    goalLabel: dotknij płaszczyznę przez groty a, b i c
+    goalLabel: dotknij płaszczyznę rozpiętą przez groty wektorów a, b i c
     goal:
       type: touch
       id: tips
@@ -1422,10 +1422,10 @@ kroki:
   - id: 5.5.02
     section: 5.5 Wyznacznik macierzy
     title: Sarrus i objętość 15
-    mode: explore
+    mode: goal
     narration:
       A: Z tabeli wychodzi 15 — tyle samo co z pudełka.
-      B: "Wynik to ta sama zorientowana objętość: 15. Oba zapisy dają tę samą liczbę."
+      B: Do wyliczenia wyznacznika wykorzystujemy widoczną na tablicy regułę Sarrusa. Wynik to ta sama zorientowana objętość. Zmień położenie wektorów i przeanalizuj obliczenia na tablicy.
       C: Wynik to zorientowana objętość bryły — to samo S, które liczyliśmy za pomocą iloczynu mieszanego jako pole podstawy razy wysokość. Oba zapisy dają nam ten sam wynik — 15. Minory 2×2 w rozwinięciu reguły Sarrusa to składowe iloczynu wektorowego, które pojawiły się w poprzednim rozdziale.
     scene:
       dim: 3
@@ -1495,14 +1495,18 @@ kroki:
       tripleReadout: vectors
     goalLabel: przesuń groty a, b albo c
     goal:
-      type: continue
+      type: moved-any
+      ids:
+        - a
+        - b
+        - c
   - id: 5.5.03
     section: 5.5 Wyznacznik macierzy
     title: Kolejność wektorów
     mode: goal
     narration:
       A: "Przesuń nazwy w kółko: plus zostaje. Jedna zamiana — minus. Wypróbuj cztery ustawienia."
-      B: Przy przestawieniu cyklicznym znak zostaje. Dwie zamiany dają plus, jedna — minus. Wypróbuj cztery konfiguracje.
+      B: Znak objętości zależy od wzajemnego położenia wektorów c i a×b. Jeżeli wektory te mają ten sam zwrot, to znak jest dodatni. Gdy są przeciwne, mamy znak ujemny. Znak zmienia się przy cyklicznym przestawieniu kolejności działania. Dwie zamiany dają plus, jedna — minus. Wypróbuj cztery konfiguracje kolejności działań i zwróć uwagę na zwroty wektorów i wynikowy znak działania.
       C: Przesunięcie cykliczne znaku nie zmienia. Parzysta liczba zamian daje plus, nieparzysta — minus. Naciskając przyciski zmieniasz kolejność wektorów. Wypróbuj 4 różne konfiguracje.
     hint: Zielone przyciski to parzyste permutacje (+), czerwone — nieparzyste (−).
     scene:
@@ -1573,7 +1577,7 @@ kroki:
     mode: goal
     narration:
       A: Cztery pinezki leżą na jednej kartce, gdy trzy kroki między nimi dają puste pudełko. Połóż c na ramce a i b.
-      B: "Komplanarność trzech wektorów oznacza, że leżą w jednej płaszczyźnie, czyli są współpłaszczyznowe. Ustaw c w płaszczyźnie wyznaczonej przez a i b. Objętość bryły i iloczyn mieszany wynoszą wtedy zero."
+      B: Komplanarność trzech wektorów oznacza, że leżą w jednej płaszczyźnie, czyli są współpłaszczyznowe. Ustaw c w płaszczyźnie wyznaczonej przez a i b. Objętość bryły i iloczyn mieszany wynoszą wtedy zero niezależnie od kolejności wykonania działania.
       C: Współpłaszczyznowość punktów A, B, C, D jest równoważna komplanarności wektorów AB, AC i AD, czyli [AB, AC, AD] = 0. Ustaw c w płaszczyźnie a i b — objętość i iloczyn mieszany wynoszą wtedy zero.
     scene:
       dim: 3
@@ -1639,6 +1643,7 @@ kroki:
         cId: c
       crossProduct: true
       permutationBoard: true
+      tripleReadout: perm
     goal:
       type: triple-volume
       mode: zero
@@ -1648,7 +1653,7 @@ kroki:
     mode: explore
     narration:
       A: Jedna liczba opisuje trójkę. Jej wielkość to objętość, zero — wszystko leży płasko. Koniec kursu. Brawo!
-      B: "Jedna liczba opisuje trójkę wektorów. Jej wartość bezwzględna to objętość, a zero oznacza, że wektory leżą w jednej płaszczyźnie. Na tym kończymy kurs algebry wektorowej. Gratulacje!"
+      B: Reasumując, iloczyn mieszany opisuje wzajemną relację trzech wektorów. Jej wartość bezwzględna to objętość, a zero oznacza, że wektory leżą w jednej płaszczyźnie. Na tym kończymy preliminaria matematyczne z algebry wektorowej na kursie mechaniki ogólnej. Gratulacje!
       C: "Na tym kończymy ten krótki kurs. Przeszliśmy od układu dwuwymiarowego do trójwymiarowego, przez wektory, aż do iloczynów skalarnego, wektorowego i mieszanego. Zero iloczynu mieszanego to komplanarność, a wartość bezwzględna to objętość. Gratulacje!"
     scene:
       dim: 3
@@ -1708,7 +1713,7 @@ kroki:
         cId: c
       crossProduct: true
       rightHand: true
-      formula: "[a, b, c] = (a×b)·c = det[a; b; c]"
+      tripleReadout: summary
     goal:
       type: continue
     celebrate: true

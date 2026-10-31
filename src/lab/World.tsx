@@ -20,6 +20,7 @@ import {
   LidCopy,
   LiveCross,
   ParallelepipedFill,
+  TetrahedronFill,
   ParallelogramFill,
   SarrusBoard,
 } from './Solids'
@@ -120,7 +121,8 @@ export function World() {
       {scene.sumGhost !== false && !scene.parallelogram && !scene.crossProduct && !scene.parallelepiped && (
         <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
       )}
-      {scene.parallelepiped && !scene.solids && !scene.division && (
+      {scene.tetrahedron && <TetrahedronFill spec={scene.tetrahedron} poses={poses} />}
+      {scene.parallelepiped && !scene.tetrahedron && !scene.solids && !scene.division && (
         <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} />
       )}
       {scene.division && scene.parallelepiped && (

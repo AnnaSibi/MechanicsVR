@@ -176,6 +176,8 @@ export type SceneSpec = {
   /** Kwadrat biwektora a×b schodzi na równoległobok podstawy, który potem się podnosi. */
   bivectorToBase?: boolean
   parallelepiped?: TripleRef
+  /** Czworościan o krawędziach od wspólnego początku trzech wektorów. */
+  tetrahedron?: TripleRef
   crossProduct?: boolean
   faceShadows?: boolean
   /** Minory 2×2 na ścianach, obok cieni równoległoboku. Wyznacznik = zorientowane pole cienia. */
@@ -200,7 +202,7 @@ export type SceneSpec = {
   /** Łuk kąta między c a a×b. */
   angleMark?: boolean
   /** Żywa niebieska ramka iloczynu mieszanego. */
-  tripleReadout?: 'components' | 'angle' | 'vectors' | 'perm' | 'half' | 'sixth'
+  tripleReadout?: 'components' | 'angle' | 'vectors' | 'perm' | 'half' | 'sixth' | 'summary'
   /** Przełącznik dzielenia tablicy przez normę Frobeniusa. Przed lekcją o tej normie zostaje wyłączony. */
   normalizeToggle?: boolean
   /** Kreski składowych a i b na osiach, żeby komórka kratki była iloczynem dwóch kresek. */

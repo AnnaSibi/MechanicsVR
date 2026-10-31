@@ -266,24 +266,14 @@ Każdy krok modułów 1–5 na ścieżce B ma plik lektora o tym samym numerze.
 | 22 | `5.5.03` | Kolejność wektorów | `022.mp3` |
 | 23 | `5.5.04` | Koplanarność | `023.mp3` |
 | 24 | `5.6.01` | Dwa sposoby, jedna liczba | `024.mp3` |
-| 25 | `5.i.01` | Wysokość pudełka | `025.mp3` |
-| 26 | `5.c.01` | Objętość | `026.mp3` |
-| 27 | `5.c.02` | Płaskie | `027.mp3` |
-| 28 | `5.i.02` | Leży na planszy | `028.mp3` |
-| 29 | `5.c.03` | Znak | `029.mp3` |
-| 30 | `5.c.04` | Czworościan | `030.mp3` |
-| 31 | `5.i.03` | Domknięcie bazy | `031.mp3` |
-| 32 | `5.c.05` | Kolejność cykliczna | `032.mp3` |
-| 33 | `5.c.06` | Zero w iloczynie | `033.mp3` |
-| 34 | `5.i.04` | Trzy na jednej planszy | `034.mp3` |
-| 35 | `5.c.07` | Współpłaszczyznowość | `035.mp3` |
-| 36 | `5.c.08` | Jednostkowe osie | `036.mp3` |
-| 37 | `5.i.05` | Przeciwny kciuk | `037.mp3` |
-| 38 | `5.c.09` | Odwrotna ręka | `038.mp3` |
-| 39 | `5.c.10` | Liczba | `039.mp3` |
-| 40 | `5.i.06` | Podwój krawędź | `040.mp3` |
-| 41 | `5.c.11` | Wysokość | `041.mp3` |
-| 42 | `5.c.12` | Podwojenie krawędzi | `042.mp3` |
+| 25 | `5.c.01` | Czworościan na prostopadłych krawędziach | `025.mp3` |
+| 26 | `5.c.02` | Czworościan na dłuższych krawędziach | `025.mp3` |
+| 27 | `5.t.01` | Czworościan na ukośnych krawędziach | `025.mp3` |
+| 28 | `5.c.04` | Czworościan o objętości 1 | `025.mp3` |
+| 29 | `5.t.02` | Czworościan o objętości 4 | `025.mp3` |
+| 30 | `5.t.03` | Czworościan na ukośnej trójce | `025.mp3` |
+| 31 | `5.t.04` | Czworościan o objętości 3 | `025.mp3` |
+| 32 | `5.c.07` | Współpłaszczyznowość | `032.mp3` |
 
 ## Ćwiczenia losowane
 
