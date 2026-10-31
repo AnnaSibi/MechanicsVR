@@ -1,7 +1,7 @@
 import { Billboard } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Color, DoubleSide, Ray, Raycaster, Vector2, Vector3, type Group } from 'three'
+import { Color, DoubleSide, Matrix4, Quaternion, Ray, Raycaster, Vector2, Vector3, type Group } from 'three'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec, VersorMovieSpec } from '../curriculum/types'
 import { tensorCellRgb } from '../lib/tensorColor'
 import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
@@ -696,16 +696,22 @@ function Bone({
   )
 }
 
-/** Prawa dłoń: palce od +X ku +Y, kciuk wzdłuż +Z. */
-export function RightHandHint() {
+/** Prawa dłoń. `axes`: palce od +X ku +Y, kciuk wzdłuż +Z. `cross`: palce wzdłuż a, kciuk wzdłuż a×b. */
+export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) {
+  const aPose = useSession((s) => s.poses.a)
+  const bPose = useSession((s) => s.poses.b)
   const fingers = [
     { z: -0.36, curl: 0.85, r: 0.09 },
     { z: -0.12, curl: 0.98, r: 0.095 },
     { z: 0.12, curl: 0.9, r: 0.09 },
     { z: 0.34, curl: 0.72, r: 0.078 },
   ]
+  const posed = align === 'cross' ? handAlongCross(aPose, bPose) : null
+  const place = posed
+    ? { position: posed.position, quaternion: posed.quaternion, scale: posed.scale }
+    : { position: [0.85, 0.38, 0.55] as [number, number, number], rotation: [-0.18, 0.42, -0.06] as [number, number, number], scale: 1.2 }
   return (
-    <group position={[0.85, 0.38, 0.55]} rotation={[-0.18, 0.42, -0.06]} scale={1.2}>
+    <group {...place}>
       <mesh position={[0.05, 0.02, 0]} scale={[0.58, 0.2, 0.46]}>
         <sphereGeometry args={[1, 32, 20]} />
         <meshStandardMaterial color={SKIN} roughness={0.48} metalness={0.02} />
@@ -714,29 +720,74 @@ export function RightHandHint() {
         <sphereGeometry args={[1, 24, 16]} />
         <meshStandardMaterial color={SKIN} roughness={0.48} />
       </mesh>
-      {fingers.map((f) => (
-        <group key={f.z}>
-          <mesh position={[0.62, 0.1, f.z]}>
-            <sphereGeometry args={[f.r * 1.05, 16, 12]} />
-            <meshStandardMaterial color={SKIN} roughness={0.45} />
-          </mesh>
-          <Bone from={[0.7, 0.1, f.z]} to={[1.28, 0.22, f.z]} radius={f.r} />
-          <Bone from={[1.28, 0.22, f.z]} to={[1.58, 0.22 + f.curl * 0.72, f.z]} radius={f.r * 0.84} />
-          <Bone from={[1.58, 0.22 + f.curl * 0.72, f.z]} to={[1.4, 0.22 + f.curl * 0.72 + 0.48, f.z]} radius={f.r * 0.7} />
-          <mesh position={[1.4, 0.22 + f.curl * 0.72 + 0.48, f.z]}>
-            <sphereGeometry args={[f.r * 0.72, 12, 10]} />
+      {fingers.map((f) =>
+        posed ? (
+          <group key={f.z}>
+            <mesh position={[0.55, 0.06, f.z * 0.72]}>
+              <sphereGeometry args={[f.r * 0.95, 16, 12]} />
+              <meshStandardMaterial color={SKIN} roughness={0.45} />
+            </mesh>
+            <Bone from={[0.62, 0.06, f.z * 0.72]} to={[1.15, 0.07, f.z * 0.72]} radius={f.r * 0.92} />
+            <Bone from={[1.15, 0.07, f.z * 0.72]} to={[1.62, 0.07, f.z * 0.72]} radius={f.r * 0.78} />
+            <Bone from={[1.62, 0.07, f.z * 0.72]} to={[2.0, 0.07, f.z * 0.72]} radius={f.r * 0.64} />
+            <mesh position={[2.0, 0.07, f.z * 0.72]}>
+              <sphereGeometry args={[f.r * 0.62, 12, 10]} />
+              <meshStandardMaterial color={SKIN} roughness={0.4} />
+            </mesh>
+          </group>
+        ) : (
+          <group key={f.z}>
+            <mesh position={[0.62, 0.1, f.z]}>
+              <sphereGeometry args={[f.r * 1.05, 16, 12]} />
+              <meshStandardMaterial color={SKIN} roughness={0.45} />
+            </mesh>
+            <Bone from={[0.7, 0.1, f.z]} to={[1.28, 0.22, f.z]} radius={f.r} />
+            <Bone from={[1.28, 0.22, f.z]} to={[1.58, 0.22 + f.curl * 0.72, f.z]} radius={f.r * 0.84} />
+            <Bone from={[1.58, 0.22 + f.curl * 0.72, f.z]} to={[1.4, 0.22 + f.curl * 0.72 + 0.48, f.z]} radius={f.r * 0.7} />
+            <mesh position={[1.4, 0.22 + f.curl * 0.72 + 0.48, f.z]}>
+              <sphereGeometry args={[f.r * 0.72, 12, 10]} />
+              <meshStandardMaterial color={SKIN} roughness={0.4} />
+            </mesh>
+          </group>
+        ),
+      )}
+      {posed ? (
+        <>
+          <Bone from={[0.02, 0.02, 0.34]} to={[0.04, 0.03, 0.92]} radius={0.095} />
+          <Bone from={[0.04, 0.03, 0.92]} to={[0.03, 0.04, 1.42]} radius={0.078} />
+          <mesh position={[0.03, 0.04, 1.42]}>
+            <sphereGeometry args={[0.082, 12, 10]} />
             <meshStandardMaterial color={SKIN} roughness={0.4} />
           </mesh>
-        </group>
-      ))}
-      <Bone from={[0.0, 0.0, 0.36]} to={[0.18, 0.14, 0.92]} radius={0.105} />
-      <Bone from={[0.18, 0.14, 0.92]} to={[0.12, 0.28, 1.38]} radius={0.085} />
-      <mesh position={[0.12, 0.28, 1.38]}>
-        <sphereGeometry args={[0.09, 12, 10]} />
-        <meshStandardMaterial color={SKIN} roughness={0.4} />
-      </mesh>
+        </>
+      ) : (
+        <>
+          <Bone from={[0.0, 0.0, 0.36]} to={[0.18, 0.14, 0.92]} radius={0.105} />
+          <Bone from={[0.18, 0.14, 0.92]} to={[0.12, 0.28, 1.38]} radius={0.085} />
+          <mesh position={[0.12, 0.28, 1.38]}>
+            <sphereGeometry args={[0.09, 12, 10]} />
+            <meshStandardMaterial color={SKIN} roughness={0.4} />
+          </mesh>
+        </>
+      )}
     </group>
   )
+}
+
+function handAlongCross(aPose?: Pose, bPose?: Pose): { position: [number, number, number]; quaternion: Quaternion; scale: number } | null {
+  if (!aPose || !bPose) return null
+  const a = new Vector3(aPose.to[0] - aPose.from[0], aPose.to[1] - aPose.from[1], aPose.to[2] - aPose.from[2])
+  const b = new Vector3(bPose.to[0] - bPose.from[0], bPose.to[1] - bPose.from[1], bPose.to[2] - bPose.from[2])
+  if (a.lengthSq() < 1e-6 || b.lengthSq() < 1e-6) return null
+  const thumb = new Vector3().crossVectors(a, b)
+  if (thumb.lengthSq() < 1e-4) return null
+  a.normalize()
+  thumb.normalize()
+  const curl = new Vector3().crossVectors(thumb, a).normalize()
+  const quaternion = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(a, curl, thumb))
+  // Dłoń przy początku układu: palce wzdłuż a, kciuk wzdłuż a×b, tuż obok trzonu strzałki.
+  const position = curl.clone().multiplyScalar(-0.16)
+  return { position: position.toArray() as [number, number, number], quaternion, scale: 0.72 }
 }
 
 export function PerpCircle() {

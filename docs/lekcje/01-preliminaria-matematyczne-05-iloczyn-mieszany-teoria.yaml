@@ -1713,6 +1713,7 @@ kroki:
         cId: c
       crossProduct: true
       rightHand: true
+      rightHandAlign: cross
       tripleReadout: summary
     goal:
       type: continue

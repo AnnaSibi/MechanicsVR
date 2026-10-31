@@ -172,6 +172,8 @@ export type SceneSpec = {
   bricks?: BrickSpec
   versorMovie?: VersorMovieSpec
   rightHand?: boolean
+  /** `cross`: kciuk wzdłuż a×b, palce wzdłuż a. Domyślnie dłoń pokazuje osie. */
+  rightHandAlign?: 'axes' | 'cross'
   parallelogram?: PairRef
   /** Kwadrat biwektora a×b schodzi na równoległobok podstawy, który potem się podnosi. */
   bivectorToBase?: boolean

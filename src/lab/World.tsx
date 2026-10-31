@@ -179,7 +179,7 @@ export function World() {
       )}
       {scene.bricks && <UnitBricks spec={scene.bricks} />}
       {scene.versorMovie && <VersorMovie spec={scene.versorMovie} />}
-      {scene.rightHand && <RightHandHint />}
+      {scene.rightHand && <RightHandHint align={scene.rightHandAlign === 'cross' ? 'cross' : 'axes'} />}
       {step.id === '3.5.02' && <PerpCircle />}
       {scene.demoOrbit && <DemoOrbitB poses={poses} />}
       {scene.guideRadius != null && <GuideRing radius={scene.guideRadius} center={scene.guideCenter} />}
