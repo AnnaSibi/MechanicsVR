@@ -125,12 +125,12 @@ cwiczenia:
 kroki:
   - id: 5.c.01
     section: Ćwiczenia
-    title: Czworościan na prostopadłych krawędziach
+    title: Równoległościan na prostopadłych krawędziach
     mode: goal
     narration:
-      A: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
-      B: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
-      C: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
+      A: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
+      B: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
+      C: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
     scene:
       dim: 3
       axisRange: 6
@@ -168,8 +168,8 @@ kroki:
         aId: a
         bId: b
         cId: c
-    wrongText: "Objętość czworościanu to jedna szósta objętości równoległościanu."
-    expectedText: "1"
+    wrongText: "To objętość całego równoległościanu, czyli wartość bezwzględna iloczynu mieszanego."
+    expectedText: "6"
     goal:
       type: quiz
       options:
@@ -177,16 +177,16 @@ kroki:
         - "6"
         - "2"
         - "3"
-      correct: 0
+      correct: 1
 
   - id: 5.c.02
     section: Ćwiczenia
-    title: Czworościan na dłuższych krawędziach
+    title: Równoległościan na dłuższych krawędziach
     mode: goal
     narration:
-      A: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
-      B: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
-      C: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
+      A: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
+      B: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
+      C: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
     scene:
       dim: 3
       axisRange: 6
@@ -224,8 +224,8 @@ kroki:
         aId: a
         bId: b
         cId: c
-    wrongText: "Najpierw policz objętość równoległościanu, potem weź jedną szóstą."
-    expectedText: "4"
+    wrongText: "Szukana liczba to wartość bezwzględna iloczynu mieszanego."
+    expectedText: "24"
     goal:
       type: quiz
       options:
@@ -233,16 +233,16 @@ kroki:
         - "24"
         - "8"
         - "2"
-      correct: 0
+      correct: 1
 
   - id: 5.t.01
     section: Ćwiczenia
-    title: Czworościan na ukośnych krawędziach
+    title: Równoległościan na ukośnych krawędziach
     mode: goal
     narration:
-      A: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
-      B: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
-      C: "Jaka będzie objętość czworościanu rozpiętego na wektorach a, b i c?"
+      A: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
+      B: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
+      C: "Jaka będzie objętość równoległościanu rozpiętego na wektorach a, b i c?"
     scene:
       dim: 3
       axisRange: 6
@@ -280,8 +280,8 @@ kroki:
         aId: a
         bId: b
         cId: c
-    wrongText: "Wektory nie są prostopadłe. Objętość czworościanu to jedna szósta wartości bezwzględnej iloczynu mieszanego."
-    expectedText: "2"
+    wrongText: "Wektory nie są prostopadłe. Objętość równoległościanu to wartość bezwzględna iloczynu mieszanego."
+    expectedText: "12"
     goal:
       type: quiz
       options:
@@ -289,7 +289,7 @@ kroki:
         - "12"
         - "6"
         - "1"
-      correct: 0
+      correct: 1
 
   - id: 5.c.04
     section: Ćwiczenia

@@ -266,9 +266,9 @@ Każdy krok modułów 1–5 na ścieżce B ma plik lektora o tym samym numerze.
 | 22 | `5.5.03` | Kolejność wektorów | `022.mp3` |
 | 23 | `5.5.04` | Koplanarność | `023.mp3` |
 | 24 | `5.6.01` | Dwa sposoby, jedna liczba | `024.mp3` |
-| 25 | `5.c.01` | Czworościan na prostopadłych krawędziach | `025.mp3` |
-| 26 | `5.c.02` | Czworościan na dłuższych krawędziach | `025.mp3` |
-| 27 | `5.t.01` | Czworościan na ukośnych krawędziach | `025.mp3` |
+| 25 | `5.c.01` | Równoległościan na prostopadłych krawędziach | — |
+| 26 | `5.c.02` | Równoległościan na dłuższych krawędziach | — |
+| 27 | `5.t.01` | Równoległościan na ukośnych krawędziach | — |
 | 28 | `5.c.04` | Czworościan o objętości 1 | `025.mp3` |
 | 29 | `5.t.02` | Czworościan o objętości 4 | `025.mp3` |
 | 30 | `5.t.03` | Czworościan na ukośnej trójce | `025.mp3` |

@@ -340,7 +340,16 @@ kroki:
     const ulamki = mixed.find((step) => step.id === '5.4.05')!
     expect(ulamki.scene.division).toBe('fractions')
     expect(ulamki.goal).toMatchObject({ type: 'touch-all', ids: ['solid-1', 'solid-half', 'solid-sixth'], ordered: true })
-    expect(filled(5, '5', 4)[0]?.narration.A).toMatch(/czworościanu/)
+    const boxQuiz = mixed.find((step) => step.id === '5.c.01')!
+    expect(boxQuiz.narration.A).toMatch(/równoległościanu/)
+    expect(boxQuiz.narration.A).not.toMatch(/\d/)
+    expect(boxQuiz.goal).toMatchObject({ type: 'quiz', correct: 1 })
+    if (boxQuiz.goal.type === 'quiz') expect(boxQuiz.goal.options[boxQuiz.goal.correct]).toBe('6')
+    const longer = mixed.find((step) => step.id === '5.c.02')!
+    if (longer.goal.type === 'quiz') expect(longer.goal.options[longer.goal.correct]).toBe('24')
+    const obliqueQuiz = mixed.find((step) => step.id === '5.t.01')!
+    if (obliqueQuiz.goal.type === 'quiz') expect(obliqueQuiz.goal.options[obliqueQuiz.goal.correct]).toBe('12')
+    expect(filled(5, '5', 4).find((step) => step.id === '5.c.04')?.narration.A).toMatch(/czworościanu/)
   })
 
   it('moduł 1 chowa iloczyn skalarny i rysuje wektor b przy odejmowaniu', () => {
