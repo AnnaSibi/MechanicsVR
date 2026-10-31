@@ -1,6 +1,6 @@
 import { scalarTriple, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_C, r3, st, startTip } from './helpers'
-import { fmtV, notCollinear, pick, quiz, thirdIndependent, type Rng, shuffle } from './rng'
+import { notCollinear, pick, quiz, thirdIndependent, type Rng, shuffle } from './rng'
 import { speakClassify, speakNum, speakVec } from './speak'
 
 const BINS5 = ['−16 … −13', '−12 … −9', '−8 … −5', '−4 … −1', '0', '1 … 4', '5 … 8', '9 … 12', '13 … 16']
@@ -29,49 +29,73 @@ export function buildModule5(rng: Rng) {
   return assemble('m5', [ex51(rng), ex52(rng), ex53(rng), ex54(rng), ex55(rng), ex56(rng)])
 }
 
-function ex51(rng: Rng) {
-  const [a, b] = notCollinear(rng, -2, 2, 3)
-  const coplanar = rng() < 0.5
-  const c = coplanar ? [a[0] + b[0], a[1] + b[1], a[2] + b[2]] as [number, number, number] : thirdIndependent(rng, a, b, -2, 2)
-  const S = scalarTriple(a, b, c)
-  const board = {
-    id: 'abc-board',
-    title: 'Tablica',
-    text: `a = ${fmtV(a)}\nb = ${fmtV(b)}\nc = ${fmtV(c)}`,
+function inRange3(v: Vec3): boolean {
+  return v.every((n) => n >= -3 && n <= 3)
+}
+
+function coplanarPartner(a: Vec3, b: Vec3): Vec3 {
+  const options: Vec3[] = [
+    [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+    [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+    [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+  ]
+  for (const c of options) {
+    if (!inRange3(c)) continue
+    if (c[0] === 0 && c[1] === 0 && c[2] === 0) continue
+    if (c[0] === a[0] && c[1] === a[1] && c[2] === a[2]) continue
+    if (c[0] === b[0] && c[1] === b[1] && c[2] === b[2]) continue
+    return c
   }
+  return a
+}
+
+function ex51(rng: Rng) {
+  const [a, b] = notCollinear(rng, -3, 3, 3)
+  const coplanar = rng() < 0.5
+  const c = coplanar ? coplanarPartner(a, b) : thirdIndependent(rng, a, b, -3, 3)
+  const S = scalarTriple(a, b, c)
+  const targets = { a, b, c }
   return [
     st(
       '5.1a',
-      'Ćwiczenie 5.1 — ustaw a, b, c',
+      'Ćwiczenie 5.1',
       'Ustaw a',
-      `Ustaw zielony wektor a według tablicy docelowej ${speakVec(a)}. Gdy składowa jest poprawna, grot siada na siatce całkowitej. Potem odsłonisz iloczyn mieszany i ocenisz, czy wektory są komplanarne.`,
+      'Ustaw zielony wektor a według tablicy. Gdy składowa jest poprawna, grot siada na siatce całkowitej. Potem odsłonisz iloczyn mieszany i ocenisz, czy wektory są komplanarne.',
       r3({
         vectors: [arrow('a', startTip(a, [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
         integerSnap: true,
-        board,
+        axisRange: 6,
+        hideReadouts: true,
+        vectorTargets: targets,
+        componentPad: 'a',
       }),
       { type: 'place', objectId: 'a', position: a, tolerance: 0.35 },
     ),
     st(
       '5.1b',
-      'Ćwiczenie 5.1 — ustaw a, b, c',
+      'Ćwiczenie 5.1',
       'Ustaw b',
-      `Teraz niebieski wektor b według tablicy ${speakVec(b)}. Te same zasady: tablica docelowa i przyciągnięcie do siatki całkowitej.`,
+      'Teraz niebieski wektor b według tablicy. Na scenie widoczny jest też iloczyn wektorowy.',
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
           arrow('b', startTip(b, [0, 1, 0]), C_B, { label: 'b', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         integerSnap: true,
-        board,
+        axisRange: 6,
+        hideReadouts: true,
+        parallelogram: { aId: 'a', bId: 'b' },
+        crossProduct: true,
+        vectorTargets: targets,
+        componentPad: 'b',
       }),
       { type: 'place', objectId: 'b', position: b, tolerance: 0.35 },
     ),
     st(
       '5.1c',
-      'Ćwiczenie 5.1 — ustaw a, b, c',
+      'Ćwiczenie 5.1',
       'Ustaw c',
-      `Czerwony wektor c ustaw według tablicy ${speakVec(c)}. Gdy c leży w płaszczyźnie a i b, iloczyn mieszany jest zerem. To komplanarność.`,
+      'Ustaw czerwony wektor c według tablicy. Na scenie widoczny jest wynikowy iloczyn mieszany.',
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -79,20 +103,29 @@ function ex51(rng: Rng) {
           arrow('c', startTip(c, [0, 0, 1]), C_C, { label: 'c', constraint: 'tip', grabAnchor: 'tip' }),
         ],
         integerSnap: true,
+        axisRange: 6,
+        hideReadouts: true,
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
-        board,
+        crossProduct: true,
+        tripleReadout: 'crossVolume',
+        vectorTargets: targets,
+        componentPad: 'c',
       }),
       { type: 'place', objectId: 'c', position: c, tolerance: 0.35 },
     ),
     st(
       '5.1d',
-      'Ćwiczenie 5.1 — współpłaszczyznowość',
-      '[a, b, c]',
-      `Iloczyn mieszany a, b, c równa się ${speakNum(S)}. Czy wektory są komplanarne, czyli współpłaszczyznowe? Wybierz tak albo nie.`,
+      'Ćwiczenie 5.1',
+      'Komplanarne?',
+      'Czy wektory te są komplanarne? Wybierz tak albo nie.',
       r3({
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' }), arrow('c', c, C_C, { label: 'c' })],
+        axisRange: 6,
+        hideReadouts: true,
         parallelepiped: { aId: 'a', bId: 'b', cId: 'c' },
-        formula: `[a, b, c] = ${S}`,
+        crossProduct: true,
+        tripleReadout: 'crossVolume',
+        vectorTargets: targets,
       }),
       { type: 'quiz', options: ['TAK', 'NIE'], correct: Math.abs(S) < 0.001 ? 0 : 1 },
       { wrongText: Math.abs(S) < 0.001 ? 'Objętość zerowa — są współpłaszczyznowe.' : 'Równoległościan ma objętość — nie są współpłaszczyznowe.' },

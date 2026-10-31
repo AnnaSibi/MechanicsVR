@@ -89,6 +89,7 @@ type SessionState = {
   advanceAfterDivision: () => void
   answerQuiz: (index: number) => void
   updateVectorPose: (id: string, pose: Pose) => void
+  nudgeVectorComponent: (id: string, axis: 0 | 1 | 2, delta: number) => void
   updatePoint: (id: string, position: Vec3) => void
   checkSnap: (objectId: string, zoneId: string) => void
   setAntisymOn: (v: boolean) => void
@@ -758,6 +759,17 @@ export const useSession = create<SessionState>((set, get) => ({
     } else {
       fail(get, set, step.wrongText ?? 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.', { chosen })
     }
+  },
+
+  nudgeVectorComponent: (id, axis, delta) => {
+    const pose = get().poses[id]
+    if (!pose) return
+    const to: Vec3 = [pose.to[0], pose.to[1], pose.to[2]]
+    let next = Math.round(to[axis]) + delta
+    next = Math.max(-6, Math.min(6, next))
+    to[axis] = next
+    if (to[0] === 0 && to[1] === 0 && to[2] === 0) to[axis] = delta > 0 ? 1 : -1
+    get().updateVectorPose(id, { from: [pose.from[0], pose.from[1], pose.from[2]], to })
   },
 
   updateVectorPose: (id, pose) => {

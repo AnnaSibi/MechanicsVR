@@ -9,19 +9,6 @@ export function buildJumpGroups(
   _exerciseStarts: number[],
 ): JumpGroup[] {
   if (track === 'exam') return []
-  if (track === 'practice') {
-    return [
-      {
-        title: 'Ćwiczenia',
-        items: steps.map((step, i) => ({
-          index: i,
-          id: step.id,
-          label: `Krok ${i + 1} · ${step.title}`,
-        })),
-      },
-    ]
-  }
-
   const groups: JumpGroup[] = []
   for (let i = 0; i < steps.length; i++) {
     const step = steps[i]

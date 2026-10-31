@@ -202,7 +202,11 @@ export type SceneSpec = {
   /** Łuk kąta między c a a×b. */
   angleMark?: boolean
   /** Żywa niebieska ramka iloczynu mieszanego. */
-  tripleReadout?: 'components' | 'angle' | 'vectors' | 'perm' | 'half' | 'sixth' | 'summary'
+  tripleReadout?: 'components' | 'angle' | 'vectors' | 'perm' | 'half' | 'sixth' | 'summary' | 'crossVolume'
+  /** Docelowe współrzędne a, b, c pokazywane z lewej podczas ustawiania wektorów. */
+  vectorTargets?: { a: Vec3; b: Vec3; c: Vec3 }
+  /** Id wektora, którego składowe zmieniają przyciski + i −. */
+  componentPad?: string
   /** Przełącznik dzielenia tablicy przez normę Frobeniusa. Przed lekcją o tej normie zostaje wyłączony. */
   normalizeToggle?: boolean
   /** Kreski składowych a i b na osiach, żeby komórka kratki była iloczynem dwóch kresek. */

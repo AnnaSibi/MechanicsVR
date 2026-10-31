@@ -66,10 +66,10 @@ Trzeci cel: największe możliwe pole przy tych długościach, czyli 6. Ustaw we
 Czwarty cel: sprowadź pole do zera. Ustaw wektory równolegle, kąt zero albo sto osiemdziesiąt stopni.
 To ostatnie ćwiczenie tego modułu. Powtórz je albo wróć do sali.
 
-Ustaw zielony wektor a według tablicy docelowej minus 2, minus 2, 2. Gdy składowa jest poprawna, grot siada na siatce całkowitej. Potem odsłonisz iloczyn mieszany i ocenisz, czy wektory są komplanarne.
-Teraz niebieski wektor b według tablicy 1, 0, 0. Te same zasady: tablica docelowa i przyciągnięcie do siatki całkowitej.
-Czerwony wektor c ustaw według tablicy minus 1, minus 2, 2. Gdy c leży w płaszczyźnie a i b, iloczyn mieszany jest zerem. To komplanarność.
-Iloczyn mieszany a, b, c równa się 0. Czy wektory są komplanarne, czyli współpłaszczyznowe? Wybierz tak albo nie.
+Ustaw zielony wektor a według tablicy. Gdy składowa jest poprawna, grot siada na siatce całkowitej. Potem odsłonisz iloczyn mieszany i ocenisz, czy wektory są komplanarne.
+Teraz niebieski wektor b według tablicy. Na scenie widoczny jest też iloczyn wektorowy.
+Ustaw czerwony wektor c według tablicy. Na scenie widoczny jest wynikowy iloczyn mieszany.
+Czy wektory te są komplanarne? Wybierz tak albo nie.
 Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
 Dane są dwa wektory i docelowa objętość. Zanim trafisz w V gwiazdka, ustaw c tak, by V równało się 0. Trzeci wektor leży wtedy w płaszczyźnie dwóch pozostałych.
 Ustaw trzeci wektor tak, by objętość, moduł V, wynosiła 4. Znak wyniku może być dodatni albo ujemny. Ważna jest wartość bezwzględna.

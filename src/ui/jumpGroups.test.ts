@@ -14,13 +14,14 @@ describe('lista skoku', () => {
     expect(ids).toEqual(steps.map((_, i) => i))
   })
 
-  it('w ćwiczeniach numeruje każdy krok tak jak nagłówek', () => {
+  it('w ćwiczeniach rozdziela kolejne ćwiczenia i numeruje każdy krok', () => {
     const bank = buildPractice(1, 42)
     const groups = buildJumpGroups(bank.steps, 'practice', bank.starts)
-    expect(groups).toHaveLength(1)
-    expect(groups[0].items).toHaveLength(bank.steps.length)
-    expect(groups[0].items.map((i) => i.index)).toEqual(bank.steps.map((_, i) => i))
-    expect(groups[0].items[0].label.startsWith('Krok 1 · ')).toBe(true)
-    expect(groups[0].items.at(-1)?.label.startsWith(`Krok ${bank.steps.length} · `)).toBe(true)
+    expect(groups.length).toBeGreaterThan(1)
+    const items = groups.flatMap((group) => group.items)
+    expect(items).toHaveLength(bank.steps.length)
+    expect(items.map((item) => item.index)).toEqual(bank.steps.map((_, i) => i))
+    expect(items[0].label.startsWith('Krok 1 · ')).toBe(true)
+    expect(items.at(-1)?.label.startsWith(`Krok ${bank.steps.length} · `)).toBe(true)
   })
 })

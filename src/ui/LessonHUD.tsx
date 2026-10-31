@@ -12,7 +12,7 @@ import { getModule } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { xrStore } from '../lab/xr'
 import { VR_ENVS, enterWithEnv } from '../lab/vrEnv'
-import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
+import { cross, fmt, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
 import { EXAM_DIFFICULTY } from '../exam/difficulty'
@@ -57,6 +57,7 @@ export function LessonHUD() {
   const setVrEnv = useSession((s) => s.setVrEnv)
   const skipExamQuestion = useSession((s) => s.skipExamQuestion)
   const verdict = useSession((s) => s.verdict)
+  const nudge = useSession((s) => s.nudgeVectorComponent)
   const [vrError, setVrError] = useState<string | null>(null)
   const [taskOpen, setTaskOpen] = useState(() =>
     typeof window === 'undefined' ? true : window.matchMedia('(min-width: 768px)').matches,
@@ -182,6 +183,15 @@ export function LessonHUD() {
               {vrError && <p className="max-w-[16rem] text-right text-[11px] leading-snug text-amber-200">{vrError}</p>}
             </div>
         </header>
+
+        {step.scene.vectorTargets && (
+          <VectorTargetPad
+            targets={step.scene.vectorTargets}
+            activeId={step.scene.componentPad}
+            poses={poses}
+            nudge={nudge}
+          />
+        )}
 
         <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(18.25rem,calc(100vw-5.5rem))] flex-col items-end gap-2 sm:right-4">
           {!taskOpen ? (
@@ -401,6 +411,69 @@ export function LessonHUD() {
       </div>
       {celebrate && <Confetti />}
     </>
+  )
+}
+
+function signedCoord(n: number): string {
+  const r = Math.round(n)
+  return r < 0 ? `−${Math.abs(r)}` : String(r)
+}
+
+function VectorTargetPad({
+  targets,
+  activeId,
+  poses,
+  nudge,
+}: {
+  targets: { a: Vec3; b: Vec3; c: Vec3 }
+  activeId?: string
+  poses: Record<string, { from: Vec3; to: Vec3 }>
+  nudge: (id: string, axis: 0 | 1 | 2, delta: number) => void
+}) {
+  const rows = ['a', 'b', 'c'] as const
+  const colors = { a: '#5dff8a', b: '#5aa7ff', c: '#ff5a5a' }
+  const active = activeId ? poses[activeId] : undefined
+  const current = active ? sub(active.to, active.from) : null
+  const goal = activeId === 'a' || activeId === 'b' || activeId === 'c' ? targets[activeId] : null
+  return (
+    <aside className="pointer-events-auto absolute left-3 top-[4.85rem] z-20 w-[15.5rem] rounded-2xl border border-white/10 bg-[#0c1422]/90 p-3 text-sm text-slate-100 shadow-lg backdrop-blur">
+      {rows.map((id) => (
+        <p key={id} className="font-serif leading-snug" style={{ color: activeId === id ? colors[id] : '#cbd5e1' }}>
+          {id} = ({signedCoord(targets[id][0])}, {signedCoord(targets[id][1])}, {signedCoord(targets[id][2])})
+        </p>
+      ))}
+      {activeId && current && goal && (
+        <div className="mt-3 space-y-1.5 border-t border-white/10 pt-2">
+          {([0, 1, 2] as const).map((axis) => {
+            const value = Math.round(current[axis])
+            const wanted = Math.round(goal[axis])
+            const ok = value === wanted
+            return (
+              <div key={axis} className="flex items-center gap-1.5">
+                <span className="w-4 text-xs text-slate-400">{['x', 'y', 'z'][axis]}</span>
+                <button
+                  type="button"
+                  className="rounded-md border border-white/15 px-2 py-0.5 hover:bg-white/10"
+                  onClick={() => nudge(activeId, axis, -1)}
+                  aria-label={`zmniejsz ${['x', 'y', 'z'][axis]}`}
+                >
+                  −
+                </button>
+                <span className={`w-8 text-center font-serif ${ok ? 'text-emerald-300' : 'text-white'}`}>{signedCoord(value)}</span>
+                <button
+                  type="button"
+                  className="rounded-md border border-white/15 px-2 py-0.5 hover:bg-white/10"
+                  onClick={() => nudge(activeId, axis, 1)}
+                  aria-label={`zwiększ ${['x', 'y', 'z'][axis]}`}
+                >
+                  +
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </aside>
   )
 }
 
