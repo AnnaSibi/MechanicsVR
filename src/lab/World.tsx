@@ -289,7 +289,6 @@ function SumGhost({
       pose={{ from: a.from, to }}
       dim={dim}
       active={false}
-      tipLift={0.02}
     />
   )
 }
