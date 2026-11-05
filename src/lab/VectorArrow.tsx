@@ -111,15 +111,12 @@ export function VectorArrow({
   dim,
   active,
   integerSnap = false,
-  tipLift = 0.08,
 }: {
   spec: VectorSpec
   pose: Pose
   dim: 2 | 3
   active: boolean
   integerSnap?: boolean
-  /** Przesunięcie grota ku kamerze w R², żeby nie chował się w duchu sumy ani w pierścieniu. */
-  tipLift?: number
 }) {
   const touch = useSession((s) => s.touch)
   const updateVectorPose = useSession((s) => s.updateVectorPose)
@@ -129,8 +126,6 @@ export function VectorArrow({
   const snaps = useSession((s) => s.steps[s.stepIndex]?.scene.snaps ?? [])
   const { camera, gl } = useThree()
   const shaft = useRef<Mesh>(null)
-  const cone = useRef<Mesh>(null)
-  const coneBase = useRef(new Vector3())
   const [grabbing, setGrabbing] = useState<'body' | 'tip' | null>(null)
   const [nearSnap, setNearSnap] = useState(false)
   const poseRef = useRef(pose)
@@ -150,10 +145,10 @@ export function VectorArrow({
   const opacity = spec.opacity ?? 1
   const unit = len > 1e-6 ? dir.clone().normalize() : new Vector3(0, 1, 0)
   const head = spec.segment ? 0 : CONE_H
-  const shaftLen = Math.max(0.06, len - head)
+  const overlap = head > 0 ? 0.03 : 0
+  const shaftLen = Math.max(0.06, len - head + overlap)
   const shaftCenter = from.clone().addScaledVector(unit, shaftLen / 2)
-  const coneCenter = from.clone().addScaledVector(unit, shaftLen + CONE_H / 2)
-  coneBase.current.copy(coneCenter)
+  const coneCenter = from.clone().addScaledVector(unit, Math.max(head, len) - head / 2)
   const handle = from.clone().addScaledVector(unit, shaftLen * 0.45)
 
   const plane = useMemo(() => new DragPlane(), [])
@@ -264,16 +259,10 @@ export function VectorArrow({
     }
   }, [grabbing, spec, dim, snaps, integerSnap])
 
-  useFrame(({ clock, camera }) => {
-    if (shaft.current) {
-      const mat = shaft.current.material as unknown as { emissiveIntensity: number }
-      mat.emissiveIntensity = active || grabbing ? 0.75 + Math.sin(clock.elapsedTime * 5) * 0.25 : 0.22
-    }
-    if (!cone.current || dim !== 2 || tipLift <= 0) return
-    const toward = new Vector3().subVectors(camera.position, coneBase.current)
-    if (toward.lengthSq() < 1e-8) return
-    toward.normalize()
-    cone.current.position.copy(coneBase.current).addScaledVector(toward, tipLift)
+  useFrame(({ clock }) => {
+    if (!shaft.current) return
+    const mat = shaft.current.material as unknown as { emissiveIntensity: number }
+    mat.emissiveIntensity = active || grabbing ? 0.75 + Math.sin(clock.elapsedTime * 5) * 0.25 : 0.22
   })
 
   const grabbable = Boolean(spec.constraint && spec.constraint !== 'none')
@@ -380,7 +369,6 @@ export function VectorArrow({
               quaternion={quat}
               renderOrder={4}
               pointerEventsType={denyGrab}
-              ref={cone}
               onPointerDown={(e) => {
                 if (spec.constraint === 'spin') return
                 if (spec.constraint === 'carry' || spec.constraint === 'pivot') start('tip', e)
