@@ -13,7 +13,7 @@ import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpGroups.ts'
 import { tripleCard } from '../lib/tripleCard'
-import { dalejEnabled, equationCard, goalLine } from '../ui/lessonCard'
+import { dalejEnabled, equationCard, formulaNote, goalLine } from '../ui/lessonCard'
 
 const PANEL_W = 1.24
 const PANEL_H = 1.96
@@ -148,7 +148,9 @@ export function XrHud() {
   const step = steps[stepIndex]
   if (!step) return null
 
-  const text = step.narration[path]
+  const spoken = step.narration[path]
+  const note = formulaNote(step)
+  const text = [spoken, note && !spoken.includes(note) ? note : ''].filter(Boolean).join('\n\n')
   const isMenu = step.goal.type === 'menu'
   const current = stepIndex + 1
   const total = steps.length
@@ -209,7 +211,8 @@ export function XrHud() {
     liveCross && (moduleId === 4 || moduleId === 5)
       ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})`
       : '',
-    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)} · V = |${fmt(liveTriple, 2)}|` : '',
+    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)}` : '',
+    liveTriple != null && moduleId === 5 ? `V = |${fmt(liveTriple, 2)}|` : '',
   ])
   const canNext = dalejEnabled(step.goal, verdict === 'ok')
   const antisymLabel = path === 'A' ? 'Lustro kratki' : path === 'B' ? 'Różnica tabel' : 'Antysymetria'

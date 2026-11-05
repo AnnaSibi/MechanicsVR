@@ -143,6 +143,12 @@ kroki:
   it('moduł 2 czyta narrację z dokumentacji, a każdy quiz ma własne zdania', () => {
     const steps = getModule(2).steps
     expect(steps.find((s) => s.id === '2.1.01')?.narration.B).toMatch(/trzeciej współrzędnej/)
+    expect(steps.find((s) => s.id === '2.1.01')?.goal).toEqual({ type: 'touch', id: 'origin' })
+    expect(steps.find((s) => s.id === '2.1.01')?.goalLabel).toBe('dotknij punkt O')
+    expect(steps.find((s) => s.id === '2.1.02')?.goal).toEqual({ type: 'touch', id: 'hand' })
+    expect(steps.find((s) => s.id === '2.1.02')?.goalLabel).toBe('dotknij prawą dłoń')
+    expect(steps.find((s) => s.id === '2.1.06')?.goal).toEqual({ type: 'touch', id: 'Q' })
+    expect(steps.find((s) => s.id === '2.1.06')?.goalLabel).toBe('dotknij punkt Q')
     expect(steps.find((s) => s.id === '2.2.03')?.narration.B).toMatch(/dualna zorientowana płaszczyzna/)
     expect(steps.find((s) => s.id === '2.6.06')?.narration.C).not.toMatch(/Tekst objaśniający/)
     const quizzes = steps.filter((s) => /^2\.c\.\d+$/.test(s.id))

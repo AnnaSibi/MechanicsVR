@@ -706,12 +706,55 @@ export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) 
     { z: 0.12, curl: 0.9, r: 0.09 },
     { z: 0.34, curl: 0.72, r: 0.078 },
   ]
+  const touch = useSession((s) => s.touch)
+  const handGoal = useSession((s) => {
+    const goal = s.steps[s.stepIndex]?.goal
+    return goal?.type === 'touch' && goal.id === 'hand'
+  })
+  const turned = useSession((s) => handGoal && s.verdict === 'ok')
+  const spin = useRef<Group>(null)
+  useFrame((_, delta) => {
+    const node = spin.current
+    if (!node) return
+    const target = turned ? Math.PI / 3 : 0
+    const diff = target - node.rotation.z
+    if (Math.abs(diff) < 0.002) {
+      node.rotation.z = target
+      return
+    }
+    node.rotation.z += Math.sign(diff) * Math.min(Math.abs(diff), delta * 1.8)
+  })
   const posed = align === 'cross' ? handAlongCross(aPose, bPose) : null
   const place = posed
     ? { position: posed.position, quaternion: posed.quaternion, scale: posed.scale }
     : { position: [0.85, 0.38, 0.55] as [number, number, number], rotation: [-0.18, 0.42, -0.06] as [number, number, number], scale: 1.2 }
   return (
-    <group {...place}>
+    <group
+      {...place}
+      onClick={
+        handGoal
+          ? (e) => {
+              e.stopPropagation()
+              touch('hand')
+            }
+          : undefined
+      }
+      onPointerOver={
+        handGoal
+          ? () => {
+              document.body.style.cursor = 'pointer'
+            }
+          : undefined
+      }
+      onPointerOut={
+        handGoal
+          ? () => {
+              document.body.style.cursor = 'default'
+            }
+          : undefined
+      }
+    >
+      <group ref={spin}>
       <mesh position={[0.05, 0.02, 0]} scale={[0.58, 0.2, 0.46]}>
         <sphereGeometry args={[1, 32, 20]} />
         <meshStandardMaterial color={SKIN} roughness={0.48} metalness={0.02} />
@@ -770,6 +813,7 @@ export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) 
           </mesh>
         </>
       )}
+      </group>
     </group>
   )
 }

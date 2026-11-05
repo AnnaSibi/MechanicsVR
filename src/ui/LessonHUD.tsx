@@ -18,7 +18,7 @@ import { Button } from './Button'
 import { EXAM_DIFFICULTY } from '../exam/difficulty'
 import { JumpList } from './JumpList.tsx'
 import { tripleCard } from '../lib/tripleCard'
-import { dalejEnabled, equationCard, goalLine } from './lessonCard'
+import { dalejEnabled, equationCard, formulaNote, goalLine } from './lessonCard'
 
 export function LessonHUD() {
   const path = useSession((s) => s.path)
@@ -111,9 +111,11 @@ export function LessonHUD() {
     liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
     liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
     liveCross && (moduleId === 4 || moduleId === 5)
-      ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)}) · |a×b| = ${fmt(length(liveCross), 2)}`
+      ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})`
       : '',
-    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)} · V = |${fmt(liveTriple, 2)}|` : '',
+    liveCross && (moduleId === 4 || moduleId === 5) ? `|a×b| = ${fmt(length(liveCross), 2)}` : '',
+    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)}` : '',
+    liveTriple != null && moduleId === 5 ? `V = |${fmt(liveTriple, 2)}|` : '',
   ])
   const canNext = dalejEnabled(step.goal, verdict === 'ok')
   const antisymLabel =
@@ -227,7 +229,7 @@ export function LessonHUD() {
                 </p>
               )}
               <p className="max-h-[7.5rem] overflow-y-auto font-serif text-[14px] leading-relaxed text-slate-100 hud-scroll">
-                {text || '—'}
+                {[text, formulaNote(step)].filter((part) => part && !(text && part && text.includes(part))).join(' ') || '—'}
               </p>
               {step.scene.lambdaControl && (
                 <label className="mt-2 block text-sm">

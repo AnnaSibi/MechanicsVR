@@ -12,7 +12,9 @@ kroki:
   - id: 2.1.01
     section: 2.1 Układ R³
     title: Z R² do R³
-    mode: explore
+    mode: goal
+    goalLabel: dotknij punkt O
+    wrongText: To nie jest punkt O.
     narration:
       A: Dotąd chodziliśmy po kartce. Teraz dokładamy trzecią oś — do przodu i do tyłu. Tak powstaje przestrzeń, w której każdy punkt ma trzy liczby.
       B: W układzie R² położenie punktu opisują dwie współrzędne. Aby opisać przestrzeń, potrzebujemy trzeciej osi i trzeciej współrzędnej. Taki układ oznaczamy jako R³.
@@ -34,11 +36,14 @@ kroki:
       vectors: []
       snaps: []
     goal:
-      type: continue
+      type: touch
+      id: origin
   - id: 2.1.02
     section: 2.1 Układ R³
     title: Powstanie osi Z
-    mode: explore
+    mode: goal
+    goalLabel: dotknij prawą dłoń
+    wrongText: To nie jest prawa dłoń.
     narration:
       A: Oś Z wystaje z kartki i stoi prosto do X i do Y. Palce prawej ręki od X do Y, kciuk pokazuje plus Z. Tak zapamiętujemy kierunek.
       B: "Przez punkt O przechodzi trzecia oś, oznaczana literą Z. Jest ona prostopadła zarówno do osi X, jak i do osi Y. Trzy osie tworzą prostokątny układ współrzędnych w przestrzeni. Zwróć uwagę: oś Z może być skierowana w dwóch przeciwnych kierunkach. Wybór kierunku osi Z determinuje tzw. skrętność układu. W matematyce klasycznej i w naszej symulacji standardem jest układ prawoskrętny (gdy palce prawej dłoni wskazują od X do Y, kciuk pokazuje dodatnią oś Z)."
@@ -61,7 +66,8 @@ kroki:
       snaps: []
       rightHand: true
     goal:
-      type: continue
+      type: touch
+      id: hand
   - id: 2.1.03
     section: 2.1 Układ R³
     title: Rozpoznanie osi Z
@@ -221,7 +227,9 @@ kroki:
   - id: 2.1.06
     section: 2.1 Układ R³
     title: Ujemna współrzędna Z
-    mode: explore
+    mode: goal
+    goalLabel: dotknij punkt Q
+    wrongText: To nie jest punkt Q.
     narration:
       A: Liczby mogą być na minusie. Tu Q = (−1, 2, −2).
       B: Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q=(-1,2,-2) leży po ujemnej stronie osi X, po dodatniej stronie osi Y i po ujemnej stronie osi Z.
@@ -252,7 +260,8 @@ kroki:
       snaps: []
       formula: Q = (−1, 2, −2)
     goal:
-      type: continue
+      type: touch
+      id: Q
   - id: 2.1.07
     section: 2.1 Układ R³
     title: Wskaż punkt Q
