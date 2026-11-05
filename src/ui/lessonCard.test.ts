@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SceneSpec, Step } from '../curriculum/types'
-import { dalejEnabled, equationCard, formulaNote, goalLine } from './lessonCard'
+import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from './lessonCard'
 
 const scene = (partial: Partial<SceneSpec>): SceneSpec =>
   ({
@@ -44,6 +44,7 @@ describe('karta lekcji', () => {
       scene: scene({ formula: 'a = (2, 1)', formulaTitle: 'Składowe', board: { id: 'b', title: 'Zadanie', text: 'a = (2, 1)' } }),
     }
     expect(equationCard(withFormula, true)).toBe('a = (2, 1)')
+    expect(formulaNote(withFormula)).toBe('Składowe.')
     expect(equationCard(withFormula, false)).toBeNull()
 
     const boardOnly = {
@@ -63,14 +64,18 @@ describe('karta lekcji', () => {
       scene: scene({ formula: 'obrót wokół początku, długość bez zmian' }),
     }
     expect(equationCard(prose, true)).toBeNull()
-    expect(formulaNote(prose)).toBe('obrót wokół początku, długość bez zmian')
+    expect(formulaNote(prose)).toBe('obrót wokół początku, długość bez zmian.')
+    expect(lessonText('Zdanie lekcji.', formulaNote(prose))).toBe(
+      'Zdanie lekcji. obrót wokół początku, długość bez zmian.',
+    )
+    expect(lessonText('Zdanie lekcji.', null)).toBe('Zdanie lekcji.')
 
     const mixed = {
       goal: { type: 'continue' as const },
       scene: scene({ formula: 'a_n = 0  ⇒  prosta' }),
     }
     expect(equationCard(mixed, true)).toBe('a_n = 0')
-    expect(formulaNote(mixed)).toBe('prosta')
+    expect(formulaNote(mixed)).toBe('prosta.')
 
     const pair = {
       goal: { type: 'continue' as const },

@@ -89,9 +89,27 @@ export function equationCard(
   return text.length ? text : null
 }
 
-/** Opis wyjęty z ramki, dopisywany do tekstu ciągłego. */
+/** Tekst lekcji zostaje w całości. Dopisek z ramki dokleja się tylko wtedy, gdy go jeszcze nie ma. */
+export function lessonText(narration: string, note: string | null): string {
+  const body = narration.trim()
+  const extra = note?.trim() ?? ''
+  if (!extra || body.includes(extra.replace(/\.$/, ''))) return body || '—'
+  return body ? `${body} ${extra}` : extra
+}
+
+/** Opis wyjęty z cyjanowej ramki. Trafia do tekstu ciągłego, ramka zostaje przy wzorach. */
 export function formulaNote(step: Pick<Step, 'goal' | 'scene'>): string | null {
   const prose = classify(frameSource(step)).prose
-  if (!prose.length) return null
-  return prose.join('. ').replace(/\s+\./g, '.').replace(/\.\s*\./g, '.')
+  const title = step.scene.formulaTitle?.trim() ?? ''
+  const boardTitle =
+    !step.scene.formula && step.goal.type !== 'quiz' ? (step.scene.board?.title?.trim() ?? '') : ''
+  const bits: string[] = []
+  for (const caption of [title, boardTitle]) {
+    if (caption && !isMath(caption)) bits.push(caption.replace(/\.$/, ''))
+  }
+  for (const item of prose) {
+    if (!bits.some((bit) => bit.includes(item))) bits.push(item.replace(/\.$/, ''))
+  }
+  if (!bits.length) return null
+  return `${bits.join('. ')}.`
 }

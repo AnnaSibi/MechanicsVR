@@ -13,7 +13,7 @@ import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpGroups.ts'
 import { tripleCard } from '../lib/tripleCard'
-import { dalejEnabled, equationCard, formulaNote, goalLine } from '../ui/lessonCard'
+import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from '../ui/lessonCard'
 
 const PANEL_W = 1.24
 const PANEL_H = 1.96
@@ -148,9 +148,7 @@ export function XrHud() {
   const step = steps[stepIndex]
   if (!step) return null
 
-  const spoken = step.narration[path]
-  const note = formulaNote(step)
-  const text = [spoken, note && !spoken.includes(note) ? note : ''].filter(Boolean).join('\n\n')
+  const text = lessonText(step.narration[path], formulaNote(step))
   const isMenu = step.goal.type === 'menu'
   const current = stepIndex + 1
   const total = steps.length
