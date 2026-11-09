@@ -8,12 +8,13 @@ Dokument do korekty ze studentami. Każdy krok ma **tę samą scenę i ten sam g
 
 Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się różnią. Pole *Korekta* pod kartą zostaw puste albo wpisz poprawkę.
 
-Źródło: `src/curriculum/module1.ts` … `module5.ts`. Autor: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
+Źródło: `docs/lekcje` (teoria i doklejone `kroki` ćwiczeń), tak jak sala. Autor: dr inż. Anna Sibilska. Konsultacja modułów 1–5: Maria Bogusz..
 
 ## Legenda celów (silnik)
 
 | Typ celu | Co zalicza krok |
 |---|---|
+| `none` | krok sam przechodzi dalej |
 | `continue` | przeczytaj i Dalej |
 | `touch` | klik / laser na jednym obiekcie |
 | `touch-any` | dowolny z listy (np. normalna albo przeciwna) |
@@ -29,6 +30,9 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 | `orientation` | równoległe albo prostopadłe |
 | `toggle-antisym` | włącz antysymetrię kratki |
 | `moved-both` | porusz grotami a i b |
+| `moved-any` | porusz dowolny z wymienionych grotów |
+| `menu` | jeszcze raz, następne ćwiczenie albo sala |
+| `play-motion` | odtwórz ruch na scenie |
 | `area-extrema` | max pole, potem min |
 | `swap-cross` | włącz b×a |
 | `triple-volume` | objętość / znak / zero |
@@ -42,17 +46,17 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 - **Ścieżka B (Student).** TTS ze scenariusza v4.0 słowo w słowo. W module 3 tabela dziewięciu iloczynów — bez słowa „tensor”.
 - **Ścieżka C (Student+).** Język tomu: wersory, a⊗b i ślad, biwektor a∧b, Sarrus, iloczyn mieszany i orientacja trójki.
 
-## Moduł 1 — Wektory w R²
+## Moduł 1 — Wektor w 2D
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `1.1.01` | 1.1 Układ R² | Aktywacja laboratorium | auto | `none` | automatycznie | — | — |
 | `1.1.02` | 1.1 Układ R² | Dotknij początku układu | goal | `touch` | dotknij wskazany obiekt (id: origin) | tak | tak |
-| `1.1.03` | 1.1 Układ R² | Początek O | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `1.1.03` | 1.1 Układ R² | Początek O | explore | `continue` | przeczytaj i idź dalej | tak | — |
 | `1.1.04` | 1.1 Układ R² | Oś X | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `1.1.05` | 1.1 Układ R² | Dotknij osi X | goal | `touch` | dotknij wskazany obiekt (id: axis-x) | — | tak |
-| `1.1.06` | 1.1 Układ R² | Podziałka osi X | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `1.1.07` | 1.1 Układ R² | Oś Y | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `1.1.06` | 1.1 Układ R² | Podziałka osi X | explore | `continue` | przeczytaj i idź dalej | tak | — |
+| `1.1.07` | 1.1 Układ R² | Oś Y | explore | `continue` | przeczytaj i idź dalej | tak | — |
 | `1.1.08` | 1.1 Układ R² | Dotknij osi Y | goal | `touch` | dotknij wskazany obiekt (id: axis-y) | — | tak |
 | `1.1.09` | 1.1 Układ R² | Współrzędne punktu | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `1.1.10` | 1.1 Układ R² | Wybierz punkt x = 2 | goal | `touch-any` | wybierz właściwy punkt (id: p1 \| p2) | tak | tak |
@@ -62,24 +66,42 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 | `1.2.02` | 1.2 Definicja wektora | Zlokalizuj punkt (2, 3) | goal | `touch` | dotknij wskazany obiekt (id: p1) | tak | — |
 | `1.2.04` | 1.2 Definicja wektora | Wektor zaczepiony | goal | `touch` | dotknij wskazany obiekt (id: hooked) | tak | tak |
 | `1.2.05` | 1.2 Definicja wektora | Składowa Y | goal | `touch` | dotknij wskazany obiekt (id: comp-y) | tak | tak |
-| `1.2.06` | 1.2 Definicja wektora | Składowa X | goal | `touch` | dotknij wskazany obiekt (id: comp-x) | tak | tak |
+| `1.2.06` | 1.2 Definicja wektora | Składowa X | goal | `touch` | dotknij wskazany obiekt (id: comp-x) | tak | — |
 | `1.2.07` | 1.2 Definicja wektora | Moduł wektora | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `1.2.08` | 1.2 Definicja wektora | Wektor ślizgowy | goal | `snap` | przeciągnij do świecącego pierścienia (sliding → slide-zone). Scena: ślizgowy: ślizg wzdłuż linii działania; strefa przyciągania (1) | tak | tak |
-| `1.2.09` | 1.2 Definicja wektora | Wektor swobodny | goal | `snap` | przeciągnij do świecącego pierścienia (free → free-zone). Scena: swobodny: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
-| `1.2.10` | 1.2 Definicja wektora | Koniec 1.2 | explore | `continue` | przeczytaj i idź dalej | tak | — |
+| `1.2.08` | 1.2 Definicja wektora | Wektor ślizgowy | goal | `snap` | przeciągnij do świecącego pierścienia (sliding → slide-zone). Scena: a(ℓ): ślizg wzdłuż linii działania; strefa przyciągania (1) | tak | tak |
+| `1.2.09` | 1.2 Definicja wektora | Wektor swobodny | goal | `snap` | przeciągnij do świecącego pierścienia (free → free-zone). Scena: a: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `1.2.10` | 1.2 Definicja wektora | Koniec 1.2 | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `1.3.01` | 1.3 Skalowanie | Wprowadzenie do skalowania | explore | `continue` | przeczytaj i idź dalej. Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
 | `1.3.02` | 1.3 Skalowanie | Skalowanie λ > 0 | goal | `snap` | przeciągnij do świecącego pierścienia (scaled-a → tip-plus). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
 | `1.3.03` | 1.3 Skalowanie | Liczba ujemna | goal | `snap` | przeciągnij do świecącego pierścienia (scaled-a → tip-minus). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
 | `1.3.04` | 1.3 Skalowanie | Wektor przeciwny | goal | `snap` | przeciągnij do świecącego pierścienia (scaled-a → tip-reverse). Scena: suwak λ; −a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
 | `1.3.05` | 1.3 Skalowanie | Koniec 1.3 | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `1.4.01` | 1.4 Dodawanie | Wprowadzenie | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `1.4.02` | 1.4 Dodawanie | Metoda trójkąta | goal | `snap` | przeciągnij do świecącego pierścienia (b → b-right). Scena: b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
-| `1.4.02b` | 1.4 Dodawanie | Wynik a + b | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `1.4.02` | 1.4 Dodawanie | Metoda trójkąta | goal | `snap` | przeciągnij do świecącego pierścienia (b → b-right). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `1.4.02b` | 1.4 Dodawanie | Wynik a + b | explore | `continue` | przeczytaj i idź dalej. Scena: równoległobok; bez odczytów na żywo | tak | tak |
 | `1.4.03` | 1.4 Dodawanie | a + (−a) → zero | goal | `snap` | przeciągnij do świecącego pierścienia (neg-a → neg-on-a). Scena: −a: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
 | `1.4.04` | 1.4 Dodawanie | Wektor zerowy | goal | `touch` | dotknij wskazany obiekt (id: origin) | tak | tak |
-| `1.4.05` | 1.4 Dodawanie | Odejmowanie = dodaj przeciwny | goal | `snap` | przeciągnij do świecącego pierścienia (neg-b → negb-right). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `1.4.05` | 1.4 Dodawanie | Odejmowanie = dodaj przeciwny | goal | `snap` | przeciągnij do świecącego pierścienia (neg-b → negb-right). Scena: bez odczytów na żywo; −b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
 | `1.4.06` | 1.4 Dodawanie | Wskaż a − b | goal | `touch` | dotknij wskazany obiekt (id: diff) | tak | tak |
-| `1.4.07` | 1.4 Dodawanie | Koniec Modułu 1 | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `1.4.07` | 1.4 Dodawanie | Koniec Modułu 1 | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | — |
+| `1.e.01` | Ćwiczenia | Punkt (−2, −1) | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `1.e.02` | Ćwiczenia | Para współrzędnych | goal | `quiz` | wybierz odpowiedź: ✓ (3, 1); ○ (1, 3); ○ (−3, 1); ○ (3, −1). Scena: bez odczytów na żywo; tablica: Współrzędne | tak | tak |
+| `1.e.03` | Ćwiczenia | Składowe | goal | `quiz` | wybierz odpowiedź: ✓ (3, 4); ○ (5, 8); ○ (4, 6); ○ (1, 2). Scena: bez odczytów na żywo; tablica: Składowe | tak | tak |
+| `1.e.04` | Ćwiczenia | Wektor (2, 1) | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `1.e.05` | Ćwiczenia | Kąt prosty | goal | `quiz` | wybierz odpowiedź: ✓ (0, 2); ○ (3, 1); ○ (1, 0); ○ (−2, 1). Scena: bez odczytów na żywo; tablica: Kąt prosty | tak | tak |
+| `1.e.06` | Ćwiczenia | Długość | goal | `quiz` | wybierz odpowiedź: ✓ 5; ○ 7; ○ 12; ○ 1. Scena: bez odczytów na żywo; tablica: Długość | tak | tak |
+| `1.e.07` | Ćwiczenia | Złóż sumę | goal | `snap` | przeciągnij do świecącego pierścienia (b → ogon-b). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `1.e.08` | Ćwiczenia | Suma | goal | `quiz` | wybierz odpowiedź: ✓ (1, 2); ○ (1, 0); ○ (0, 2); ○ (2, 1). Scena: bez odczytów na żywo; tablica: Suma | tak | tak |
+| `1.e.09` | Ćwiczenia | Trójkąt | goal | `quiz` | wybierz odpowiedź: ✓ (2, 2); ○ (2, 0); ○ (0, 0); ○ (0, 4). Scena: bez odczytów na żywo; tablica: Trójkąt | tak | tak |
+| `1.e.10` | Ćwiczenia | Złóż różnicę | goal | `snap` | przeciągnij do świecącego pierścienia (neg-b → ogon-neg). Scena: bez odczytów na żywo; −b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `1.e.11` | Ćwiczenia | Różnica | goal | `quiz` | wybierz odpowiedź: ✓ (3, 0); ○ (5, 2); ○ (4, 1); ○ (3, 2). Scena: bez odczytów na żywo; tablica: Różnica | tak | tak |
+| `1.e.12` | Ćwiczenia | Skalar ujemny | goal | `quiz` | wybierz odpowiedź: ✓ (−2, 0); ○ (2, 0); ○ (0, −2); ○ (−1, 0). Scena: bez odczytów na żywo; tablica: Skalar ujemny | tak | tak |
+| `1.e.13` | Ćwiczenia | Strzałka równoległa | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `1.e.14` | Ćwiczenia | Równoległe | goal | `quiz` | wybierz odpowiedź: ✓ (4, 0); ○ (0, 2); ○ (1, 1); ○ (0, −1). Scena: bez odczytów na żywo; tablica: Równoległe | tak | tak |
+| `1.e.15` | Ćwiczenia | Prostopadłe | goal | `quiz` | wybierz odpowiedź: ✓ (0, 3); ○ (1, 0); ○ (4, 0); ○ (2, 1). Scena: bez odczytów na żywo; tablica: Prostopadłe | tak | tak |
+| `1.e.16` | Ćwiczenia | Wektor przeciwny | goal | `snap` | przeciągnij do świecącego pierścienia (odwrot → grot-minus). Scena: bez odczytów na żywo; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
+| `1.e.17` | Ćwiczenia | Wektor zerowy | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0); ○ (1, 0); ○ (0, 1); ○ (1, 1). Scena: bez odczytów na żywo; tablica: Wektor zerowy | tak | tak |
+| `1.e.18` | Ćwiczenia | Długość po skalowaniu | goal | `quiz` | wybierz odpowiedź: ✓ 6; ○ 5; ○ 3; ○ 9. Scena: bez odczytów na żywo; tablica: Długość po skalowaniu | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -87,10 +109,11 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 
 | | |
 |---|---|
-| Lp. | 1 / 34 |
+| Lp. | 1 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | auto |
 | Cel (silnik) | `none` |
+| Cel w GUI | — |
 | Interakcja | automatycznie |
 | A ≠ B | nie |
 | B ≠ C | nie |
@@ -118,10 +141,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 2 / 34 |
+| Lp. | 2 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: origin) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -131,11 +155,11 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Zacznij od tego punktu. To O — miejsce, od którego liczymy wszystko na planszy. Dotknij go.
+> Zacznij od tego punktu. To O — punkt, od którego mierzymy wszystko na planszy. Dotknij go.
 
 **B — student (TTS v4.0)**
 
-> To jest początek układu, punkt O. Stąd liczymy wszystkie współrzędne. Dotknij go.
+> Witaj na wirtualnej lekcji algebry wektorowej. Na wstępie zagłębimy się w tajemnice dwuwymiarowego układu współrzędnych, oznaczanego jako R².
 
 **C — student+ (tom)**
 
@@ -149,24 +173,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 3 / 34 |
+| Lp. | 3 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
-| B ≠ C | tak |
+| B ≠ C | nie |
 | Hint | — |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> To O — miejsce, od którego liczymy wszystko na planszy.
+> To O — punkt, od którego mierzymy wszystko na planszy.
 
 **B — student (TTS v4.0)**
 
-> To jest początek układu, punkt O. Stąd liczymy wszystkie współrzędne.
+> Ten punkt to początek układu współrzędnych, oznaczany często literą O (origin). Jest to punkt odniesienia dla wszystkich obiektów w tej przestrzeni.
 
 **C — student+ (tom)**
 
@@ -180,10 +205,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 4 / 34 |
+| Lp. | 4 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -193,11 +219,11 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
+> Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne. Odległość od O to wartość bezwzględna liczby.
 
 **B — student (TTS v4.0)**
 
-> Oś X jest pozioma i biegnie w obie strony — leżą na niej liczby rzeczywiste.
+> Przez punkt O przechodzi oś X. Jest to pozioma oś układu współrzędnych.
 
 **C — student+ (tom)**
 
@@ -211,10 +237,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 5 / 34 |
+| Lp. | 5 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: axis-x) |
 | A ≠ B | nie |
 | B ≠ C | tak |
@@ -242,24 +269,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 6 / 34 |
+| Lp. | 6 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
-| B ≠ C | tak |
+| B ≠ C | nie |
 | Hint | — |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne.
+> Oś X leży poziomo. W prawo rosną liczby dodatnie, w lewo — ujemne. Odległość od O to wartość bezwzględna liczby.
 
 **B — student (TTS v4.0)**
 
-> Oś X jest pozioma i biegnie w obie strony — leżą na niej liczby rzeczywiste.
+> Punkty osi X stanowią odwzorowanie zbioru liczb rzeczywistych. Każdy punkt reprezentuje jedną liczbę; wartość bezwzględna to odległość od początku układu. Oś rozciąga się do nieskończoności w obu kierunkach.
 
 **C — student+ (tom)**
 
@@ -273,24 +301,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 7 / 34 |
+| Lp. | 7 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
-| B ≠ C | tak |
+| B ≠ C | nie |
 | Hint | — |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Oś Y stoi pionowo, prosto do osi X. Razem robią kratkę planszy.
+> Oś Y stoi pionowo, prostopadle do osi X. Razem tworzą kratkę planszy.
 
 **B — student (TTS v4.0)**
 
-> Oś Y stoi prostopadle do osi X. Razem tworzą płaszczyznę R².
+> Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
 
 **C — student+ (tom)**
 
@@ -304,10 +333,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 8 / 34 |
+| Lp. | 8 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: axis-y) |
 | A ≠ B | nie |
 | B ≠ C | tak |
@@ -335,10 +365,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 9 / 34 |
+| Lp. | 9 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -348,11 +379,11 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Każde pole planszy ma dwie liczby: najpierw w bok, potem w górę albo w dół.
+> Każde pole planszy ma dwie liczby: najpierw w bok (oś X), potem w górę albo w dół (oś Y).
 
 **B — student (TTS v4.0)**
 
-> Każdy punkt na płaszczyźnie zapisujemy parą liczb (x, y).
+> Położenie dowolnego punktu w układzie zdefiniowane jest przez dwie liczby, współrzędną poziomą iks i pionową igrek.
 
 **C — student+ (tom)**
 
@@ -366,10 +397,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 10 / 34 |
+| Lp. | 10 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | goal |
 | Cel (silnik) | `touch-any` |
+| Cel w GUI | — |
 | Interakcja | wybierz właściwy punkt (id: p1 \| p2) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -383,7 +415,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Pierwsza liczba pary to x. Wybierz punkt o współrzędnej x = 2.
+> Pierwsza liczba to współrzędna na osi X, np. x równe dwa. Wybierz odpowiadający temu punkt.
 
 **C — student+ (tom)**
 
@@ -397,10 +429,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 11 / 34 |
+| Lp. | 11 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: p5) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -414,7 +447,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Każdy punkt na płaszczyźnie zapisujemy parą liczb (x, y). Dotknij punktu (−2, −1).
+> Kolejność jest ustalona: pierwsza liczba to x = −2, druga to y = −1. Dotknij ten punkt.
 
 **C — student+ (tom)**
 
@@ -428,10 +461,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 12 / 34 |
+| Lp. | 12 / 52 |
 | Sekcja | 1.1 Układ R² |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | nie |
 | B ≠ C | tak |
@@ -459,10 +493,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 13 / 34 |
+| Lp. | 13 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | auto |
 | Cel (silnik) | `none` |
+| Cel w GUI | — |
 | Interakcja | automatycznie |
 | A ≠ B | nie |
 | B ≠ C | nie |
@@ -490,10 +525,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 14 / 34 |
+| Lp. | 14 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: p1) |
 | A ≠ B | tak |
 | B ≠ C | nie |
@@ -503,7 +539,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Zlokalizuj pole o liczbach dwa i trzy.
+> Zlokalizuj pole, które ma liczby dwa i trzy.
 
 **B — student (TTS v4.0)**
 
@@ -521,28 +557,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 15 / 34 |
+| Lp. | 15 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: hooked) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | **Wektor zaczepiony w O.** a = (2, 3) |
+| Wzór na tablicy | **Składowe przy starcie w O.** a = B − O = (2, 3) |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Połącz O z tym polem. Ta strzałka jest przyklejona do startu — to wektor zaczepiony. Dotknij go.
+> Strzałka startuje w O i kończy w B = (2, 3). Jest przyklejona do O — to wektor zaczepiony. Składowe a są równe współrzędnym B, bo początek ma same zera. Dotknij strzałkę.
 
 **B — student (TTS v4.0)**
 
-> Strzałka z O do (2, 3) to wektor zaczepiony: ma ustalony początek. Zapisujemy go a = (2, 3). Dotknij go.
+> Punkt B = (2, 3) to miejsce końca. Składowe wektora a = B − O wynoszą (2, 3). Liczby są te same, bo początek leży w O. Dotknij wektor.
 
 **C — student+ (tom)**
 
-> Jeżeli ten punkt połączymy z początkiem układu, otrzymamy wektor zaczepiony w tym punkcie. Dotknij wektor.
+> Współrzędne punktu B to (2, 3). Składowe a = B − O to też (2, 3), bo początek jest w O. Gdyby start leżał gdzie indziej, składowe byłyby różnicą koniec minus początek. Dotknij wektor.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -552,28 +589,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 16 / 34 |
+| Lp. | 16 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: comp-y) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | a = (aₓ, aᵧ) = (2, 3) |
+| Wzór na tablicy | **Składowe wektora.** a = (aₓ, aᵧ) = (2, 3) |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Wektor traktujemy jak krok po planszy. Opisuje go kierunek, czyli linia, po której się poruszamy, zwrot, który mówi, w którą stronę po linii idziemy oraz długość kroku. Możemy go podzielić na składowe, które mówią o ruchu w poziomie i pionie, np. 2 w prawo i 3 w górę. Dotknij pionowej składowej wektora o długości |y|.
+> Krok dzieli się na składowe: aₓ = 2 w prawo i aᵧ = 3 w górę. Zgadzają się ze współrzędnymi końca B, bo start jest w O. Dotknij pionowej składowej aᵧ.
 
 **B — student (TTS v4.0)**
 
-> Wektor w 2D jest zbiorem punktów między punktem zaczepienia a końcem. Najczęściej przedstawiamy go jako strzałkę i opisujemy dwiema liczbami — składowymi x oraz y. Dotknij pionowej składowej o długości |y|.
+> Składowe aₓ i aᵧ to koniec minus początek, tu (2, 3). Współrzędne punktu B są takie same tylko dlatego, że początek leży w O. Dotknij pionowej składowej aᵧ.
 
 **C — student+ (tom)**
 
-> Wektor to uporządkowana para punktów opisująca przemieszczenie lub wielkość skierowaną. Charakteryzują go kierunek, czyli prosta, w której wektor się zawiera, zwrot oraz moduł. Definiujemy go przez dwie liczby — przesunięcia między punktem początkowym a końcowym względem osi x oraz y. Dotknij pionowej składowej wektora o długości |y|.
+> Składowe to przesunięcia wzdłuż osi: aₓ = 2, aᵧ = 3. Równają się współrzędnym końca, ponieważ początek wektora leży w O. Dotknij składowej aᵧ.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -583,28 +621,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 17 / 34 |
+| Lp. | 17 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: comp-x) |
 | A ≠ B | tak |
-| B ≠ C | tak |
+| B ≠ C | nie |
 | Hint | — |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Dotknij poziomej części kroku — tej w bok.
+> Dotknij poziomej składowej aₓ — tej, która idzie w bok.
 
 **B — student (TTS v4.0)**
 
-> Dotknij poziomej składowej o długości |x|.
+> Dotknij poziomej składowej aₓ.
 
 **C — student+ (tom)**
 
-> Dotknij poziomej składowej wektora o długości |x|.
+> Dotknij poziomej składowej aₓ.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -614,28 +653,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 18 / 34 |
+| Lp. | 18 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | **Twierdzenie Pitagorasa.** \|a\| = √(2² + 3²) = √13 |
+| Wzór na tablicy | **Twierdzenie Pitagorasa.** \|a\| = √(aₓ² + aᵧ²) = √13 = \|v\|.  v = Q − P = (2, 3), Q = (3, 2) |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Długość kroku liczymy z dwóch przyprostokątnych. Dla a = (3, 4) trójkąt 3–4–5 daje długość 5. Tu a = (2, 3).
+> Długość liczymy ze składowych. Złota ma aₓ = 2 i aᵧ = 3. Błękitna ma te same składowe, więc tę samą długość, ale startuje w P i jej koniec Q = (3, 2) to inne miejsce.
 
 **B — student (TTS v4.0)**
 
-> Długość wektora liczymy ze wzoru |a| = √(ax² + ay²).
+> Długość liczymy ze składowych: |a| = √(aₓ² + aᵧ²). Złota strzałka startuje w O, więc jej składowe są równe współrzędnym końca B. Błękitna ma te same składowe (2, 3), więc |v| = |a|, a współrzędne jej końca Q to (3, 2).
 
 **C — student+ (tom)**
 
-> Długość wektora zaczepionego (moduł) wyznaczamy z długości składowych x i y oraz twierdzenia Pitagorasa.
+> Moduł zależy tylko od składowych. Równość składowych i współrzędnych końca zachodzi dla strzałki z O: a = B − O. Dla v = Q − P składowe to (2, 3), więc |v| = |a| = √13, a punkt Q leży w (3, 2).
 
 _Korekta (A / B / C / interakcja):_
 
@@ -645,11 +685,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 19 / 34 |
+| Lp. | 19 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (sliding → slide-zone). Scena: ślizgowy: ślizg wzdłuż linii działania; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (sliding → slide-zone). Scena: a(ℓ): ślizg wzdłuż linii działania; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Chwyć trzon strzałki. Wolno jej jechać wyłącznie po różowej prostej — do świecącego pierścienia. |
@@ -658,15 +699,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Wektorem ślizgowym nazywamy krok, który możemy wykonywać tylko wzdłuż określonej linii. Przesuń go wzdłuż tej linii.
+> Wektor ślizgowy to krok, który możemy przesuwać tylko wzdłuż jednej prostej linii. Przesuń go po tej linii.
 
 **B — student (TTS v4.0)**
 
-> Wektor ślizgowy (przesuwny) można przesuwać wzdłuż linii prostej. Przykład: wektor przyspieszenia. Przesuń go wzdłuż linii działania.
+> Wektor przesuwny, po angielsku sliding, nazywamy też ślizgowym. Wolno go przesuwać tylko wzdłuż jednej prostej, czyli linii działania. Długość, kierunek i zwrot zostają. Przesuń a(ℓ) po tej prostej.
 
 **C — student+ (tom)**
 
-> Wektor ślizgowy, lub inaczej przesuwny, to taki wektor, który możemy swobodnie przesuwać wzdłuż linii prostej. Przesuń go wzdłuż linii działania.
+> Wektor ślizgowy, inaczej przesuwny, ma ustaloną prostą działania. Wolno zmieniać tylko położenie wzdłuż tej prostej. Przesuń a(ℓ).
 
 _Korekta (A / B / C / interakcja):_
 
@@ -676,11 +717,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 20 / 34 |
+| Lp. | 20 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (free → free-zone). Scena: swobodny: przenieś całą strzałkę; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (free → free-zone). Scena: a: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Chwyć i przenieś strzałkę równolegle — kierunek zostaje zamrożony. |
@@ -689,15 +731,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Tę samą strzałkę wolno przesunąć na inne pole. Długość i kierunek zostają — to wektor swobodny. Przesuń go.
+> Tę samą strzałkę wolno przenieść na inne pole. Długość, kierunek i zwrot zostają takie same — to wektor swobodny. Przesuń go.
 
 **B — student (TTS v4.0)**
 
-> Wektor swobodny wolno przesunąć w inne miejsce. Długość, kierunek i zwrot zostają bez zmian. Przesuń go.
+> To ta sama strzałka co a(ℓ), o składowych (2, 1). Wektor swobodny wolno przenieść równolegle: długość, kierunek i zwrot zostają. Złap a i przesuń go do pierścienia.
 
 **C — student+ (tom)**
 
-> Wektor swobodny to taki, który możemy swobodnie przemieszczać w przestrzeni, ale jego długość, kierunek i zwrot pozostają niezmienne. Złap wektor i przesuń go w przestrzeni.
+> Wektor swobodny przenosimy równolegle po płaszczyźnie. Długość, kierunek i zwrot są ustalone; zmienia się tylko położenie. Składowe zostają (2, 1). Złap a i przesuń go.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -707,28 +749,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 21 / 34 |
+| Lp. | 21 / 52 |
 | Sekcja | 1.2 Definicja wektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
-| B ≠ C | nie |
+| B ≠ C | tak |
 | Hint | — |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Gratuluję, poznałeś definicję wektora i potrafisz rozróżnić wektor zaczepiony, ślizgowy i swobodny. Przejdziemy teraz do podstawowych operacji na wektorach — skalowania i sumowania.
+> a(p) zostaje przy punkcie, a(ℓ) jedzie po prostej, a przenosisz równolegle. Tu wszystkie trzy mają tę samą długość. Dalej: wydłużanie i dokładanie kroków.
 
 **B — student (TTS v4.0)**
 
-> Gratulacje — znasz definicję wektora i rozróżniasz zaczepiony, ślizgowy i swobodny. Dalej: skalowanie i sumowanie.
+> a(p) ma ustalony punkt zaczepienia, a(ℓ) ustaloną prostą, a przenosisz równolegle. Na tej scenie składowe wszystkich trzech to (2, 3). Dalej: mnożenie przez skalar i suma.
 
 **C — student+ (tom)**
 
-> Gratulacje — znasz definicję wektora i rozróżniasz zaczepiony, ślizgowy i swobodny. Dalej: skalowanie i sumowanie.
+> Więzy rozróżniają typy: a(p) jest zaczepione w punkcie, a(ℓ) ślizga się po prostej, a jest swobodne. Na tej scenie składowe wszystkich trzech to (2, 3), więc typ nie wynika ze składowych. Dalej: mnożenie przez skalar i suma.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -738,10 +781,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 22 / 34 |
+| Lp. | 22 / 52 |
 | Sekcja | 1.3 Skalowanie |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -769,28 +813,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 23 / 34 |
+| Lp. | 23 / 52 |
 | Sekcja | 1.3 Skalowanie |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (scaled-a → tip-plus). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Chwyć grot cyjanowej strzałki i wyciągnij ją do świecącego pierścienia (λ ≈ 2). |
-| Wzór na tablicy | λ > 0  →  ten sam zwrot, inna długość |
+| Wzór na tablicy | λ > 0 → ten sam kierunek i zwrot, \|λa\| = λ\|a\| |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Suwak w plus wydłuża krok, nie zmieniając strony. Ustaw λ = 2.
+> Suwak powyżej 1 wydłuża krok i nie zmienia strony. Między 0 a 1 krok się skraca. Ustaw λ = 2.
 
 **B — student (TTS v4.0)**
 
-> Mnożenie przez liczbę λ zmienia długość wektora, a zwrot zostaje. Ustaw λ = 2.
+> Dla λ > 0 mnożymy każdą składową przez λ. Kierunek i zwrot zostają, a długość staje się λ|a|. Przy λ = 1 długość się nie zmienia. Ustaw λ = 2.
 
 **C — student+ (tom)**
 
-> Skalowaniem nazywamy mnożenie wektora przez skalar. Zmienia ono normę wektora, ale zachowuje jego kierunek. Ustaw λ = 2.
+> Mnożenie przez skalar λ > 0 mnoży każdą składową przez λ. Kierunek i zwrot zostają, |λa| = λ|a|. Długość rośnie tylko dla λ > 1. Ustaw λ = 2.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -800,10 +845,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 24 / 34 |
+| Lp. | 24 / 52 |
 | Sekcja | 1.3 Skalowanie |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (scaled-a → tip-minus). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -831,10 +877,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 25 / 34 |
+| Lp. | 25 / 52 |
 | Sekcja | 1.3 Skalowanie |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (scaled-a → tip-reverse). Scena: suwak λ; −a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -848,11 +895,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wektor przeciwny to (−1)·a, czyli −a. Ma tę samą długość i kierunek, a zwrot przeciwny.
+> Wektor przeciwny to wektor pomnożony przez −1. Ma tę samą długość i ten sam kierunek, a zwrot przeciwny.
 
 **C — student+ (tom)**
 
-> Wektor przeskalowany przez wartość minus jeden nazywamy wektorem przeciwnym do wektora początkowego.
+> Wektor przeciwny do a to (−1)·a. Składowe zmieniają znak, długość i kierunek zostają, zwrot się odwraca.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -862,10 +909,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 26 / 34 |
+| Lp. | 26 / 52 |
 | Sekcja | 1.3 Skalowanie |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -879,7 +927,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> W tym rozdziale nauczyliśmy się skalowania wektora. Dalej: dodawanie i odejmowanie.
+> W tym rozdziale nauczyliśmy się skalowania wektora. Dalej czeka nas dodawanie i odejmowanie wektorów.
 
 **C — student+ (tom)**
 
@@ -893,10 +941,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 27 / 34 |
+| Lp. | 27 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -924,11 +973,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 28 / 34 |
+| Lp. | 28 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (b → b-right). Scena: b: przenieś całą strzałkę; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (b → b-right). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Chwyć jasną kulkę na wektorze b i dociągnij ogon do grotu a (świecący pierścień). Zielona strzałka pokazuje sumę. |
@@ -941,7 +991,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi. Graficznie widać to w metodzie trójkąta: początek b kładziemy na końcu a.
+> Dodając wektory, sumujemy osobno ich poziome i pionowe składowe. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem. Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi X i Y. Graficznie widać to w metodzie trójkąta: początek wektora b zaczepiamy na końcu wektora a.
 
 **C — student+ (tom)**
 
@@ -955,11 +1005,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 29 / 34 |
+| Lp. | 29 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: równoległobok; bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -972,7 +1023,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Ta sama suma jest przekątną równoległoboku zbudowanego na wektorach a i b.
+> Ta sama suma jest też przekątną równoległoboku zbudowanego na wektorach a i b.
 
 **C — student+ (tom)**
 
@@ -986,10 +1037,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 30 / 34 |
+| Lp. | 30 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (neg-a → neg-on-a). Scena: −a: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1017,15 +1069,16 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 31 / 34 |
+| Lp. | 31 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: origin) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | 0 = (0, 0) |
+| Wzór na tablicy | **Wektor zerowy.** składowe 0 = (0, 0) |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -1034,11 +1087,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wektor zerowy ma pokrywający się początek i koniec. Jego długość wynosi zero i nie wyznacza żadnego kierunku. Dotknij O.
+> Wektor zerowy ma początek i koniec w tym samym punkcie. Jego składowe to (0, 0), długość wynosi zero i nie wyznacza kierunku ani zwrotu. Dotknij O.
 
 **C — student+ (tom)**
 
-> Wektor zerowy ma pokrywające się początek i koniec. Dotknij początek układu reprezentujący wektor zerowy.
+> Wektor zerowy zaczepiony w O ma początek i koniec w O. Jego składowe to (0, 0). Punkt O nie jest tym wektorem; jest miejscem, w którym początek i koniec się pokrywają. Dotknij O.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1048,11 +1101,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 32 / 34 |
+| Lp. | 32 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (neg-b → negb-right). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (neg-b → negb-right). Scena: bez odczytów na żywo; −b: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -1065,7 +1119,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Różnica wektorów to suma z wektorem przeciwnym: a − b = a + (−b).
+> Odejmowanie wektorów jest równoważne dodaniu wektora przeciwnego.
 
 **C — student+ (tom)**
 
@@ -1079,10 +1133,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 33 / 34 |
+| Lp. | 33 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: diff) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1096,7 +1151,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wskaż wektor a − b.
+> Zlokalizuj i dotknij wektor będący różnicą wektorów a i b.
 
 **C — student+ (tom)**
 
@@ -1110,13 +1165,14 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 34 / 34 |
+| Lp. | 34 / 52 |
 | Sekcja | 1.4 Dodawanie |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: bez odczytów na żywo |
 | A ≠ B | tak |
-| B ≠ C | tak |
+| B ≠ C | nie |
 | Hint | — |
 | Wzór na tablicy | — |
 | Po błędzie | — |
@@ -1127,7 +1183,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Na tym kończymy R². W kolejnym module — przestrzeń R³ i wersory. Gratulacje!
+> Na tym kończymy wprowadzenie do R² i podstaw wektorów. W kolejnym module — układ trójwymiarowy i wersory. Gratulacje!
 
 **C — student+ (tom)**
 
@@ -1137,34 +1193,610 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
-## Moduł 2 — Wektory w R³ i wersory
+### 1.e.01 — Punkt (−2, −1)
+
+| | |
+|---|---|
+| Lp. | 35 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Dwie kratki w lewo i jedna w dół. |
+| Wzór na tablicy | — |
+| Po błędzie | To inny punkt. Policz kratki od O. |
+
+**A — młodzież**
+
+> Wskaż pole (−2, −1). Ujemne liczby są na lewo i w dół od O.
+
+**B — student (TTS v4.0)**
+
+> Dotknij punkt o współrzędnych (−2, −1).
+
+**C — student+ (tom)**
+
+> Wskaż punkt (x, y) = (−2, −1).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.02 — Para współrzędnych
+
+| | |
+|---|---|
+| Lp. | 36 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (3, 1); ○ (1, 3); ○ (−3, 1); ○ (3, −1). Scena: bez odczytów na żywo; tablica: Współrzędne |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Najpierw x, potem y. |
+
+**A — młodzież**
+
+> Punkt leży trzy kroki w prawo i jeden w górę od O. Którą parę liczb wybierzesz?
+
+**B — student (TTS v4.0)**
+
+> Która para opisuje punkt trzy jednostki w prawo i jedną w górę?
+
+**C — student+ (tom)**
+
+> Najpierw odczytaj składową wzdłuż osi x, potem wzdłuż osi y. Wskaż parę tego punktu.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.03 — Składowe
+
+| | |
+|---|---|
+| Lp. | 37 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (3, 4); ○ (5, 8); ○ (4, 6); ○ (1, 2). Scena: bez odczytów na żywo; tablica: Składowe |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Odejmij współrzędne początku od końca. |
+
+**A — młodzież**
+
+> P = (1, 2) i Q = (4, 6) to miejsca. Składowe to Q − P. Wskaż je.
+
+**B — student (TTS v4.0)**
+
+> Wektor od P = (1, 2) do Q = (4, 6). Wskaż Q − P.
+
+**C — student+ (tom)**
+
+> W R² składowe to (x_Q − x_P, y_Q − y_P). Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.04 — Wektor (2, 1)
+
+| | |
+|---|---|
+| Lp. | 38 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Dwie kratki w prawo, jedna w górę. |
+| Wzór na tablicy | — |
+| Po błędzie | Porównaj grot z kratkami: szukamy (2, 1). |
+
+**A — młodzież**
+
+> Która strzałka robi dwa kroki w bok i jeden w górę?
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor o składowych (2, 1).
+
+**C — student+ (tom)**
+
+> Wskaż wektor (2, 1) zaczepiony w początku układu.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.05 — Kąt prosty
+
+| | |
+|---|---|
+| Lp. | 39 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 2); ○ (3, 1); ○ (1, 0); ○ (−2, 1). Scena: bez odczytów na żywo; tablica: Kąt prosty |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Kąt prosty rozpoznasz po strzałce pionowej względem złotej. |
+
+**A — młodzież**
+
+> Złota strzałka leży w poziomie. Która z pozostałych stoi do niej pod kątem prostym?
+
+**B — student (TTS v4.0)**
+
+> Który wektor jest prostopadły do (3, 0)?
+
+**C — student+ (tom)**
+
+> Szukamy wektora, który z poziomym (3, 0) tworzy kąt prosty. Wskaż go.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.06 — Długość
+
+| | |
+|---|---|
+| Lp. | 40 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 5; ○ 7; ○ 12; ○ 1. Scena: bez odczytów na żywo; tablica: Długość |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Trójkąt 3-4-5. Długość wynosi 5. |
+
+**A — młodzież**
+
+> Jak długa jest strzałka (3, 4)?
+
+**B — student (TTS v4.0)**
+
+> Oblicz |(3, 4)|.
+
+**C — student+ (tom)**
+
+> |(3, 4)| = √(3² + 4²). Wskaż wartość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.07 — Złóż sumę
+
+| | |
+|---|---|
+| Lp. | 41 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `snap` |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (b → ogon-b). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Chwyć b i dociągnij ogon do cienkiego pierścienia na grocie a. |
+| Wzór na tablicy | — |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Dołóż niebieską strzałkę na koniec złotej. Razem idą do (2, 2).
+
+**B — student (TTS v4.0)**
+
+> Przeciągnij b tak, aby jego początek znalazł się na końcu a. Suma to (2, 2).
+
+**C — student+ (tom)**
+
+> Metoda trójkąta: zaczep ogon b na grocie a = (2, 0).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.08 — Suma
+
+| | |
+|---|---|
+| Lp. | 42 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (1, 2); ○ (1, 0); ○ (0, 2); ○ (2, 1). Scena: bez odczytów na żywo; tablica: Suma |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Dodaj x do x oraz y do y. |
+
+**A — młodzież**
+
+> Jedna strzałka to krok w prawo, druga dwa kroki w górę. Dokąd prowadzi suma?
+
+**B — student (TTS v4.0)**
+
+> Oblicz (1, 0) + (0, 2).
+
+**C — student+ (tom)**
+
+> Suma wektorów dodaje składowe osobno. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.09 — Trójkąt
+
+| | |
+|---|---|
+| Lp. | 43 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (2, 2); ○ (2, 0); ○ (0, 0); ○ (0, 4). Scena: bez odczytów na żywo; tablica: Trójkąt |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Ustaw drugą strzałkę na grocie pierwszej. |
+
+**A — młodzież**
+
+> Najpierw (2, 0), potem (0, 2). Jaki jest wypadkowy krok?
+
+**B — student (TTS v4.0)**
+
+> Metoda trójkąta: (2, 0) + (0, 2). Wskaż sumę.
+
+**C — student+ (tom)**
+
+> Grot sumy domyka trójkąt. Wskaż wektor wypadkowy.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.10 — Złóż różnicę
+
+| | |
+|---|---|
+| Lp. | 44 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `snap` |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (neg-b → ogon-neg). Scena: bez odczytów na żywo; −b: przenieś całą strzałkę; strefa przyciągania (1) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Ogon czerwonej strzałki ma trafić w pierścień na grocie a. |
+| Wzór na tablicy | — |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Czerwona strzałka to krok wstecz. Dołóż ją na koniec złotej.
+
+**B — student (TTS v4.0)**
+
+> Przeciągnij −b na koniec a. Dostaniesz różnicę a − b.
+
+**C — student+ (tom)**
+
+> a − b = a + (−b). Zaczep ogon −b na grocie a.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.11 — Różnica
+
+| | |
+|---|---|
+| Lp. | 45 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (3, 0); ○ (5, 2); ○ (4, 1); ○ (3, 2). Scena: bez odczytów na żywo; tablica: Różnica |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Odejmij składowe po kolei. |
+
+**A — młodzież**
+
+> Od (4, 1) odejmij (1, 1). Co zostaje?
+
+**B — student (TTS v4.0)**
+
+> Oblicz (4, 1) − (1, 1).
+
+**C — student+ (tom)**
+
+> Różnica a − b = (a_x − b_x, a_y − b_y). Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.12 — Skalar ujemny
+
+| | |
+|---|---|
+| Lp. | 46 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (−2, 0); ○ (2, 0); ○ (0, −2); ○ (−1, 0). Scena: bez odczytów na żywo; tablica: Skalar ujemny |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Każdą składową pomnóż przez −1. |
+
+**A — młodzież**
+
+> Strzałka (2, 0) pomnożona przez −1. Dokąd wskazuje?
+
+**B — student (TTS v4.0)**
+
+> Oblicz −1 · (2, 0).
+
+**C — student+ (tom)**
+
+> λ = −1 odwraca zwrot i zostawia długość. Wskaż λa.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.13 — Strzałka równoległa
+
+| | |
+|---|---|
+| Lp. | 47 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Szukaj strzałki wzdłuż poziomego kierunku, przesuniętej w górę. |
+| Wzór na tablicy | — |
+| Po błędzie | Ta strzałka skręca. Równoległa zostaje w poziomie. |
+
+**A — młodzież**
+
+> Złota strzałka idzie w prawo. Dotknij drugą, która idzie tak samo.
+
+**B — student (TTS v4.0)**
+
+> Złoty wektor to (2, 0). Dotknij wektor do niego równoległy.
+
+**C — student+ (tom)**
+
+> Równoległy wektor jest liczbową krotnością (2, 0). Wskaż go.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.14 — Równoległe
+
+| | |
+|---|---|
+| Lp. | 48 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (4, 0); ○ (0, 2); ○ (1, 1); ○ (0, −1). Scena: bez odczytów na żywo; tablica: Równoległe |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Szukaj strzałki wzdłuż tej samej prostej. |
+
+**A — młodzież**
+
+> Która strzałka jest równoległa do (2, 0)?
+
+**B — student (TTS v4.0)**
+
+> Który wektor jest równoległy do (2, 0)?
+
+**C — student+ (tom)**
+
+> Równoległość: jeden wektor jest liczbową krotnością drugiego. Wskaż go.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.15 — Prostopadłe
+
+| | |
+|---|---|
+| Lp. | 49 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 3); ○ (1, 0); ○ (4, 0); ○ (2, 1). Scena: bez odczytów na żywo; tablica: Prostopadłe |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Prostopadła do osi x stoi w pionie. |
+
+**A — młodzież**
+
+> Która strzałka jest prostopadła do (2, 0)?
+
+**B — student (TTS v4.0)**
+
+> Który wektor stoi pod kątem prostym do (2, 0)?
+
+**C — student+ (tom)**
+
+> Wskaż wektor, który z poziomym (2, 0) tworzy kąt prosty.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.16 — Wektor przeciwny
+
+| | |
+|---|---|
+| Lp. | 50 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `snap` |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (odwrot → grot-minus). Scena: bez odczytów na żywo; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Chwyć grot i przeciągnij go przez O na lewą stronę osi X. |
+| Wzór na tablicy | — |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Odwróć krok: ta sama długość, druga strona. Dociągnij grot do pierścienia.
+
+**B — student (TTS v4.0)**
+
+> Przeciągnij grot tak, aby otrzymać wektor przeciwny, λ = −1.
+
+**C — student+ (tom)**
+
+> Ustaw grot w (−2, 0). To (−1) · (2, 0).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.17 — Wektor zerowy
+
+| | |
+|---|---|
+| Lp. | 51 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 0); ○ (1, 0); ○ (0, 1); ○ (1, 1). Scena: bez odczytów na żywo; tablica: Wektor zerowy |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Długość zero mają tylko obie składowe równe zero. |
+
+**A — młodzież**
+
+> Która strzałka ma długość zero?
+
+**B — student (TTS v4.0)**
+
+> Który wektor jest wektorem zerowym?
+
+**C — student+ (tom)**
+
+> 0 ma obie składowe równe zero. Wskaż go.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 1.e.18 — Długość po skalowaniu
+
+| | |
+|---|---|
+| Lp. | 52 / 52 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 6; ○ 5; ○ 3; ○ 9. Scena: bez odczytów na żywo; tablica: Długość po skalowaniu |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Długość mnożysz przez wartość bezwzględną λ. |
+
+**A — młodzież**
+
+> Strzałka ma długość 3. Rozciągasz ją dwa razy. Jaka jest nowa długość?
+
+**B — student (TTS v4.0)**
+
+> |(2a)| przy |a| = 3. Wskaż wynik.
+
+**C — student+ (tom)**
+
+> |λa| = |λ| |a|. Dla λ = 2 i |a| = 3 wskaż długość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+## Moduł 2 — Wektor w 3D
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
-| `2.1.01` | 2.1 Układ R³ | Z R² do R³ | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.1.01` | 2.1 Układ R³ | Z R² do R³ | explore | `continue` | przeczytaj i idź dalej | tak | — |
 | `2.1.02` | 2.1 Układ R³ | Powstanie osi Z | explore | `continue` | przeczytaj i idź dalej. Scena: reguła prawej dłoni | tak | tak |
 | `2.1.03` | 2.1 Układ R³ | Rozpoznanie osi Z | goal | `touch` | dotknij wskazany obiekt (id: axis-z) | tak | tak |
-| `2.1.04` | 2.1 Układ R³ | Współrzędne punktu P | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.1.04` | 2.1 Układ R³ | Współrzędne punktu P | explore | `continue` | przeczytaj i idź dalej | tak | — |
 | `2.1.05` | 2.1 Układ R³ | Wskaż punkt P | goal | `touch` | dotknij wskazany obiekt (id: P) | tak | tak |
 | `2.1.06` | 2.1 Układ R³ | Ujemna współrzędna Z | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.1.07` | 2.1 Układ R³ | Wskaż punkt Q | goal | `touch` | dotknij wskazany obiekt (id: Q) | tak | tak |
-| `2.1.08` | 2.1 Układ R³ | Ustaw punkt R | goal | `place` | przenieś punkt do celu (R-handle → (1, -2, 2), tolerancja 0.45). Scena: ślizg punktu: punkt | tak | — |
-| `2.1.09` | 2.1 Układ R³ | Podsumowanie R³ | explore | `continue` | przeczytaj i idź dalej. Scena: reguła prawej dłoni | tak | tak |
-| `2.2.01` | 2.2 Typy wektorów | Sześć stopni swobody | goal | `snap` | przeciągnij do świecącego pierścienia (full → full-zone). Scena: obiekt: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
-| `2.2.02` | 2.2 Typy wektorów | Ustalenie kierunku | goal | `snap` | przeciągnij do świecącego pierścienia (free → free-zone). Scena: v: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `2.1.08` | 2.1 Układ R³ | Ustaw punkt R | goal | `snap` | przeciągnij do świecącego pierścienia (R-handle → R-ok). Scena: siatka całkowita; ślizg punktu: R-handle; strefa przyciągania (5) | tak | tak |
+| `2.1.09` | 2.1 Układ R³ | Podsumowanie R³ | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.2.01` | 2.2 Typy wektorów | Swoboda strzałki | goal | `snap` | przeciągnij do świecącego pierścienia (full → full-zone). Scena: obiekt: chwyć koniec: przesunięcie równoległe; strefa przyciągania (1) | tak | tak |
+| `2.2.02` | 2.2 Typy wektorów | Ustalenie kierunku | goal | `components` | ustaw składowe wektora (free → (1, 1, 1)). Scena: v: chwyć środek: obrót | tak | tak |
 | `2.2.03` | 2.2 Typy wektorów | Wektor swobodny i biwektor | goal | `touch` | dotknij wskazany obiekt (id: bivector-free) | tak | tak |
 | `2.2.04` | 2.2 Typy wektorów | Przenoszenie wektora swobodnego | goal | `snap` | przeciągnij do świecącego pierścienia (free → carry-zone). Scena: v: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
-| `2.2.05` | 2.2 Typy wektorów | Współrzędne wektora | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.2.05` | 2.2 Typy wektorów | Składowe wektora | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.2.06` | 2.2 Typy wektorów | Trzy składowe | goal | `touch-all` | dotknij wszystkie wskazane obiekty (comp-x, comp-y, comp-z) | tak | — |
-| `2.2.07` | 2.2 Typy wektorów | Długość wektora | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `2.2.08` | 2.2 Typy wektorów | Linia działania | goal | `touch` | dotknij wskazany obiekt (id: line-free). Scena: v: przenieś całą strzałkę | tak | tak |
-| `2.2.09` | 2.2 Typy wektorów | Wektor ślizgowy | goal | `snap` | przeciągnij do świecącego pierścienia (sliding → slide-3d). Scena: ślizgowy: ślizg wzdłuż linii działania; strefa przyciągania (1) | tak | tak |
-| `2.2.10` | 2.2 Typy wektorów | Wektor zaczepiony | goal | `snap` | przeciągnij do świecącego pierścienia (hooked → hook-A). Scena: zaczepiony: ślizg wzdłuż linii działania; strefa przyciągania (1) | tak | tak |
+| `2.2.07` | 2.2 Typy wektorów | Długość wektora | goal | `touch` | dotknij wskazany obiekt (id: v). Scena: bez odczytów na żywo | tak | tak |
+| `2.2.08` | 2.2 Typy wektorów | Linia działania | goal | `touch` | dotknij wskazany obiekt (id: line-free). Scena: v: koniec przesuwa, środek obraca | tak | tak |
+| `2.2.09` | 2.2 Typy wektorów | Wektor ślizgowy | goal | `snap` | przeciągnij do świecącego pierścienia (sliding → slide-3d). Scena: a(ℓ): przenieś całą strzałkę; strefa przyciągania (9) | tak | tak |
+| `2.2.10` | 2.2 Typy wektorów | Wektor zaczepiony | goal | `snap` | przeciągnij do świecącego pierścienia (hooked → hook-A). Scena: a(p): ślizg wzdłuż linii działania; strefa przyciągania (1) | tak | tak |
 | `2.2.11` | 2.2 Typy wektorów | Zaczepienie w O | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `2.2.12` | 2.2 Typy wektorów | Porównanie typów | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `2.3.04` | 2.3 Działania | Dodawanie i odejmowanie | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `2.3.05` | 2.3 Działania | Dodawanie — wykonanie | goal | `snap` | przeciągnij do świecącego pierścienia (b → b-on-a). Scena: b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
-| `2.3.06` | 2.3 Działania | Wynik dodawania | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.2.12` | 2.2 Typy wektorów | Porównanie typów | explore | `continue` | przeczytaj i idź dalej. Scena: a(ℓ): ślizg wzdłuż linii działania; a: przenieś całą strzałkę | tak | tak |
+| `2.3.04` | 2.3 Działania | Dodawanie i odejmowanie | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | tak |
+| `2.3.05` | 2.3 Działania | Dodawanie — wykonanie | goal | `snap` | przeciągnij do świecącego pierścienia (b → b-on-a). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `2.3.06` | 2.3 Działania | Wynik dodawania | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | tak |
 | `2.3.07` | 2.3 Działania | Odejmowanie — wykonanie | goal | `snap` | przeciągnij do świecącego pierścienia (neg-b → negb-on-a). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
 | `2.3.08` | 2.3 Działania | Wynik odejmowania | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.4.01` | 2.4 Wersory osi | Czym jest wersor osi | explore | `continue` | przeczytaj i idź dalej | tak | tak |
@@ -1174,20 +1806,38 @@ _Korekta (A / B / C / interakcja):_
 | `2.4.05` | 2.4 Wersory osi | Przypisz etykiety i, j, k | goal | `touch-all` | dotknij wszystkie wskazane obiekty (i, j, k) | tak | tak |
 | `2.4.06` | 2.4 Wersory osi | Budowa z klocków-wersorów | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.4.07` | 2.4 Wersory osi | Rozkład na wersory | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `2.5.01` | 2.5 Suma w R³ | Dodawanie współczynników | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `2.5.02` | 2.5 Suma w R³ | Metoda trójkąta | goal | `snap` | przeciągnij do świecącego pierścienia (b → tri). Scena: b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
-| `2.5.03` | 2.5 Suma w R³ | Wynik a + b | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.5.01` | 2.5 Suma w R³ | Dodawanie współczynników | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | tak |
+| `2.5.02` | 2.5 Suma w R³ | Metoda trójkąta | goal | `snap` | przeciągnij do świecącego pierścienia (b → tri). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `2.5.03` | 2.5 Suma w R³ | Wynik a + b | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | tak |
 | `2.5.04` | 2.5 Suma w R³ | Dodanie wektora przeciwnego | goal | `snap` | przeciągnij do świecącego pierścienia (neg-b → opp). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
 | `2.5.05` | 2.5 Suma w R³ | Wektor zerowy jako suma | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.5.06` | 2.5 Suma w R³ | Odejmowanie | goal | `snap` | przeciągnij do świecącego pierścienia (neg-b → sub). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
 | `2.5.07` | 2.5 Suma w R³ | Wynik a − b | explore | `continue` | przeczytaj i idź dalej | tak | tak |
-| `2.5.08` | 2.5 Suma w R³ | Łączność dodawania | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.5.08` | 2.5 Suma w R³ | Łączność dodawania | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | tak |
 | `2.6.01` | 2.6 Wersor wektora | Wersor dowolnego wektora | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.6.02` | 2.6 Wersor wektora | Długość a | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.6.03` | 2.6 Wersor wektora | Normalizacja | goal | `lambda` | ustaw λ ≈ 0.33 (tolerancja 0.08). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
 | `2.6.04` | 2.6 Wersor wektora | Wynik normalizacji | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.6.05` | 2.6 Wersor wektora | Wyjątek: zero | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.6.06` | 2.6 Wersor wektora | Koniec Modułu 2 | explore | `continue` | przeczytaj i idź dalej | tak | tak |
+| `2.i.01` | Ćwiczenia | Punkt (1, 0, 2) | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `2.c.01` | Ćwiczenia | Składowe w przestrzeni | goal | `quiz` | wybierz odpowiedź: ✓ (3, 2, 0); ○ (5, 2, 4); ○ (4, 2, 2); ○ (1, 0, 2). Scena: bez odczytów na żywo; tablica: Składowe w przestrzeni | tak | tak |
+| `2.c.02` | Ćwiczenia | Długość 1-2-2 | goal | `quiz` | wybierz odpowiedź: ✓ 3; ○ 5; ○ √5; ○ 2. Scena: bez odczytów na żywo; tablica: Długość 1-2-2 | tak | tak |
+| `2.i.02` | Ćwiczenia | Wersor k | goal | `touch` | dotknij wskazany obiekt (id: k). Scena: bez odczytów na żywo | tak | tak |
+| `2.c.03` | Ćwiczenia | Wersor osi | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0, 1); ○ (0, 1, 0); ○ (1, 0, 0); ○ (1, 1, 1). Scena: bez odczytów na żywo; tablica: Wersor osi | tak | tak |
+| `2.c.04` | Ćwiczenia | Rozkład | goal | `quiz` | wybierz odpowiedź: ✓ (2, 0, −1); ○ (2, −1, 0); ○ (0, 2, −1); ○ (2, 1, 0). Scena: bez odczytów na żywo; tablica: Rozkład | tak | tak |
+| `2.i.03` | Ćwiczenia | Złóż sumę | goal | `snap` | przeciągnij do świecącego pierścienia (b → ogon-b). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
+| `2.c.05` | Ćwiczenia | Suma w R3 | goal | `quiz` | wybierz odpowiedź: ✓ (1, 1, 1); ○ (1, 0, 1); ○ (0, 1, 1); ○ (2, 1, 1). Scena: bez odczytów na żywo; tablica: Suma w R3 | tak | tak |
+| `2.c.06` | Ćwiczenia | Długość wersora | goal | `quiz` | wybierz odpowiedź: ✓ 1; ○ 0; ○ 3; ○ √3. Scena: bez odczytów na żywo; tablica: Długość wersora | tak | tak |
+| `2.i.04` | Ćwiczenia | Wektor zerowy | goal | `touch` | dotknij wskazany obiekt (id: origin). Scena: bez odczytów na żywo | tak | tak |
+| `2.c.07` | Ćwiczenia | Wektor zerowy | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0, 0); ○ (0, 0, 1); ○ (1, 0, 0); ○ (0, 1, 0). Scena: bez odczytów na żywo; tablica: Wektor zerowy | tak | tak |
+| `2.c.08` | Ćwiczenia | Prawa ręka | goal | `quiz` | wybierz odpowiedź: ✓ x, y, z; ○ x, z, y; ○ y, x, z; ○ z, y, x. Scena: reguła prawej dłoni; bez odczytów na żywo; tablica: Prawa ręka | tak | tak |
+| `2.i.05` | Ćwiczenia | Skróć do jedynki | goal | `snap` | przeciągnij do świecącego pierścienia (a → grot). Scena: bez odczytów na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
+| `2.c.09` | Ćwiczenia | Normalizacja | goal | `quiz` | wybierz odpowiedź: ✓ (0, 1, 0); ○ (0, 3, 0); ○ (0, 0, 1); ○ (1, 0, 0). Scena: bez odczytów na żywo; tablica: Normalizacja | tak | tak |
+| `2.c.10` | Ćwiczenia | Różnica | goal | `quiz` | wybierz odpowiedź: ✓ (0, 2, 1); ○ (0, 2, 3); ○ (4, 2, 3); ○ (2, 2, 1). Scena: bez odczytów na żywo; tablica: Różnica | tak | tak |
+| `2.i.06` | Ćwiczenia | Wektor przeciwny | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `2.c.11` | Ćwiczenia | Przeciwny | goal | `quiz` | wybierz odpowiedź: ✓ (−1, 2, −3); ○ (1, 2, 3); ○ (−1, −2, −3); ○ (1, −2, 3). Scena: bez odczytów na żywo; tablica: Przeciwny | tak | tak |
+| `2.c.12` | Ćwiczenia | Długość kwadratu | goal | `quiz` | wybierz odpowiedź: ✓ √5; ○ 5; ○ 3; ○ √3. Scena: bez odczytów na żywo; tablica: Długość kwadratu | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -1195,24 +1845,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 1 / 47 |
+| Lp. | 1 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
-| B ≠ C | tak |
+| B ≠ C | nie |
 | Hint | — |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Dotąd chodziliśmy po kartce. Teraz dokładamy trzecią oś — do przodu i do tyłu. Tak powstaje przestrzeń R³.
+> Dotąd chodziliśmy po kartce. Teraz dokładamy trzecią oś — do przodu i do tyłu. Tak powstaje przestrzeń, w której każdy punkt ma trzy liczby.
 
 **B — student (TTS v4.0)**
 
-> Dwie współrzędne opisują płaszczyznę. Żeby wejść w przestrzeń, potrzebujemy trzeciej osi — tak powstaje R³.
+> W układzie R² położenie punktu opisują dwie współrzędne. Aby opisać przestrzeń, potrzebujemy trzeciej osi i trzeciej współrzędnej. Taki układ oznaczamy jako R³.
 
 **C — student+ (tom)**
 
@@ -1226,10 +1877,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 2 / 47 |
+| Lp. | 2 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: reguła prawej dłoni |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1239,11 +1891,11 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Oś Z wystaje z kartki i stoi prosto do X i do Y. Układ jest prawoskrętny: palce od X do Y, kciuk pokazuje plus Z.
+> Oś Z wystaje z kartki i stoi prosto do X i do Y. Palce prawej ręki od X do Y, kciuk pokazuje plus Z. Tak zapamiętujemy kierunek.
 
 **B — student (TTS v4.0)**
 
-> Oś Z jest prostopadła do osi X i do osi Y. Układ jest prawoskrętny.
+> Przez punkt O przechodzi trzecia oś, oznaczana literą Z. Jest ona prostopadła zarówno do osi X, jak i do osi Y. Trzy osie tworzą prostokątny układ współrzędnych w przestrzeni. Zwróć uwagę: oś Z może być skierowana w dwóch przeciwnych kierunkach. Wybór kierunku osi Z determinuje tzw. skrętność układu. W matematyce klasycznej i w naszej symulacji standardem jest układ prawoskrętny (gdy palce prawej dłoni wskazują od X do Y, kciuk pokazuje dodatnią oś Z).
 
 **C — student+ (tom)**
 
@@ -1257,10 +1909,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 3 / 47 |
+| Lp. | 3 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: axis-z) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1274,7 +1927,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Oś Z jest prostopadła do osi X i do osi Y. Dotknij jej.
+> Dotknij osi Z.
 
 **C — student+ (tom)**
 
@@ -1288,24 +1941,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 4 / 47 |
+| Lp. | 4 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
-| B ≠ C | tak |
+| B ≠ C | nie |
 | Hint | — |
 | Wzór na tablicy | P = (x, y, z) = (2, 1, 3) |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Punkt w pokoju ma trzy liczby: w bok, w górę, w głąb. Tu P = (2, 1, 3).
+> Punkt w pokoju ma trzy liczby: najpierw w bok, potem w górę, na końcu w głąb. Tu P = (2, 1, 3).
 
 **B — student (TTS v4.0)**
 
-> Punkt w przestrzeni zapisujemy trójką liczb (x, y, z). Tu P = (2, 1, 3).
+> Położenie punktu w R³ opisujemy trzema liczbami zapisanymi w ustalonej kolejności: x, y, z. Punkt P=(2,1,3) ma współrzędną x równą 2, współrzędną y równą 1 i współrzędną z równą 3.
 
 **C — student+ (tom)**
 
@@ -1319,10 +1973,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 5 / 47 |
+| Lp. | 5 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: P) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1336,7 +1991,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Punkt w przestrzeni zapisujemy trójką liczb (x, y, z). Wskaż punkt P = (2, 1, 3).
+> Wskaż punkt o współrzędnych P=(2,1,3).
 
 **C — student+ (tom)**
 
@@ -1350,10 +2005,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 6 / 47 |
+| Lp. | 6 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1367,7 +2023,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Współrzędne mogą być ujemne. Tu Q = (−1, 2, −2).
+> Współrzędne mogą być dodatnie, ujemne albo równe 0. Punkt Q=(-1,2,-2) leży po ujemnej stronie osi X, po dodatniej stronie osi Y i po ujemnej stronie osi Z.
 
 **C — student+ (tom)**
 
@@ -1381,10 +2037,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 7 / 47 |
+| Lp. | 7 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: Q) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1398,7 +2055,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Współrzędne mogą być ujemne. Wskaż punkt Q = (−1, 2, −2).
+> Wskaż punkt o współrzędnych Q=(-1,2,-2).
 
 **C — student+ (tom)**
 
@@ -1412,16 +2069,17 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 8 / 47 |
+| Lp. | 8 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | goal |
-| Cel (silnik) | `place` |
-| Interakcja | przenieś punkt do celu (R-handle → (1, -2, 2), tolerancja 0.45). Scena: ślizg punktu: punkt |
+| Cel (silnik) | `snap` |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (R-handle → R-ok). Scena: siatka całkowita; ślizg punktu: R-handle; strefa przyciągania (5) |
 | A ≠ B | tak |
-| B ≠ C | nie |
-| Hint | Chwyć ruchomy punkt i dociągnij go do półprzezroczystego celu. |
+| B ≠ C | tak |
+| Hint | Chwyć punkt. Skacze po całkowitych węzłach. Szukaj R = (1, −2, 2). |
 | Wzór na tablicy | R = (1, −2, 2) |
-| Po błędzie | — |
+| Po błędzie | To inny węzeł. R ma współrzędne (1, −2, 2). |
 
 **A — młodzież**
 
@@ -1429,7 +2087,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Przenieś punkt do położenia R = (1, −2, 2).
+> Przenieś punkt do położenia R=(1,-2,2).
 
 **C — student+ (tom)**
 
@@ -1443,11 +2101,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 9 / 47 |
+| Lp. | 9 / 65 |
 | Sekcja | 2.1 Układ R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: reguła prawej dłoni |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -1456,46 +2115,47 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> W pokoju każdy punkt ma trzy liczby. Prawa dłoń pokazuje, w którą stronę sterczy plus Z.
+> W pokoju każdy punkt ma trzy liczby. Plus Z sterczy w tę stronę, którą wskazuje układ prawoskrętny.
 
 **B — student (TTS v4.0)**
 
-> W R³ każdy punkt jest trójką liczb (x, y, z). Układ jest prawoskrętny: palce od X do Y, kciuk pokazuje plus Z.
+> W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Standardem w matematyce i fizyce jest układ prawoskrętny. W układzie lewoskrętnym wzór na iloczyn wektorowy ze składowych daje wektor przeciwny do reguły prawej dłoni, a iloczyn mieszany zmienia znak. Dalej liczymy w układzie prawoskrętnym.
 
 **C — student+ (tom)**
 
-> W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Skrętność układu jest kluczowa: w matematyce i fizyce obowiązuje układ prawoskrętny. Różnica względem układów lewoskrętnych ujawni się później przy znaku iloczynu wektorowego i mieszanego.
+> W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. W matematyce i fizyce obowiązuje układ prawoskrętny. W układzie lewoskrętnym ten sam wzór na składowe daje przeciwny iloczyn wektorowy i zmienia znak iloczynu mieszanego.
 
 _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 2.2.01 — Sześć stopni swobody
+### 2.2.01 — Swoboda strzałki
 
 | | |
 |---|---|
-| Lp. | 10 / 47 |
+| Lp. | 10 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (full → full-zone). Scena: obiekt: przenieś całą strzałkę; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (full → full-zone). Scena: obiekt: chwyć koniec: przesunięcie równoległe; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | Chwyć strzałkę i przenieś jej ogon do świecącego celu. |
+| Hint | Chwyć biały koniec. Początek strzałki ma trafić w pierścień. |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Ta strzałka może latać i kręcić się. Przenieś ją we wskazane miejsce.
+> Chwyć biały koniec strzałki i dociągnij jej początek do świecącego pierścienia.
 
 **B — student (TTS v4.0)**
 
-> Zaczynamy od wektora, który może się dowolnie obracać i przemieszczać. Umieść go we wskazanym miejscu.
+> Zaczynamy od wektora, który można przenieść. Chwyć koniec strzałki i zaczep jej początek we wskazanym punkcie.
 
 **C — student+ (tom)**
 
-> Dowolny obiekt w przestrzeni ma 6 stopni swobody, czyli może się poruszać góra/dół, lewo/prawo, przód/tył oraz obracać wokół każdej z trzech osi. Zaczynamy od wektora, który może się dowolnie obracać i przemieszczać. Umieść wektor we wskazanym miejscu.
+> Bryła sztywna ma sześć stopni swobody: trzy przesunięcia i trzy obroty. Strzałka wektora nie ma skręcenia wokół własnej osi. Zostają trzy przesunięcia i dwa stopnie swobody grotu na sferze, razem pięć. Chwyć koniec i zaczep początek we wskazanym punkcie.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1505,28 +2165,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 11 / 47 |
+| Lp. | 11 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
-| Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (free → free-zone). Scena: v: przenieś całą strzałkę; strefa przyciągania (1) |
+| Cel (silnik) | `components` |
+| Cel w GUI | — |
+| Interakcja | ustaw składowe wektora (free → (1, 1, 1)). Scena: v: chwyć środek: obrót |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | v = (1, 2, 2)  — kierunek zamrożony |
+| Wzór na tablicy | obrót wokół początku, długość bez zmian |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Tę samą strzałkę wolno przenieść w inne miejsce pokoju. Długość i strona zostają. Przesuń ją.
+> Złap biały punkt na środku strzałki i obróć ją, aż wskaże to samo co jasny wzór.
 
 **B — student (TTS v4.0)**
 
-> Wektor swobodny wolno przesunąć w inne miejsce. Długość, kierunek i zwrot zostają bez zmian.
+> Wektor z poprzedniego kroku obracasz, łapiąc za środkowy punkt. Długość zostaje, początek stoi w miejscu, zmienia się kierunek. Ustaw strzałkę tak jak jasny wzór.
 
 **C — student+ (tom)**
 
-> Nakładamy pierwsze ograniczenie: ustalamy stały kierunek i zwrot wektora w przestrzeni. Od tej chwili strzałka nie może się już obracać; może się tylko przesuwać równolegle. Umieść wektor we wskazanym miejscu.
+> Chwyt za środek obraca wektor wokół ustalonego początku. Długość zostaje. Obrót o kąt, który nie jest wielokrotnością pełnego obrotu, zmienia kierunek, czyli prostą grotu. Wyjątkiem jest pół obrotu: prosta zostaje, a zwrot się odwraca. Doprowadź wektor do jasnego wzoru.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1536,28 +2197,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 12 / 47 |
+| Lp. | 12 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: bivector-free) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | pole biwektora = \|v\| = 3 |
+| Wzór na tablicy | **Obraz jednego wektora.** miara kartki = \|v\| = 3. To nie jest \|a×b\| |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Przy strzałce widać kartkę w poprzek. Pole kartki to długość strzałki. Dotknij kartki.
+> Kartka stoi w poprzek tej jednej strzałki. Jej pole ustawiliśmy na długość |v|. To jeszcze nie jest iloczyn dwóch wektorów. Dotknij kartki.
 
 **B — student (TTS v4.0)**
 
-> Po ustaleniu kierunku powstał wektor swobodny. Towarzyszy mu płaszczyzna prostopadła do wektora, o polu równym jego długości. Dotknij tej płaszczyzny.
+> Kierunek, zwrot i długość są ustalone. Został wektor swobodny: wolno go przenieść równolegle, zostają 3 przesunięcia. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miarę rysujemy jako liczbę |v|. To nie jest |a×b|.
 
 **C — student+ (tom)**
 
-> Po ustaleniu kierunku powstał wektor swobodny. Towarzyszy mu płaszczyzna nazywana biwektorem. Jest ona zorientowana prostopadle do wektora, a jej powierzchnia równa jest jego długości. Aby przejść dalej, dotknij biwektora.
+> Wektor swobodny ma ustalone długość, kierunek i zwrot. Towarzysząca mu płaszczyzna jest dualna do tego jednego wektora i prostopadła do niego. Jej miarę przyjmujemy równą |v|. Nie jest to |a×b|, czyli pole równoległoboku rozpiętego przez dwa wektory. Dotknij tej płaszczyzny.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1567,10 +2229,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 13 / 47 |
+| Lp. | 13 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (free → carry-zone). Scena: v: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1584,42 +2247,43 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Poruszaj wektorem. Płaszczyzna jedzie razem z nim; kierunek zostaje. Przenieś wektor do zaznaczonego miejsca.
+> Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna — biwektor. Orientacja wektora i biwektora pozostają stałe; zmienia się tylko położenie. To właśnie te 3 translacyjne stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku.
 
 **C — student+ (tom)**
 
-> Poruszaj wektorem w przestrzeni. Razem z nim podróżuje biwektor. Zwróć uwagę, że ich orientacje pozostają stałe; zmienia się tylko położenie. To właśnie te 3 stopnie swobody, które wektorowi jeszcze zostały po nałożeniu pierwszego więzu. Przenieś cały wektor do zaznaczonego miejsca.
+> Poruszaj wektorem w przestrzeni. Razem z nim podróżuje biwektor. Zwróć uwagę, że ich orientacje pozostają stałe; zmienia się tylko położenie. To właśnie te 3 stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku. Przenieś cały wektor do zaznaczonego miejsca.
 
 _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 2.2.05 — Współrzędne wektora
+### 2.2.05 — Składowe wektora
 
 | | |
 |---|---|
-| Lp. | 14 / 47 |
+| Lp. | 14 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | v = B − A = (1, 2, 2) |
+| Wzór na tablicy | **Składowe i współrzędne punktu.** B = (0, 2, 2),  v = B − A = (1, 2, 2) |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Składowe to koniec minus start. Dla v = (1, 2, 2) długość wychodzi 3.
+> Składowe v = (1, 2, 2) to koniec minus początek. Punkt B leży w (0, 2, 2). Start nie jest w O, więc to dwie różne trójki.
 
 **B — student (TTS v4.0)**
 
-> Składowe wektora to różnica współrzędnych końca i początku. Długość liczymy ze wzoru |v| = √(vx² + vy² + vz²). Dla v = (1, 2, 2) wychodzi 3.
+> Składowe wektora to różnica: współrzędne końca minus współrzędne początku. Punkt B = (0, 2, 2), początek A = (−1, 0, 0), więc v = B − A = (1, 2, 2). Te składowe opisują krok. Współrzędne punktu B opisują miejsce. Te trójki pokrywają się tylko wtedy, gdy początek leży w początku układu.
 
 **C — student+ (tom)**
 
-> Współrzędne wektora otrzymujemy, odejmując współrzędne początku od współrzędnych końca. Dla A=(−1,0,0) i B=(0,2,2) otrzymujemy v=(1,2,2). Te trzy liczby nie zależą od tego, gdzie wektor jest zaczepiony — opisują jego orientację w przestrzeni.
+> Składowe vₓ, vᵧ, v_z liczymy jako koniec minus początek. Dla A = (−1, 0, 0) i B = (0, 2, 2) składowe to (1, 2, 2), a współrzędne punktu B zostają (0, 2, 2). Obie trójki są równe wyłącznie wtedy, gdy początek wektora leży w O.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1629,10 +2293,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 15 / 47 |
+| Lp. | 15 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
 | Interakcja | dotknij wszystkie wskazane obiekty (comp-x, comp-y, comp-z) |
 | A ≠ B | tak |
 | B ≠ C | nie |
@@ -1660,28 +2325,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 16 / 47 |
+| Lp. | 16 / 65 |
 | Sekcja | 2.2 Typy wektorów |
-| Tryb | explore |
-| Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: v). Scena: bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | \|v\| = √(1²+2²+2²) = 3 |
-| Po błędzie | — |
+| Wzór na tablicy | — |
+| Po błędzie | Ta strzałka ma inną długość. Szukaj \|v\| = 3. |
 
 **A — młodzież**
 
-> Dla v = (1, 2, 2) długość wychodzi 3 — trzy liczby pod pierwiastkiem.
+> Jedna ze strzałek ma długość 3. Dotknij właśnie jej.
 
 **B — student (TTS v4.0)**
 
-> Długość liczymy ze wzoru |v| = √(vx² + vy² + vz²). Dla v = (1, 2, 2) wychodzi 3.
+> Długość liczymy z twierdzenia Pitagorasa w przestrzeni. Dotknij wektor, którego długość wynosi 3. Pozostałe strzałki są krótsze albo dłuższe.
 
 **C — student+ (tom)**
 
-> Długość wektora v=(1,2,2) obliczamy z twierdzenia Pitagorasa w przestrzeni: |v| = √(1²+2²+2²) = √9 = 3.
+> Długość wektora v = (1, 2, 2) to √(1²+2²+2²) = 3. Dotknij wektor o tej długości.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1691,28 +2357,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 17 / 47 |
+| Lp. | 17 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: line-free). Scena: v: przenieś całą strzałkę |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: line-free). Scena: v: koniec przesuwa, środek obraca |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | Przesuń wektor, potem dotknij różowej prostej. |
+| Hint | Koniec przesuwa, środek obraca. Zakończenie: dotknij różowej prostej. |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Różowa linia to tor strzałki. Przenieś strzałkę razem z torem, potem dotknij linii.
+> Biały koniec przesuwa strzałkę równolegle. Biały środek ją obraca. Żeby iść dalej, dotknij różowej prostej.
 
 **B — student (TTS v4.0)**
 
-> Linia działania to prosta, na której leży wektor. Przenieś wektor razem z linią, a następnie dotknij linii.
+> Linia działania to prosta wyznaczona przez kierunek wektora i dowolny jego punkt. Zwrot mówi, w którą stronę tej prostej idzie strzałka, ale prostej nie zmienia. Koniec strzałki przesuwa ją równolegle, środek ją obraca. Krok kończy samo dotknięcie tej prostej.
 
 **C — student+ (tom)**
 
-> Linia działania to prosta, na której leży wektor. Każde przesunięcie wektora swobodnego oznacza w przestrzeni inną prostą. Chwyć trzon i swobodnie przenieś wektor razem z jego linią działania, a następnie dotknij linii. Wektor ślizgowy będzie mógł poruszać się tylko po tej prostej.
+> Linia działania to prosta, na której leży wektor. Chwyt za koniec przesuwa wektor równolegle, chwyt za środek obraca go. Dotknij prostej, aby przejść dalej.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1722,28 +2389,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 18 / 47 |
+| Lp. | 18 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (sliding → slide-3d). Scena: ślizgowy: ślizg wzdłuż linii działania; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (sliding → slide-3d). Scena: a(ℓ): przenieś całą strzałkę; strefa przyciągania (9) |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | — |
-| Wzór na tablicy | 1 stopień swobody |
+| Hint | Przesuwaj strzałkę równolegle, aż różowa prosta wpadnie w początek układu. |
+| Wzór na tablicy | linia działania przez O |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Teraz strzałka ślizga się tylko po linii. Przesuń ją wzdłuż toru.
+> Przesuń strzałkę równolegle, aż różowa prosta przejdzie przez środek. Od tej chwili wolno jej jechać tylko po tej prostej.
 
 **B — student (TTS v4.0)**
 
-> Nakładamy kolejne ograniczenie: ustalona linia działania. Zostaje jeden stopień swobody — ruch wzdłuż prostej. To wektor ślizgowy. Przesuń go wzdłuż linii.
+> Kierunek jest już ustalony. Teraz wybierasz prostą: przesuń strzałkę równolegle, aż linia działania przejdzie przez początek układu O. Potem wektor ślizgowy ma jeden stopień swobody, ruch wzdłuż tej prostej.
 
 **C — student+ (tom)**
 
-> Nakładamy kolejne ograniczenie ruchu wektora — ustalamy konkretną linię działania. Z trzech stopni swobody, które miał wektor swobodny, zabieramy możliwość zejścia z tej prostej. Zostaje tylko jeden stopień swobody — ruch wzdłuż linii działania. W ten sposób powstał wektor ślizgowy. Przesuń go wzdłuż prostej i upuść w dowolnym miejscu.
+> Linia działania nie jest jeszcze wybrana. Przesuń wektor równolegle, aż prosta przejdzie przez O. Od tej chwili jest ustalona i zostaje jeden stopień swobody: przesunięcie wzdłuż niej.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1753,11 +2421,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 19 / 47 |
+| Lp. | 19 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (hooked → hook-A). Scena: zaczepiony: ślizg wzdłuż linii działania; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (hooked → hook-A). Scena: a(p): ślizg wzdłuż linii działania; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -1770,7 +2439,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wektor zaczepiony ma ustalony początek. Umieść jego początek w punkcie A.
+> Ostatni więź, jaki możemy nałożyć na wektor, to ustalenie punktu zaczepienia. Odbieramy mu pozostały stopień swobody: nie wolno już nawet ślizgać się po prostej. Linia działania przechodzi przez wybrany punkt, a początek wektora zostaje w tym punkcie unieruchomiony. To odpowiednik bryły całkowicie unieruchomionej — zero stopni swobody ruchu. Powstał wektor zaczepiony. Umieść jego początek w punkcie A.
 
 **C — student+ (tom)**
 
@@ -1784,28 +2453,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 20 / 47 |
+| Lp. | 20 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | umowa: początek w O |
+| Wzór na tablicy | **Składowe równe współrzędnym B.** v = B − O = (1, 2, 2) |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Dwa kroki są równe, gdy robią to samo — nieważne skąd. Dla wygody często startujemy z O.
+> Start w O. Składowe v i współrzędne punktu B to ta sama trójka (1, 2, 2), bo początek ma same zera.
 
 **B — student (TTS v4.0)**
 
-> Dwa wektory swobodne są równe, gdy mają tę samą długość, kierunek i zwrot. Miejsce zaczepienia nie ma znaczenia. Dla wygody często zaczepiamy wektor w O.
+> Umowa wygodna: wektor zaczepiony często startuje w O. Wtedy v = B − O, więc składowe vₓ, vᵧ, v_z równają się współrzędnym punktu B. Definicja zostaje ta sama: składowe to zawsze koniec minus początek. Przy starcie w początku układu początek ma same zera, stąd równość liczb.
 
 **C — student+ (tom)**
 
-> W praktyce często przyjmujemy wygodną umowę: dla wektorów zaczepionych jako punkt zaczepienia wybieramy początek układu współrzędnych O. Dzięki temu składowe wektora pokrywają się ze współrzędnymi punktu końcowego, zapis jest prostszy, a rysunek czytelniejszy. Pamiętajcie: to umowa o wygodzie, a nie zmiana definicji.
+> Dla wektora zaczepionego w O zachodzi v = B − O, więc składowe pokrywają się ze współrzędnymi punktu końcowego. To równość liczb przy tej umowie. Składowe nadal liczymy jako koniec minus początek.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1815,11 +2485,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 21 / 47 |
+| Lp. | 21 / 65 |
 | Sekcja | 2.2 Typy wektorów |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: a(ℓ): ślizg wzdłuż linii działania; a: przenieś całą strzałkę |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -1828,15 +2499,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Trzy rodzaje strzałek: przyklejona do startu, ślizgająca się po linii i wolna do przenoszenia. Długość może być ta sama — różni się, co wolno z nimi zrobić.
+> a(p) zostaje przy punkcie, a(ℓ) jedzie po prostej, a przenosisz równolegle. Tu długość wszystkich trzech jest ta sama. Różni się tylko to, co wolno z nimi zrobić.
 
 **B — student (TTS v4.0)**
 
-> Rodzaje wektorów różnią się więzami. Swobodny: wolno przenosić równolegle. Ślizgowy: tylko po linii. Zaczepiony: ustalony początek. Współrzędne mogą być te same.
+> Rodzaje wektorów różnią się więzami. Wektor swobodny a: ustalone są długość, kierunek i zwrot; wolno go przenieść równolegle i nie ma jednej stałej prostej. Kartka przy nim jest obrazem tego jednego wektora, nie iloczynem dwóch. Wektor ślizgowy a(ℓ) jedzie tylko wzdłuż ustalonej prostej. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Składowe równają się współrzędnym końca tylko wtedy, gdy początek leży w O. Na tej scenie składowe wszystkich trzech to (1, 2, 2).
 
 **C — student+ (tom)**
 
-> Rodzaje wektorów różnią się tym, ile ruchu im zostawiamy. Wektor swobodny: ustalone są długość i zwrot; wolno go przenosić wyłącznie równolegle. Wektor ślizgowy: ustalona jest linia działania. Wektor zaczepiony: ustalony jest punkt zaczepienia. Współrzędne i długość mogą być u wszystkich trzech takie same. Różnica leży wyłącznie w więzach: co wolno z wektorem zrobić.
+> Wektor swobodny a ma ustalone długość, kierunek i zwrot; wolno go przenieść równolegle. Wektor ślizgowy a(ℓ) ma ustaloną prostą działania. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Na tej scenie składowe wszystkich trzech to (1, 2, 2), więc i długość jest ta sama. Różnica leży w więzach.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1846,11 +2517,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 22 / 47 |
+| Lp. | 22 / 65 |
 | Sekcja | 2.3 Działania |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -1877,11 +2549,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 23 / 47 |
+| Lp. | 23 / 65 |
 | Sekcja | 2.3 Działania |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (b → b-on-a). Scena: b: przenieś całą strzałkę; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (b → b-on-a). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -1890,15 +2563,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Dołóż b na koniec a. Osie dodajesz osobno. Wynik: (1, 3, 2). Kolejność nie szkodzi. Przesuń początek b na koniec a.
+> Dołóż b na koniec a. Składowe na każdej osi dodajesz osobno. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a.
 
 **B — student (TTS v4.0)**
 
-> Sumę liczymy składowymi, każdą oś osobno. W metodzie trójkąta kładziemy początek b na końcu a. Wynik to a + b = (1, 3, 2). Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a.
+> Sumę liczymy składowymi, każdą oś osobno. W metodzie trójkąta kładziemy początek b na końcu a. Kolejność dodawania nie zmienia sumy. Przesuń początek b na koniec a.
 
 **C — student+ (tom)**
 
-> Zaczynamy od wektorów a=(2,1,1) oraz b=(−1,2,1). Podobnie jak w układzie dwuwymiarowym, żeby dodać je do siebie, sumujemy osobno ich współrzędne w kierunku każdej z osi. Zobacz jak to wygląda w przestrzeni. Przesuń wektor b, tak żeby jego początek znalazł się na końcu wektora a.
+> Zaczynamy od składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Sumę liczymy osobno na każdej osi, tak jak na płaszczyźnie. Przesuń początek b na koniec a.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1908,11 +2581,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 24 / 47 |
+| Lp. | 24 / 65 |
 | Sekcja | 2.3 Działania |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -1939,10 +2613,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 25 / 47 |
+| Lp. | 25 / 65 |
 | Sekcja | 2.3 Działania |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (neg-b → negb-on-a). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1960,7 +2635,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Wróćmy do wektorów a=(2,1,1) oraz b=(−1,2,1). Żeby odjąć wektor b od wektora a, musimy dodać do niego wektor przeciwny −b. Przesuń wektor −b tak, żeby jego początek znalazł się na końcu wektora a.
+> Wróćmy do składowych a = (2, 1, 1) oraz b = (−1, 2, 1). Różnica a − b to suma a + (−b). Przesuń początek −b na koniec a.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -1970,10 +2645,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 26 / 47 |
+| Lp. | 26 / 65 |
 | Sekcja | 2.3 Działania |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -1991,7 +2667,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Wektor wynikowy a−b prowadzi od początku wektora a do końca przesuniętego wektora przeciwnego −b. Otrzymujemy a−b=(2+1,1−2,1−1)=(3,−1,0). Odejmowanie wektorów nie jest przemienne. Zmieniając ich kolejność, otrzymujemy przeciwny zwrot wektora wynikowego.
+> Wektor a−b prowadzi od początku a do końca przesuniętego −b. Składowe: (2−(−1), 1−2, 1−1) = (3, −1, 0). Odejmowanie nie jest przemienne: b − a = −(a − b).
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2001,10 +2677,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 27 / 47 |
+| Lp. | 27 / 65 |
 | Sekcja | 2.4 Wersory osi |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2032,10 +2709,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 28 / 47 |
+| Lp. | 28 / 65 |
 | Sekcja | 2.4 Wersory osi |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: i) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2045,7 +2723,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Dotknij czerwonego klocka — to i, krok długości 1 w prawo.
+> Dotknij czerwonego klocka. To i — krok długości 1 w prawo.
 
 **B — student (TTS v4.0)**
 
@@ -2063,10 +2741,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 29 / 47 |
+| Lp. | 29 / 65 |
 | Sekcja | 2.4 Wersory osi |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: j) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2094,10 +2773,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 30 / 47 |
+| Lp. | 30 / 65 |
 | Sekcja | 2.4 Wersory osi |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: k) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2125,10 +2805,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 31 / 47 |
+| Lp. | 31 / 65 |
 | Sekcja | 2.4 Wersory osi |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
 | Interakcja | dotknij wszystkie wskazane obiekty (i, j, k) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2156,10 +2837,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 32 / 47 |
+| Lp. | 32 / 65 |
 | Sekcja | 2.4 Wersory osi |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2187,10 +2869,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 33 / 47 |
+| Lp. | 33 / 65 |
 | Sekcja | 2.4 Wersory osi |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2200,15 +2883,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Ten sam wektor: trzy liczby (2, 1, 3) albo klocki — dwa czerwone, jeden zielony, trzy niebieskie.
+> Ten sam wektor: składowe (2, 1, 3) albo klocki — dwa czerwone, jeden zielony, trzy niebieskie.
 
 **B — student (TTS v4.0)**
 
-> Ten sam wektor: a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂. Pierwszy zapis mówi ile w każdym kierunku, drugi — z jakich klocków.
+> Ten sam wektor: składowe a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂. Pierwszy zapis podaje składowe wzdłuż osi, drugi — współczynniki przy wersorach.
 
 **C — student+ (tom)**
 
-> Każdy wektor w R³ można zapisać na dwa równoważne sposoby: przez trzy składowe a = (2, 1, 3) oraz jako kombinację liniową wersorów a = 2i + 1j + 3k. Pierwszy zapis mówi „ile w każdym kierunku”, drugi pokazuje, z jakich cegiełek-wersorów wektor jest zbudowany. Oba opisy niosą dokładnie tę samą informację.
+> Każdy wektor w R³ zapisujemy na dwa równoważne sposoby: składowymi a = (2, 1, 3) albo kombinacją wersorów a = 2i + j + 3k. Oba opisy niosą tę samą informację. Te składowe są współrzędnymi końca wtedy i tylko wtedy, gdy początek leży w O. Na tej scenie początek jest w O.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2218,11 +2901,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 34 / 47 |
+| Lp. | 34 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -2231,15 +2915,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Dodawanie w pokoju to dokładanie klocków tego samego koloru. Czerwone do czerwonych, zielone do zielonych, niebieskie do niebieskich.
+> To samo dodawanie co składanie strzałek. Dokładasz klocki tego samego koloru: czerwone do czerwonych, zielone do zielonych, niebieskie do niebieskich.
 
 **B — student (TTS v4.0)**
 
-> W R³ dodajemy osobno współrzędne. Geometrycznie składamy przemieszczenia. Każdy wektor to kombinacja wersorów osi.
+> To samo dodawanie co w metodzie trójkąta: osobno składowe wzdłuż każdej osi. Teraz widać je jako współczynniki przy wersorach i, j, k.
 
 **C — student+ (tom)**
 
-> W R³ dodawanie przebiega przez dodanie odpowiadających sobie współrzędnych. Ponieważ każdy wektor jest kombinacją liniową wersorów (a = aₓ i + aᵧ j + a_z k), dodawanie wektorów to po prostu dodawanie współczynników przy tych samych wersorach. Geometrycznie składamy przemieszczenia w przestrzeni.
+> To ten sam rachunek co przy składaniu strzałek. Dodajemy odpowiadające sobie składowe, czyli współczynniki przy tych samych wersorach. Wektor zapisujemy jako a = aₓ i + aᵧ j + a_z k.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2249,11 +2933,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 35 / 47 |
+| Lp. | 35 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
-| Interakcja | przeciągnij do świecącego pierścienia (b → tri). Scena: b: przenieś całą strzałkę; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (b → tri). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -2280,11 +2965,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 36 / 47 |
+| Lp. | 36 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -2301,7 +2987,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Wektor a+b prowadzi od początku a do końca przesuniętego b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a+b=(1,3,2), czyli 1·i + 3·j + 2·k. Zauważ, że dodaliśmy osobno klocki czerwone, zielone i niebieskie. To to samo dodawanie, które widzieliśmy wcześniej jako przekątną równoległoboku.
+> Wektor a+b prowadzi od początku a do końca przesuniętego b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a+b=(1,3,2), czyli 1·i + 3·j + 2·k. Zauważ, że dodaliśmy osobno klocki czerwone, zielone i niebieskie. To to samo dodawanie składowych co w metodzie trójkąta.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2311,10 +2997,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 37 / 47 |
+| Lp. | 37 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (neg-b → opp). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2342,10 +3029,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 38 / 47 |
+| Lp. | 38 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2363,7 +3051,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Kombinacja liniowa wersorów wektora oraz wektora do niego przeciwnego sumuje się do zera.
+> b + (−b) = 0. Współczynniki przy tych samych wersorach sumują się do zera.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2373,10 +3061,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 39 / 47 |
+| Lp. | 39 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | goal |
 | Cel (silnik) | `snap` |
+| Cel w GUI | — |
 | Interakcja | przeciągnij do świecącego pierścienia (neg-b → sub). Scena: −b: przenieś całą strzałkę; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2394,7 +3083,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Podobnie odejmowanie jest złożeniem wersorów wektora a od przeciwieństwa b. Przenieś początek wektora przeciwnego −b na koniec wektora a.
+> Odejmowanie to dodanie wektora przeciwnego: a − b = a + (−b). Przesuń początek −b na koniec a.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2404,10 +3093,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 40 / 47 |
+| Lp. | 40 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2425,7 +3115,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Wektor a−b prowadzi od początku a do końca przesuniętego wektora przeciwnego −b. Dla a=(2,1,1) i b=(−1,2,1) otrzymujemy a−b=(3,−1,0), czyli 3·i − j. Współczynniki przy tych samych wektorach odejmujemy osobno.
+> Wektor a−b prowadzi od początku a do końca przesuniętego −b. Dla składowych a = (2, 1, 1) i b = (−1, 2, 1) wychodzi a−b = (3, −1, 0), czyli 3i − j. Odejmujemy współczynniki przy tych samych wersorach.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2435,11 +3125,12 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 41 / 47 |
+| Lp. | 41 / 65 |
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -2448,15 +3139,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Trzy strzałki można składać w dowolnej kolejności. Wynik ten sam.
+> Najpierw sklejasz dwie pierwsze strzałki albo dwie ostatnie. Wynik ten sam.
 
 **B — student (TTS v4.0)**
 
-> Dodawanie wektorów jest łączne: (a+b)+c = a+(b+c). Kolejność dodawania nie zmienia sumy.
+> Dodawanie wektorów jest łączne: (a+b)+c = a+(b+c). Zmiana nawiasów nie zmienia sumy.
 
 **C — student+ (tom)**
 
-> Dodawanie wektorów jest łączne, czyli kolejność ich dodawania nie wpływa na wynik. (a+b)+c = a+(b+c) = (a+c)+b.
+> Dodawanie jest łączne: (a+b)+c = a+(b+c). Jest też przemienne, dlatego (a+b)+c = (a+c)+b.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2466,10 +3157,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 42 / 47 |
+| Lp. | 42 / 65 |
 | Sekcja | 2.6 Wersor wektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2479,15 +3171,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Podziel strzałkę przez jej długość — zostaje sama strona świata, długość 1.
+> Podziel strzałkę przez jej długość. Zostaje ta sama prosta i ta sama strona, a długość wynosi 1.
 
 **B — student (TTS v4.0)**
 
-> Wersor â ma długość jeden i ten sam zwrot co a: â = a/|a|. Normalizacja zostawia czysty kierunek.
+> Wersor â ma długość jeden oraz ten sam kierunek i zwrot co a: â = a/|a|. Dzielimy przez |a|, więc długość staje się 1, a pierwotna długość znika z wyniku.
 
 **C — student+ (tom)**
 
-> Dla każdego niezerowego wektora możemy wyznaczyć wersor o tym samym kierunku i zwrocie. Wersor to „uniwersalna strzałka” o długości dokładnie 1, skierowana tak samo jak oryginalny wektor. Normalizacja odfiltrowuje długość i pozostawia czystą informację o kierunku i zwrocie.
+> Dla każdego niezerowego wektora możemy wyznaczyć wersor o tym samym kierunku i zwrocie. Wersor to „uniwersalna strzałka” o długości dokładnie 1, skierowana tak samo jak oryginalny wektor. Normalizacja zastępuje długość jedynką i zostawia kierunek oraz zwrot.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2497,10 +3189,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 43 / 47 |
+| Lp. | 43 / 65 |
 | Sekcja | 2.6 Wersor wektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2528,10 +3221,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 44 / 47 |
+| Lp. | 44 / 65 |
 | Sekcja | 2.6 Wersor wektora |
 | Tryb | goal |
 | Cel (silnik) | `lambda` |
+| Cel w GUI | — |
 | Interakcja | ustaw λ ≈ 0.33 (tolerancja 0.08). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2541,7 +3235,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Skróć strzałkę do długości 1. Suwak mówi, ile razy jedna jest drugą.
+> Skróć strzałkę tak, żeby miała długość 1. Zostaje ta sama prosta i ta sama strona.
 
 **B — student (TTS v4.0)**
 
@@ -2549,7 +3243,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Pomnóż wektor a przez 1/|a| = 1/3, aby jego długość stała się równa 1. Współrzędne nowego wektora to składowe a podzielone przez długość. Skróć a do długości 1.
+> Pomnóż a przez 1/|a| = 1/3. Składowe â to składowe a podzielone przez |a|. Długość staje się 1, kierunek i zwrot zostają. Skróć a do długości 1.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2559,10 +3253,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 45 / 47 |
+| Lp. | 45 / 65 |
 | Sekcja | 2.6 Wersor wektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2572,11 +3267,11 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Zostaje sama strona świata: (⅓, ⅔, ⅔). Długość 1.
+> Zostają składowe (1/3, 2/3, 2/3). Ta sama prosta, ta sama strona, długość 1.
 
 **B — student (TTS v4.0)**
 
-> Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Ten sam zwrot co a, długość 1.
+> Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Ten sam kierunek i zwrot co a, długość 1.
 
 **C — student+ (tom)**
 
@@ -2590,10 +3285,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 46 / 47 |
+| Lp. | 46 / 65 |
 | Sekcja | 2.6 Wersor wektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2611,7 +3307,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Wektora zerowego nie można znormalizować, ponieważ jego długość wynosi 0. Dzielenie przez zero nie ma sensu – wektor zerowy nie wyznacza żadnego kierunku.
+> Wektora zerowego nie można znormalizować: |0| = 0, a dzielenie przez zero nie jest określone. Wektor zerowy nie wyznacza kierunku ani zwrotu.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2621,10 +3317,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 47 / 47 |
+| Lp. | 47 / 65 |
 | Sekcja | 2.6 Wersor wektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2648,6 +3345,582 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
+### 2.i.01 — Punkt (1, 0, 2)
+
+| | |
+|---|---|
+| Lp. | 48 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Oś X w prawo, oś Z w głąb. |
+| Wzór na tablicy | — |
+| Po błędzie | Porównaj kropkę z podziałką X i Z. |
+
+**A — młodzież**
+
+> Znajdź kropkę: jeden w prawo i dwa w głąb.
+
+**B — student (TTS v4.0)**
+
+> Dotknij punkt P = (1, 0, 2).
+
+**C — student+ (tom)**
+
+> Wskaż punkt o wektorze wodzącym (1, 0, 2).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.01 — Składowe w przestrzeni
+
+| | |
+|---|---|
+| Lp. | 49 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (3, 2, 0); ○ (5, 2, 4); ○ (4, 2, 2); ○ (1, 0, 2). Scena: bez odczytów na żywo; tablica: Składowe w przestrzeni |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Odejmij współrzędne początku od końca, także na z. |
+
+**A — młodzież**
+
+> P = (1, 0, 2) i Q = (4, 2, 2) to miejsca. Składowe to Q − P. Wskaż je.
+
+**B — student (TTS v4.0)**
+
+> Wektor od P = (1, 0, 2) do Q = (4, 2, 2). Wskaż Q − P.
+
+**C — student+ (tom)**
+
+> Składowe to Q − P, każda oś osobno. Współrzędne punktu Q zostają (4, 2, 2).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.02 — Długość 1-2-2
+
+| | |
+|---|---|
+| Lp. | 50 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 3; ○ 5; ○ √5; ○ 2. Scena: bez odczytów na żywo; tablica: Długość 1-2-2 |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Suma kwadratów składowych wynosi 9. |
+
+**A — młodzież**
+
+> Jak długa jest strzałka (1, 2, 2)?
+
+**B — student (TTS v4.0)**
+
+> Oblicz |(1, 2, 2)|.
+
+**C — student+ (tom)**
+
+> √(1+4+4) = 3. Wskaż długość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.i.02 — Wersor k
+
+| | |
+|---|---|
+| Lp. | 51 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: k). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Leży na osi Z i ma długość 1. |
+| Wzór na tablicy | — |
+| Po błędzie | k jest równoległy do osi Z. |
+
+**A — młodzież**
+
+> Która strzałka idzie wzdłuż niebieskiej osi Z?
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor k, wersor osi Z.
+
+**C — student+ (tom)**
+
+> Wskaż k = (0, 0, 1).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.03 — Wersor osi
+
+| | |
+|---|---|
+| Lp. | 52 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 0, 1); ○ (0, 1, 0); ○ (1, 0, 0); ○ (1, 1, 1). Scena: bez odczytów na żywo; tablica: Wersor osi |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Wersor ma długość 1 i leży na osi. |
+
+**A — młodzież**
+
+> Która strzałka jest wersorem osi z?
+
+**B — student (TTS v4.0)**
+
+> Który wektor jest równy k?
+
+**C — student+ (tom)**
+
+> k = (0, 0, 1), |k| = 1. Wskaż go.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.04 — Rozkład
+
+| | |
+|---|---|
+| Lp. | 53 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (2, 0, −1); ○ (2, −1, 0); ○ (0, 2, −1); ○ (2, 1, 0). Scena: bez odczytów na żywo; tablica: Rozkład |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | i to x, j to y, k to z. |
+
+**A — młodzież**
+
+> Strzałka 2 w prawo i 1 w tył. Jakie ma składowe?
+
+**B — student (TTS v4.0)**
+
+> Zapisz 2i − k.
+
+**C — student+ (tom)**
+
+> 2i − k = (2, 0, −1). Wskaż składowe.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.i.03 — Złóż sumę
+
+| | |
+|---|---|
+| Lp. | 54 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `snap` |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (b → ogon-b). Scena: bez odczytów na żywo; b: przenieś całą strzałkę; strefa przyciągania (1) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Dociągnij ogon b do pierścienia na grocie i. |
+| Wzór na tablicy | — |
+| Po błędzie | Początek b ma stanąć w (1, 0, 0). |
+
+**A — młodzież**
+
+> Dołóż niebieską strzałkę na koniec złotej. Razem dochodzą do (1, 1, 1).
+
+**B — student (TTS v4.0)**
+
+> Przeciągnij b tak, aby jego początek znalazł się na końcu i. Suma to (1, 1, 1).
+
+**C — student+ (tom)**
+
+> Metoda trójkąta: zaczep ogon b = (0, 1, 1) na grocie i.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.05 — Suma w R3
+
+| | |
+|---|---|
+| Lp. | 55 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (1, 1, 1); ○ (1, 0, 1); ○ (0, 1, 1); ○ (2, 1, 1). Scena: bez odczytów na żywo; tablica: Suma w R3 |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Dodaj trzy składowe osobno. |
+
+**A — młodzież**
+
+> Dodaj (1, 0, 0) i (0, 1, 1). Co wychodzi?
+
+**B — student (TTS v4.0)**
+
+> Oblicz i + j + k w składowych, jeśli druga strzałka to (0, 1, 1).
+
+**C — student+ (tom)**
+
+> (1, 0, 0) + (0, 1, 1). Wskaż sumę.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.06 — Długość wersora
+
+| | |
+|---|---|
+| Lp. | 56 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 1; ○ 0; ○ 3; ○ √3. Scena: bez odczytów na żywo; tablica: Długość wersora |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Wersor ma długość jeden. |
+
+**A — młodzież**
+
+> Jaką długość ma wersor i?
+
+**B — student (TTS v4.0)**
+
+> Oblicz |i|.
+
+**C — student+ (tom)**
+
+> Wersor z definicji jest unormowany. Wskaż |i|.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.i.04 — Wektor zerowy
+
+| | |
+|---|---|
+| Lp. | 57 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: origin). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Złota kula w przecięciu osi. |
+| Wzór na tablicy | — |
+| Po błędzie | Szukamy punktu O, nie strzałki. |
+
+**A — młodzież**
+
+> Wektor zerowy siedzi w złotym początku. Dotknij O.
+
+**B — student (TTS v4.0)**
+
+> Wektor zerowy ma początek i koniec w jednym punkcie. Dotknij O.
+
+**C — student+ (tom)**
+
+> Dotknij początek układu. To reprezentacja wektora zerowego.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.07 — Wektor zerowy
+
+| | |
+|---|---|
+| Lp. | 58 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 0, 0); ○ (0, 0, 1); ○ (1, 0, 0); ○ (0, 1, 0). Scena: bez odczytów na żywo; tablica: Wektor zerowy |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Jedna niezerowa składowa już daje długość dodatnią. |
+
+**A — młodzież**
+
+> Który zapis jest wektorem zerowym w R³?
+
+**B — student (TTS v4.0)**
+
+> Wskaż 0.
+
+**C — student+ (tom)**
+
+> Wszystkie trzy składowe są zerem. Wskaż wektor.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.08 — Prawa ręka
+
+| | |
+|---|---|
+| Lp. | 59 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ x, y, z; ○ x, z, y; ○ y, x, z; ○ z, y, x. Scena: reguła prawej dłoni; bez odczytów na żywo; tablica: Prawa ręka |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Kciuk, palec i dłoń zamykają x, y, z. |
+
+**A — młodzież**
+
+> Osie x, y, z ustawione prawą ręką. Która trójka jest w tej kolejności?
+
+**B — student (TTS v4.0)**
+
+> Która baza jest prawoskrętna w kolejności i, j, k?
+
+**C — student+ (tom)**
+
+> Układ prawoskrętny: i, j, k. Wskaż kolejność osi.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.i.05 — Skróć do jedynki
+
+| | |
+|---|---|
+| Lp. | 60 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `snap` |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (a → grot). Scena: bez odczytów na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Grot ma stanąć na osi Y w punkcie 1. |
+| Wzór na tablicy | — |
+| Po błędzie | Wersor ma długość 1. |
+
+**A — młodzież**
+
+> Złap grot i skróć strzałkę, aż sięgnie pierścienia na wysokości 1.
+
+**B — student (TTS v4.0)**
+
+> Przeciągnij grot a = (0, 3, 0) do (0, 1, 0). To a/|a|.
+
+**C — student+ (tom)**
+
+> Znormalizuj a = (0, 3, 0): ustaw grot w (0, 1, 0).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.09 — Normalizacja
+
+| | |
+|---|---|
+| Lp. | 61 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 1, 0); ○ (0, 3, 0); ○ (0, 0, 1); ○ (1, 0, 0). Scena: bez odczytów na żywo; tablica: Normalizacja |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Podziel każdą składową przez długość. |
+
+**A — młodzież**
+
+> Strzałka (0, 3, 0). Jaki jest jej wersor?
+
+**B — student (TTS v4.0)**
+
+> Oblicz a/|a| dla a = (0, 3, 0).
+
+**C — student+ (tom)**
+
+> |a| = 3, więc â = a/3. Wskaż wersor.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.10 — Różnica
+
+| | |
+|---|---|
+| Lp. | 62 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 2, 1); ○ (0, 2, 3); ○ (4, 2, 3); ○ (2, 2, 1). Scena: bez odczytów na żywo; tablica: Różnica |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Na x zostaje zero, na y dwa, na z jeden. |
+
+**A — młodzież**
+
+> Od (2, 2, 2) odejmij (2, 0, 1). Co zostaje?
+
+**B — student (TTS v4.0)**
+
+> Oblicz (2, 2, 2) − (2, 0, 1).
+
+**C — student+ (tom)**
+
+> Odejmij składowe. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.i.06 — Wektor przeciwny
+
+| | |
+|---|---|
+| Lp. | 63 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Ten sam kierunek, przeciwny zwrot. |
+| Wzór na tablicy | — |
+| Po błędzie | Zmień znak każdej składowej a. |
+
+**A — młodzież**
+
+> Złota strzałka to a. Wskaż strzałkę w drugą stronę, o tej samej długości.
+
+**B — student (TTS v4.0)**
+
+> Wskaż −a dla a = (1, −2, 3).
+
+**C — student+ (tom)**
+
+> Wskaż wektor przeciwny (−1, 2, −3).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.11 — Przeciwny
+
+| | |
+|---|---|
+| Lp. | 64 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (−1, 2, −3); ○ (1, 2, 3); ○ (−1, −2, −3); ○ (1, −2, 3). Scena: bez odczytów na żywo; tablica: Przeciwny |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Zmień znak przy każdej składowej. |
+
+**A — młodzież**
+
+> Strzałka (1, −2, 3). Jaki wektor ma przeciwny zwrot?
+
+**B — student (TTS v4.0)**
+
+> Wskaż −a dla a = (1, −2, 3).
+
+**C — student+ (tom)**
+
+> −a zmienia znak każdej składowej. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 2.c.12 — Długość kwadratu
+
+| | |
+|---|---|
+| Lp. | 65 / 65 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ √5; ○ 5; ○ 3; ○ √3. Scena: bez odczytów na żywo; tablica: Długość kwadratu |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Długość to pierwiastek z sumy kwadratów. |
+
+**A — młodzież**
+
+> Suma kwadratów składowych (0, 1, 2) wynosi 5. Jaka jest długość?
+
+**B — student (TTS v4.0)**
+
+> Oblicz |(0, 1, 2)|.
+
+**C — student+ (tom)**
+
+> √5. Wskaż długość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
 ## Moduł 3 — Iloczyn skalarny
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
@@ -2661,7 +3934,7 @@ _Korekta (A / B / C / interakcja):_
 | `3.2.01` | 3.2 Iloczyn tensorowy | Pełne mnożenie dwóch wektorów | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.2.02` | 3.2 Iloczyn tensorowy | Powstanie macierzy | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.2.03` | 3.2 Iloczyn tensorowy | Odczyt klatki aᵧ b_z | goal | `touch` | dotknij wskazany obiekt (id: cell-12). Scena: macierz 3×3 na żywo | tak | tak |
-| `3.2.04` | 3.2 Iloczyn tensorowy | Macierz na żywo | goal | `product-xx` | uzyskaj aₓbₓ = 6. Scena: macierz 3×3 na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); b: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
+| `3.2.04` | 3.2 Iloczyn tensorowy | Macierz na żywo | goal | `product-xx` | uzyskaj aₓbₓ = 6. Scena: macierz 3×3 na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
 | `3.2.05` | 3.2 Iloczyn tensorowy | Podsumowanie tensora | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.3.01` | 3.3 Mapa intensywności | Norma Frobeniusa | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.3.02` | 3.3 Mapa intensywności | Normalizacja macierzy | goal | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
@@ -2680,6 +3953,24 @@ _Korekta (A / B / C / interakcja):_
 | `3.5.05` | 3.5 Kąt i rzut | Rzut na kierunek | goal | `angle` | ustaw kąt ≈ 120° (tolerancja 6°). Scena: suwak kąta α; b: obróć grot (długość zablokowana) | tak | tak |
 | `3.5.06` | 3.5 Kąt i rzut | Wzór trygonometryczny | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.5.07` | 3.5 Kąt i rzut | Jedna liczba, wiele zastosowań | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
+| `3.i.01` | Ćwiczenia | Kąt prosty | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `3.c.01` | Ćwiczenia | Kąt prosty | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 1; ○ \|a\|\|b\|; ○ −1. Scena: bez odczytów na żywo; tablica: Kąt prosty | tak | tak |
+| `3.c.02` | Ćwiczenia | Liczby | goal | `quiz` | wybierz odpowiedź: ✓ 11; ○ 7; ○ 14; ○ 5. Scena: bez odczytów na żywo; tablica: Liczby | tak | tak |
+| `3.i.02` | Ćwiczenia | Ten sam zwrot | goal | `touch` | dotknij wskazany obiekt (id: zgodny). Scena: bez odczytów na żywo | tak | tak |
+| `3.c.03` | Ćwiczenia | Zgodny zwrot | goal | `quiz` | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od koloru. Scena: bez odczytów na żywo; tablica: Zgodny zwrot | tak | tak |
+| `3.c.04` | Ćwiczenia | Przeciwny zwrot | goal | `quiz` | wybierz odpowiedź: ✓ ujemny; ○ dodatni; ○ zero; ○ równy sumie długości. Scena: bez odczytów na żywo; tablica: Przeciwny zwrot | tak | tak |
+| `3.i.03` | Ćwiczenia | Rzut na oś X | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `3.c.05` | Ćwiczenia | Wzór z cosinusem | goal | `quiz` | wybierz odpowiedź: ✓ 3; ○ 6; ○ 5; ○ 0. Scena: bez odczytów na żywo; tablica: Wzór z cosinusem | tak | tak |
+| `3.c.06` | Ćwiczenia | Rzut | goal | `quiz` | wybierz odpowiedź: ✓ 3; ○ 4; ○ 5; ○ 0. Scena: bez odczytów na żywo; tablica: Rzut | tak | tak |
+| `3.i.04` | Ćwiczenia | Wersory prostopadłe | goal | `touch` | dotknij wskazany obiekt (id: j). Scena: bez odczytów na żywo | tak | tak |
+| `3.c.07` | Ćwiczenia | Wersory osi | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 1; ○ −1; ○ 2. Scena: bez odczytów na żywo; tablica: Wersory osi | tak | tak |
+| `3.c.08` | Ćwiczenia | Kwadrat długości | goal | `quiz` | wybierz odpowiedź: ✓ 5; ○ 3; ○ √5; ○ 1. Scena: bez odczytów na żywo; tablica: Kwadrat długości | tak | tak |
+| `3.i.05` | Ćwiczenia | Iloczyn zero | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `3.c.09` | Ćwiczenia | Zero i niezerowy | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 10; ○ 7; ○ 2. Scena: bez odczytów na żywo; tablica: Zero i niezerowy | tak | tak |
+| `3.c.10` | Ćwiczenia | Skalowanie | goal | `quiz` | wybierz odpowiedź: ✓ 8; ○ 4; ○ 6; ○ 2. Scena: bez odczytów na żywo; tablica: Skalowanie | tak | tak |
+| `3.i.06` | Ćwiczenia | Kąt ostry | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `3.c.11` | Ćwiczenia | Kąt ostry | goal | `quiz` | wybierz odpowiedź: ✓ ostry; ○ prosty; ○ rozwarty; ○ pełny. Scena: bez odczytów na żywo; tablica: Kąt ostry | tak | tak |
+| `3.c.12` | Ćwiczenia | Jednostki pracy | goal | `quiz` | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ równy masie. Scena: bez odczytów na żywo; tablica: Jednostki pracy | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -2687,10 +3978,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 1 / 28 |
+| Lp. | 1 / 46 |
 | Sekcja | 3.1 Intensywność |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2718,10 +4010,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 2 / 28 |
+| Lp. | 2 / 46 |
 | Sekcja | 3.1 Intensywność |
 | Tryb | goal |
 | Cel (silnik) | `lambda` |
+| Cel w GUI | — |
 | Interakcja | ustaw λ ≈ 2 (tolerancja 0.12). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2749,10 +4042,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 3 / 28 |
+| Lp. | 3 / 46 |
 | Sekcja | 3.1 Intensywność |
 | Tryb | goal |
 | Cel (silnik) | `lambda` |
+| Cel w GUI | — |
 | Interakcja | ustaw λ ≈ 0.5 (tolerancja 0.1). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2780,10 +4074,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 4 / 28 |
+| Lp. | 4 / 46 |
 | Sekcja | 3.1 Intensywność |
 | Tryb | goal |
 | Cel (silnik) | `lambda` |
+| Cel w GUI | — |
 | Interakcja | ustaw λ ≈ -1 (tolerancja 0.12). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2811,10 +4106,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 5 / 28 |
+| Lp. | 5 / 46 |
 | Sekcja | 3.1 Intensywność |
 | Tryb | goal |
 | Cel (silnik) | `lambda` |
+| Cel w GUI | — |
 | Interakcja | ustaw λ ≈ 0 (tolerancja 0.08). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2842,10 +4138,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 6 / 28 |
+| Lp. | 6 / 46 |
 | Sekcja | 3.1 Intensywność |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: suwak λ; a: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2873,10 +4170,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 7 / 28 |
+| Lp. | 7 / 46 |
 | Sekcja | 3.2 Iloczyn tensorowy |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2894,7 +4192,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Wiesz już jak pomnożyć wektor przez liczbę, ale czy da się pomnożyć dwa wektory? Można to zrobić na kilka sposobów, a najpełniejszym z nich jest iloczyn tensorowy a⊗b. Jego wynikiem jest macierz 3×3 — zamiast jednej liczby, otrzymujemy całą tablicę dziewięciu liczb.
+> Wiesz już jak pomnożyć wektor przez liczbę. Dwa wektory można pomnożyć na kilka sposobów. Najpełniejszym jest iloczyn zewnętrzny (tensorowy) a⊗b. Jego wynikiem jest macierz 3×3 — cała tablica dziewięciu liczb, która opisuje pełną relację między składowymi obu wektorów.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2904,10 +4202,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 8 / 28 |
+| Lp. | 8 / 46 |
 | Sekcja | 3.2 Iloczyn tensorowy |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2925,7 +4224,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Macierz wypełnia się zgodnie z regułą (a⊗b)ij = aibj — element w i-tym wierszu i j-tej kolumnie jest równy aibj. Każda jej komórka to iloczyn jednej składowej wektora a przez jedną składową wektora b.
+> Iloczyn zewnętrzny a⊗b wypełnia macierz według reguły (a⊗b)ij = ai bj. Każda komórka to iloczyn jednej składowej a przez jedną składową b. To najogólniejszy iloczyn dwóch wektorów — z niego wyprowadzimy później zarówno iloczyn skalarny, jak i wektorowy.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2935,10 +4234,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 9 / 28 |
+| Lp. | 9 / 46 |
 | Sekcja | 3.2 Iloczyn tensorowy |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
+| Cel w GUI | — |
 | Interakcja | dotknij wskazany obiekt (id: cell-12). Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -2966,28 +4266,29 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 10 / 28 |
+| Lp. | 10 / 46 |
 | Sekcja | 3.2 Iloczyn tensorowy |
 | Tryb | goal |
 | Cel (silnik) | `product-xx` |
-| Interakcja | uzyskaj aₓbₓ = 6. Scena: macierz 3×3 na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); b: przeciągnij grot wzdłuż prostej działania (λ) |
+| Cel w GUI | — |
+| Interakcja | uzyskaj aₓbₓ = 6. Scena: macierz 3×3 na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | Chwyć grot a lub b. Szukamy aₓ · bₓ = 6. Na starcie 2·3 = 6 — delikatnie wróć, jeśli zejdziesz z wartości. |
+| Hint | Chwyć grot złotej strzałki i dociągnij go do pierścienia. Leży na osi X, w trójce. bₓ = 2, więc iloczyn wynosi 6. |
 | Wzór na tablicy | aₓ bₓ = 6 |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Porusz strzałkami. Kratka liczy się od razu. Ustaw tak, by okienko ax bx pokazało 6.
+> Niebieska strzałka ma na osi X liczbę 2. Dociągnij złoty grot do pierścienia. Kratka ma pokazać 6.
 
 **B — student (TTS v4.0)**
 
-> Ustaw wektory tak, żeby w klatce ax bx = 6.
+> Składowa bₓ jest równa 2 i zostaje. Dociągnij grot a do pierścienia na osi X, w punkcie 3. Wtedy aₓ bₓ = 3 · 2 = 6.
 
 **C — student+ (tom)**
 
-> Porusz wektorem a lub b. Zobacz, że macierz przelicza się na żywo — pokazuje na bieżąco jak zmienia się wzajemne położenie wektorów i relacja między nimi. Ustaw wektory tak, żeby w klatce aₓbₓ uzyskać wartość 6.
+> Macierz liczy się na żywo. Wektor b ma bₓ = 2 i nie zmienia kierunku. Wektor a skalujesz wzdłuż osi X. Cel to pierścień w (3, 0, 0): wtedy aₓ = 3 i aₓ bₓ = 6.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -2997,10 +4298,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 11 / 28 |
+| Lp. | 11 / 46 |
 | Sekcja | 3.2 Iloczyn tensorowy |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3018,7 +4320,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Iloczyn tensorowy a⊗b pokazuje pełną relację dwóch wektorów — wszystkie pary składowych.
+> Iloczyn zewnętrzny a⊗b pokazuje pełną relację dwóch wektorów — wszystkie pary składowych. Część symetryczna tej macierzy prowadzi do iloczynu skalarnego, a część antysymetryczna do iloczynu wektorowego.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -3028,10 +4330,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 12 / 28 |
+| Lp. | 12 / 46 |
 | Sekcja | 3.3 Mapa intensywności |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3059,10 +4362,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 13 / 28 |
+| Lp. | 13 / 46 |
 | Sekcja | 3.3 Mapa intensywności |
 | Tryb | goal |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3090,10 +4394,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 14 / 28 |
+| Lp. | 14 / 46 |
 | Sekcja | 3.3 Mapa intensywności |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3121,10 +4426,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 15 / 28 |
+| Lp. | 15 / 46 |
 | Sekcja | 3.3 Mapa intensywności |
 | Tryb | goal |
 | Cel (silnik) | `orientation` |
+| Cel w GUI | — |
 | Interakcja | ustaw wektory prostopadle (perpendicular, ta i tb). Scena: suwak kąta α; macierz 3×3 na żywo; b: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3152,10 +4458,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 16 / 28 |
+| Lp. | 16 / 46 |
 | Sekcja | 3.3 Mapa intensywności |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3183,10 +4490,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 17 / 28 |
+| Lp. | 17 / 46 |
 | Sekcja | 3.4 Ślad = a·b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3214,10 +4522,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 18 / 28 |
+| Lp. | 18 / 46 |
 | Sekcja | 3.4 Ślad = a·b |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
 | Interakcja | dotknij wszystkie wskazane obiekty (cell-00, cell-11, cell-22). Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3245,10 +4554,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 19 / 28 |
+| Lp. | 19 / 46 |
 | Sekcja | 3.4 Ślad = a·b |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
+| Cel w GUI | — |
 | Interakcja | wybierz odpowiedź: ○ 6; ○ 9; ✓ 11; ○ 0. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3276,10 +4586,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 20 / 28 |
+| Lp. | 20 / 46 |
 | Sekcja | 3.4 Ślad = a·b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3307,10 +4618,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 21 / 28 |
+| Lp. | 21 / 46 |
 | Sekcja | 3.4 Ślad = a·b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3338,10 +4650,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 22 / 28 |
+| Lp. | 22 / 46 |
 | Sekcja | 3.5 Kąt i rzut |
 | Tryb | goal |
 | Cel (silnik) | `dot-zero` |
+| Cel w GUI | — |
 | Interakcja | obróć b aż a·b ≈ 0. Scena: suwak kąta α; macierz 3×3 na żywo; b: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3369,10 +4682,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 23 / 28 |
+| Lp. | 23 / 46 |
 | Sekcja | 3.5 Kąt i rzut |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3400,10 +4714,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 24 / 28 |
+| Lp. | 24 / 46 |
 | Sekcja | 3.5 Kąt i rzut |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3431,10 +4746,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 25 / 28 |
+| Lp. | 25 / 46 |
 | Sekcja | 3.5 Kąt i rzut |
 | Tryb | goal |
 | Cel (silnik) | `angle` |
+| Cel w GUI | — |
 | Interakcja | ustaw kąt ≈ 60° (tolerancja 6°). Scena: suwak kąta α; b: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3462,10 +4778,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 26 / 28 |
+| Lp. | 26 / 46 |
 | Sekcja | 3.5 Kąt i rzut |
 | Tryb | goal |
 | Cel (silnik) | `angle` |
+| Cel w GUI | — |
 | Interakcja | ustaw kąt ≈ 120° (tolerancja 6°). Scena: suwak kąta α; b: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3493,10 +4810,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 27 / 28 |
+| Lp. | 27 / 46 |
 | Sekcja | 3.5 Kąt i rzut |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3524,10 +4842,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 28 / 28 |
+| Lp. | 28 / 46 |
 | Sekcja | 3.5 Kąt i rzut |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3546,6 +4865,582 @@ _Korekta (A / B / C / interakcja):_
 **C — student+ (tom)**
 
 > Zwróć uwagę, że zaczęliśmy od przekątnej macierzy iloczynu tensorowego, potem przeszliśmy do wzoru współrzędnościowego, a zakończyliśmy na trygonometrii — wszystkie te metody dały nam tę samą liczbę — iloczyn skalarny. Gdy w fizyce mówimy o sile i drodze, tę liczbę nazywamy pracą — jej wartość zależy od zgodności kierunków użytej siły i pokonanej drogi. Z tych samych wzorów korzystamy, gdy szukamy kąta pomiędzy wektorami. W tych wszystkich przypadkach odpowiadamy na jedno pytanie o kolinearność wektorów, czyli na ile wskazują one ten sam kierunek?
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.i.01 — Kąt prosty
+
+| | |
+|---|---|
+| Lp. | 29 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Prostopadły do osi X stoi wzdłuż osi Y. |
+| Wzór na tablicy | — |
+| Po błędzie | Iloczyn skalarny z (2, 0) ma wyjść zero. |
+
+**A — młodzież**
+
+> Złota strzałka idzie w prawo. Wskaż strzałkę, która stoi do niej pod kątem prostym.
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor prostopadły do a = (2, 0).
+
+**C — student+ (tom)**
+
+> Wskaż b takie, że a · b = 0.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.01 — Kąt prosty
+
+| | |
+|---|---|
+| Lp. | 30 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ 1; ○ \|a\|\|b\|; ○ −1. Scena: bez odczytów na żywo; tablica: Kąt prosty |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Przy kącie prostym iloczyn skalarny znika. |
+
+**A — młodzież**
+
+> Dwie strzałki tworzą kąt prosty. Ile wynosi ich iloczyn skalarny?
+
+**B — student (TTS v4.0)**
+
+> a · b przy kącie 90°. Wskaż wartość.
+
+**C — student+ (tom)**
+
+> cos 90° = 0, więc a · b = 0. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.02 — Liczby
+
+| | |
+|---|---|
+| Lp. | 31 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 11; ○ 7; ○ 14; ○ 5. Scena: bez odczytów na żywo; tablica: Liczby |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Pomnóż składowe parami i dodaj. |
+
+**A — młodzież**
+
+> Oblicz (1, 2) · (3, 4).
+
+**B — student (TTS v4.0)**
+
+> a · b = a_x b_x + a_y b_y. Wskaż (1, 2) · (3, 4).
+
+**C — student+ (tom)**
+
+> 1·3 + 2·4. Wskaż sumę.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.i.02 — Ten sam zwrot
+
+| | |
+|---|---|
+| Lp. | 32 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: zgodny). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Szukamy strzałki w prawo, równoległej do a. |
+| Wzór na tablicy | — |
+| Po błędzie | Zwrot ma być ten sam co u złotej strzałki. |
+
+**A — młodzież**
+
+> Wskaż strzałkę, która idzie w tę samą stronę co złota.
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor o tym samym kierunku i zwrocie co a.
+
+**C — student+ (tom)**
+
+> Wskaż wektor zgodnie równoległy do a = (2, 0).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.03 — Zgodny zwrot
+
+| | |
+|---|---|
+| Lp. | 33 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od koloru. Scena: bez odczytów na żywo; tablica: Zgodny zwrot |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Ostry kąt daje dodatni iloczyn. |
+
+**A — młodzież**
+
+> Dwie strzałki w tę samą stronę, kąt 0°. Jaki znak ma iloczyn skalarny, gdy obie są niezerowe?
+
+**B — student (TTS v4.0)**
+
+> sgn(a · b) przy θ = 0 i a, b ≠ 0.
+
+**C — student+ (tom)**
+
+> cos 0° = 1, więc iloczyn jest dodatni. Wskaż znak.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.04 — Przeciwny zwrot
+
+| | |
+|---|---|
+| Lp. | 34 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ ujemny; ○ dodatni; ○ zero; ○ równy sumie długości. Scena: bez odczytów na żywo; tablica: Przeciwny zwrot |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Kąt rozwarty daje ujemny iloczyn. |
+
+**A — młodzież**
+
+> Strzałki w przeciwne strony, kąt 180°. Jaki znak ma iloczyn?
+
+**B — student (TTS v4.0)**
+
+> sgn(a · b) przy θ = 180°.
+
+**C — student+ (tom)**
+
+> cos 180° = −1. Wskaż znak iloczynu niezerowych strzałek.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.i.03 — Rzut na oś X
+
+| | |
+|---|---|
+| Lp. | 35 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Zostaje składowa pozioma. |
+| Wzór na tablicy | — |
+| Po błędzie | Rzut na i zostawia tylko x. |
+
+**A — młodzież**
+
+> Niebieska strzałka jest ukośna. Wskaż jej cień na osi X.
+
+**B — student (TTS v4.0)**
+
+> Wskaż rzut a = (3, 4) na oś X.
+
+**C — student+ (tom)**
+
+> Wskaż (a · i) i dla a = (3, 4).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.05 — Wzór z cosinusem
+
+| | |
+|---|---|
+| Lp. | 36 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 3; ○ 6; ○ 5; ○ 0. Scena: bez odczytów na żywo; tablica: Wzór z cosinusem |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Dwa razy trzy razy jedna druga. |
+
+**A — młodzież**
+
+> a · b = |a| |b| cos θ. |a| = 2, |b| = 3, θ = 60°. Ile wynosi iloczyn?
+
+**B — student (TTS v4.0)**
+
+> Oblicz 2 · 3 · cos 60°.
+
+**C — student+ (tom)**
+
+> cos 60° = 1/2, więc wynik to 3. Wskaż go.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.06 — Rzut
+
+| | |
+|---|---|
+| Lp. | 37 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 3; ○ 4; ○ 5; ○ 0. Scena: bez odczytów na żywo; tablica: Rzut |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Na oś x zostaje pierwsza składowa. |
+
+**A — młodzież**
+
+> Jak długa jest składowa (3, 4) wzdłuż osi x?
+
+**B — student (TTS v4.0)**
+
+> Rzut (3, 4) na i = (1, 0). Wskaż a · i.
+
+**C — student+ (tom)**
+
+> a · i = a_x. Wskaż tę składową.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.i.04 — Wersory prostopadłe
+
+| | |
+|---|---|
+| Lp. | 38 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: j). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | j leży na osi Y. |
+| Wzór na tablicy | — |
+| Po błędzie | i · j = 0. |
+
+**A — młodzież**
+
+> Czerwona strzałka to i. Wskaż j, który stoi do niej pod kątem prostym.
+
+**B — student (TTS v4.0)**
+
+> Wskaż j. Wiadomo, że i · j = 0.
+
+**C — student+ (tom)**
+
+> Wskaż wersor j prostopadły do i.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.07 — Wersory osi
+
+| | |
+|---|---|
+| Lp. | 39 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ 1; ○ −1; ○ 2. Scena: bez odczytów na żywo; tablica: Wersory osi |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Osie x i y są prostopadłe. |
+
+**A — młodzież**
+
+> Ile wynosi i · j?
+
+**B — student (TTS v4.0)**
+
+> i · j dla prostopadłych wersorów. Wskaż wartość.
+
+**C — student+ (tom)**
+
+> Baza ortonormalna: i · j = 0. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.08 — Kwadrat długości
+
+| | |
+|---|---|
+| Lp. | 40 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 5; ○ 3; ○ √5; ○ 1. Scena: bez odczytów na żywo; tablica: Kwadrat długości |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Iloczyn strzałki przez siebie samą to kwadrat długości. |
+
+**A — młodzież**
+
+> a · a dla a = (2, −1). Ile wychodzi?
+
+**B — student (TTS v4.0)**
+
+> Oblicz a · a.
+
+**C — student+ (tom)**
+
+> |a|² = 4 + 1 = 5. Wskaż a · a.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.i.05 — Iloczyn zero
+
+| | |
+|---|---|
+| Lp. | 41 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Jedna składowa pozioma, druga pionowa. |
+| Wzór na tablicy | — |
+| Po błędzie | Składowe mają być na różnych osiach. |
+
+**A — młodzież**
+
+> Złota strzałka idzie w prawo. Wskaż pionową.
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor prostopadły do a = (2, 0). Ich iloczyn skalarny wynosi zero.
+
+**C — student+ (tom)**
+
+> Wskaż b takie, że (2, 0) · b = 0.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.09 — Zero i niezerowy
+
+| | |
+|---|---|
+| Lp. | 42 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ 10; ○ 7; ○ 2. Scena: bez odczytów na żywo; tablica: Zero i niezerowy |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Jedna stoi w poziomie, druga w pionie. |
+
+**A — młodzież**
+
+> (2, 0) · (0, 5). Jaki jest wynik?
+
+**B — student (TTS v4.0)**
+
+> Oblicz iloczyn tych dwóch wektorów.
+
+**C — student+ (tom)**
+
+> 2·0 + 0·5 = 0. Są prostopadłe. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.10 — Skalowanie
+
+| | |
+|---|---|
+| Lp. | 43 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 8; ○ 4; ○ 6; ○ 2. Scena: bez odczytów na żywo; tablica: Skalowanie |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Liczbę wolno wyjąć przed kropkę. |
+
+**A — młodzież**
+
+> (2a) · b przy a · b = 4. Ile wynosi?
+
+**B — student (TTS v4.0)**
+
+> Wyciągnij stałą przed iloczyn.
+
+**C — student+ (tom)**
+
+> 2 (a · b) = 8. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.i.06 — Kąt ostry
+
+| | |
+|---|---|
+| Lp. | 44 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Kąt ostry jest mniejszy od kąta między osiami. |
+| Wzór na tablicy | — |
+| Po błędzie | Dodatni iloczyn skalarny i kąt poniżej 90°. |
+
+**A — młodzież**
+
+> Wskaż strzałkę, która z złotą tworzy kąt mniejszy niż prosty.
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor, który z a = (2, 0) tworzy kąt ostry.
+
+**C — student+ (tom)**
+
+> Wskaż b takie, że a · b > 0 i wektory nie są równoległe.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.11 — Kąt ostry
+
+| | |
+|---|---|
+| Lp. | 45 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ ostry; ○ prosty; ○ rozwarty; ○ pełny. Scena: bez odczytów na żywo; tablica: Kąt ostry |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Dodatni cosinus oznacza kąt mniejszy niż prosty. |
+
+**A — młodzież**
+
+> Iloczyn skalarny dwóch niezerowych strzałek jest dodatni. Jaki jest kąt między nimi?
+
+**B — student (TTS v4.0)**
+
+> θ przy a · b > 0.
+
+**C — student+ (tom)**
+
+> cos θ > 0, więc kąt jest ostry. Wskaż opis.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 3.c.12 — Jednostki pracy
+
+| | |
+|---|---|
+| Lp. | 46 / 46 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ równy masie. Scena: bez odczytów na żywo; tablica: Jednostki pracy |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Zgodne zwroty dają dodatnią pracę. |
+
+**A — młodzież**
+
+> Siła i przesunięcie w tę samą stronę. Jaki znak ma iloczyn, który liczy pracę?
+
+**B — student (TTS v4.0)**
+
+> sgn(F · dr) przy zgodnych zwrotach.
+
+**C — student+ (tom)**
+
+> Praca F · dr jest dodatnia, gdy siła pomaga przesunięciu. Wskaż znak.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -3581,6 +5476,24 @@ _Korekta (A / B / C / interakcja):_
 | `4.4.02` | 4.4 Własności a×b | Prostopadłość | explore | `continue` | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok | tak | tak |
 | `4.4.03` | 4.4 Własności a×b | Zwrot — reguła prawej dłoni | explore | `continue` | przeczytaj i idź dalej. Scena: przełącznik a×b ↔ b×a; żywy wektor a×b; równoległobok; reguła prawej dłoni | tak | tak |
 | `4.4.04` | 4.4 Własności a×b | Podsumowanie | explore | `continue` | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok | tak | tak |
+| `4.i.01` | Ćwiczenia | Strzałka z ramki | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo | tak | tak |
+| `4.c.01` | Ćwiczenia | Pole | goal | `quiz` | wybierz odpowiedź: ✓ 6; ○ 5; ○ 0; ○ 1. Scena: równoległobok; bez odczytów na żywo; tablica: Pole | tak | tak |
+| `4.c.02` | Ćwiczenia | Równoległe | goal | `quiz` | wybierz odpowiedź: ✓ wektor zerowy; ○ suma a + b; ○ iloczyn skalarny; ○ wersor k. Scena: bez odczytów na żywo; tablica: Równoległe | tak | tak |
+| `4.i.02` | Ćwiczenia | Równoległe | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `4.c.03` | Ćwiczenia | Kierunek | goal | `quiz` | wybierz odpowiedź: ✓ wzdłuż osi z; ○ wzdłuż osi x; ○ wzdłuż a; ○ wzdłuż b. Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo; tablica: Kierunek | tak | tak |
+| `4.c.04` | Ćwiczenia | Antysymetria | goal | `quiz` | wybierz odpowiedź: ✓ −(a × b); ○ a × b; ○ a · b; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Antysymetria | tak | tak |
+| `4.i.03` | Ćwiczenia | i × j | goal | `touch` | dotknij wskazany obiekt (id: k). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo | tak | tak |
+| `4.c.05` | Ćwiczenia | Składowa z | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0, 1); ○ (0, 0, −1); ○ (1, 1, 0); ○ (0, 0, 0). Scena: równoległobok; bez odczytów na żywo; tablica: Składowa z | tak | tak |
+| `4.c.06` | Ćwiczenia | Sinus | goal | `quiz` | wybierz odpowiedź: ✓ 4; ○ 8; ○ 2; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Sinus | tak | tak |
+| `4.i.04` | Ćwiczenia | Iloczyn z samym sobą | goal | `touch` | dotknij wskazany obiekt (id: origin). Scena: bez odczytów na żywo | tak | tak |
+| `4.c.07` | Ćwiczenia | Z samym sobą | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ a; ○ \|a\|²; ○ k. Scena: bez odczytów na żywo; tablica: Z samym sobą | tak | tak |
+| `4.c.08` | Ćwiczenia | Liczba przed strzałką | goal | `quiz` | wybierz odpowiedź: ✓ 2k; ○ k; ○ 0; ○ a. Scena: równoległobok; bez odczytów na żywo; tablica: Liczba przed strzałką | tak | tak |
+| `4.i.05` | Ćwiczenia | Prostopadły do a | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo | tak | tak |
+| `4.c.09` | Ćwiczenia | Prostopadłość wyniku | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ \|a\|²; ○ 1; ○ \|a × b\|. Scena: równoległobok; bez odczytów na żywo; tablica: Prostopadłość wyniku | tak | tak |
+| `4.c.10` | Ćwiczenia | Kolejność osi | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0, −1); ○ (0, 0, 1); ○ (1, 0, 0); ○ (0, 1, 0). Scena: bez odczytów na żywo; tablica: Kolejność osi | tak | tak |
+| `4.i.06` | Ćwiczenia | Pole 2 na 3 | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: równoległobok; bez odczytów na żywo | tak | tak |
+| `4.c.11` | Ćwiczenia | Pole równoległoboku | goal | `quiz` | wybierz odpowiedź: ✓ 6; ○ 5; ○ 1; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Pole równoległoboku | tak | tak |
+| `4.c.12` | Ćwiczenia | Jednostka pola | goal | `quiz` | wybierz odpowiedź: ✓ wektor; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -3588,10 +5501,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 1 / 26 |
+| Lp. | 1 / 44 |
 | Sekcja | 4.1 Antysymetria i a∧b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3601,7 +5515,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> W poprzednim module braliśmy trzy okienka na skos kratki. Teraz patrzymy na resztę. Kolejność strzałek ma znaczenie — zaraz zamienimy je miejscami.
+> W poprzednim module braliśmy trzy okienka na skosie kratki. Teraz patrzymy na resztę. Kolejność strzałek ma znaczenie — zaraz zamienimy je miejscami.
 
 **B — student (TTS v4.0)**
 
@@ -3619,10 +5533,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 2 / 26 |
+| Lp. | 2 / 44 |
 | Sekcja | 4.1 Antysymetria i a∧b |
 | Tryb | goal |
 | Cel (silnik) | `toggle-antisym` |
+| Cel w GUI | — |
 | Interakcja | włącz antysymetrię. Scena: przełącznik antysymetrii; macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3632,7 +5547,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Po zamianie kratka wygląda inaczej. Odejmij jedną od drugiej — zostaje to, co zależy od kolejności. Włącz obliczenia.
+> Po zamianie kratka wygląda inaczej. Odejmij jedną od drugiej — zostaje tylko to, co zależy od kolejności strzałek. Włącz obliczenia.
 
 **B — student (TTS v4.0)**
 
@@ -3650,10 +5565,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 3 / 26 |
+| Lp. | 3 / 44 |
 | Sekcja | 4.1 Antysymetria i a∧b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3663,7 +5579,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Skos zgasł. Okienka po dwóch stronach skosu są takie same, tylko z minusem. To lustrzane odbicie.
+> Skos zgasł. Okienka po dwóch stronach skosu są takie same co do wartości, ale mają przeciwny znak. To lustrzane odbicie.
 
 **B — student (TTS v4.0)**
 
@@ -3681,10 +5597,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 4 / 26 |
+| Lp. | 4 / 44 |
 | Sekcja | 4.1 Antysymetria i a∧b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3694,7 +5611,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Dwie strzałki rozpinają ramkę. Szukamy trzeciej strzałki, która wystaje prosto z ramki.
+> Dwie strzałki rozpinają ramkę (płaszczyznę). Szukamy trzeciej strzałki, która wystaje prosto z tej ramki.
 
 **B — student (TTS v4.0)**
 
@@ -3712,10 +5629,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 5 / 26 |
+| Lp. | 5 / 44 |
 | Sekcja | 4.1 Antysymetria i a∧b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3743,10 +5661,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 6 / 26 |
+| Lp. | 6 / 44 |
 | Sekcja | 4.2 Biwektor: pole i dualna strzałka |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3774,10 +5693,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 7 / 26 |
+| Lp. | 7 / 44 |
 | Sekcja | 4.2 Biwektor: pole i dualna strzałka |
 | Tryb | goal |
 | Cel (silnik) | `moved-both` |
+| Cel w GUI | — |
 | Interakcja | porusz grotami a i b (a, b). Scena: żywy wektor a×b; równoległobok; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3805,10 +5725,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 8 / 26 |
+| Lp. | 8 / 44 |
 | Sekcja | 4.2 Biwektor: pole i dualna strzałka |
 | Tryb | goal |
 | Cel (silnik) | `area-extrema` |
+| Cel w GUI | — |
 | Interakcja | ustaw maksymalne pole, potem minimalne. Scena: żywy wektor a×b; równoległobok; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3836,10 +5757,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 9 / 26 |
+| Lp. | 9 / 44 |
 | Sekcja | 4.2 Biwektor: pole i dualna strzałka |
 | Tryb | goal |
 | Cel (silnik) | `swap-cross` |
+| Cel w GUI | — |
 | Interakcja | włącz b×a. Scena: przełącznik a×b ↔ b×a; żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3849,7 +5771,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Zamień kolejność. Strzałka odwraca się na drugą stronę ramki.
+> Zamień kolejność strzałek. Wystająca strzałka odwraca się na drugą stronę ramki.
 
 **B — student (TTS v4.0)**
 
@@ -3867,10 +5789,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 10 / 26 |
+| Lp. | 10 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3880,7 +5803,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Ramka rzuca trzy cienie: na trzy ściany pokoju. Każdy cień to jedna liczba wystającej strzałki.
+> Ramka rzuca trzy cienie na trzy ściany pokoju. Każdy cień odpowiada jednej liczbie wystającej strzałki.
 
 **B — student (TTS v4.0)**
 
@@ -3898,10 +5821,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 11 / 26 |
+| Lp. | 11 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo; żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3929,10 +5853,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 12 / 26 |
+| Lp. | 12 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo; żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3942,7 +5867,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Cień na ścianie yz daje pierwszą liczbę wystającej strzałki. Tu wychodzi 4.
+> Cień na ścianie YZ daje pierwszą liczbę wystającej strzałki. Tu wychodzi 4.
 
 **B — student (TTS v4.0)**
 
@@ -3960,10 +5885,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 13 / 26 |
+| Lp. | 13 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo; żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -3973,7 +5899,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Cień na ścianie xz daje drugą liczbę. Tu wychodzi minus 2.
+> Cień na ścianie XZ daje drugą liczbę. Tu wychodzi minus 2.
 
 **B — student (TTS v4.0)**
 
@@ -3991,10 +5917,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 14 / 26 |
+| Lp. | 14 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo; żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4022,10 +5949,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 15 / 26 |
+| Lp. | 15 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4053,10 +5981,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 16 / 26 |
+| Lp. | 16 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
 | Interakcja | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (comp-x, comp-y, comp-z). Scena: równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4084,10 +6013,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 17 / 26 |
+| Lp. | 17 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4115,10 +6045,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 18 / 26 |
+| Lp. | 18 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; schemat Sarrusa (cross-frame) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4146,10 +6077,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 19 / 26 |
+| Lp. | 19 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; schemat Sarrusa (cross-copy) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4177,10 +6109,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 20 / 26 |
+| Lp. | 20 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; schemat Sarrusa (cross-plus) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4208,10 +6141,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 21 / 26 |
+| Lp. | 21 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; schemat Sarrusa (cross-minus) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4239,10 +6173,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 22 / 26 |
+| Lp. | 22 / 44 |
 | Sekcja | 4.3 Trzy ściany, trzy det |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; schemat Sarrusa (cross-result) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4270,10 +6205,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 23 / 26 |
+| Lp. | 23 / 44 |
 | Sekcja | 4.4 Własności a×b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4301,10 +6237,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 24 / 26 |
+| Lp. | 24 / 44 |
 | Sekcja | 4.4 Własności a×b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4332,10 +6269,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 25 / 26 |
+| Lp. | 25 / 44 |
 | Sekcja | 4.4 Własności a×b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: przełącznik a×b ↔ b×a; żywy wektor a×b; równoległobok; reguła prawej dłoni |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4363,10 +6301,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 26 / 26 |
+| Lp. | 26 / 44 |
 | Sekcja | 4.4 Własności a×b |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4390,18 +6329,594 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
+### 4.i.01 — Strzałka z ramki
+
+| | |
+|---|---|
+| Lp. | 27 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Wynik stoi prostopadle do ramki. |
+| Wzór na tablicy | — |
+| Po błędzie | a×b jest prostopadły do płaszczyzny a i b. |
+
+**A — młodzież**
+
+> Dwie strzałki leżą na planszy. Wskaż tę, która wystaje do góry.
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor prostopadły do ramki rozpiętej przez a i b.
+
+**C — student+ (tom)**
+
+> Wskaż kierunek a × b zgodny z regułą prawej dłoni.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.01 — Pole
+
+| | |
+|---|---|
+| Lp. | 28 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 6; ○ 5; ○ 0; ○ 1. Scena: równoległobok; bez odczytów na żywo; tablica: Pole |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Przy kącie prostym sinus wynosi jeden. |
+
+**A — młodzież**
+
+> Dwie strzałki o długości 2 i 3 tworzą kąt prosty. Jakie pole ma rozpięta ramka?
+
+**B — student (TTS v4.0)**
+
+> |a × b| przy |a| = 2, |b| = 3, θ = 90°.
+
+**C — student+ (tom)**
+
+> |a × b| = |a||b| sin θ = 6. Wskaż pole.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.02 — Równoległe
+
+| | |
+|---|---|
+| Lp. | 29 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ wektor zerowy; ○ suma a + b; ○ iloczyn skalarny; ○ wersor k. Scena: bez odczytów na żywo; tablica: Równoległe |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Ramka z dwóch równoległych strzałek nie ma pola. |
+
+**A — młodzież**
+
+> Dwie strzałki leżą na jednej prostej. Jaki jest ich iloczyn wektorowy?
+
+**B — student (TTS v4.0)**
+
+> a × b przy sin θ = 0.
+
+**C — student+ (tom)**
+
+> sin 0° = 0, więc a × b = 0. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.i.02 — Równoległe
+
+| | |
+|---|---|
+| Lp. | 30 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Leży na tej samej prostej co a, tylko wyżej. |
+| Wzór na tablicy | — |
+| Po błędzie | sin θ = 0 tylko dla równoległych. |
+
+**A — młodzież**
+
+> Wskaż strzałkę równoległą do złotej.
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor równoległy do a. Ich iloczyn wektorowy jest zerem.
+
+**C — student+ (tom)**
+
+> Wskaż b równoległy do a = (2, 0, 0).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.03 — Kierunek
+
+| | |
+|---|---|
+| Lp. | 31 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ wzdłuż osi z; ○ wzdłuż osi x; ○ wzdłuż a; ○ wzdłuż b. Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo; tablica: Kierunek |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Strzałka wyniku wystaje z ramki. |
+
+**A — młodzież**
+
+> Ramka leży na płaszczyźnie stołu. W którą stronę sterczy iloczyn wektorowy przy prawej dłoni?
+
+**B — student (TTS v4.0)**
+
+> Zwrot a × b dla ramki w płaszczyźnie xy.
+
+**C — student+ (tom)**
+
+> Prawa dłoń: palce od a do b, kciuk daje zwrot. Wskaż oś.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.04 — Antysymetria
+
+| | |
+|---|---|
+| Lp. | 32 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ −(a × b); ○ a × b; ○ a · b; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Antysymetria |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Zamiana kolejności odwraca zwrot. |
+
+**A — młodzież**
+
+> Znasz a × b. Czemu równa się b × a?
+
+**B — student (TTS v4.0)**
+
+> Użyj antysymetrii iloczynu wektorowego.
+
+**C — student+ (tom)**
+
+> b × a = −(a × b). Wskaż związek.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.i.03 — i × j
+
+| | |
+|---|---|
+| Lp. | 33 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: k). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Prawa dłoń: od i do j, kciuk wzdłuż Z. |
+| Wzór na tablicy | — |
+| Po błędzie | i × j = k. |
+
+**A — młodzież**
+
+> Czerwona i zielona leżą na planszy. Wskaż k, które z nich wychodzi.
+
+**B — student (TTS v4.0)**
+
+> Wskaż i × j.
+
+**C — student+ (tom)**
+
+> Wskaż k = i × j.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.05 — Składowa z
+
+| | |
+|---|---|
+| Lp. | 34 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 0, 1); ○ (0, 0, −1); ○ (1, 1, 0); ○ (0, 0, 0). Scena: równoległobok; bez odczytów na żywo; tablica: Składowa z |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Osie x i y dają oś z. |
+
+**A — młodzież**
+
+> a = (1, 0, 0), b = (0, 1, 0). Jaki jest a × b?
+
+**B — student (TTS v4.0)**
+
+> Oblicz i × j.
+
+**C — student+ (tom)**
+
+> i × j = k = (0, 0, 1). Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.06 — Sinus
+
+| | |
+|---|---|
+| Lp. | 35 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 4; ○ 8; ○ 2; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Sinus |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Pole to iloczyn długości i sinusa kąta. |
+
+**A — młodzież**
+
+> |a| = 4, |b| = 2, kąt 30°. Jakie jest pole ramki?
+
+**B — student (TTS v4.0)**
+
+> Oblicz |a × b|.
+
+**C — student+ (tom)**
+
+> sin 30° = 1/2, więc 4·2·1/2 = 4. Wskaż pole.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.i.04 — Iloczyn z samym sobą
+
+| | |
+|---|---|
+| Lp. | 36 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: origin). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Wektor zerowy siedzi w początku układu. |
+| Wzór na tablicy | — |
+| Po błędzie | Ramka o zerowym polu. |
+
+**A — młodzież**
+
+> Strzałka razy ta sama strzałka nie rozpina ramki. Dotknij początek, czyli zero.
+
+**B — student (TTS v4.0)**
+
+> a × a = 0. Dotknij O.
+
+**C — student+ (tom)**
+
+> Iloczyn wektorowy wektora przez siebie jest wektorem zerowym. Dotknij O.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.07 — Z samym sobą
+
+| | |
+|---|---|
+| Lp. | 37 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ a; ○ \|a\|²; ○ k. Scena: bez odczytów na żywo; tablica: Z samym sobą |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Strzałka ze sobą nie rozpina ramki. |
+
+**A — młodzież**
+
+> Ile wynosi a × a?
+
+**B — student (TTS v4.0)**
+
+> Iloczyn wektorowy wektora przez siebie.
+
+**C — student+ (tom)**
+
+> sin 0° = 0. Wskaż a × a.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.08 — Liczba przed strzałką
+
+| | |
+|---|---|
+| Lp. | 38 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 2k; ○ k; ○ 0; ○ a. Scena: równoległobok; bez odczytów na żywo; tablica: Liczba przed strzałką |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Liczbę wolno wyjąć przed krzyżyk. |
+
+**A — młodzież**
+
+> (2a) × b przy a × b = k. Jaki jest wynik?
+
+**B — student (TTS v4.0)**
+
+> Wyciągnij skalar przed iloczyn wektorowy.
+
+**C — student+ (tom)**
+
+> 2(a × b) = 2k. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.i.05 — Prostopadły do a
+
+| | |
+|---|---|
+| Lp. | 39 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Wynik stoi prostopadle do ramki. |
+| Wzór na tablicy | — |
+| Po błędzie | a×b jest prostopadły do płaszczyzny a i b. |
+
+**A — młodzież**
+
+> Wskaż strzałkę, która sterczy z ramki. Jest prostopadła do złotej.
+
+**B — student (TTS v4.0)**
+
+> Wskaż a × b. Sprawdź, że jest prostopadły do a.
+
+**C — student+ (tom)**
+
+> Wskaż wektor prostopadły do płaszczyzny a i b.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.09 — Prostopadłość wyniku
+
+| | |
+|---|---|
+| Lp. | 40 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ \|a\|²; ○ 1; ○ \|a × b\|. Scena: równoległobok; bez odczytów na żywo; tablica: Prostopadłość wyniku |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Strzałka wystająca z ramki jest prostopadła do ramki. |
+
+**A — młodzież**
+
+> a × b jest prostopadły do a. Jaki jest iloczyn skalarny a · (a × b)?
+
+**B — student (TTS v4.0)**
+
+> Sprawdź a · (a × b).
+
+**C — student+ (tom)**
+
+> Wynik iloczynu wektorowego jest prostopadły do obu czynników. Wskaż iloczyn skalarny.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.10 — Kolejność osi
+
+| | |
+|---|---|
+| Lp. | 41 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 0, −1); ○ (0, 0, 1); ○ (1, 0, 0); ○ (0, 1, 0). Scena: bez odczytów na żywo; tablica: Kolejność osi |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Zamiana osi odwraca kciuk. |
+
+**A — młodzież**
+
+> j × i. Jaki jest wynik?
+
+**B — student (TTS v4.0)**
+
+> Zamień kolejność w i × j = k.
+
+**C — student+ (tom)**
+
+> j × i = −k. Wskaż wektor.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.i.06 — Pole 2 na 3
+
+| | |
+|---|---|
+| Lp. | 42 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: równoległobok; bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Wynik jest wzdłuż osi Z. |
+| Wzór na tablicy | — |
+| Po błędzie | Iloczyn dwóch osi na planszy wychodzi wzdłuż trzeciej. |
+
+**A — młodzież**
+
+> Ramka ma boki 2 i 3. Wskaż strzałkę, która z niej wystaje.
+
+**B — student (TTS v4.0)**
+
+> Wskaż kierunek (2, 0, 0) × (0, 3, 0).
+
+**C — student+ (tom)**
+
+> Wskaż wektor normalny do równoległoboku o bokach 2 i 3.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.11 — Pole równoległoboku
+
+| | |
+|---|---|
+| Lp. | 43 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 6; ○ 5; ○ 1; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Pole równoległoboku |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Boki 2 i 3 przy kącie prostym. |
+
+**A — młodzież**
+
+> Wektory (2, 0, 0) i (0, 3, 0). Jakie pole ma równoległobok?
+
+**B — student (TTS v4.0)**
+
+> Oblicz |(2, 0, 0) × (0, 3, 0)|.
+
+**C — student+ (tom)**
+
+> Wynik to (0, 0, 6), długość 6. Wskaż pole.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 4.c.12 — Jednostka pola
+
+| | |
+|---|---|
+| Lp. | 44 / 44 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ wektor; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Pole jest długością tej strzałki, a zwrot daje prawa dłoń. |
+
+**A — młodzież**
+
+> Iloczyn wektorowy dwóch przemieszczeń daje pole. Jakiego typu wielkością jest sam wynik a × b?
+
+**B — student (TTS v4.0)**
+
+> a × b jest wektorem. Wskaż typ.
+
+**C — student+ (tom)**
+
+> Wynik ma zwrot i długość równą polu. Wskaż typ.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
 ## Moduł 5 — Iloczyn mieszany
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
-| `5.1.01` | 5.1 Wstęp do iloczynu mieszanego | Trzy wektory i wzór | goal | `touch-all` | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (a, b, c) | tak | tak |
-| `5.1.02` | 5.1 Wstęp do iloczynu mieszanego | Równoległościan | explore | `continue` | przeczytaj i idź dalej. Scena: równoległobok; równoległościan | tak | tak |
-| `5.2.01` | 5.2 Równoległościan — kąty proste | Zbuduj podstawę | explore | `continue` | przeczytaj i idź dalej. Scena: równoległobok | tak | tak |
-| `5.2.02` | 5.2 Równoległościan — kąty proste | Wektor pola a×b | explore | `continue` | przeczytaj i idź dalej. Scena: równoległobok | tak | tak |
-| `5.2.03` | 5.2 Równoległościan — kąty proste | Zbuduj równoległościan | goal | `place` | przenieś punkt do celu (lid-handle → (0, 4, 0), tolerancja 0.55). Scena: równoległobok; ślizg punktu: kopia podstawy; strefa przyciągania (1) | tak | tak |
-| `5.2.04` | 5.2 Równoległościan — kąty proste | V = (a×b)·c | explore | `continue` | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan | tak | tak |
-| `5.3.01` | 5.3 Nachylone wektory | c nachylone | explore | `continue` | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan | tak | tak |
-| `5.3.02` | 5.3 Nachylone wektory | Zbuduj podstawę | explore | `continue` | przeczytaj i idź dalej. Scena: równoległobok | tak | tak |
+| `5.1.01` | 5.1 Wstęp do iloczynu mieszanego | Trzy wektory i wzór | goal | `touch-all` | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (a, b, c). Scena: bez odczytów na żywo | tak | tak |
+| `5.1.02` | 5.1 Wstęp do iloczynu mieszanego | Równoległościan | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0, 1), (3, 0, 0), (0, 4, 0); ○ (0, 0, 1), (0, 4, 0), (3, 0, 0); ○ (1, 0, 0), (0, 3, 0), (0, 0, 4); ○ (0, 1, 0), (3, 0, 0), (0, 0, 4). Scena: równoległobok; równoległościan; bez odczytów na żywo; tablica: Wektory | tak | tak |
+| `5.2.01` | 5.2 Równoległościan — kąty proste | Zbuduj podstawę | goal | `quiz` | wybierz odpowiedź: ✓ (0, 3, 0); ○ (0, 0, 3); ○ (3, 0, 0); ○ (0, −3, 0). Scena: równoległobok; bez odczytów na żywo; tablica: Iloczyn wektorowy | tak | tak |
+| `5.2.02` | 5.2 Równoległościan — kąty proste | Wektor pola a×b | goal | `touch-all` | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (axb, bivector-axb). Scena: równoległobok | tak | tak |
+| `5.2.03` | 5.2 Równoległościan — kąty proste | Zbuduj równoległościan | goal | `place` | przenieś punkt do celu (lid-handle → (0, 4, 0), tolerancja 0.55). Scena: równoległobok; ślizg punktu: lid-handle; strefa przyciągania (1) | tak | tak |
+| `5.2.04` | 5.2 Równoległościan — kąty proste | V = (a×b)·c | goal | `quiz` | wybierz odpowiedź: ✓ 12; ○ 7; ○ 3; ○ −12. Scena: żywy wektor a×b; równoległobok; równoległościan; bez odczytów na żywo; tablica: Iloczyn mieszany | tak | tak |
+| `5.3.01` | 5.3 Nachylone wektory | c nachylone | goal | `triple-volume` | obróć c aż V ≈ Vmax/2 (half). Scena: żywy wektor a×b; równoległobok; równoległościan; c: obróć grot (długość zablokowana) | tak | tak |
+| `5.3.02` | 5.3 Nachylone wektory | Długość i kierunek | explore | `continue` | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość); c: przeciągnij grot (kierunek i długość) | tak | tak |
 | `5.3.03` | 5.3 Nachylone wektory | Narysuj wysokość | goal | `place` | przenieś punkt do celu (height-handle → (-1, 0, 0), tolerancja 0.5). Scena: żywy wektor a×b; równoległobok; równoległościan; ślizg punktu: h; strefa przyciągania (1) | tak | tak |
 | `5.3.04` | 5.3 Nachylone wektory | V = (a×b)·c | explore | `continue` | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan | tak | tak |
 | `5.3.05` | 5.3 Nachylone wektory | Objętość maksymalna | goal | `triple-volume` | obróć c aż V = Vmax (max). Scena: żywy wektor a×b; równoległobok; równoległościan; c: obróć grot (długość zablokowana) | tak | tak |
@@ -4416,6 +6931,24 @@ _Korekta (A / B / C / interakcja):_
 | `5.5.03` | 5.5 Wyznacznik macierzy | Kolejność wektorów | goal | `permutation` | wypróbuj 4 kolejności. Scena: tablica 6 permutacji; żywy wektor a×b; równoległobok; równoległościan | tak | tak |
 | `5.5.04` | 5.5 Wyznacznik macierzy | Koplanarność | goal | `triple-volume` | ustaw S ≈ 0 (koplanarność) (zero). Scena: tablica 6 permutacji; żywy wektor a×b; równoległobok; równoległościan; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość); c: przeciągnij grot (kierunek i długość) | tak | tak |
 | `5.6.01` | 5.6 Podsumowanie | Dwa sposoby, jedna liczba | explore | `continue` | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan; reguła prawej dłoni | tak | tak |
+| `5.i.01` | Ćwiczenia | Wysokość pudełka | goal | `touch` | dotknij wskazany obiekt (id: c). Scena: równoległościan; bez odczytów na żywo | tak | tak |
+| `5.c.01` | Ćwiczenia | Objętość | goal | `quiz` | wybierz odpowiedź: ✓ 6; ○ 5; ○ 1; ○ 0. Scena: równoległościan; bez odczytów na żywo; tablica: Objętość | tak | tak |
+| `5.c.02` | Ćwiczenia | Płaskie | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 1; ○ \|a\|\|b\|\|c\|; ○ 6. Scena: równoległościan; bez odczytów na żywo; tablica: Płaskie | tak | tak |
+| `5.i.02` | Ćwiczenia | Leży na planszy | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `5.c.03` | Ćwiczenia | Znak | goal | `quiz` | wybierz odpowiedź: ✓ −4; ○ 4; ○ 0; ○ 8. Scena: równoległościan; bez odczytów na żywo; tablica: Znak | tak | tak |
+| `5.c.04` | Ćwiczenia | Czworościan | goal | `quiz` | wybierz odpowiedź: ✓ 1; ○ 6; ○ 3; ○ 2. Scena: równoległościan; bez odczytów na żywo; tablica: Czworościan | tak | tak |
+| `5.i.03` | Ćwiczenia | Domknięcie bazy | goal | `touch` | dotknij wskazany obiekt (id: k). Scena: reguła prawej dłoni; bez odczytów na żywo | tak | tak |
+| `5.c.05` | Ćwiczenia | Kolejność cykliczna | goal | `quiz` | wybierz odpowiedź: ✓ 5; ○ −5; ○ 0; ○ 15. Scena: równoległościan; bez odczytów na żywo; tablica: Kolejność cykliczna | tak | tak |
+| `5.c.06` | Ćwiczenia | Zero w iloczynie | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ \|a\|; ○ 1; ○ a · b. Scena: bez odczytów na żywo; tablica: Zero w iloczynie | tak | tak |
+| `5.i.04` | Ćwiczenia | Trzy na jednej planszy | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: równoległobok; bez odczytów na żywo | tak | tak |
+| `5.c.07` | Ćwiczenia | Współpłaszczyznowość | goal | `quiz` | wybierz odpowiedź: ✓ a · (b × c) = 0; ○ a · b = 1; ○ \|a × b\| = 1; ○ a + b + c = 0. Scena: równoległościan; bez odczytów na żywo; tablica: Współpłaszczyznowość | tak | tak |
+| `5.c.08` | Ćwiczenia | Jednostkowe osie | goal | `quiz` | wybierz odpowiedź: ✓ 1; ○ 0; ○ −1; ○ 3. Scena: równoległościan; reguła prawej dłoni; bez odczytów na żywo; tablica: Jednostkowe osie | tak | tak |
+| `5.i.05` | Ćwiczenia | Przeciwny kciuk | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
+| `5.c.09` | Ćwiczenia | Odwrotna ręka | goal | `quiz` | wybierz odpowiedź: ✓ −1; ○ 1; ○ 0; ○ k. Scena: równoległościan; bez odczytów na żywo; tablica: Odwrotna ręka | tak | tak |
+| `5.c.10` | Ćwiczenia | Liczba | goal | `quiz` | wybierz odpowiedź: ✓ liczba; ○ strzałka; ○ ramka; ○ punkt. Scena: równoległościan; bez odczytów na żywo; tablica: Liczba | tak | tak |
+| `5.i.06` | Ćwiczenia | Podwój krawędź | goal | `snap` | przeciągnij do świecącego pierścienia (a → grot). Scena: równoległościan; bez odczytów na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
+| `5.c.11` | Ćwiczenia | Wysokość | goal | `quiz` | wybierz odpowiedź: ✓ 8; ○ 6; ○ 2; ○ 16. Scena: równoległościan; bez odczytów na żywo; tablica: Wysokość | tak | tak |
+| `5.c.12` | Ćwiczenia | Podwojenie krawędzi | goal | `quiz` | wybierz odpowiedź: ✓ 6; ○ 3; ○ 5; ○ 9. Scena: bez odczytów na żywo; tablica: Podwojenie krawędzi | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -4423,15 +6956,16 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 1 / 22 |
+| Lp. | 1 / 40 |
 | Sekcja | 5.1 Wstęp do iloczynu mieszanego |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
-| Interakcja | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (a, b, c) |
+| Cel w GUI | — |
+| Interakcja | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (a, b, c). Scena: bez odczytów na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Kolejność: a, potem b, na końcu c. |
-| Wzór na tablicy | [a, b, c] = (a×b)·c |
+| Wzór na tablicy | — |
 | Po błędzie | Dotykaj kolejno a, b i c. |
 
 **A — młodzież**
@@ -4454,16 +6988,17 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 2 / 22 |
+| Lp. | 2 / 40 |
 | Sekcja | 5.1 Wstęp do iloczynu mieszanego |
-| Tryb | explore |
-| Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: równoległobok; równoległościan |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 0, 1), (3, 0, 0), (0, 4, 0); ○ (0, 0, 1), (0, 4, 0), (3, 0, 0); ○ (1, 0, 0), (0, 3, 0), (0, 0, 4); ○ (0, 1, 0), (3, 0, 0), (0, 0, 4). Scena: równoległobok; równoległościan; bez odczytów na żywo; tablica: Wektory |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | a=(0,0,1), b=(3,0,0), c=(0,4,0) |
-| Po błędzie | — |
+| Wzór na tablicy | — |
+| Po błędzie | Porównaj każdą strzałkę z osiami. |
 
 **A — młodzież**
 
@@ -4471,7 +7006,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Ta liczba to zorientowana objętość równoległościanu. Geometryczna objętość jest jej wartością bezwzględną.
+> Ta liczba to zorientowana objętość równoległościanu. Geometryczna objętość jest jej wartością bezwzględną. Który zapis podaje wektory a, b i c?
 
 **C — student+ (tom)**
 
@@ -4485,24 +7020,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 3 / 22 |
+| Lp. | 3 / 40 |
 | Sekcja | 5.2 Równoległościan — kąty proste |
-| Tryb | explore |
-| Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: równoległobok |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ (0, 3, 0); ○ (0, 0, 3); ○ (3, 0, 0); ○ (0, −3, 0). Scena: równoległobok; bez odczytów na żywo; tablica: Iloczyn wektorowy |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
 | Wzór na tablicy | — |
-| Po błędzie | — |
+| Po błędzie | a×b jest prostopadły do a i do b. Tu wskazuje oś Y. |
 
 **A — młodzież**
 
-> Dwie strzałki rozpinają ramkę — dno pudełka.
+> Dwie strzałki rozpinają ramkę, która jest dnem pudełka.
 
 **B — student (TTS v4.0)**
 
-> Na wektorach a i b rozpięty jest równoległobok — podstawa bryły.
+> Na wektorach a i b rozpięty jest równoległobok — podstawa bryły. Wektor a×b stoi do niej prostopadle. Wskaż a×b.
 
 **C — student+ (tom)**
 
@@ -4516,24 +7052,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 4 / 22 |
+| Lp. | 4 / 40 |
 | Sekcja | 5.2 Równoległościan — kąty proste |
-| Tryb | explore |
-| Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: równoległobok |
+| Tryb | goal |
+| Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
+| Interakcja | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (axb, bivector-axb). Scena: równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | — |
+| Hint | Najpierw strzałka a×b, potem płaszczyzna biwektora. |
 | Wzór na tablicy | a×b = (0, 3, 0),  \|a×b\| = 3 |
-| Po błędzie | — |
+| Po błędzie | Najpierw a×b, potem biwektor. |
 
 **A — młodzież**
 
-> Strzałka wystająca z ramki ma długość równą polu dna. Tu długość wynosi 3.
+> Strzałka wystająca z ramki ma długość równą polu dna. Tu ta długość wynosi 3.
 
 **B — student (TTS v4.0)**
 
-> Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to pole równoległoboku.
+> Zorientowane pole podstawy wyraża a×b. Długość tej strzałki to pole równoległoboku. Najpierw dotknij a×b, potem jego biwektor.
 
 **C — student+ (tom)**
 
@@ -4547,20 +7084,21 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 5 / 22 |
+| Lp. | 5 / 40 |
 | Sekcja | 5.2 Równoległościan — kąty proste |
 | Tryb | goal |
 | Cel (silnik) | `place` |
-| Interakcja | przenieś punkt do celu (lid-handle → (0, 4, 0), tolerancja 0.55). Scena: równoległobok; ślizg punktu: kopia podstawy; strefa przyciągania (1) |
+| Cel w GUI | — |
+| Interakcja | przenieś punkt do celu (lid-handle → (0, 4, 0), tolerancja 0.55). Scena: równoległobok; ślizg punktu: lid-handle; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | Chwyć zieloną kopię ramki albo słup i przesuń wzdłuż c aż do grotu. |
+| Hint | Chwyć zieloną ramkę i przesuń ją wzdłuż c aż do grotu. |
 | Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Przenieś kopię ramki na koniec trzeciej strzałki. Powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12.
+> Przenieś kopię ramki na koniec trzeciej strzałki. W ten sposób powstaje pudełko. Przykład: 2, 3 i 4 dają 24 — tu 3 razy 4 daje 12.
 
 **B — student (TTS v4.0)**
 
@@ -4578,24 +7116,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 6 / 22 |
+| Lp. | 6 / 40 |
 | Sekcja | 5.2 Równoległościan — kąty proste |
-| Tryb | explore |
-| Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 12; ○ 7; ○ 3; ○ −12. Scena: żywy wektor a×b; równoległobok; równoległościan; bez odczytów na żywo; tablica: Iloczyn mieszany |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | S = (a×b)·c = 12,   V = \|S\| = 12 |
-| Po błędzie | — |
+| Wzór na tablicy | — |
+| Po błędzie | Pole podstawy razy wysokość. Tu podstawa ma pole 3, a wysokość 4. |
 
 **A — młodzież**
 
-> Pole dna razy wysokość to wielkość pudełka. Tu liczba wynosi 12. Minus znaczyłby tylko „na drugą stronę”.
+> Pole dna razy wysokość to wielkość pudełka. Wskaż tę liczbę. Minus znaczyłby tylko „na drugą stronę”.
 
 **B — student (TTS v4.0)**
 
-> Pole podstawy razy wysokość to zorientowana objętość. Geometryczna objętość jest wartością bezwzględną. Tu V = 12.
+> Pole podstawy razy wysokość to zorientowana objętość. Geometryczna objętość jest jej wartością bezwzględną. Wskaż wartość iloczynu mieszanego.
 
 **C — student+ (tom)**
 
@@ -4609,24 +7148,25 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 7 / 22 |
+| Lp. | 7 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
-| Tryb | explore |
-| Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan |
+| Tryb | goal |
+| Cel (silnik) | `triple-volume` |
+| Cel w GUI | — |
+| Interakcja | obróć c aż V ≈ Vmax/2 (half). Scena: żywy wektor a×b; równoległobok; równoległościan; c: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | — |
-| Wzór na tablicy | a=(2,0,1), b=(3,0,−1), c=(−1,3,0) |
+| Hint | Obróć grot c. Przejście następuje, gdy objętość jest około połowy wartości początkowej. |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Pociągnij grot. Pudełko puchnie albo spłaszcza się — liczba zmienia się od razu. Teraz trzecia strzałka jest pochyła.
+> Pociągnij grot. Pudełko powiększa się albo spłaszcza — liczba zmienia się od razu. Teraz trzecia strzałka jest nachylona.
 
 **B — student (TTS v4.0)**
 
-> Porusz wektorami i patrz, jak zmienia się bryła. Objętość liczy się na żywo. Teraz c nie jest prostopadłe do podstawy.
+> Objętość bryły jest podświetlona. Obróć wektor c tak, żeby ta objętość spadła o połowę.
 
 **C — student+ (tom)**
 
@@ -4636,28 +7176,29 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 5.3.02 — Zbuduj podstawę
+### 5.3.02 — Długość i kierunek
 
 | | |
 |---|---|
-| Lp. | 8 / 22 |
+| Lp. | 8 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: równoległobok |
+| Cel w GUI | — |
+| Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość); c: przeciągnij grot (kierunek i długość) |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | — |
-| Wzór na tablicy | a×b = (0, 5, 0) |
+| Hint | Pociągnij grot. Długość i kierunek zmieniają się razem. |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Znowu ramka z dwóch strzałek. Wystająca strzałka ma długość 5.
+> Znowu budujemy ramkę z dwóch strzałek. Wystająca strzałka ma długość 5.
 
 **B — student (TTS v4.0)**
 
-> Znowu podstawa — równoległobok na a i b. Jego pole nadal wyraża a×b.
+> Chwyć grot a, b albo c. Możesz zmienić długość i kierunek każdej z trzech strzałek. Bryła podąża za nimi.
 
 **C — student+ (tom)**
 
@@ -4671,10 +7212,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 9 / 22 |
+| Lp. | 9 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
 | Tryb | goal |
 | Cel (silnik) | `place` |
+| Cel w GUI | — |
 | Interakcja | przenieś punkt do celu (height-handle → (-1, 0, 0), tolerancja 0.5). Scena: żywy wektor a×b; równoległobok; równoległościan; ślizg punktu: h; strefa przyciągania (1) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4684,7 +7226,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Trzecia strzałka jest pochyła, więc wysokość to cień na wystającą strzałkę. Narysuj ten cień na dno.
+> Trzecia strzałka jest nachylona, więc wysokość to jej cień na wystającą strzałkę. Narysuj ten cień na dno.
 
 **B — student (TTS v4.0)**
 
@@ -4702,10 +7244,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 10 / 22 |
+| Lp. | 10 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4715,7 +7258,7 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Ta sama liczba: pole ramki razy wysokość-cień. Tu pudełko ma 15.
+> Ta sama liczba: pole ramki razy wysokość (cień). Tu pudełko ma objętość 15.
 
 **B — student (TTS v4.0)**
 
@@ -4733,10 +7276,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 11 / 22 |
+| Lp. | 11 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
 | Tryb | goal |
 | Cel (silnik) | `triple-volume` |
+| Cel w GUI | — |
 | Interakcja | obróć c aż V = Vmax (max). Scena: żywy wektor a×b; równoległobok; równoległościan; c: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4764,10 +7308,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 12 / 22 |
+| Lp. | 12 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
 | Tryb | goal |
 | Cel (silnik) | `triple-volume` |
+| Cel w GUI | — |
 | Interakcja | obróć c aż V ≈ Vmax/2 (half). Scena: żywy wektor a×b; równoległobok; równoległościan; c: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | nie |
@@ -4795,10 +7340,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 13 / 22 |
+| Lp. | 13 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
 | Tryb | goal |
 | Cel (silnik) | `triple-volume` |
+| Cel w GUI | — |
 | Interakcja | ustaw S ≈ 0 (koplanarność) (zero). Scena: żywy wektor a×b; równoległobok; równoległościan; c: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4826,10 +7372,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 14 / 22 |
+| Lp. | 14 / 40 |
 | Sekcja | 5.3 Nachylone wektory |
 | Tryb | goal |
 | Cel (silnik) | `triple-volume` |
+| Cel w GUI | — |
 | Interakcja | obróć c aż S < 0 (negative). Scena: żywy wektor a×b; równoległobok; równoległościan; c: obróć grot (długość zablokowana) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4857,10 +7404,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 15 / 22 |
+| Lp. | 15 / 40 |
 | Sekcja | 5.4 Czworościan 1/6 |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
 | Interakcja | dotknij wszystkie wskazane obiekty (a, b). Scena: żywy wektor a×b; równoległobok; równoległościan |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4888,10 +7436,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 16 / 22 |
+| Lp. | 16 / 40 |
 | Sekcja | 5.4 Czworościan 1/6 |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
 | Interakcja | dotknij wszystkie wskazane obiekty (origin, a, b, c). Scena: żywy wektor a×b; równoległobok; równoległościan |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4919,10 +7468,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 17 / 22 |
+| Lp. | 17 / 40 |
 | Sekcja | 5.4 Czworościan 1/6 |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
+| Cel w GUI | — |
 | Interakcja | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (solid-1, solid-half, solid-sixth). Scena: żywy wektor a×b; równoległobok; równoległościan |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4950,10 +7500,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 18 / 22 |
+| Lp. | 18 / 40 |
 | Sekcja | 5.5 Wyznacznik macierzy |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan; schemat Sarrusa (triple) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -4981,10 +7532,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 19 / 22 |
+| Lp. | 19 / 40 |
 | Sekcja | 5.5 Wyznacznik macierzy |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan; schemat Sarrusa (triple) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -5012,10 +7564,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 20 / 22 |
+| Lp. | 20 / 40 |
 | Sekcja | 5.5 Wyznacznik macierzy |
 | Tryb | goal |
 | Cel (silnik) | `permutation` |
+| Cel w GUI | — |
 | Interakcja | wypróbuj 4 kolejności. Scena: tablica 6 permutacji; żywy wektor a×b; równoległobok; równoległościan |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -5043,10 +7596,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 21 / 22 |
+| Lp. | 21 / 40 |
 | Sekcja | 5.5 Wyznacznik macierzy |
 | Tryb | goal |
 | Cel (silnik) | `triple-volume` |
+| Cel w GUI | — |
 | Interakcja | ustaw S ≈ 0 (koplanarność) (zero). Scena: tablica 6 permutacji; żywy wektor a×b; równoległobok; równoległościan; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość); c: przeciągnij grot (kierunek i długość) |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -5074,10 +7628,11 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 22 / 22 |
+| Lp. | 22 / 40 |
 | Sekcja | 5.6 Podsumowanie |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
+| Cel w GUI | — |
 | Interakcja | przeczytaj i idź dalej. Scena: żywy wektor a×b; równoległobok; równoległościan; reguła prawej dłoni |
 | A ≠ B | tak |
 | B ≠ C | tak |
@@ -5096,6 +7651,582 @@ _Korekta (A / B / C / interakcja):_
 **C — student+ (tom)**
 
 > Na tym kończymy kurs: od R² i R³ przez wektory aż do iloczynów skalarnego, wektorowego i mieszanego. Zero iloczynu mieszanego to komplanarność; wartość bezwzględna to objętość. Gratulacje!
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.i.01 — Wysokość pudełka
+
+| | |
+|---|---|
+| Lp. | 23 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: c). Scena: równoległościan; bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Wysokość jest równoległa do osi Z. |
+| Wzór na tablicy | — |
+| Po błędzie | c ma być prostopadłe do płaszczyzny a i b. |
+
+**A — młodzież**
+
+> Dwie krawędzie leżą na planszy. Wskaż trzecią, która sterczy do góry.
+
+**B — student (TTS v4.0)**
+
+> Wskaż krawędź c = (0, 0, 3) pudełka o podstawie a i b.
+
+**C — student+ (tom)**
+
+> Wskaż wektor wysokości prostopadły do podstawy.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.01 — Objętość
+
+| | |
+|---|---|
+| Lp. | 24 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 6; ○ 5; ○ 1; ○ 0. Scena: równoległościan; bez odczytów na żywo; tablica: Objętość |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | 1 · 2 · 3 przy krawędziach wzdłuż osi. |
+
+**A — młodzież**
+
+> Trzy krawędzie pudełka: (1, 0, 0), (0, 2, 0), (0, 0, 3). Jaka jest objętość?
+
+**B — student (TTS v4.0)**
+
+> Oblicz [a, b, c] = a · (b × c).
+
+**C — student+ (tom)**
+
+> Iloczyn mieszany równa się wyznacznikowi z tych kolumn. Wskaż objętość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.02 — Płaskie
+
+| | |
+|---|---|
+| Lp. | 25 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ 1; ○ \|a\|\|b\|\|c\|; ○ 6. Scena: równoległościan; bez odczytów na żywo; tablica: Płaskie |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Płaskie pudełko nie ma wysokości. |
+
+**A — młodzież**
+
+> Trzecia strzałka leży w ramce dwóch pierwszych. Jaka jest objętość pudełka?
+
+**B — student (TTS v4.0)**
+
+> [a, b, c] przy c w płaszczyźnie a, b.
+
+**C — student+ (tom)**
+
+> Wektory są liniowo zależne, wyznacznik znika. Wskaż objętość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.i.02 — Leży na planszy
+
+| | |
+|---|---|
+| Lp. | 26 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Płaska strzałka nie odrywa się od planszy. |
+| Wzór na tablicy | — |
+| Po błędzie | Wektor w płaszczyźnie a i b daje iloczyn mieszany zero. |
+
+**A — młodzież**
+
+> Wskaż strzałkę, która leży płasko razem ze złotą i niebieską.
+
+**B — student (TTS v4.0)**
+
+> Wskaż wektor leżący w płaszczyźnie a i b. Objętość pudełka z nim wynosi zero.
+
+**C — student+ (tom)**
+
+> Wskaż c współpłaszczyznowe z a i b.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.03 — Znak
+
+| | |
+|---|---|
+| Lp. | 27 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ −4; ○ 4; ○ 0; ○ 8. Scena: równoległościan; bez odczytów na żywo; tablica: Znak |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Zamiana dwóch argumentów odwraca orientację. |
+
+**A — młodzież**
+
+> Zamiana dwóch krawędzi zmienia znak objętości. Co dostajesz z [b, a, c], gdy [a, b, c] = 4?
+
+**B — student (TTS v4.0)**
+
+> Użyj antysymetrii iloczynu mieszanego.
+
+**C — student+ (tom)**
+
+> Jedna transpozycja zmienia znak. Wskaż [b, a, c].
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.04 — Czworościan
+
+| | |
+|---|---|
+| Lp. | 28 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 1; ○ 6; ○ 3; ○ 2. Scena: równoległościan; bez odczytów na żywo; tablica: Czworościan |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Najpierw połowa graniastosłupa, potem jeszcze jedna trzecia. |
+
+**A — młodzież**
+
+> Pudełko ma objętość 6. Jaką objętość ma czworościan na tych samych trzech krawędziach?
+
+**B — student (TTS v4.0)**
+
+> Objętość czworościanu to jedna szósta |[a, b, c]|.
+
+**C — student+ (tom)**
+
+> V = (1/6) |a · (b × c)|. Wskaż objętość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.i.03 — Domknięcie bazy
+
+| | |
+|---|---|
+| Lp. | 29 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: k). Scena: reguła prawej dłoni; bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Kciuk prawej dłoni celuje w dodatnią oś Z. |
+| Wzór na tablicy | — |
+| Po błędzie | [i, j, k] = 1. |
+
+**A — młodzież**
+
+> Masz i oraz j. Wskaż k, które domyka prawą rękę.
+
+**B — student (TTS v4.0)**
+
+> Wskaż k takie, że [i, j, k] = 1.
+
+**C — student+ (tom)**
+
+> Wskaż trzeci wersor bazy prawoskrętnej.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.05 — Kolejność cykliczna
+
+| | |
+|---|---|
+| Lp. | 30 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 5; ○ −5; ○ 0; ○ 15. Scena: równoległościan; bez odczytów na żywo; tablica: Kolejność cykliczna |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Przesunięcie w kółko zostawia orientację. |
+
+**A — młodzież**
+
+> [a, b, c] = 5. Ile wynosi [b, c, a]?
+
+**B — student (TTS v4.0)**
+
+> Cykliczne przestawienie zachowuje znak.
+
+**C — student+ (tom)**
+
+> Parzysta permutacja. Wskaż [b, c, a].
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.06 — Zero w iloczynie
+
+| | |
+|---|---|
+| Lp. | 31 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ \|a\|; ○ 1; ○ a · b. Scena: bez odczytów na żywo; tablica: Zero w iloczynie |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Skalar z wektorem zerowym jest zerem. |
+
+**A — młodzież**
+
+> b × c = 0. Ile wynosi a · (b × c)?
+
+**B — student (TTS v4.0)**
+
+> Podstaw wektor zerowy do iloczynu skalarnego.
+
+**C — student+ (tom)**
+
+> Iloczyn mieszany znika. Wskaż wartość.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.i.04 — Trzy na jednej planszy
+
+| | |
+|---|---|
+| Lp. | 32 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: równoległobok; bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Wspólna płaszczyzna znaczy brak wysokości. |
+| Wzór na tablicy | — |
+| Po błędzie | Wektor wystający z planszy daje niezerową objętość. |
+
+**A — młodzież**
+
+> Wskaż trzecią strzałkę, z którą pudełko robi się płaskie.
+
+**B — student (TTS v4.0)**
+
+> Wskaż c współpłaszczyznowe z a i b.
+
+**C — student+ (tom)**
+
+> Wskaż c, dla którego [a, b, c] = 0.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.07 — Współpłaszczyznowość
+
+| | |
+|---|---|
+| Lp. | 33 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ a · (b × c) = 0; ○ a · b = 1; ○ \|a × b\| = 1; ○ a + b + c = 0. Scena: równoległościan; bez odczytów na żywo; tablica: Współpłaszczyznowość |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Objętość zero oznacza brak wysokości. |
+
+**A — młodzież**
+
+> Który warunek mówi, że trzy strzałki leżą w jednej płaszczyźnie?
+
+**B — student (TTS v4.0)**
+
+> Warunek współpłaszczyznowości a, b, c.
+
+**C — student+ (tom)**
+
+> [a, b, c] = 0. Wskaż zapis.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.08 — Jednostkowe osie
+
+| | |
+|---|---|
+| Lp. | 34 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 1; ○ 0; ○ −1; ○ 3. Scena: równoległościan; reguła prawej dłoni; bez odczytów na żywo; tablica: Jednostkowe osie |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Wersory osi w kolejności prawej dłoni dają jeden. |
+
+**A — młodzież**
+
+> Oblicz i · (j × k).
+
+**B — student (TTS v4.0)**
+
+> Baza prawoskrętna. Wskaż [i, j, k].
+
+**C — student+ (tom)**
+
+> j × k = i, potem i · i = 1. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.i.05 — Przeciwny kciuk
+
+| | |
+|---|---|
+| Lp. | 35 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Cel w GUI | — |
+| Interakcja | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Minus k wskazuje w ujemną stronę osi Z. |
+| Wzór na tablicy | — |
+| Po błędzie | Szukamy zwrotu przeciwnego do osi Z. |
+
+**A — młodzież**
+
+> i oraz k są już na miejscu. Wskaż strzałkę w dół, przeciwną do prawej ręki.
+
+**B — student (TTS v4.0)**
+
+> Wskaż −k. Przy kolejności i, k, j objętość zmienia znak.
+
+**C — student+ (tom)**
+
+> Wskaż wektor (0, 0, −1).
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.09 — Odwrotna ręka
+
+| | |
+|---|---|
+| Lp. | 36 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ −1; ○ 1; ○ 0; ○ k. Scena: równoległościan; bez odczytów na żywo; tablica: Odwrotna ręka |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Lewa kolejność daje minus jeden. |
+
+**A — młodzież**
+
+> Ile wynosi i · (k × j)?
+
+**B — student (TTS v4.0)**
+
+> Zamień j z k względem poprzedniego zadania.
+
+**C — student+ (tom)**
+
+> Jedna zamiana zmienia znak. Wskaż wynik.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.10 — Liczba
+
+| | |
+|---|---|
+| Lp. | 37 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ liczba; ○ strzałka; ○ ramka; ○ punkt. Scena: równoległościan; bez odczytów na żywo; tablica: Liczba |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Na końcu stoi iloczyn skalarny, więc zostaje liczba. |
+
+**A — młodzież**
+
+> Jakiego typu wielkością jest iloczyn mieszany trzech strzałek?
+
+**B — student (TTS v4.0)**
+
+> a · (b × c) jest skalarem. Wskaż typ.
+
+**C — student+ (tom)**
+
+> Wynik to liczba ze znakiem, objętość ze zwrotem. Wskaż typ.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.i.06 — Podwój krawędź
+
+| | |
+|---|---|
+| Lp. | 38 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `snap` |
+| Cel w GUI | — |
+| Interakcja | przeciągnij do świecącego pierścienia (a → grot). Scena: równoległościan; bez odczytów na żywo; a: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | Pierścień jest na osi X w punkcie 4. |
+| Wzór na tablicy | — |
+| Po błędzie | Nowa krawędź kończy się w (4, 0, 0). |
+
+**A — młodzież**
+
+> Złap grot złotej krawędzi i dociągnij go do pierścienia. Krawędź ma być dwa razy dłuższa.
+
+**B — student (TTS v4.0)**
+
+> Przeciągnij grot a = (2, 0, 0) do (4, 0, 0).
+
+**C — student+ (tom)**
+
+> Ustaw 2a. Objętość pudełka podwoi się.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.11 — Wysokość
+
+| | |
+|---|---|
+| Lp. | 39 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 8; ○ 6; ○ 2; ○ 16. Scena: równoległościan; bez odczytów na żywo; tablica: Wysokość |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Objętość to pole podstawy razy wysokość. |
+
+**A — młodzież**
+
+> Pole podstawy wynosi 4, wysokość pudełka 2, kąt między wysokością a podstawą jest prosty. Jaka jest objętość?
+
+**B — student (TTS v4.0)**
+
+> |[a, b, c]| = pole podstawy razy wysokość. Wskaż objętość.
+
+**C — student+ (tom)**
+
+> 4 · 2 = 8. Wskaż |a · (b × c)|.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 5.c.12 — Podwojenie krawędzi
+
+| | |
+|---|---|
+| Lp. | 40 / 40 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Cel w GUI | — |
+| Interakcja | wybierz odpowiedź: ✓ 6; ○ 3; ○ 5; ○ 9. Scena: bez odczytów na żywo; tablica: Podwojenie krawędzi |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | — |
+| Po błędzie | Jedna krawędź dwa razy dłuższa podwaja objętość. |
+
+**A — młodzież**
+
+> [a, b, c] = 3. Ile wynosi [2a, b, c]?
+
+**B — student (TTS v4.0)**
+
+> Skalar wolno wyjąć z iloczynu mieszanego.
+
+**C — student+ (tom)**
+
+> 2 · 3 = 6. Wskaż wynik.
 
 _Korekta (A / B / C / interakcja):_
 

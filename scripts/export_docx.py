@@ -66,10 +66,16 @@ def objects(scene: dict) -> str:
         bits.append("sześcian")
     if scene.get("matrix"):
         bits.append("macierz")
+    if scene.get("rightHand"):
+        bits.append("prawa dłoń")
+    if scene.get("parallelepiped"):
+        bits.append("równoległościan")
+    if scene.get("sarrus"):
+        bits.append(f"Sarrus ({scene.get('sarrus')})")
     return ", ".join(str(bit) for bit in bits if bit)
 
 
-def interaction(goal: dict) -> str:
+def interaction(goal: dict, label: str = "") -> str:
     if not isinstance(goal, dict):
         return ""
     kind = goal.get("type")
@@ -96,7 +102,8 @@ def interaction(goal: dict) -> str:
         if key in goal and key != "type":
             extra.append(f"{key}={goal[key]}")
     tail = (", " + ", ".join(extra)) if extra else ""
-    return f"{kind}{tail}"
+    body = f"{kind}{tail}"
+    return f"{label}. {body}" if label else body
 
 
 def add_table(doc: Document, headers: list[str], rows: list[list[str]]) -> None:
@@ -125,7 +132,7 @@ def lesson_rows(steps: list[dict]) -> list[list[str]]:
             [
                 f"{index}. {step.get('title', '')}\n{step.get('id', '')}",
                 objects(step.get("scene") or {}),
-                interaction(step.get("goal") or {}),
+                interaction(step.get("goal") or {}, str(step.get("goalLabel") or "")),
                 narr_text(step.get("narration")),
             ]
         )
@@ -206,20 +213,28 @@ def readme(rows: list[tuple[str, str, str]]) -> str:
 
 
 def main() -> None:
+    import sys
+
+    only = set(sys.argv[1:])
     OUT.mkdir(parents=True, exist_ok=True)
     catalog = []
     for path in sorted(LEKCJE.glob("*-teoria.yaml")):
         data = yaml.safe_load(path.read_text())
+        if only and str(data.get("id")) not in only:
+            filename = path.name.replace("-teoria.yaml", ".docx")
+            catalog.append((filename, str(data.get("dzial", "")), str(data.get("subtitle", ""))))
+            continue
         write_doc(path)
         filename = path.name.replace("-teoria.yaml", ".docx")
         catalog.append((filename, str(data.get("dzial", "")), str(data.get("subtitle", ""))))
         print(filename)
-    expected = {name for name, _, _ in catalog} | KEEP
-    for path in OUT.iterdir():
-        if path.name not in expected and path.suffix == ".docx":
-            path.unlink()
-            print("usunięto", path.name)
-    (OUT / "README.md").write_text(readme(catalog))
+    if not only:
+        expected = {name for name, _, _ in catalog} | KEEP
+        for path in OUT.iterdir():
+            if path.name not in expected and path.suffix == ".docx":
+                path.unlink()
+                print("usunięto", path.name)
+        (OUT / "README.md").write_text(readme(catalog))
 
 
 if __name__ == "__main__":

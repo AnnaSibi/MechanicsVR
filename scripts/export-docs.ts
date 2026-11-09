@@ -10,14 +10,35 @@ import type { Goal, SceneSpec, Step, VectorSpec } from '../src/curriculum/types'
 import { APP_NAME, ATTRIBUTION, ANNOTATION } from '../src/content/credits'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../src/exam/difficulty'
 import { buildExam } from '../src/exam/buildExam'
-import { buildPractice } from '../src/exercises'
+import { buildModule1 } from '../src/exercises/module1'
+import { buildModule2 } from '../src/exercises/module2'
+import { buildModule3 } from '../src/exercises/module3'
+import { buildModule4 } from '../src/exercises/module4'
+import { buildModule5 } from '../src/exercises/module5'
+import { mulberry32 } from '../src/exercises/rng'
 import { goalCaption } from '../src/ui/goalCopy'
 import { loadKursDir } from './loadKursFs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'docs')
 const EXAMPLE_SEED = 7
-const MODULES = loadKursDir(join(root, 'docs', 'lekcje'))
+
+function buildPractice(moduleId: 1 | 2 | 3 | 4 | 5, seed: number) {
+  const rng = mulberry32(seed)
+  switch (moduleId) {
+    case 1:
+      return buildModule1(rng)
+    case 2:
+      return buildModule2(rng)
+    case 3:
+      return buildModule3(rng)
+    case 4:
+      return buildModule4(rng)
+    case 5:
+      return buildModule5(rng)
+  }
+}
+const MODULES = loadKursDir(join(root, 'docs', 'lekcje')).filter((mod) => mod.id >= 1 && mod.id <= 5)
 
 function esc(s: string): string {
   return s.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim()
@@ -69,6 +90,12 @@ function sceneExtras(scene: SceneSpec): string[] {
   if (scene.chips?.length) bits.push(`przyciski etykiet (${scene.chips.map((c) => c.label).join(', ')})`)
   if (scene.integerSnap) bits.push('siatka całkowita')
   if (scene.rightHand) bits.push('reguła prawej dłoni')
+  if (scene.division) bits.push(`podział bryły (${scene.division})`)
+  if (scene.tetrahedron) bits.push('czworościan')
+  if (scene.tripleReadout) bits.push(`karta iloczynu (${scene.tripleReadout})`)
+  if (scene.vectorTargets) bits.push('tablica współrzędnych docelowych')
+  if (scene.versorMovie) bits.push(`film wersorów (${scene.versorMovie.mode})`)
+  if (scene.showScalar) bits.push('odczyt a·b')
   if (scene.hideReadouts) bits.push('bez odczytów na żywo')
   if (scene.board) bits.push(`tablica: ${scene.board.title}`)
   if (scene.guideRadius != null) bits.push(`okrąg przewodnik |v|=${scene.guideRadius}`)
@@ -129,7 +156,7 @@ function goalDetail(goal: Goal): string {
 
 function interaction(step: Step): string {
   const extras = sceneExtras(step.scene)
-  const g = goalDetail(step.goal)
+  const g = step.goalLabel ? `${step.goalLabel} — ${goalDetail(step.goal)}` : goalDetail(step.goal)
   return extras.length ? `${g}. Scena: ${extras.join('; ')}` : g
 }
 
@@ -154,6 +181,7 @@ function mdCard(step: Step, index: number, total: number): string {
     `| Sekcja | ${esc(step.section)} |`,
     `| Tryb | ${step.mode} |`,
     `| Cel (silnik) | \`${step.goal.type}\` |`,
+    `| Cel w GUI | ${esc(step.goalLabel ?? '—')} |`,
     `| Interakcja | ${esc(interaction(step))} |`,
     `| A ≠ B | ${flags.ab ? 'tak' : 'nie'} |`,
     `| B ≠ C | ${flags.bc ? 'tak' : 'nie'} |`,
@@ -208,12 +236,13 @@ function writeLekcje(): { steps: number; splitAb: number; splitBc: number } {
     '',
     'Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się różnią. Pole *Korekta* pod kartą zostaw puste albo wpisz poprawkę.',
     '',
-    `Źródło: \`src/curriculum/module1.ts\` … \`module5.ts\`. ${ATTRIBUTION}.`,
+    `Źródło: \`docs/lekcje\` (teoria i doklejone \`kroki\` ćwiczeń), tak jak sala. ${ATTRIBUTION}.`,
     '',
     '## Legenda celów (silnik)',
     '',
     '| Typ celu | Co zalicza krok |',
     '|---|---|',
+    '| `none` | krok sam przechodzi dalej |',
     '| `continue` | przeczytaj i Dalej |',
     '| `touch` | klik / laser na jednym obiekcie |',
     '| `touch-any` | dowolny z listy (np. normalna albo przeciwna) |',
@@ -229,6 +258,9 @@ function writeLekcje(): { steps: number; splitAb: number; splitBc: number } {
     '| `orientation` | równoległe albo prostopadłe |',
     '| `toggle-antisym` | włącz antysymetrię kratki |',
     '| `moved-both` | porusz grotami a i b |',
+    '| `moved-any` | porusz dowolny z wymienionych grotów |',
+    '| `menu` | jeszcze raz, następne ćwiczenie albo sala |',
+    '| `play-motion` | odtwórz ruch na scenie |',
     '| `area-extrema` | max pole, potem min |',
     '| `swap-cross` | włącz b×a |',
     '| `triple-volume` | objętość / znak / zero |',
@@ -243,7 +275,7 @@ function writeLekcje(): { steps: number; splitAb: number; splitBc: number } {
   ]
 
   for (const mod of MODULES) {
-    parts.push(`## ${mod.title} — ${mod.subtitle}`, '')
+    parts.push(`## Moduł ${mod.id} — ${mod.subtitle}`, '')
     parts.push(indexTable(mod.steps))
     parts.push('### Karty kroków (A / B / C)', '')
     for (let i = 0; i < mod.steps.length; i++) {
@@ -382,7 +414,7 @@ function writeCwiczenia(): void {
     '|---|---|---|---|',
     '| 3.1 | a·b | ustaw grot b, siatka | a, b całkowite; start b z dala od celu |',
     '| 3.2a–b | relacja | quiz, potem odsłona B | prostopadłe / zgodnie / przeciwnie |',
-    '| 3.3 | kąt | orbit b, \|a\|=3, \|b\|=2 | S ∈ {−3,0,3,6} |',
+    '| 3.3 | kąt | orbit b, \\|a\\|=3, \\|b\\|=2 | S ∈ {−3,0,3,6} |',
     '| 3.4 | rząd wielkości | quiz przedziału | ukryte odczyty |',
     '| 3.5.0–7 | klasyfikacja | quiz LICZBA / WEKTOR / NIEWYKONALNE | 8 wyrażeń tasowanych |',
     '',
@@ -393,19 +425,19 @@ function writeCwiczenia(): void {
     '| 4.1 | wskaż a×b | dotknij kandydata | a, b niewspółliniowe; wabik m.in. −(a×b) |',
     '| 4.2 | odtwórz czynnik | wskaż brakujące a albo b | unikalny czynnik dający zadane r |',
     '| 4.3a–b | Sarrus | etykiety w kolejności aₓ…b_z, potem quiz a×b | |',
-    '| 4.4a–c | siatka | ustaw a, b, a×b | **nigdy** a ∥ b (\|a×b\| ≥ 1) |',
-    '| 4.5a–d | pole | orbit b, \|a\|=3, \|b\|=2 | P* ∈ {2,3}; max=6; zero przy równoległych |',
+    '| 4.4a–c | siatka | ustaw a, b, a×b | **nigdy** a ∥ b (\\|a×b\\| ≥ 1) |',
+    '| 4.5a–d | pole | orbit b, \\|a\\|=3, \\|b\\|=2 | P* ∈ {2,3}; max=6; zero przy równoległych |',
     '',
     '### Moduł 5',
     '',
     '| ID | Temat | Gest | Losowanie |',
     '|---|---|---|---|',
-    '| 5.1a–d | ustaw a,b,c + współpłaszczyznowość | place + TAK/NIE | c czasem a+b |',
-    '| 5.2 | objętość | triple-volume abs | a,b,c niezależne |',
-    '| 5.3a–b | Sarrus mieszany | etykiety a,b,c + quiz S | |',
-    '| 5.4 | rząd \|[a,b,c]\| | quiz przedziału | ukryte odczyty |',
-    '| 5.5a–d + quizy | skale osi i własności M | place + quizy znaku/skali | sa,sb,sc ∈ {±1,±2} |',
-    '| 5.6.* | klasyfikacja | SKALAR / WEKTOR / BEZ SENSU | 9 wyrażeń tasowanych |',
+    '| 5.1a–d | ustaw a, b, c z tablicy, potem TAK/NIE | place, potem quiz | a, b niewspółliniowe z −2…2; w połowie rund c = a+b, w połowie c niezależne |',
+    '| 5.2a–b | zadana objętość | triple-volume, najpierw 0, potem \\|V\\| = V* | a = (2, 0, 0) i b = (0, 2, 0) stałe; V* ∈ {4, 8} |',
+    '| 5.3a–b | macierz i Sarrus | etykiety aₓ…c_z po kolei, potem quiz [a, b, c] | a, b, c z −2…2, wyznacznik ≠ 0 |',
+    '| 5.4 | rząd wielkości | quiz przedziału V−3 … V+3 | a, b, c z −2…2; odczyty ukryte |',
+    '| 5.5a–c, 5.5d, 5.5q.0–4 | skale osi i pytania o M | place, quiz liczby M, pięć quizów jakościowych | sa ∈ {1, 2, −1}, sb ∈ {1, 2, −2}, sc ∈ {1, −1, 2} |',
+    '| 5.6.0–8 | klasyfikacja | SKALAR / WEKTOR / BEZ SENSU | 9 wyrażeń tasowanych: [a, b, c], a×b, (a×b)·c, (a×b)×c, a·(b×c), a×b×c, [a, a, b], (a·b)×c, [a, b, a+b] |',
     '',
     '---',
     '',
@@ -516,5 +548,5 @@ const stats = writeLekcje()
 writeCsv()
 writeCwiczenia()
 writeEgzamin()
-writeIndex(stats)
+console.log(`moduły 1–5: ${stats.steps} kroków, A≠B ${stats.splitAb}, B≠C ${stats.splitBc}`)
 console.log(`Dokumentacja: ${stats.steps} kroków lekcji → ${outDir}`)
