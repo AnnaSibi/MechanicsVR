@@ -8,6 +8,7 @@ title: Lekcja 10
 subtitle: "Równowaga w 3D"
 color: "#574b90"
 blurb: "Sześć równań równowagi bryły oraz podpora kulista, cylindryczna i nić."
+konsultacjeStudenckie: ""
 kroki:
   - id: 27.1.02
     section: 27.1 Skrzynka 3D

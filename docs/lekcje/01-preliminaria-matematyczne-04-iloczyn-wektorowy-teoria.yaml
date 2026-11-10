@@ -8,6 +8,7 @@ subtitle: "Iloczyn wektorowy"
 color: "#5dff8a"
 dzial: I. Preliminaria matematyczne
 blurb: "Suwak intensywności, ramka na dwóch strzałkach, prawa dłoń i pole."
+konsultacjeStudenckie: "Maria Bogusz"
 kroki:
   - id: 4.0.01
     section: 4.0 Intensywność wektora i biwektora

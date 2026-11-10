@@ -2,6 +2,7 @@ import { Text } from '@react-three/drei'
 import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
+import { AUTHOR } from '../content/credits'
 import { getModule, PATHS } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
@@ -260,6 +261,9 @@ export function XrHud() {
           emissiveIntensity={held ? 0.55 : 0.28}
         />
       </mesh>
+      <HudText position={[0, PANEL_H / 2 + 0.18, 0.08]} fontSize={0.034} color="#f8fafc" maxWidth={PANEL_W}>
+        {`Autor: ${AUTHOR}`}
+      </HudText>
       <HudText position={[0, PANEL_H / 2 + 0.07, 0.08]} fontSize={0.03} color="#ecfeff">
         przesuń panel
       </HudText>

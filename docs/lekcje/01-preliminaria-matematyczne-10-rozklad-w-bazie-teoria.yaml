@@ -8,6 +8,7 @@ title: Lekcja 10
 subtitle: "Rozkład w bazie"
 color: "#70a1ff"
 blurb: Baza {i, j}, v = v_x i + v_y j, składanie klocków, zadanie krok po kroku.
+konsultacjeStudenckie: ""
 kroki:
   - id: 16.1.02
     section: 16.1 Baza

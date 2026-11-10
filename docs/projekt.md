@@ -2,7 +2,7 @@
 
 Wirtualne laboratorium mechaniki ogólnej w przeglądarce i na goglach WebXR. Jeden program, pięć działów, trzy ścieżki narracji.
 
-**Autor:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
+**Autor:** dr inż. Anna Sibilska. **Prawa majątkowe:** Politechnika Warszawska. **Konsultacje studenckie:** moduły 1–5 — Maria Bogusz; pozostałe moduły — puste. Dokumentacja: CC BY-SA 4.0 ([../LICENCJA.md](../LICENCJA.md)). Kod: AGPL-3.0-only.
 
 Nota prawna i spis plików pomocniczych: [README.md](README.md). Mapa katalogów i stos: [architektura.md](architektura.md). Numeracja plików lekcji: [lekcje/README.md](lekcje/README.md).
 
@@ -95,43 +95,43 @@ Egzamin to 10 pytań budowanych w `src/exam/buildExam.ts`. Trudność zależy od
 
 Id w pierwszej kolumnie jest identyfikatorem sali. „Teoria” i „ćwiczenia” to liczby kroków w plikach.
 
-| Id | Lekcja | Teoria | Ćwiczenia w `kroki` |
-|---|---|---:|---:|
-| 1 | Wektor w 2D | 34 | 12 |
-| 2 | Wektor w 3D | 47 | 12 |
-| 3 | Iloczyn skalarny | 28 | 12 |
-| 4 | Iloczyn wektorowy | 26 | 12 |
-| 5 | Iloczyn mieszany | 22 | 12 |
-| 29 | Skalar, wektor, tensor | 6 | 12 |
-| 30 | Pole skalarne i pole wektorowe | 8 | 12 |
-| 31 | Dywergencja i rotacja pola | 8 | 12 |
-| 15 | Rzut wektora | 8 | 0 |
-| 16 | Rozkład w bazie | 7 | 0 |
-| 28 | Siła i dynamika Newtona | 11 | 12 |
-| 32 | Moment siły i ruch obrotowy | 14 | 12 |
-| 33 | Energia i praca | 12 | 12 |
-| 34 | Pęd, siła i energia | 11 | 12 |
-| 35 | Pole siłowe — grawitacja | 10 | 12 |
-| 36 | Stopnie swobody | 12 | 12 |
-| 37 | Reakcje, więzy i podpory | 12 | 12 |
-| 8 | Warunki równowagi | 7 | 12 |
-| 17 | Redukcja układu sił | 14 | 12 |
-| 18 | Belka i reakcje | 14 | 12 |
-| 23 | Most dwuprzęsłowy | 18 | 12 |
-| 24 | Kratownice | 23 | 12 |
-| 25 | Rama | 22 | 12 |
-| 26 | Redukcja sił w 3D | 16 | 12 |
-| 27 | Równowaga w 3D | 16 | 12 |
-| 9 | Kinematyka punktu | 7 | 0 |
-| 10 | Ruch krzywoliniowy | 14 | 0 |
-| 11 | Ciało sztywne | 7 | 0 |
-| 19 | Rzut ukośny | 9 | 0 |
-| 20 | Toczenie i ICR | 8 | 0 |
-| 12 | Zasady Newtona | 6 | 0 |
-| 13 | Pęd i popęd | 6 | 0 |
-| 14 | Praca i energia | 7 | 0 |
-| 21 | Moment pędu | 8 | 0 |
-| 22 | Zderzenia | 7 | 0 |
+| Id | Lekcja | Teoria | Ćwiczenia w `kroki` | Konsultacje studenckie |
+|---|---|---:|---:|---|
+| 1 | Wektor w 2D | 34 | 12 | Maria Bogusz |
+| 2 | Wektor w 3D | 47 | 12 | Maria Bogusz |
+| 3 | Iloczyn skalarny | 28 | 12 | Maria Bogusz |
+| 4 | Iloczyn wektorowy | 26 | 12 | Maria Bogusz |
+| 5 | Iloczyn mieszany | 22 | 12 | Maria Bogusz |
+| 29 | Skalar, wektor, tensor | 6 | 12 |  |
+| 30 | Pole skalarne i pole wektorowe | 8 | 12 |  |
+| 31 | Dywergencja i rotacja pola | 8 | 12 |  |
+| 15 | Rzut wektora | 8 | 0 |  |
+| 16 | Rozkład w bazie | 7 | 0 |  |
+| 28 | Siła i dynamika Newtona | 11 | 12 |  |
+| 32 | Moment siły i ruch obrotowy | 14 | 12 |  |
+| 33 | Energia i praca | 12 | 12 |  |
+| 34 | Pęd, siła i energia | 11 | 12 |  |
+| 35 | Pole siłowe — grawitacja | 10 | 12 |  |
+| 36 | Stopnie swobody | 12 | 12 |  |
+| 37 | Reakcje, więzy i podpory | 12 | 12 |  |
+| 8 | Warunki równowagi | 7 | 12 |  |
+| 17 | Redukcja układu sił | 14 | 12 |  |
+| 18 | Belka i reakcje | 14 | 12 |  |
+| 23 | Most dwuprzęsłowy | 18 | 12 |  |
+| 24 | Kratownice | 23 | 12 |  |
+| 25 | Rama | 22 | 12 |  |
+| 26 | Redukcja sił w 3D | 16 | 12 |  |
+| 27 | Równowaga w 3D | 16 | 12 |  |
+| 9 | Kinematyka punktu | 7 | 0 |  |
+| 10 | Ruch krzywoliniowy | 14 | 0 |  |
+| 11 | Ciało sztywne | 7 | 0 |  |
+| 19 | Rzut ukośny | 9 | 0 |  |
+| 20 | Toczenie i ICR | 8 | 0 |  |
+| 12 | Zasady Newtona | 6 | 0 |  |
+| 13 | Pęd i popęd | 6 | 0 |  |
+| 14 | Praca i energia | 7 | 0 |  |
+| 21 | Moment pędu | 8 | 0 |  |
+| 22 | Zderzenia | 7 | 0 |  |
 
 Belka, kratownica i rama zostają układami płaskimi z odcinków (`segment: true`). Most dwuprzęsłowy ma osobny wydruk zadania 21: [most-zadanie-21.md](most-zadanie-21.md).
 

@@ -1,0 +1,11 @@
+LicenseRef-PW-Mechatronika-Znak
+
+Copyright (c) Politechnika Warszawska, Wydział Mechatroniki
+
+The image public/wydzial-mechatroniki.png is a mark of Wydział Mechatroniki,
+Politechnika Warszawska. It is not a work under CC BY, CC BY-SA, the GNU
+AGPL, or any other public license.
+
+MechanicsVR may show the mark so that the laboratory is recognized as a
+faculty teaching tool. The mark may not be copied into another project,
+redrawn, or used as a sign of a different institution.

@@ -8,6 +8,7 @@ title: Lekcja 4
 subtitle: Rzut ukośny
 color: "#7ed6df"
 blurb: v₀x, v₀y, czas wznoszenia, H, t_lot i zasięg — zadanie z g = 10 krok po kroku.
+konsultacjeStudenckie: ""
 kroki:
   - id: 19.1.02
     section: 19.1 Rzut ukośny

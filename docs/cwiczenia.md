@@ -15,6 +15,8 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 
 ### Moduł 1
 
+Konsultacje studenckie: Maria Bogusz
+
 | ID | Temat | Gest | Losowanie |
 |---|---|---|---|
 | 1.1 | punkt w R² | dotknij kropkę | 10 punktów na siatce −3…3, jeden cel (bez etykiet współrzędnych) |
@@ -24,6 +26,8 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 | 1.5.0–3 | kombinacje | wskaż kandydata | a, b niewspółliniowe; cele a+b, a−b, −a, 2a + 2 wabiki |
 
 ### Moduł 2
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Temat | Gest | Losowanie |
 |---|---|---|---|
@@ -35,6 +39,8 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 
 ### Moduł 3
 
+Konsultacje studenckie: Maria Bogusz
+
 | ID | Temat | Gest | Losowanie |
 |---|---|---|---|
 | 3.1 | a·b | ustaw grot b, siatka | a, b całkowite; start b z dala od celu |
@@ -45,6 +51,8 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 
 ### Moduł 4
 
+Konsultacje studenckie: Maria Bogusz
+
 | ID | Temat | Gest | Losowanie |
 |---|---|---|---|
 | 4.1 | wskaż a×b | dotknij kandydata | a, b niewspółliniowe; wabik m.in. −(a×b) |
@@ -54,6 +62,8 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 | 4.5a–d | pole | orbit b, |a|=3, |b|=2 | P* ∈ {2,3}; max=6; zero przy równoległych |
 
 ### Moduł 5
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Temat | Gest | Losowanie |
 |---|---|---|---|
@@ -69,6 +79,8 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 # Przykładowy zestaw (ziarno 7)
 
 ## Moduł 1 — Wektory w R²
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -187,6 +199,8 @@ Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Moduł 2 — Wektory w R³ i wersory
 
+Konsultacje studenckie: Maria Bogusz
+
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `2.1a` | Ćwiczenie 2.1 — punkt i wektor wodzący | Wskaż punkt | goal | `touch` | dotknij wskazany obiekt (id: p3). Scena: siatka całkowita | — | — |
@@ -287,6 +301,8 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Moduł 3 — Iloczyn skalarny
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -432,6 +448,8 @@ Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Moduł 4 — Iloczyn wektorowy
 
+Konsultacje studenckie: Maria Bogusz
+
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `4.1` | Ćwiczenie 4.1 — wskaż a × b | Iloczyn wektorowy | goal | `touch` | dotknij wskazany obiekt (id: c3). Scena: równoległobok; reguła prawej dłoni | — | — |
@@ -548,6 +566,8 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Moduł 5 — Iloczyn mieszany
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|

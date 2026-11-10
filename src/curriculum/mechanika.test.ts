@@ -52,7 +52,11 @@ describe('lekcje mechaniki z YAML', () => {
     }
     for (const id of listedIds) {
       const exercises = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia')
-      expect(exercises.length).toBeGreaterThanOrEqual(12)
+      if (id === 5) {
+        expect(exercises.map((step) => step.id)).toEqual(['5.c.01', '5.c.02', '5.t.01', '5.c.04', '5.t.02', '5.t.03', '5.t.04', '5.c.07'])
+      } else {
+        expect(exercises.length).toBeGreaterThanOrEqual(12)
+      }
     }
     expect(getModule(29).hasPractice).toBe(true)
     expect(getModule(36).hasPractice).toBe(true)

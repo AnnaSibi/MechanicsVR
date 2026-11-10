@@ -8,6 +8,7 @@ subtitle: "Iloczyn skalarny"
 color: "#ff8ad4"
 dzial: I. Preliminaria matematyczne
 blurb: "Od tablicy dziewięciu iloczynów do jednej liczby: ślad, kąt, rzut i praca."
+konsultacjeStudenckie: "Maria Bogusz"
 kroki:
   - id: 3.1.01
     section: 3.1 Iloczyn tensorowy

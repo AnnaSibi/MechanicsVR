@@ -2,7 +2,7 @@
 
 Dokumentacja **zadania 21** z tutoriala *Mechanics – Tutorial, Part 1* (statyka układów płaskich bez tarcia). Źródło kroków: `src/curriculum/statics.ts` (`statics6Steps`, `bridgeFig`) oraz `src/exercises/statics.ts` (`buildStatics6`).
 
-Autor: dr inż. Anna Sibilska.
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie:
 
 ## Dane zadania
 

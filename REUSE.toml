@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Politechnika Warszawska
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
+version = 1
+
+[[annotations]]
+path = ["docs/**", "README.md", "LICENCJA.md", "AUTHORS.md", "CONTRIBUTORS.md", "NOTICE", "REUSE.toml"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Politechnika Warszawska"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["public/narracja/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Politechnika Warszawska"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["public/wydzial-mechatroniki.png"]
+precedence = "override"
+SPDX-FileCopyrightText = "Politechnika Warszawska, Wydział Mechatroniki"
+SPDX-License-Identifier = "LicenseRef-PW-Mechatronika-Znak"
+
+[[annotations]]
+path = ["public/fonts/NotoSans.ttf"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = [
+  "src/**",
+  "scripts/**",
+  "index.html",
+  "package.json",
+  "package-lock.json",
+  "public/favicon.svg",
+  "vite.config.ts",
+  "tsconfig.json",
+  "tsconfig.app.json",
+  "tsconfig.node.json",
+  ".gitignore",
+  ".oxlintrc.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Politechnika Warszawska"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["LICENSE"]
+precedence = "override"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc. <https://fsf.org/>"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["**/*.test.ts"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Politechnika Warszawska"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

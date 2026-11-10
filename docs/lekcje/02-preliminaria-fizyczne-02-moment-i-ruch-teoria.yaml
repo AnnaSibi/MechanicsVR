@@ -8,6 +8,7 @@ title: Lekcja 2
 subtitle: "Moment siły i ruch obrotowy"
 color: "#ff6b6b"
 blurb: "M = r × F, ramię, para oraz różnica ruchu postępowego i obrotowego."
+konsultacjeStudenckie: ""
 kroki:
   - id: 7.1.02
     section: "Moment siły"

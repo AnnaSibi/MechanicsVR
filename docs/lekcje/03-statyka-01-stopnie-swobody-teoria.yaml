@@ -8,6 +8,7 @@ title: Lekcja 1
 subtitle: "Stopnie swobody"
 color: "#7eb6ff"
 blurb: "Punkt i bryła w 2D oraz 3D, odejmowanie więzów, mechanizm i więzy nadliczbowe."
+konsultacjeStudenckie: ""
 kroki:
   - id: 28.6.01
     section: Stopnie swobody
