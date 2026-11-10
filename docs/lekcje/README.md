@@ -23,7 +23,24 @@ Egzamin nie jest lekcją rozdziału: [00-egzamin-cwiczenia.yaml](00-egzamin-cwic
 
 Pole `id` wewnątrz YAML zostaje identyfikatorem sali. Od niego zależą banki w kodzie. Nazwa pliku go nie zastępuje.
 
-Pole `konsultacjeStudenckie` jest slotem konsultacji studenckich. Przy modułach 1–5 stoi Maria Bogusz. Przy pozostałych modułach pole jest puste i czeka na wpis.
+Pole `konsultacjeStudenckie` jest slotem konsultacji studenckich. Przy lekcjach 01–05 preliminariów matematycznych stoi Maria Bogusz. Przy pozostałych lekcjach pole jest puste i kafelek tej linii nie pokazuje.
+
+Napis jest jedną osobą, bez notatki:
+
+```yaml
+konsultacjeStudenckie: "Maria Bogusz"
+```
+
+Kolejne osoby dopisuje się listą. `imie` jest wymagane. `notatka` jest opcjonalnym komentarzem i stoi pod imieniem na kafelku:
+
+```yaml
+konsultacjeStudenckie:
+  - imie: Maria Bogusz
+  - imie: Imię Nazwisko
+    notatka: krótki komentarz
+```
+
+Pusty napis, pusta lista albo brak pola dają pusty slot.
 
 Wykaz lekcji matematyki, fizyki i statyki ma w pliku ćwiczeń co najmniej 12 kroków pod kluczem `kroki`. Rzut wektora i rozkład w bazie zostają jako lekcje 9 i 10 preliminariów matematycznych. Kinematyka i dynamika mają dotychczasowy układ.
 

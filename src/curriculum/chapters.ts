@@ -9,6 +9,9 @@ export const CHAPTERS: { id: string; short: string }[] = [
   { id: 'IV. Dynamika', short: 'Dynamika' },
 ]
 
+/** Sala otwiera się na preliminariach matematycznych, lekcjach 01–05 i dalszych tego działu. */
+export const START_CHAPTER_ID = 'I. Preliminaria matematyczne'
+
 function lessonNumber(title: string): number {
   const match = title.match(/(\d+)/)
   return match ? Number(match[1]) : Number.POSITIVE_INFINITY

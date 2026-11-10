@@ -233,6 +233,12 @@ export type Step = {
   goalByPath?: Partial<Record<PathId, Goal>>
 }
 
+/** Osoba w slocie konsultacji studenckich. `notatka` jest komentarzem, nie częścią imienia. */
+export type StudentConsultation = {
+  imie: string
+  notatka?: string
+}
+
 export type ModuleDef = {
   id: ModuleId
   title: string
@@ -240,6 +246,8 @@ export type ModuleDef = {
   color: string
   dzial?: string
   blurb?: string
+  /** Pusta lista: kafelek nie pokazuje linii konsultacji. */
+  konsultacjeStudenckie: StudentConsultation[]
   /** Fałsz: karta na sali nie ma losowanych ćwiczeń. */
   hasPractice?: boolean
   steps: Step[]

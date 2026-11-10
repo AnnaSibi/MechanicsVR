@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react'
 import { useState } from 'react'
+import { AUTHOR } from '../content/credits'
 import { getModule } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { xrStore } from '../lab/xr'
@@ -117,6 +118,7 @@ export function LessonHUD() {
               <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
                 {modTitle} · {practiceLabel}
               </div>
+              <p className="truncate text-sm text-slate-100">Autor: {AUTHOR}</p>
               {track === 'exam' ? (
                 <div className="truncate px-2 py-1 text-sm text-white">
                   Pytanie {current} / {total}

@@ -27,9 +27,25 @@ def load_steps(text: str) -> list[dict]:
     return data.get("kroki") or []
 
 
+def consultation_names(value: object) -> str:
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, list):
+        names: list[str] = []
+        for item in value:
+            if isinstance(item, str) and item.strip():
+                names.append(item.strip())
+            elif isinstance(item, dict):
+                name = str(item.get("imie") or "").strip()
+                if name:
+                    names.append(name)
+        return ", ".join(names)
+    return ""
+
+
 def credit(data: dict) -> str:
     author = "Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska"
-    name = str(data.get("konsultacjeStudenckie") or "").strip()
+    name = consultation_names(data.get("konsultacjeStudenckie"))
     slot = f"Konsultacje studenckie: {name}" if name else "Konsultacje studenckie:"
     return f"{author}. {slot}"
 
