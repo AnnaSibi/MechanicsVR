@@ -55,20 +55,20 @@ export function Home() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/88 to-[#070b14]/35" />
       <div className="relative z-10 flex h-full flex-col overflow-y-auto px-5 py-6 sm:px-10">
         <header className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <h1 className="truncate font-serif text-3xl tracking-tight text-white sm:text-5xl">{APP_NAME}</h1>
+            <p className="mt-1 truncate text-sm text-slate-100 sm:text-base">Autor: {AUTHOR}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <img
               src="/wydzial-mechatroniki.png"
               alt="Wydział Mechatroniki Politechniki Warszawskiej"
-              className="h-11 w-auto shrink-0 sm:h-14"
+              className="h-9 w-auto max-w-[38vw] sm:h-14 sm:max-w-[220px]"
             />
-            <div className="min-w-0">
-              <h1 className="truncate font-serif text-3xl tracking-tight text-white sm:text-5xl">{APP_NAME}</h1>
-              <p className="mt-1 text-sm text-slate-100 sm:text-base">Autor: {AUTHOR}</p>
-            </div>
+            <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
+              {muted ? <VolumeX size={18} /> : <Headphones size={18} />}
+            </Button>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
-            {muted ? <VolumeX size={18} /> : <Headphones size={18} />}
-          </Button>
         </header>
 
         <nav className="mt-5 flex max-w-3xl flex-wrap gap-2" aria-label="Działy kursu">
