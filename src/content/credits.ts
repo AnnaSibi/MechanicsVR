@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Politechnika Warszawska
+// SPDX-License-Identifier: LicenseRef-PW-Code-Undecided
+
 export const APP_NAME = 'MechanicsVR'
 
 export const AUTHOR = 'dr inż. Anna Sibilska'
@@ -13,10 +16,10 @@ export function moduleAttribution(moduleId: number): string {
     : author
 }
 
-export const ATTRIBUTION = `Autor: ${AUTHOR}. Konsultacja modułów 1–5: ${CONSULTANT}.`
+export const ATTRIBUTION = `Autor: ${AUTHOR}. Prawa majątkowe: Politechnika Warszawska. Konsultacja modułów 1–5: ${CONSULTANT}.`
 
 export const ANNOTATION = `Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
 
-Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
+Dokumentacja i testy są na licencji CC BY-SA 4.0. Publiczna licencja kodu nie jest jeszcze wybrana: prawa majątkowe ma Politechnika Warszawska. Szczegóły w pliku LICENCJA.md.
 
 Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi oznaczenia z art. 50 rozporządzenia (UE) 2024/1689.`

@@ -2,7 +2,7 @@
 
 Wirtualne laboratorium mechaniki ogólnej w przeglądarce i na goglach (WebXR). Jeden kod, pięć działów, trzy ścieżki narracji, te same gesty.
 
-**Autor:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
+**Autor:** dr inż. Anna Sibilska. **Prawa majątkowe:** Politechnika Warszawska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
 
 ## 1. Stos
 

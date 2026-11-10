@@ -1,10 +1,15 @@
 # Dokumentacja MechanicsVR
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. Autor: dr inż. Anna Sibilska. Konsultacja modułów 1–5: Maria Bogusz.
+<!--
+SPDX-FileCopyrightText: 2026 Politechnika Warszawska
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacja modułów 1–5: Maria Bogusz.
+
+Dokumentacja jest na licencji CC BY-SA 4.0. Opis podziału licencji: [../LICENCJA.md](../LICENCJA.md).
 
 Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
-
-Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
 
 Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi oznaczenia z art. 50 rozporządzenia (UE) 2024/1689.
 

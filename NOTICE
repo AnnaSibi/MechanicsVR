@@ -1,0 +1,114 @@
+MechanicsVR
+Copyright (c) 2026 Politechnika Warszawska
+Autor: dr inż. Anna Sibilska
+
+Ten plik zbiera atrybucje, których wymagałyby licencje zasobów osób trzecich.
+Przy wyborze Apache-2.0 na kod byłby to plik NOTICE z sekcji 4(d) tej licencji.
+Identyfikator kodu LicenseRef-PW-Code-Undecided takiego pliku nie wymaga;
+plik jest tu po to, żeby wybór licencji nie zgubił pochodzenia zasobów.
+
+Dokumentacja i testy: CC-BY-SA-4.0. Tekst w LICENSES/CC-BY-SA-4.0.txt.
+
+--------------------------------------------------------------------------------
+Czcionki
+--------------------------------------------------------------------------------
+
+public/fonts/NotoSans.ttf
+  Copyright 2022 The Noto Project Authors
+  (https://github.com/notofonts/latin-greek-cyrillic)
+  SIL Open Font License, Version 1.1 (LICENSES/OFL-1.1.txt)
+  Nazwa w tablicy name: „Noto is a trademark of Google LLC.”
+  Opis w pliku czcionki: Designed by Monotype design team, Irene Vlachou.
+  Czcionka zostaje na OFL. Nie wolno jej przenieść na inną licencję.
+
+Outfit (ładowana z fonts.googleapis.com, pliku nie ma w repozytorium)
+  Copyright 2021 The Outfit Project Authors
+  (https://github.com/Outfitio/Outfit-Fonts)
+  SIL Open Font License 1.1. Pole name id 14 pliku serwowanego przez Google
+  wskazuje https://scripts.sil.org/OFL.
+
+Source Serif 4 (ładowana z fonts.googleapis.com, pliku nie ma w repozytorium)
+  © 2014–2021 Adobe Systems Incorporated (http://www.adobe.com/),
+  with Reserved Font Name ‘Source’.
+  SIL Open Font License 1.1.
+
+--------------------------------------------------------------------------------
+Grafika, modele 3D, dźwięk
+--------------------------------------------------------------------------------
+
+public/favicon.svg
+  Oryginalna grafika w repozytorium (osie i grot). Plik nie ma metadanych
+  obcego autora ani śladu zewnętrznego źródła. Prawa majątkowe: Politechnika
+  Warszawska, razem z programem, do czasu wyboru licencji kodu.
+
+Modele 3D
+  W repozytorium nie ma plików glTF, GLB, STL, OBJ, FBX ani STEP.
+  Scena jest złożona z prymitywów Three.js. docs/projekt.md opisuje przyszły
+  import CAD i zastrzega, że model z katalogu producenta zostaje na licencji
+  tego katalogu. Żaden taki plik nie został dołączony, więc nie ma czego
+  atrybuować.
+
+Dźwięk
+  Na gałęzi domyślnej nie ma plików audio. Mowa lekcji idzie przez Web Speech
+  API przeglądarki. To usługa przeglądarki, nie zasób tego repozytorium.
+  Pliki MP3 pojawiają się na innych gałęziach. Próbka
+  public/narracja/modul-1/001.mp3 z historii git ma w metadanych tylko
+  koder Lavf61.7.103 / Lavc61.19. Nie ma pola wykonawcy ani nazwy biblioteki
+  dźwięków. Pochodzenia głosu nie da się odczytać z pliku. Według opisu
+  projektu nagrania są głosem autora i powstały w projekcie OMNIS2.
+
+--------------------------------------------------------------------------------
+Zależności programu (bezpośrednie)
+--------------------------------------------------------------------------------
+
+Licencje odczytane z package-lock.json tej gałęzi. Przy dystrybucji paczki
+npm obowiązują licencje tych bibliotek, nie licencja MechanicsVR.
+
+  @react-three/drei 10.7.8          MIT
+  @react-three/fiber 9.7.0          MIT
+  @react-three/xr 6.6.30            MIT w pliku LICENSE
+                                    (pole package.json: „SEE LICENSE IN LICENSE”;
+                                    Copyright 2024 Bela Bohlender)
+  @types/three 0.186.0              MIT
+  class-variance-authority 0.7.1    Apache-2.0
+  clsx 2.1.1                        MIT
+  lucide-react 1.45.0               ISC
+                                    Ikony w interfejsie: Check, X, RotateCcw,
+                                    Headphones, VolumeX, ChevronDown, List
+                                    i ikony karty lekcji.
+  react 19.2.8                      MIT
+  react-dom 19.2.8                  MIT
+  tailwind-merge 3.6.0              MIT
+  three 0.186.0                     MIT
+  yaml 2.9.1                        ISC
+  zustand 5.0.15                    MIT
+
+  @tailwindcss/vite 4.3.3           MIT
+  @types/node 24.13.4               MIT
+  @types/react 19.3.0               MIT
+  @types/react-dom 19.3.0           MIT
+  @vitejs/plugin-basic-ssl 2.3.0    MIT
+  @vitejs/plugin-react 6.1.1        MIT
+  oxlint 1.82.0                     MIT
+  tailwindcss 4.3.3                 MIT
+  typescript 6.0.3                  Apache-2.0
+  vite 8.3.0                        MIT
+  vitest 5.0.0                      MIT
+
+Zależność przechodnia, nieużywana wprost w src/:
+
+  @fortawesome/free-solid-svg-icons 6.6.0
+    (CC-BY-4.0 AND MIT)
+    Wchodzi przez @pmndrs/xr → @iwer/devui (emulator WebXR).
+    Kod Font Awesome: MIT. Ikony: CC BY 4.0.
+    Interfejs MechanicsVR rysuje ikony z lucide-react, nie z Font Awesome.
+
+--------------------------------------------------------------------------------
+Czego nie udało się ustalić z plików
+--------------------------------------------------------------------------------
+
+- Głos w plikach MP3 spoza gałęzi domyślnej: metadane mają tylko ffmpeg.
+- Favicon nie ma osobnego pola autora poza historią tego repozytorium.
+- Outfit i Source Serif 4 nie leżą w repozytorium. Prawa odczytano z plików,
+  które w dniu sprawdzenia serwował fonts.gstatic.com pod adresami z
+  index.html.

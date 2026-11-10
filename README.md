@@ -1,16 +1,41 @@
+<!--
+SPDX-FileCopyrightText: 2026 Politechnika Warszawska
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # MechanicsVR
 
 Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala prowadzi 35 lekcji w pięciu działach: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Lekcje czyta z plików YAML.
 
-**Autor:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
+**Autor:** dr inż. Anna Sibilska, adiunkt w Instytucie Mikromechaniki i Fotoniki, Wydział Mechatroniki, Politechnika Warszawska. **Prawa majątkowe:** Politechnika Warszawska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
+
+## Licencja
+
+Program jest utworem pracowniczym. Autor jest jeden. Podmiot praw majątkowych to Politechnika Warszawska. Żaden podmiot spoza uczelni nie ma praw do tego repozytorium. Pełny opis: [LICENCJA.md](LICENCJA.md).
+
+**Dokumentacja i testy** są na licencji [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Studenci mogą zmieniać dokumentację i testy. Nie zmieniają kodu. Wkład dopisuje się w [AUTHORS.md](AUTHORS.md), gdy jest już w historii git albo w dokumentacji. Sposób dopisania: [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+**Kod** nie ma jeszcze wybranej licencji publicznej. Do decyzji zostają MIT, Apache-2.0 i AGPL-3.0. Do tego czasu obowiązuje identyfikator `LicenseRef-PW-Code-Undecided` ([LICENSE](LICENSE)): prawa zastrzeżone. Student Politechniki Warszawskiej korzysta z programu bezpłatnie na potrzeby studiów na Politechnice Warszawskiej.
+
+**Znak towarowy.** Nazwa MechanicsVR oznacza oficjalną, zweryfikowaną wersję laboratorium, którą Politechnika Warszawska będzie oferować odpłatnie na licencji PW. Fork nie może używać nazwy MechanicsVR jako wersji oficjalnej.
+
+**Pochodzenie.** Pomysł wizualizacji momentu bezwładności pochodzi z grantu dydaktycznego PW AR-LAB (prototyp „Inertia”). Nagrania głosu autora powstały w projekcie OMNIS2. Dokumentacja powstaje w ENHANCE Testbed (Erasmus+ European Universities). Przegląd treści dokumentacji: Maria Bogusz.
+
+Atrybucje czcionek, grafiki, modeli, dźwięku i zależności: [NOTICE](NOTICE).
 
 ## Anotacja
 
 Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
 
-Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
-
 Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi oznaczenia z art. 50 rozporządzenia (UE) 2024/1689.
+
+## License (English)
+
+Economic copyright in the program and the documentation is held by Politechnika Warszawska. The program is an employee work. The sole author is dr inż. Anna Sibilska, adiunkt at Instytut Mikromechaniki i Fotoniki, Wydział Mechatroniki.
+
+Documentation and tests are under CC BY-SA 4.0. The public license for the code is not chosen yet (`LicenseRef-PW-Code-Undecided` in [LICENSE](LICENSE)): all rights reserved, except that PW students may use the program free of charge for their studies at PW. No trademark license is granted. The name MechanicsVR denotes the official, content-verified version that PW will offer for a fee under a PW license. A fork may not present itself as the official MechanicsVR.
+
+The idea of visualising the moment of inertia comes from the PW teaching grant AR-LAB (prototype “Inertia”). The author’s recordings were made in the OMNIS2 project. Documentation is developed in ENHANCE Testbed (Erasmus+ European Universities). Content review of the documentation: Maria Bogusz.
 
 ## Co jest w laboratorium
 

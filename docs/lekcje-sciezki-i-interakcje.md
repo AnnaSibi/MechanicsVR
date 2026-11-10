@@ -8,7 +8,7 @@ Dokument do korekty ze studentami. Każdy krok ma **tę samą scenę i ten sam g
 
 Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się różnią. Pole *Korekta* pod kartą zostaw puste albo wpisz poprawkę.
 
-Źródło: `src/curriculum/module1.ts` … `module5.ts`. Autor: dr inż. Anna Sibilska · Konsultacja: Maria Bogusz.
+Źródło: `src/curriculum/module1.ts` … `module5.ts`. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacja modułów 1–5: Maria Bogusz.
 
 ## Legenda celów (silnik)
 

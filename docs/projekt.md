@@ -2,7 +2,7 @@
 
 Wirtualne laboratorium mechaniki ogólnej w przeglądarce i na goglach WebXR. Jeden program, pięć działów, trzy ścieżki narracji.
 
-**Autor:** dr inż. Anna Sibilska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
+**Autor:** dr inż. Anna Sibilska. **Prawa majątkowe:** Politechnika Warszawska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma. Dokumentacja: CC BY-SA 4.0 ([../LICENCJA.md](../LICENCJA.md)).
 
 Nota prawna i spis plików pomocniczych: [README.md](README.md). Mapa katalogów i stos: [architektura.md](architektura.md). Numeracja plików lekcji: [lekcje/README.md](lekcje/README.md).
 

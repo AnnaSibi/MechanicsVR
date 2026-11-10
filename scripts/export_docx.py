@@ -28,9 +28,9 @@ def load_steps(text: str) -> list[dict]:
 
 
 def credit(module_id: object) -> str:
-    author = "dr inż. Anna Sibilska"
+    author = "Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska"
     if module_id in (1, 2, 3, 4, 5):
-        return f"{author} · Konsultacja: Maria Bogusz"
+        return f"{author}. Konsultacja: Maria Bogusz"
     return author
 
 
