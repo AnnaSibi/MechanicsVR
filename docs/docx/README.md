@@ -3,7 +3,7 @@
 Każdy plik Word (A4 poziomo) ma tabelę: **Krok | Obiekty na scenie | Interakcja | Tekst objaśniający**.
 Gdy lekcja ma klucz `kroki` w pliku ćwiczeń, pod teorią jest druga tabela.
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacja modułów 1–5: Maria Bogusz. W pozostałych lekcjach stopka Word podaje samego autora. Dokumentacja: CC BY-SA 4.0.
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: przy modułach 1–5 Maria Bogusz, przy pozostałych lekcjach slot pusty. Dokumentacja: CC BY-SA 4.0. Kod: AGPL-3.0-only.
 
 | Plik | Dział | Treść |
 |---|---|---|

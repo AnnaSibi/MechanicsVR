@@ -2,11 +2,8 @@ MechanicsVR
 Copyright (c) 2026 Politechnika Warszawska
 Autor: dr inż. Anna Sibilska
 
-Ten plik zbiera atrybucje, których wymagałyby licencje zasobów osób trzecich.
-Przy wyborze Apache-2.0 na kod byłby to plik NOTICE z sekcji 4(d) tej licencji.
-Identyfikator kodu LicenseRef-PW-Code-Undecided takiego pliku nie wymaga;
-plik jest tu po to, żeby wybór licencji nie zgubił pochodzenia zasobów.
-
+Ten plik zbiera atrybucje zasobów osób trzecich.
+Kod programu: AGPL-3.0-only (LICENSE, LICENSES/AGPL-3.0-only.txt).
 Dokumentacja i testy: CC-BY-SA-4.0. Tekst w LICENSES/CC-BY-SA-4.0.txt.
 
 --------------------------------------------------------------------------------
@@ -38,8 +35,8 @@ Grafika, modele 3D, dźwięk
 
 public/favicon.svg
   Oryginalna grafika w repozytorium (osie i grot). Plik nie ma metadanych
-  obcego autora ani śladu zewnętrznego źródła. Prawa majątkowe: Politechnika
-  Warszawska, razem z programem, do czasu wyboru licencji kodu.
+  obcego autora ani śladu zewnętrznego źródła.   Prawa majątkowe: Politechnika
+  Warszawska, razem z programem, na licencji AGPL-3.0-only.
 
 Modele 3D
   W repozytorium nie ma plików glTF, GLB, STL, OBJ, FBX ani STEP.

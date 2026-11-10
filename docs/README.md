@@ -5,7 +5,7 @@ SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacja modułów 1–5: Maria Bogusz.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduły 1–5 — Maria Bogusz; pozostałe moduły — puste. Kod: AGPL-3.0-only. Dokumentacja: CC BY-SA 4.0.
 
 Dokumentacja jest na licencji CC BY-SA 4.0. Opis podziału licencji: [../LICENCJA.md](../LICENCJA.md).
 

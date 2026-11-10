@@ -10,6 +10,7 @@ title: Lekcja 7
 subtitle: "Pole skalarne i pole wektorowe"
 color: "#7dffb3"
 blurb: "Siatka φ = x, izopowierzchnia, pole F = (−y, x) i gradient jako strzałka wzrostu."
+konsultacjeStudenckie: ""
 kroki:
   - id: "7.1.01"
     section: "Pole skalarne"

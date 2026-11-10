@@ -11,6 +11,7 @@ title: Lekcja 8
 subtitle: "Dywergencja i rotacja pola"
 color: "#66f0ff"
 blurb: "Źródło i ściek czytają dywergencję barwą węzła, wir czyta rotację osobną strzałką."
+konsultacjeStudenckie: ""
 kroki:
   - id: "8.1.01"
     section: "Dywergencja"

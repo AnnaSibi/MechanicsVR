@@ -23,28 +23,32 @@ Studenci mogą zmieniać dokumentację i testy. Nie zmieniają kodu programu. Os
 
 ## Kod
 
-Publiczna licencja kodu **nie jest wybrana**. Kandydaci to MIT, Apache-2.0 i AGPL-3.0. Ten plik żadnego z nich nie przyjmuje.
+Publiczna licencja kodu to **GNU Affero General Public License, wersja 3, wyłącznie ta wersja** (SPDX `AGPL-3.0-only`). Pełny tekst: [LICENSE](LICENSE) i [LICENSES/AGPL-3.0-only.txt](LICENSES/AGPL-3.0-only.txt).
 
-Do czasu wyboru kod oznaczony jest identyfikatorem `LicenseRef-PW-Code-Undecided`. Tekst jest w [LICENSE](LICENSE) i w [LICENSES/LicenseRef-PW-Code-Undecided.txt](LICENSES/LicenseRef-PW-Code-Undecided.txt). W tym stanie prawa do programu są zastrzeżone, z jednym zezwoleniem: student Politechniki Warszawskiej korzysta z programu bezpłatnie na potrzeby studiów na Politechnice Warszawskiej.
+Nie wybrano wariantu „albo dowolna późniejsza wersja”. Przyszła licencja GNU nie zmienia sama warunków, na których Politechnika Warszawska udostępnia kod i na których udziela licencji komercyjnej.
 
-Dopóki obowiązuje ten identyfikator, Politechnika Warszawska zastrzega prawo do eksploracji tekstów i danych programu w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Dokumentacja na CC BY-SA 4.0 jest dostępna w zakresie, jaki daje ta licencja.
+Każdy może używać, studiować i zmieniać program na warunkach AGPL-3.0-only. Kto udostępnia zmienioną wersję przez sieć, udostępnia jej kod.
 
-Identyfikator nie jest licencją patentową i nie daje prawa do znaku towarowego.
+## Licencja podwójna
+
+Obok AGPL Politechnika Warszawska udziela **odpłatnej licencji komercyjnej** na oficjalną, zweryfikowaną wersję MechanicsVR. Ta licencja jest dla podmiotu, który chce używać programu poza obowiązkami AGPL, w szczególności bez udostępniania kodu zmienionej wersji działającej w sieci.
+
+Student Politechniki Warszawskiej korzysta z oficjalnej wersji bezpłatnie na potrzeby studiów na Politechnice Warszawskiej.
 
 ## Znak towarowy
 
-Nazwa **MechanicsVR** oznacza oficjalną wersję laboratorium po weryfikacji treści, oferowaną przez Politechnikę Warszawską odpłatnie, na licencji PW. Fork może zawierać kod i dokumentację w granicach ich licencji, ale nie może przedstawiać się jako oficjalna wersja MechanicsVR ani używać tej nazwy w tym charakterze.
+Nazwa **MechanicsVR** nie wchodzi w AGPL ani w CC BY-SA. Oznacza oficjalną wersję laboratorium po weryfikacji treści. Fork może zawierać kod i dokumentację w granicach ich licencji, ale nie może przedstawiać się jako oficjalna wersja MechanicsVR.
 
 ## Pochodzenie
 
 - Pomysł wizualizacji momentu bezwładności pochodzi z grantu dydaktycznego PW **AR-LAB** (prototyp „Inertia”).
 - Nagrania głosu autora, gdy są dołączone do wydania, powstały w projekcie **OMNIS2**.
 - Dokumentacja powstaje w **ENHANCE Testbed** (Erasmus+ European Universities).
-- Przegląd treści dokumentacji: **Maria Bogusz**. W sali i w podpisach modułów 1–5 jest to zapisane jako konsultacja. W pozostałych modułach konsultacji nie ma.
+- Konsultacje studenckie modułów 1–5: **Maria Bogusz**. Przy każdym pozostałym module slot „Konsultacje studenckie” jest pusty.
 
 ## Zasoby osób trzecich
 
-Czcionka `public/fonts/NotoSans.ttf` zostaje na SIL Open Font License 1.1. Nie wchodzi w CC BY-SA ani w identyfikator kodu. Pozostałe atrybucje: [NOTICE](NOTICE).
+Czcionka `public/fonts/NotoSans.ttf` zostaje na SIL Open Font License 1.1. Nie wchodzi w CC BY-SA ani w AGPL. Pozostałe atrybucje: [NOTICE](NOTICE).
 
 ## Układ REUSE
 

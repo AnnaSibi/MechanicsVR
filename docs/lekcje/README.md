@@ -23,45 +23,47 @@ Egzamin nie jest lekcją rozdziału: [00-egzamin-cwiczenia.yaml](00-egzamin-cwic
 
 Pole `id` wewnątrz YAML zostaje identyfikatorem sali. Od niego zależą banki w kodzie. Nazwa pliku go nie zastępuje.
 
+Pole `konsultacjeStudenckie` jest slotem konsultacji studenckich. Przy modułach 1–5 stoi Maria Bogusz. Przy pozostałych modułach pole jest puste i czeka na wpis.
+
 Wykaz lekcji matematyki, fizyki i statyki ma w pliku ćwiczeń co najmniej 12 kroków pod kluczem `kroki`. Rzut wektora i rozkład w bazie zostają jako lekcje 9 i 10 preliminariów matematycznych. Kinematyka i dynamika mają dotychczasowy układ.
 
-| Dokument | RR | Rozdział | LL | Lekcja |
-|---|---|---|---|---|
-| `01-preliminaria-matematyczne-01-wektor-w-2d` | 01 | preliminaria-matematyczne | 01 | wektor-w-2d |
-| `01-preliminaria-matematyczne-02-wektor-w-3d` | 01 | preliminaria-matematyczne | 02 | wektor-w-3d |
-| `01-preliminaria-matematyczne-03-iloczyn-skalarny` | 01 | preliminaria-matematyczne | 03 | iloczyn-skalarny |
-| `01-preliminaria-matematyczne-04-iloczyn-wektorowy` | 01 | preliminaria-matematyczne | 04 | iloczyn-wektorowy |
-| `01-preliminaria-matematyczne-05-iloczyn-mieszany` | 01 | preliminaria-matematyczne | 05 | iloczyn-mieszany |
-| `01-preliminaria-matematyczne-06-skalar-wektor-tensor` | 01 | preliminaria-matematyczne | 06 | skalar-wektor-tensor |
-| `01-preliminaria-matematyczne-07-pole-skalarne-i-wektorowe` | 01 | preliminaria-matematyczne | 07 | pole-skalarne-i-wektorowe |
-| `01-preliminaria-matematyczne-08-dywergencja-i-rotacja` | 01 | preliminaria-matematyczne | 08 | dywergencja-i-rotacja |
-| `01-preliminaria-matematyczne-09-rzut-wektora` | 01 | preliminaria-matematyczne | 09 | rzut-wektora |
-| `01-preliminaria-matematyczne-10-rozklad-w-bazie` | 01 | preliminaria-matematyczne | 10 | rozklad-w-bazie |
-| `02-preliminaria-fizyczne-01-sila-i-dynamika-newtona` | 02 | preliminaria-fizyczne | 01 | sila-i-dynamika-newtona |
-| `02-preliminaria-fizyczne-02-moment-i-ruch` | 02 | preliminaria-fizyczne | 02 | moment-i-ruch |
-| `02-preliminaria-fizyczne-03-energia-i-praca` | 02 | preliminaria-fizyczne | 03 | energia-i-praca |
-| `02-preliminaria-fizyczne-04-ped-sila-energia` | 02 | preliminaria-fizyczne | 04 | ped-sila-energia |
-| `02-preliminaria-fizyczne-05-pole-silowe-grawitacja` | 02 | preliminaria-fizyczne | 05 | pole-silowe-grawitacja |
-| `03-statyka-01-stopnie-swobody` | 03 | statyka | 01 | stopnie-swobody |
-| `03-statyka-02-reakcje-wiezy-podpory` | 03 | statyka | 02 | reakcje-wiezy-podpory |
-| `03-statyka-03-warunki-rownowagi` | 03 | statyka | 03 | warunki-rownowagi |
-| `03-statyka-04-redukcja-ukladu-sil` | 03 | statyka | 04 | redukcja-ukladu-sil |
-| `03-statyka-05-belka-i-reakcje` | 03 | statyka | 05 | belka-i-reakcje |
-| `03-statyka-06-most-dwuprzeslowy` | 03 | statyka | 06 | most-dwuprzeslowy |
-| `03-statyka-07-kratownice` | 03 | statyka | 07 | kratownice |
-| `03-statyka-08-rama` | 03 | statyka | 08 | rama |
-| `03-statyka-09-redukcja-w-3d` | 03 | statyka | 09 | redukcja-w-3d |
-| `03-statyka-10-rownowaga-w-3d` | 03 | statyka | 10 | rownowaga-w-3d |
-| `04-kinematyka-01-kinematyka-punktu` | 04 | kinematyka | 01 | kinematyka-punktu |
-| `04-kinematyka-02-ruch-krzywoliniowy` | 04 | kinematyka | 02 | ruch-krzywoliniowy |
-| `04-kinematyka-03-cialo-sztywne` | 04 | kinematyka | 03 | cialo-sztywne |
-| `04-kinematyka-04-rzut-ukosny` | 04 | kinematyka | 04 | rzut-ukosny |
-| `04-kinematyka-05-toczenie-i-icr` | 04 | kinematyka | 05 | toczenie-i-icr |
-| `05-dynamika-01-zasady-newtona` | 05 | dynamika | 01 | zasady-newtona |
-| `05-dynamika-02-ped-i-poped` | 05 | dynamika | 02 | ped-i-poped |
-| `05-dynamika-03-praca-i-energia` | 05 | dynamika | 03 | praca-i-energia |
-| `05-dynamika-04-moment-pedu` | 05 | dynamika | 04 | moment-pedu |
-| `05-dynamika-05-zderzenia` | 05 | dynamika | 05 | zderzenia |
+| Dokument | RR | Rozdział | LL | Lekcja | Konsultacje studenckie |
+|---|---|---|---|---|---|
+| `01-preliminaria-matematyczne-01-wektor-w-2d` | 01 | preliminaria-matematyczne | 01 | wektor-w-2d | Maria Bogusz |
+| `01-preliminaria-matematyczne-02-wektor-w-3d` | 01 | preliminaria-matematyczne | 02 | wektor-w-3d | Maria Bogusz |
+| `01-preliminaria-matematyczne-03-iloczyn-skalarny` | 01 | preliminaria-matematyczne | 03 | iloczyn-skalarny | Maria Bogusz |
+| `01-preliminaria-matematyczne-04-iloczyn-wektorowy` | 01 | preliminaria-matematyczne | 04 | iloczyn-wektorowy | Maria Bogusz |
+| `01-preliminaria-matematyczne-05-iloczyn-mieszany` | 01 | preliminaria-matematyczne | 05 | iloczyn-mieszany | Maria Bogusz |
+| `01-preliminaria-matematyczne-06-skalar-wektor-tensor` | 01 | preliminaria-matematyczne | 06 | skalar-wektor-tensor |  |
+| `01-preliminaria-matematyczne-07-pole-skalarne-i-wektorowe` | 01 | preliminaria-matematyczne | 07 | pole-skalarne-i-wektorowe |  |
+| `01-preliminaria-matematyczne-08-dywergencja-i-rotacja` | 01 | preliminaria-matematyczne | 08 | dywergencja-i-rotacja |  |
+| `01-preliminaria-matematyczne-09-rzut-wektora` | 01 | preliminaria-matematyczne | 09 | rzut-wektora |  |
+| `01-preliminaria-matematyczne-10-rozklad-w-bazie` | 01 | preliminaria-matematyczne | 10 | rozklad-w-bazie |  |
+| `02-preliminaria-fizyczne-01-sila-i-dynamika-newtona` | 02 | preliminaria-fizyczne | 01 | sila-i-dynamika-newtona |  |
+| `02-preliminaria-fizyczne-02-moment-i-ruch` | 02 | preliminaria-fizyczne | 02 | moment-i-ruch |  |
+| `02-preliminaria-fizyczne-03-energia-i-praca` | 02 | preliminaria-fizyczne | 03 | energia-i-praca |  |
+| `02-preliminaria-fizyczne-04-ped-sila-energia` | 02 | preliminaria-fizyczne | 04 | ped-sila-energia |  |
+| `02-preliminaria-fizyczne-05-pole-silowe-grawitacja` | 02 | preliminaria-fizyczne | 05 | pole-silowe-grawitacja |  |
+| `03-statyka-01-stopnie-swobody` | 03 | statyka | 01 | stopnie-swobody |  |
+| `03-statyka-02-reakcje-wiezy-podpory` | 03 | statyka | 02 | reakcje-wiezy-podpory |  |
+| `03-statyka-03-warunki-rownowagi` | 03 | statyka | 03 | warunki-rownowagi |  |
+| `03-statyka-04-redukcja-ukladu-sil` | 03 | statyka | 04 | redukcja-ukladu-sil |  |
+| `03-statyka-05-belka-i-reakcje` | 03 | statyka | 05 | belka-i-reakcje |  |
+| `03-statyka-06-most-dwuprzeslowy` | 03 | statyka | 06 | most-dwuprzeslowy |  |
+| `03-statyka-07-kratownice` | 03 | statyka | 07 | kratownice |  |
+| `03-statyka-08-rama` | 03 | statyka | 08 | rama |  |
+| `03-statyka-09-redukcja-w-3d` | 03 | statyka | 09 | redukcja-w-3d |  |
+| `03-statyka-10-rownowaga-w-3d` | 03 | statyka | 10 | rownowaga-w-3d |  |
+| `04-kinematyka-01-kinematyka-punktu` | 04 | kinematyka | 01 | kinematyka-punktu |  |
+| `04-kinematyka-02-ruch-krzywoliniowy` | 04 | kinematyka | 02 | ruch-krzywoliniowy |  |
+| `04-kinematyka-03-cialo-sztywne` | 04 | kinematyka | 03 | cialo-sztywne |  |
+| `04-kinematyka-04-rzut-ukosny` | 04 | kinematyka | 04 | rzut-ukosny |  |
+| `04-kinematyka-05-toczenie-i-icr` | 04 | kinematyka | 05 | toczenie-i-icr |  |
+| `05-dynamika-01-zasady-newtona` | 05 | dynamika | 01 | zasady-newtona |  |
+| `05-dynamika-02-ped-i-poped` | 05 | dynamika | 02 | ped-i-poped |  |
+| `05-dynamika-03-praca-i-energia` | 05 | dynamika | 03 | praca-i-energia |  |
+| `05-dynamika-04-moment-pedu` | 05 | dynamika | 04 | moment-pedu |  |
+| `05-dynamika-05-zderzenia` | 05 | dynamika | 05 | zderzenia |  |
 
 Każdy wiersz ma dwa pliki: `…-teoria.yaml` i `…-cwiczenia.yaml`. Sala dokleja klucz `kroki` na koniec lekcji. Gdy te kroki mają sekcję Ćwiczenia, karta lekcji dostaje przycisk Ćwiczenia. Przy lekcjach 1–5 ten przycisk nadal losuje bank z kodu. Wykaz matematyki, fizyki i statyki ma co najmniej dwanaście takich kroków. Kinematyka i dynamika nie mają jeszcze tej listy.
 

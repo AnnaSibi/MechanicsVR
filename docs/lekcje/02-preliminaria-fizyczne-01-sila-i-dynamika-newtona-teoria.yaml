@@ -8,6 +8,7 @@ title: Lekcja 1
 subtitle: "Siła i dynamika Newtona"
 color: "#7eb6ff"
 blurb: "Siła jako wektor, masa jako liczba oraz trzy zasady dynamiki punktu."
+konsultacjeStudenckie: ""
 kroki:
   - id: 28.0.00
     section: Wprowadzenie

@@ -8,7 +8,7 @@ Dokument do korekty ze studentami. Każdy krok ma **tę samą scenę i ten sam g
 
 Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się różnią. Pole *Korekta* pod kartą zostaw puste albo wpisz poprawkę.
 
-Źródło: `src/curriculum/module1.ts` … `module5.ts`. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacja modułów 1–5: Maria Bogusz.
+Źródło: `src/curriculum/module1.ts` … `module5.ts`. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduły 1–5 — Maria Bogusz; pozostałe moduły — puste.
 
 ## Legenda celów (silnik)
 
@@ -43,6 +43,8 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 - **Ścieżka C (Student+).** Język tomu: wersory, a⊗b i ślad, biwektor a∧b, Sarrus, iloczyn mieszany i orientacja trójki.
 
 ## Moduł 1 — Wektory w R²
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -1138,6 +1140,8 @@ _Korekta (A / B / C / interakcja):_
 ---
 
 ## Moduł 2 — Wektory w R³ i wersory
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -2650,6 +2654,8 @@ _Korekta (A / B / C / interakcja):_
 
 ## Moduł 3 — Iloczyn skalarny
 
+Konsultacje studenckie: Maria Bogusz
+
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `3.1.01` | 3.1 Intensywność | Skalowanie jako intensywność | explore | `continue` | przeczytaj i idź dalej. Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
@@ -3553,6 +3559,8 @@ _Korekta (A / B / C / interakcja):_
 
 ## Moduł 4 — Iloczyn wektorowy
 
+Konsultacje studenckie: Maria Bogusz
+
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `4.1.01` | 4.1 Antysymetria i a∧b | Macierz a⊗b | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
@@ -4391,6 +4399,8 @@ _Korekta (A / B / C / interakcja):_
 ---
 
 ## Moduł 5 — Iloczyn mieszany
+
+Konsultacje studenckie: Maria Bogusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|

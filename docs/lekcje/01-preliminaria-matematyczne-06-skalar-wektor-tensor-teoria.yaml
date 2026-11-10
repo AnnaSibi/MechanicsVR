@@ -8,6 +8,7 @@ title: Lekcja 6
 subtitle: "Skalar, wektor, tensor"
 color: "#ff9f43"
 blurb: "Skalar jako liczba, wektor jako strzałka, tensor rzędu drugiego jako tabelka na ściankach sześcianu."
+konsultacjeStudenckie: ""
 kroki:
   - id: 6.0.00
     section: "Skalar, wektor, tensor"

@@ -15,11 +15,14 @@ Prawa majątkowe: Politechnika Warszawska.
 
 Autor jest jeden. Pierwszy commit repozytorium (12 września 2026) jest podpisany imieniem Anna. Nie traktuję tego podpisu jako drugiej osoby.
 
-## Przegląd treści
+## Konsultacje studenckie
 
-| Osoba | Rola | Skąd wiadomo |
-|---|---|---|
-| Maria Bogusz | przegląd treści dokumentacji; konsultacja modułów 1–5 | podpis w dokumentacji sali i w `src/content/credits.ts` |
+Slot jest przy każdym module. Wpis jest tylko tam, gdzie konsultacja już jest. Puste miejsce zostaje do późniejszego uzupełnienia.
+
+| Moduły | Konsultacje studenckie |
+|---|---|
+| 1–5 (wektor w 2D, wektor w 3D, iloczyn skalarny, wektorowy i mieszany) | Maria Bogusz |
+| pozostałe | |
 
 ## Wkład studentów w dokumentację i testy
 

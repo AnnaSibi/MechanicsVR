@@ -8,6 +8,7 @@ title: Lekcja 2
 subtitle: Pęd i popęd
 color: "#ff9ff3"
 blurb: p = m v, F = dp/dt, zachowanie pędu układu izolowanego.
+konsultacjeStudenckie: ""
 kroki:
   - id: 13.1.01
     section: 13.2 Pęd

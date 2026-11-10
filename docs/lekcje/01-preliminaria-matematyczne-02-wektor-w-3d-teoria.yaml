@@ -8,6 +8,7 @@ subtitle: "Wektor w 3D"
 color: "#ffd166"
 dzial: I. Preliminaria matematyczne
 blurb: "Wektor w przestrzeni, układ prawoskrętny, wersory i, j, k oraz normalizacja."
+konsultacjeStudenckie: "Maria Bogusz"
 kroki:
   - id: 2.1.01
     section: 2.1 Układ R³

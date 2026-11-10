@@ -8,6 +8,7 @@ title: Lekcja 1
 subtitle: Kinematyka punktu
 color: "#54a0ff"
 blurb: Wektor wodzący r(t), tor i przesunięcie, prędkość styczna, przyspieszenie.
+konsultacjeStudenckie: ""
 kroki:
   - id: 9.1.01
     section: 9.1 Punkt

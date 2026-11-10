@@ -2,7 +2,7 @@
   "name": "mechanicsvr",
   "private": true,
   "version": "1.0.0",
-  "license": "LicenseRef-PW-Code-Undecided",
+  "license": "AGPL-3.0-only",
   "description": "Wirtualne laboratorium mechaniki ogólnej (WebXR): 35 lekcji w sali — preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika.",
   "type": "module",
   "scripts": {

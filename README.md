@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala prowadzi 35 lekcji w pięciu działach: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Lekcje czyta z plików YAML.
 
-**Autor:** dr inż. Anna Sibilska, adiunkt w Instytucie Mikromechaniki i Fotoniki, Wydział Mechatroniki, Politechnika Warszawska. **Prawa majątkowe:** Politechnika Warszawska. **Konsultacja modułów 1–5:** Maria Bogusz. W pozostałych modułach konsultacji nie ma.
+**Autor:** dr inż. Anna Sibilska, adiunkt w Instytucie Mikromechaniki i Fotoniki, Wydział Mechatroniki, Politechnika Warszawska. **Prawa majątkowe:** Politechnika Warszawska. **Konsultacje studenckie:** przy modułach 1–5 Maria Bogusz. Przy pozostałych modułach slot jest pusty.
 
 ## Licencja
 
@@ -15,11 +15,13 @@ Program jest utworem pracowniczym. Autor jest jeden. Podmiot praw majątkowych t
 
 **Dokumentacja i testy** są na licencji [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Studenci mogą zmieniać dokumentację i testy. Nie zmieniają kodu. Wkład dopisuje się w [AUTHORS.md](AUTHORS.md), gdy jest już w historii git albo w dokumentacji. Sposób dopisania: [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-**Kod** nie ma jeszcze wybranej licencji publicznej. Do decyzji zostają MIT, Apache-2.0 i AGPL-3.0. Do tego czasu obowiązuje identyfikator `LicenseRef-PW-Code-Undecided` ([LICENSE](LICENSE)): prawa zastrzeżone. Student Politechniki Warszawskiej korzysta z programu bezpłatnie na potrzeby studiów na Politechnice Warszawskiej.
+**Kod** jest na licencji [GNU AGPL w wersji 3, wyłącznie tej wersji](LICENSE) (SPDX `AGPL-3.0-only`). Tekst licencji jest też w [LICENSES/AGPL-3.0-only.txt](LICENSES/AGPL-3.0-only.txt). Nie ma klauzuli „albo dowolna późniejsza wersja”: przyszła licencja GNU nie zmienia sama warunków tego udostępnienia.
 
-**Znak towarowy.** Nazwa MechanicsVR oznacza oficjalną, zweryfikowaną wersję laboratorium, którą Politechnika Warszawska będzie oferować odpłatnie na licencji PW. Fork nie może używać nazwy MechanicsVR jako wersji oficjalnej.
+**Licencja podwójna.** Obok AGPL Politechnika Warszawska udziela odpłatnej licencji komercyjnej na oficjalną, zweryfikowaną wersję MechanicsVR. Ta licencja jest dla podmiotu, który chce używać programu poza obowiązkami AGPL, w szczególności bez udostępniania kodu zmienionej wersji działającej w sieci. Student Politechniki Warszawskiej korzysta z oficjalnej wersji bezpłatnie na potrzeby studiów na Politechnice Warszawskiej.
 
-**Pochodzenie.** Pomysł wizualizacji momentu bezwładności pochodzi z grantu dydaktycznego PW AR-LAB (prototyp „Inertia”). Nagrania głosu autora powstały w projekcie OMNIS2. Dokumentacja powstaje w ENHANCE Testbed (Erasmus+ European Universities). Przegląd treści dokumentacji: Maria Bogusz.
+**Znak towarowy.** Nazwa MechanicsVR nie wchodzi w AGPL. Oznacza oficjalną, zweryfikowaną wersję laboratorium. Fork nie może przedstawiać się jako oficjalna wersja MechanicsVR.
+
+**Pochodzenie.** Pomysł wizualizacji momentu bezwładności pochodzi z grantu dydaktycznego PW AR-LAB (prototyp „Inertia”). Nagrania głosu autora powstały w projekcie OMNIS2. Dokumentacja powstaje w ENHANCE Testbed (Erasmus+ European Universities). Konsultacje studenckie modułów 1–5: Maria Bogusz.
 
 Atrybucje czcionek, grafiki, modeli, dźwięku i zależności: [NOTICE](NOTICE).
 
@@ -33,9 +35,9 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 
 Economic copyright in the program and the documentation is held by Politechnika Warszawska. The program is an employee work. The sole author is dr inż. Anna Sibilska, adiunkt at Instytut Mikromechaniki i Fotoniki, Wydział Mechatroniki.
 
-Documentation and tests are under CC BY-SA 4.0. The public license for the code is not chosen yet (`LicenseRef-PW-Code-Undecided` in [LICENSE](LICENSE)): all rights reserved, except that PW students may use the program free of charge for their studies at PW. No trademark license is granted. The name MechanicsVR denotes the official, content-verified version that PW will offer for a fee under a PW license. A fork may not present itself as the official MechanicsVR.
+Documentation and tests are under CC BY-SA 4.0. The code is under the GNU Affero General Public License version 3 only (`AGPL-3.0-only`, [LICENSE](LICENSE)), not “or any later version”. Politechnika Warszawska also offers a paid commercial license for the official, content-verified MechanicsVR, for use outside the AGPL obligations. PW students may use that official version free of charge for their studies at PW. The MechanicsVR mark is not covered by the AGPL. A fork may not present itself as the official MechanicsVR.
 
-The idea of visualising the moment of inertia comes from the PW teaching grant AR-LAB (prototype “Inertia”). The author’s recordings were made in the OMNIS2 project. Documentation is developed in ENHANCE Testbed (Erasmus+ European Universities). Content review of the documentation: Maria Bogusz.
+The idea of visualising the moment of inertia comes from the PW teaching grant AR-LAB (prototype “Inertia”). The author’s recordings were made in the OMNIS2 project. Documentation is developed in ENHANCE Testbed (Erasmus+ European Universities). Student consultations for modules 1–5: Maria Bogusz. The slot is empty for every other module.
 
 ## Co jest w laboratorium
 

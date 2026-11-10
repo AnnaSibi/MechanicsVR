@@ -8,6 +8,7 @@ title: Lekcja 3
 subtitle: Praca i energia
 color: "#00d2d3"
 blurb: δW = F · dr, energia kinetyczna i potencjalna, zachowanie E_k + E_p.
+konsultacjeStudenckie: ""
 kroki:
   - id: 14.1.01
     section: 14.3 Energia
