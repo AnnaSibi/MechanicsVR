@@ -27,11 +27,27 @@ def load_steps(text: str) -> list[dict]:
     return data.get("kroki") or []
 
 
-def credit(module_id: object) -> str:
-    author = "dr inż. Anna Sibilska"
-    if module_id in (1, 2, 3, 4, 5):
-        return f"{author} · Konsultacja: Maria Bogusz"
-    return author
+def consultation_names(value: object) -> str:
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, list):
+        names: list[str] = []
+        for item in value:
+            if isinstance(item, str) and item.strip():
+                names.append(item.strip())
+            elif isinstance(item, dict):
+                name = str(item.get("imie") or "").strip()
+                if name:
+                    names.append(name)
+        return ", ".join(names)
+    return ""
+
+
+def credit(data: dict) -> str:
+    author = "Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska"
+    name = consultation_names(data.get("konsultacjeStudenckie"))
+    slot = f"Konsultacje studenckie: {name}" if name else "Konsultacje studenckie:"
+    return f"{author}. {slot}"
 
 
 def narr_text(narration) -> str:
@@ -125,7 +141,10 @@ def lesson_rows(steps: list[dict]) -> list[list[str]]:
             [
                 f"{index}. {step.get('title', '')}\n{step.get('id', '')}",
                 objects(step.get("scene") or {}),
-                interaction(step.get("goal") or {}),
+                (
+                    (str(step.get("goalLabel")).strip() + ". " if str(step.get("goalLabel") or "").strip() else "")
+                    + interaction(step.get("goal") or {})
+                ),
                 narr_text(step.get("narration")),
             ]
         )
@@ -152,7 +171,7 @@ def write_doc(teoria_path: Path) -> None:
     run = title.add_run(f"{data.get('dzial', '')} · {data.get('title', '')} · {data.get('subtitle', '')}")
     run.bold = True
     run.font.size = Pt(16)
-    meta = doc.add_paragraph(credit(data.get("id")))
+    meta = doc.add_paragraph(credit(data))
     meta.runs[0].italic = True
     if data.get("blurb"):
         doc.add_paragraph(str(data["blurb"]))
@@ -187,7 +206,7 @@ def readme(rows: list[tuple[str, str, str]]) -> str:
         "Każdy plik Word (A4 poziomo) ma tabelę: **Krok | Obiekty na scenie | Interakcja | Tekst objaśniający**.",
         "Gdy lekcja ma klucz `kroki` w pliku ćwiczeń, pod teorią jest druga tabela.",
         "",
-        "Autor: dr inż. Anna Sibilska. Konsultacja modułów 1–5: Maria Bogusz. W pozostałych lekcjach stopka Word podaje samego autora.",
+        "Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: przy modułach 1–5 Maria Bogusz, przy pozostałych lekcjach slot pusty. Dokumentacja: CC BY-SA 4.0. Kod: AGPL-3.0-only.",
         "",
         "| Plik | Dział | Treść |",
         "|---|---|---|",

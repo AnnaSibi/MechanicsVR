@@ -1,6 +1,6 @@
 import { parse } from 'yaml'
 import type { Vec3 } from '../lib/vec'
-import type { Goal, ModuleDef, ModuleId, Narration, PathId, SceneSpec, Step } from './types'
+import type { Goal, ModuleDef, ModuleId, Narration, PathId, SceneSpec, Step, StudentConsultation } from './types'
 import { LESSON_IDS } from './types'
 
 const MODULE_IDS: ModuleId[] = LESSON_IDS
@@ -21,6 +21,7 @@ const GOAL_TYPES = new Set([
   'orientation',
   'toggle-antisym',
   'moved-both',
+  'moved-any',
   'area-extrema',
   'swap-cross',
   'triple-volume',
@@ -129,9 +130,11 @@ export function parseStep(raw: unknown, file: string, index: number): Step {
     goal,
   }
   const hint = optText(s.hint)
+  const goalLabel = optText(s.goalLabel)
   const wrongText = optText(s.wrongText ?? s.po_bledzie)
   const expectedText = optText(s.expectedText ?? s.oczekiwane)
   if (hint) step.hint = hint
+  if (goalLabel) step.goalLabel = goalLabel
   if (wrongText) step.wrongText = wrongText
   if (expectedText) step.expectedText = expectedText
   if (s.celebrate === true) step.celebrate = true
@@ -169,6 +172,35 @@ export function stepsFromKroki(text: string, file: string): Step[] {
   return list.map((item, i) => parseStep(item, file, i))
 }
 
+function consultationFromRecord(item: Record<string, unknown>): StudentConsultation | null {
+  const imie = typeof item.imie === 'string' ? item.imie.trim() : ''
+  if (!imie) return null
+  const notatka = typeof item.notatka === 'string' ? item.notatka.trim() : ''
+  return notatka ? { imie, notatka } : { imie }
+}
+
+/** Napis zostaje jedną osobą. Lista obiektów `{ imie, notatka? }` dopisuje kolejne. */
+export function parseStudentConsultations(value: unknown): StudentConsultation[] {
+  if (typeof value === 'string') {
+    const imie = value.trim()
+    return imie ? [{ imie }] : []
+  }
+  if (!Array.isArray(value)) return []
+  const people: StudentConsultation[] = []
+  for (const item of value) {
+    if (typeof item === 'string') {
+      const imie = item.trim()
+      if (imie) people.push({ imie })
+      continue
+    }
+    if (item && typeof item === 'object' && !Array.isArray(item)) {
+      const person = consultationFromRecord(item as Record<string, unknown>)
+      if (person) people.push(person)
+    }
+  }
+  return people
+}
+
 export function parseKursDocument(text: string, file: string): ModuleDef {
   const doc = rec(parse(text), file, 'plik')
   const id = doc.id
@@ -192,6 +224,7 @@ export function parseKursDocument(text: string, file: string): ModuleDef {
     color: asString(doc.color, file, 'color'),
     dzial: optText(doc.dzial),
     blurb: optText(doc.blurb),
+    konsultacjeStudenckie: parseStudentConsultations(doc.konsultacjeStudenckie),
     hasPractice,
     steps,
   }

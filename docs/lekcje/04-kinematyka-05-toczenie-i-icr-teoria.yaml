@@ -8,32 +8,8 @@ title: Lekcja 5
 subtitle: Toczenie i ICR
 color: "#686de0"
 blurb: v_C = ω R, styk stoi, v_szczyt = 2 v_C, zadanie toczenia krok po kroku.
+konsultacjeStudenckie: ""
 kroki:
-  - id: 20.1.01
-    section: 20.1 Toczenie
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 20.1.02
     section: 20.1 Toczenie
     title: Środek jedzie, koło się kręci

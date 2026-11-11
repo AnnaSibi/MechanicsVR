@@ -1,11 +1,15 @@
+import { Billboard, Text } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { BufferAttribute, BufferGeometry, DoubleSide, Quaternion, Vector3 } from 'three'
 import type { PairRef, SarrusKind, SolidKind, TripleRef } from '../curriculum/types'
 import {
   add,
   cross,
+  dot,
+  fmt,
   length,
+  scale,
   projectOnDir,
   sarrusCrossMinus,
   sarrusCrossPlus,
@@ -14,10 +18,13 @@ import {
   type Vec3,
 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
+import { FONT } from './font'
 import { AXIS, lookAlong, v3 } from './math3'
+import { bivectorAxes } from './bivectorAxes'
+import { OrientedEdges } from './orientedEdges'
 import { VectorArrow } from './VectorArrow'
 import { WorldLabel } from './WorldLabel'
-import { usePointDrag } from './Interactives'
+import { TENSOR_ANCHOR, usePointDrag } from './Interactives'
 
 function poseVec(pose?: Pose): Vec3 {
   if (!pose) return [0, 0, 0]
@@ -110,41 +117,48 @@ function useParallelepipedGeometry(
   return geometry
 }
 
+function pairCorners(a: Pose, b: Pose): [Vector3, Vector3, Vector3, Vector3] {
+  const o = poseOrigin(a)
+  const ua = poseVec(a)
+  const vb = poseVec(b)
+  return [v3(o), v3(add(o, ua)), v3(add(o, add(ua, vb))), v3(add(o, vb))]
+}
+
 export function ParallelogramFill({
   spec,
   poses,
   color,
   opacity = 0.28,
+  arrows = false,
 }: {
   spec: PairRef
   poses: Record<string, Pose>
   color?: string
   opacity?: number
+  arrows?: boolean
 }) {
   const a = poses[spec.aId]
   const b = poses[spec.bId]
-  const o = poseOrigin(a)
-  const ua = poseVec(a)
-  const vb = poseVec(b)
-  const p0 = v3(o)
-  const p1 = v3(add(o, ua))
-  const p2 = v3(add(o, add(ua, vb)))
-  const p3 = v3(add(o, vb))
+  const [p0, p1, p2, p3] = a && b ? pairCorners(a, b) : [new Vector3(), new Vector3(), new Vector3(), new Vector3()]
   const geometry = useQuadGeometry(p0, p1, p2, p3)
   if (!a || !b) return null
+  const corners = pairCorners(a, b)
   const fill = color ?? spec.color ?? '#ff8ad4'
   return (
-    <mesh geometry={geometry} raycast={() => null}>
-      <meshStandardMaterial
-        color={fill}
-        emissive={fill}
-        emissiveIntensity={0.22}
-        transparent
-        opacity={opacity}
-        side={DoubleSide}
-        depthWrite={false}
-      />
-    </mesh>
+    <group>
+      <mesh geometry={geometry} raycast={() => null}>
+        <meshStandardMaterial
+          color={fill}
+          emissive={fill}
+          emissiveIntensity={0.22}
+          transparent
+          opacity={opacity}
+          side={DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+      {arrows && <OrientedEdges corners={corners} />}
+    </group>
   )
 }
 
@@ -175,13 +189,15 @@ export function ParallelepipedFill({
   const ABC = v3(add(o, add(add(a, b), c)))
   const geometry = useParallelepipedGeometry(O, A, B, C, AB, AC, BC, ABC)
   if (!aP || !bP || !cP) return null
-  const fill = color ?? (hot ? '#9af7ff' : '#66f0ff')
+  const signed = scalarTriple(poseVec(aP), poseVec(bP), poseVec(cP))
+  const fill = color ?? (signed < -0.05 ? '#3d8dff' : '#ff3b4e')
+  const glow = color ? 0.2 : signed < -0.05 ? 0.85 : signed > 0.05 ? 0.55 : 0.12
   return (
     <mesh geometry={geometry} raycast={() => null}>
       <meshStandardMaterial
         color={fill}
         emissive={fill}
-        emissiveIntensity={hot ? 0.62 : 0.16}
+        emissiveIntensity={hot ? Math.max(glow, 0.5) : glow}
         transparent
         opacity={hot ? 0.38 : 0.18}
         side={DoubleSide}
@@ -191,32 +207,39 @@ export function ParallelepipedFill({
   )
 }
 
-function ShadowFace({
+function ShadowFaceMesh({
   pts,
   color,
-  id,
-  onTouch,
+  hot,
+  clickable,
+  onClick,
 }: {
   pts: Vector3[]
   color: string
-  id: string
-  onTouch: (id: string) => void
+  hot: boolean
+  clickable: boolean
+  onClick?: () => void
 }) {
   const geometry = useQuadGeometry(pts[0], pts[1], pts[2], pts[3])
   return (
     <mesh
       geometry={geometry}
-      onClick={(e) => {
-        e.stopPropagation()
-        onTouch(id)
-      }}
+      raycast={clickable ? undefined : () => null}
+      onClick={
+        clickable && onClick
+          ? (e) => {
+              e.stopPropagation()
+              onClick()
+            }
+          : undefined
+      }
     >
       <meshStandardMaterial
         color={color}
         emissive={color}
-        emissiveIntensity={0.45}
+        emissiveIntensity={hot ? 0.55 : 0.12}
         transparent
-        opacity={0.38}
+        opacity={hot ? 0.5 : 0.14}
         side={DoubleSide}
         depthWrite={false}
       />
@@ -224,23 +247,256 @@ function ShadowFace({
   )
 }
 
-export function FaceShadows({ spec, poses }: { spec: PairRef; poses: Record<string, Pose> }) {
-  const touch = useSession((s) => s.touch)
+/** Czworościan o wierzchołkach O, A, B, C. */
+export function TetrahedronFill({ spec, poses }: { spec: TripleRef; poses: Record<string, Pose> }) {
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
+  const cP = poses[spec.cId]
+  const o = poseOrigin(aP)
+  const O = v3(o)
+  const A = v3(add(o, poseVec(aP)))
+  const B = v3(add(o, poseVec(bP)))
+  const C = v3(add(o, poseVec(cP)))
+  const geometry = useTetraGeometry(O, A, B, C)
+  const edges = useMemo(() => {
+    if (!aP || !bP || !cP) return []
+    return [
+      [O, A],
+      [O, B],
+      [O, C],
+      [A, B],
+      [A, C],
+      [B, C],
+    ] as [Vector3, Vector3][]
+  }, [aP, bP, cP, O, A, B, C])
+  if (!aP || !bP || !cP) return null
+  const signed = scalarTriple(poseVec(aP), poseVec(bP), poseVec(cP))
+  const fill = signed < -0.05 ? '#3d8dff' : '#ff3b4e'
+  return (
+    <group>
+      <mesh geometry={geometry} raycast={() => null}>
+        <meshStandardMaterial color={fill} emissive={fill} emissiveIntensity={0.4} transparent opacity={0.22} side={DoubleSide} depthWrite={false} />
+      </mesh>
+      {edges.map(([from, to], i) => {
+        const dir = to.clone().sub(from)
+        const len = dir.length()
+        if (len < 1e-4) return null
+        const mid = from.clone().add(to).multiplyScalar(0.5)
+        return (
+          <mesh key={`e${i}`} position={mid} quaternion={lookAlong(dir)} raycast={() => null}>
+            <cylinderGeometry args={[0.02, 0.02, len, 8]} />
+            <meshStandardMaterial color="#f8fafc" emissive="#f8fafc" emissiveIntensity={0.25} />
+          </mesh>
+        )
+      })}
+    </group>
+  )
+}
+
+type WallId = 'yz' | 'xz' | 'xy'
+
+function boardNum(n: number): string {
+  const rounded = Math.round(n * 100) / 100
+  const neg = rounded < -0.0005
+  const mag = Math.abs(rounded)
+  const body = Math.abs(mag - Math.round(mag)) < 0.001 ? String(Math.round(mag)) : String(Math.round(mag * 100) / 100)
+  return neg ? `−${body}` : body
+}
+
+function MinorCard({
+  anchor,
+  color,
+  title,
+  headers,
+  cells,
+  detLine,
+  areaLine,
+  dimmed,
+}: {
+  anchor: [number, number, number]
+  color: string
+  title: string
+  headers: [string, string]
+  cells: [string, string, string, string]
+  detLine: string
+  areaLine: string
+  dimmed: boolean
+}) {
+  const ink = dimmed ? '#94a3b8' : '#f8fafc'
+  const head = dimmed ? '#64748b' : color
+  const spots: [number, number, string][] = [
+    [-0.4, 0.16, cells[0]],
+    [0.4, 0.16, cells[1]],
+    [-0.4, -0.2, cells[2]],
+    [0.4, -0.2, cells[3]],
+  ]
+  return (
+    <Billboard position={anchor} follow>
+      <group raycast={() => null}>
+        <mesh position={[0, 0, -0.04]} renderOrder={3}>
+          <planeGeometry args={[2.05, 1.72]} />
+          <meshBasicMaterial color={color} transparent opacity={dimmed ? 0.28 : 0.95} depthWrite={false} />
+        </mesh>
+        <mesh position={[0, 0, -0.02]} renderOrder={3}>
+          <planeGeometry args={[1.92, 1.58]} />
+          <meshBasicMaterial color="#0b1220" transparent opacity={dimmed ? 0.55 : 0.92} depthWrite={false} />
+        </mesh>
+        <Text position={[0, 0.58, 0.02]} font={FONT} fontSize={0.15} color={head} anchorX="center" anchorY="middle" outlineWidth={0.012} outlineColor="#07090f">
+          {title}
+        </Text>
+        <Text position={[-0.4, 0.38, 0.02]} font={FONT} fontSize={0.12} color={head} anchorX="center" anchorY="middle" outlineWidth={0.01} outlineColor="#07090f">
+          {headers[0]}
+        </Text>
+        <Text position={[0.4, 0.38, 0.02]} font={FONT} fontSize={0.12} color={head} anchorX="center" anchorY="middle" outlineWidth={0.01} outlineColor="#07090f">
+          {headers[1]}
+        </Text>
+        {spots.map(([x, y, label], index) => (
+          <group key={index} position={[x, y, 0]}>
+            <mesh position={[0, 0, 0]} renderOrder={4}>
+              <planeGeometry args={[0.74, 0.3]} />
+              <meshBasicMaterial color={dimmed ? '#1e293b' : '#132033'} transparent opacity={0.95} depthWrite={false} />
+            </mesh>
+            <Text position={[0, 0, 0.02]} font={FONT} fontSize={0.13} color={ink} anchorX="center" anchorY="middle" outlineWidth={0.01} outlineColor="#07090f">
+              {label}
+            </Text>
+          </group>
+        ))}
+        <Text position={[0, -0.48, 0.02]} font={FONT} fontSize={0.11} color={ink} anchorX="center" anchorY="middle" maxWidth={1.85} textAlign="center" outlineWidth={0.008} outlineColor="#07090f">
+          {detLine}
+        </Text>
+        <Text position={[0, -0.68, 0.02]} font={FONT} fontSize={0.12} color={head} anchorX="center" anchorY="middle" maxWidth={1.85} textAlign="center" outlineWidth={0.008} outlineColor="#07090f">
+          {areaLine}
+        </Text>
+      </group>
+    </Billboard>
+  )
+}
+
+export function FaceShadows({
+  spec,
+  poses,
+  minors = false,
+  focus = 'all',
+}: {
+  spec: PairRef
+  poses: Record<string, Pose>
+  minors?: boolean
+  focus?: WallId | 'all'
+}) {
+  const touch = useSession((s) => s.touch)
+  const goalKey = useSession((s) => {
+    const goal = s.step().goal
+    if (goal.type === 'touch') return goal.id
+    if (goal.type === 'touch-all' || goal.type === 'touch-any') return goal.ids.join('|')
+    return ''
+  })
+  const aP = poses[spec.aId]
+  const bP = poses[spec.bId]
+  if (!aP || !bP) return null
   const o = poseOrigin(aP)
   const a = poseVec(aP)
   const b = poseVec(bP)
   const corners = [o, add(o, a), add(o, add(a, b)), add(o, b)]
-  const yz = corners.map((p) => v3([0, p[1], p[2]]))
-  const xz = corners.map((p) => v3([p[0], 0, p[2]]))
-  const xy = corners.map((p) => v3([p[0], p[1], 0]))
-  if (!aP || !bP) return null
+  const project = (drop: 0 | 1 | 2) => corners.map((p) => v3(p.map((value, axis) => (axis === drop ? 0 : value)) as Vec3))
+  const yz = project(0)
+  const xz = project(1)
+  const xy = project(2)
+  const ax = a[0]
+  const ay = a[1]
+  const az = a[2]
+  const bx = b[0]
+  const by = b[1]
+  const bz = b[2]
+  const detYZ = ay * bz - az * by
+  const detXZ = ax * bz - az * bx
+  const detXY = ax * by - ay * bx
+  const faces: {
+    id: WallId
+    pts: Vector3[]
+    color: string
+    anchor: [number, number, number]
+    labelAt: [number, number, number]
+    title: string
+    headers: [string, string]
+    cells: [string, string, string, string]
+    detLine: string
+    areaLine: string
+    area: number
+  }[] = [
+    {
+      id: 'yz',
+      pts: yz,
+      color: AXIS.x,
+      anchor: [0.42, 2.2, 4.05],
+      labelAt: [0.42, (yz[0].y + yz[1].y + yz[2].y + yz[3].y) / 4, (yz[0].z + yz[1].z + yz[2].z + yz[3].z) / 4],
+      title: 'minor YZ',
+      headers: ['Y', 'Z'],
+      cells: [`aᵧ=${boardNum(ay)}`, `a_z=${boardNum(az)}`, `bᵧ=${boardNum(by)}`, `b_z=${boardNum(bz)}`],
+      detLine: `det = ${boardNum(ay)}·${boardNum(bz)} − ${boardNum(az)}·${boardNum(by)} = ${boardNum(detYZ)}`,
+      areaLine: `pole cienia = (a×b)ₓ = ${boardNum(detYZ)}`,
+      area: detYZ,
+    },
+    {
+      id: 'xz',
+      pts: xz,
+      color: AXIS.y,
+      anchor: [3.85, 0.42, 3.55],
+      labelAt: [(xz[0].x + xz[1].x + xz[2].x + xz[3].x) / 4, 0.42, (xz[0].z + xz[1].z + xz[2].z + xz[3].z) / 4],
+      title: 'minor XZ',
+      headers: ['X', 'Z'],
+      cells: [`aₓ=${boardNum(ax)}`, `a_z=${boardNum(az)}`, `bₓ=${boardNum(bx)}`, `b_z=${boardNum(bz)}`],
+      detLine: `det = ${boardNum(ax)}·${boardNum(bz)} − ${boardNum(az)}·${boardNum(bx)} = ${boardNum(detXZ)}`,
+      areaLine: `pole cienia = −det = (a×b)ᵧ = ${boardNum(-detXZ)}`,
+      area: -detXZ,
+    },
+    {
+      id: 'xy',
+      pts: xy,
+      color: AXIS.z,
+      anchor: [3.45, 3.9, 0.42],
+      labelAt: [(xy[0].x + xy[1].x + xy[2].x + xy[3].x) / 4, (xy[0].y + xy[1].y + xy[2].y + xy[3].y) / 4, 0.42],
+      title: 'minor XY',
+      headers: ['X', 'Y'],
+      cells: [`aₓ=${boardNum(ax)}`, `aᵧ=${boardNum(ay)}`, `bₓ=${boardNum(bx)}`, `bᵧ=${boardNum(by)}`],
+      detLine: `det = ${boardNum(ax)}·${boardNum(by)} − ${boardNum(ay)}·${boardNum(bx)} = ${boardNum(detXY)}`,
+      areaLine: `pole cienia = (a×b)_z = ${boardNum(detXY)}`,
+      area: detXY,
+    },
+  ]
   return (
     <group>
-      <ShadowFace pts={yz} color={AXIS.x} id="shadow-yz" onTouch={touch} />
-      <ShadowFace pts={xz} color={AXIS.y} id="shadow-xz" onTouch={touch} />
-      <ShadowFace pts={xy} color={AXIS.z} id="shadow-xy" onTouch={touch} />
+      {faces.map((f) => {
+        const hot = !minors || focus === 'all' || focus === f.id
+        const clickable = goalKey.split('|').includes(`shadow-${f.id}`)
+        return (
+          <group key={f.id}>
+            <ShadowFaceMesh
+              pts={f.pts}
+              color={f.color}
+              hot={hot}
+              clickable={clickable}
+              onClick={() => touch(`shadow-${f.id}`)}
+            />
+            {minors && (
+              <>
+                <WorldLabel position={f.labelAt} color={hot ? f.color : '#64748b'} fontSize={hot ? 0.2 : 0.14}>
+                  {`pole = ${boardNum(f.area)}`}
+                </WorldLabel>
+                <MinorCard
+                  anchor={f.anchor}
+                  color={f.color}
+                  title={f.title}
+                  headers={f.headers}
+                  cells={f.cells}
+                  detLine={f.detLine}
+                  areaLine={f.areaLine}
+                  dimmed={!hot}
+                />
+              </>
+            )}
+          </group>
+        )
+      })}
     </group>
   )
 }
@@ -292,6 +548,86 @@ export function LiveCross({
   )
 }
 
+const COMPONENT_AXES = [
+  { i: 0 as const, name: 'x', sub: 'ₓ', color: AXIS.x },
+  { i: 1 as const, name: 'y', sub: 'ᵧ', color: AXIS.y },
+  { i: 2 as const, name: 'z', sub: '_z', color: AXIS.z },
+]
+
+function compLabel(n: number): string {
+  const mag = Math.abs(n)
+  const digits = mag < 0.005 ? 0 : mag < 1 ? 2 : Math.abs(n - Math.round(n)) < 0.05 ? 0 : 1
+  return fmt(n, digits).replace('-', '−')
+}
+
+function ComponentCard({
+  letter,
+  color,
+  value,
+  y,
+}: {
+  letter: string
+  color: string
+  value: Vec3
+  y: number
+}) {
+  return (
+    <group position={[0, y, 0]}>
+      <mesh position={[-1.35, -0.22, -0.06]}>
+        <boxGeometry args={[2.55, 1.42, 0.03]} />
+        <meshStandardMaterial color="#0c1422" transparent opacity={0.78} />
+      </mesh>
+      <WorldLabel position={[-1.2, 0.26, 0.04]} fontSize={0.15} color={color}>
+        {`${letter} = (${compLabel(value[0])}, ${compLabel(value[1])}, ${compLabel(value[2])})`}
+      </WorldLabel>
+      {COMPONENT_AXES.map((axis, index) => {
+        const component = value[axis.i] ?? 0
+        const quiet = Math.abs(component) < 0.05
+        const len = quiet ? 0.14 : Math.min(1.55, Math.abs(component) * 0.3)
+        const row = -0.12 - index * 0.32
+        return (
+          <group key={axis.name} position={[0, row, 0]}>
+            <mesh position={[-0.72 - len / 2, 0, 0]}>
+              <boxGeometry args={[len, 0.09, 0.045]} />
+              <meshStandardMaterial
+                color={axis.color}
+                emissive={axis.color}
+                emissiveIntensity={quiet ? 0.05 : 0.4}
+                transparent
+                opacity={quiet ? 0.28 : 0.95}
+              />
+            </mesh>
+            <WorldLabel position={[-0.22, 0, 0.05]} fontSize={0.12} color={axis.color}>
+              {`${letter}${axis.sub}=${compLabel(component)}`}
+            </WorldLabel>
+          </group>
+        )
+      })}
+    </group>
+  )
+}
+
+/** Lewa karta: u góry a, u dołu b. Odbicie tablicy a⊗b stojącej po prawej. */
+export function ComponentPanel({
+  poses,
+  aId,
+  bId,
+}: {
+  poses: Record<string, Pose>
+  aId: string
+  bId: string
+}) {
+  const a = poses[aId]
+  const b = poses[bId]
+  if (!a || !b) return null
+  return (
+    <group position={[-TENSOR_ANCHOR[0], TENSOR_ANCHOR[1], TENSOR_ANCHOR[2]]}>
+      <ComponentCard letter="a" color="#ffd166" value={poseVec(a)} y={0.85} />
+      <ComponentCard letter="b" color="#66f0ff" value={poseVec(b)} y={-0.85} />
+    </group>
+  )
+}
+
 export function ComponentChain({ poses, dim }: { poses: Record<string, Pose>; dim: 2 | 3 }) {
   const a = poses.a
   const b = poses.b
@@ -331,6 +667,7 @@ export function ComponentChain({ poses, dim }: { poses: Record<string, Pose>; di
 }
 
 export function HeightLine({ spec, poses }: { spec: TripleRef; poses: Record<string, Pose> }) {
+  const touch = useSession((s) => s.touch)
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
   const cP = poses[spec.cId]
@@ -343,14 +680,87 @@ export function HeightLine({ spec, poses }: { spec: TripleRef; poses: Record<str
   const quat = lookAlong(v3(sub(tip, foot)))
   const h = length(sub(tip, foot))
   if (h < 0.05) return null
+  const mid = v3(foot).add(v3(sub(tip, foot)).multiplyScalar(0.5)).toArray()
   return (
     <group>
-      <mesh position={v3(foot).add(v3(sub(tip, foot)).multiplyScalar(0.5)).toArray()} quaternion={quat}>
+      <mesh
+        position={mid}
+        quaternion={quat}
+        onClick={(e) => {
+          e.stopPropagation()
+          touch('height')
+        }}
+      >
+        <cylinderGeometry args={[0.16, 0.16, h, 8]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <mesh position={mid} quaternion={quat} raycast={() => null}>
         <cylinderGeometry args={[0.025, 0.025, h, 8]} />
         <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.4} wireframe />
       </mesh>
-      <WorldLabel position={v3(foot).toArray()} fontSize={0.16} color="#f8fafc">
+      <WorldLabel position={v3(foot).toArray()} fontSize={0.16} color="#f8fafc" onClick={() => touch('height')}>
         h
+      </WorldLabel>
+    </group>
+  )
+}
+
+/** Łuk kąta między c a a×b, zaczepiony w początku podstawy. */
+export function AngleMark({ spec, poses }: { spec: TripleRef; poses: Record<string, Pose> }) {
+  const aP = poses[spec.aId]
+  const bP = poses[spec.bId]
+  const cP = poses[spec.cId]
+  if (!aP || !bP || !cP) return null
+  const o = poseOrigin(aP)
+  const n = cross(poseVec(aP), poseVec(bP))
+  const c = poseVec(cP)
+  const ln = length(n)
+  const lc = length(c)
+  if (ln < 0.15 || lc < 0.15) return null
+  const u = scale(n, 1 / ln)
+  const w = scale(c, 1 / lc)
+  const cos = Math.min(1, Math.max(-1, dot(u, w)))
+  const ang = Math.acos(cos)
+  if (ang < 0.08) return null
+  const reject = sub(w, scale(u, cos))
+  const pr = length(reject)
+  if (pr < 1e-4) return null
+  const p = scale(reject, 1 / pr)
+  const radius = 1.85
+  const steps = 28
+  const pts: Vec3[] = []
+  for (let i = 0; i <= steps; i++) {
+    const t = (ang * i) / steps
+    pts.push(add(o, scale(add(scale(u, Math.cos(t)), scale(p, Math.sin(t))), radius)))
+  }
+  const mid = pts[Math.floor(steps / 2)] ?? pts[0]!
+  const fan = new Float32Array(steps * 9)
+  for (let i = 0; i < steps; i++) {
+    const a = pts[i]!
+    const b = pts[i + 1]!
+    fan.set([...o, ...a, ...b], i * 9)
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new BufferAttribute(fan, 3))
+  return (
+    <group>
+      <mesh geometry={geometry} raycast={() => null}>
+        <meshBasicMaterial color="#ffd166" transparent opacity={0.38} side={DoubleSide} depthWrite={false} />
+      </mesh>
+      {pts.slice(0, -1).map((from, i) => {
+        const to = pts[i + 1]!
+        const dir = v3(sub(to, from))
+        const span = dir.length()
+        if (span < 1e-4) return null
+        return (
+          <mesh key={i} position={v3(from).add(dir.clone().multiplyScalar(0.5)).toArray()} quaternion={lookAlong(dir)} raycast={() => null}>
+            <cylinderGeometry args={[0.03, 0.03, span, 6]} />
+            <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.7} />
+          </mesh>
+        )
+      })}
+      <WorldLabel position={v3(add(mid, scale(p, 0.45))).toArray()} fontSize={0.28} color="#ffd166">
+        α
       </WorldLabel>
     </group>
   )
@@ -384,7 +794,6 @@ export function LidCopy({
     normal.lengthSq() > 1e-8
       ? new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), normal.normalize())
       : new Quaternion()
-  const mid = p0.clone().add(p2).multiplyScalar(0.5)
   return (
     <group>
       {drag && (
@@ -427,13 +836,11 @@ export function LidCopy({
           </mesh>
         )
       })}
+      <OrientedEdges corners={edges} color="#fff6d8" />
       <mesh position={p0.toArray()} quaternion={ringQuat} {...handlers}>
         <torusGeometry args={[0.16, 0.018, 10, 28]} />
         <meshStandardMaterial color="#e7fff2" emissive="#5dff8a" emissiveIntensity={drag ? 0.9 : 0.55} />
       </mesh>
-      <WorldLabel position={mid.toArray()} fontSize={0.13} color="#d8ffe8">
-        podstawa
-      </WorldLabel>
     </group>
   )
 }
@@ -642,11 +1049,195 @@ function poseDisp(pose?: Pose): Vec3 {
   return sub(pose.to, pose.from)
 }
 
+function prettyNum(n: number): string {
+  const text = cell(n)
+  return text.startsWith('-') ? `−${text.slice(1)}` : text
+}
+
+function factorTerm(factors: number[]): string {
+  return factors.map((n) => (n < -1e-8 ? `(${prettyNum(n)})` : prettyNum(n))).join('·')
+}
+
+function shiftLine(from: [number, number], to: [number, number], amount: number, pad: number): [[number, number], [number, number]] {
+  const dx = to[0] - from[0]
+  const dy = to[1] - from[1]
+  const len = Math.hypot(dx, dy) || 1
+  const ox = (-dy / len) * amount
+  const oy = (dx / len) * amount
+  const ux = (dx / len) * pad
+  const uy = (dy / len) * pad
+  return [
+    [from[0] + ox - ux, from[1] + oy - uy],
+    [to[0] + ox + ux, to[1] + oy + uy],
+  ]
+}
+
+function BoardText({
+  position,
+  children,
+  color,
+  fontSize,
+  anchorX = 'center',
+}: {
+  position: [number, number, number]
+  children: string
+  color: string
+  fontSize: number
+  anchorX?: 'center' | 'left' | 'right'
+}) {
+  return (
+    <Text
+      position={position}
+      font={FONT}
+      fontSize={fontSize}
+      color={color}
+      anchorX={anchorX}
+      anchorY="middle"
+      outlineWidth={fontSize * 0.045}
+      outlineColor="#10192b"
+    >
+      {children}
+    </Text>
+  )
+}
+
+function BoardStroke({ from, to, color }: { from: [number, number]; to: [number, number]; color: string }) {
+  const dir = new Vector3(to[0] - from[0], to[1] - from[1], 0)
+  const len = dir.length()
+  if (len < 1e-4) return null
+  const mid: [number, number, number] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, 0.06]
+  return (
+    <mesh position={mid} quaternion={lookAlong(dir)}>
+      <cylinderGeometry args={[0.022, 0.022, len, 10]} />
+      <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.65} />
+    </mesh>
+  )
+}
+
+const ROW_COLORS = ['#ffd166', '#66f0ff', '#ff8ad4']
+const PLUS_LINE = '#3ddc84'
+const MINUS_LINE = '#ff4b5c'
+
+/** Tablica wyznacznika 3×3: siatka, powtórzone kolumny, przekątne Sarrusa i wyniki na końcu wierszy. */
+function TripleSarrus({ a, b, c }: { a: Vec3; b: Vec3; c: Vec3 }) {
+  const rows = [a, b, c]
+  const colW = 0.74
+  const rowH = 0.64
+  const x0 = 0.35
+  const y0 = 0.58
+  const copyGap = 0.26
+  const xOf = (col: number) => x0 + col * colW + (col >= 3 ? copyGap : 0)
+  const yOf = (row: number) => y0 - row * rowH
+  const at = (row: number, col: number): [number, number] => [xOf(col), yOf(row)]
+  const plusFactors: [number, number, number][] = [
+    [a[0], b[1], c[2]],
+    [a[1], b[2], c[0]],
+    [a[2], b[0], c[1]],
+  ]
+  const minusFactors: [number, number, number][] = [
+    [a[2], b[1], c[0]],
+    [a[0], b[2], c[1]],
+    [a[1], b[0], c[2]],
+  ]
+  const plusTerms = plusFactors.map(([x, y, z]) => x * y * z)
+  const minusTerms = minusFactors.map(([x, y, z]) => x * y * z)
+  const plusSum = plusTerms.reduce((sum, term) => sum + term, 0)
+  const minusSum = minusTerms.reduce((sum, term) => sum + term, 0)
+  const plusLines: [[number, number], [number, number]][] = [
+    [at(0, 0), at(2, 2)],
+    [at(0, 1), at(2, 3)],
+    [at(0, 2), at(2, 4)],
+  ]
+  const minusLines: [[number, number], [number, number]][] = [
+    [at(0, 2), at(2, 0)],
+    [at(0, 3), at(2, 1)],
+    [at(0, 4), at(2, 2)],
+  ]
+  const left = -0.95
+  const right = xOf(4) + 0.55
+  const top = 1.28
+  const bottom = -2.55
+  const cx = (left + right) / 2
+  const cy = (top + bottom) / 2
+  const formula = [
+    { label: 'S₊', expr: plusFactors.map(factorTerm).join(' + '), total: prettyNum(plusSum), color: PLUS_LINE },
+    { label: 'S₋', expr: minusFactors.map(factorTerm).join(' + '), total: prettyNum(minusSum), color: MINUS_LINE },
+  ]
+  return (
+    <group>
+      <mesh position={[cx, cy, -0.04]}>
+        <boxGeometry args={[right - left + 0.16, top - bottom + 0.16, 0.05]} />
+        <meshStandardMaterial color="#8eb4d4" emissive="#8eb4d4" emissiveIntensity={0.15} />
+      </mesh>
+      <mesh position={[cx, cy, -0.01]}>
+        <boxGeometry args={[right - left, top - bottom, 0.06]} />
+        <meshStandardMaterial color="#10192b" />
+      </mesh>
+      <BoardText position={[cx, 1.05, 0.08]} fontSize={0.22} color="#e7f2ff">
+        Sarrus
+      </BoardText>
+      <mesh position={[(xOf(2) + xOf(3)) / 2, yOf(1), 0.03]}>
+        <boxGeometry args={[0.025, rowH * 2.35, 0.02]} />
+        <meshStandardMaterial color="#7f9bb8" />
+      </mesh>
+      {rows.map((_, i) => (
+        <BoardText key={`name-${i}`} position={[-0.48, yOf(i), 0.08]} fontSize={0.22} color={ROW_COLORS[i] ?? '#fff'}>
+          {['a', 'b', 'c'][i] ?? ''}
+        </BoardText>
+      ))}
+      {rows.map((row, i) =>
+        [0, 1, 2, 3, 4].map((j) => {
+          const value = row[j < 3 ? j : j - 3] ?? 0
+          const copy = j >= 3
+          return (
+            <group key={`${i}-${j}`}>
+              <mesh position={[xOf(j), yOf(i), 0.025]}>
+                <boxGeometry args={[0.66, 0.5, 0.02]} />
+                <meshStandardMaterial color={copy ? '#1a2942' : '#243656'} />
+              </mesh>
+              <BoardText position={[xOf(j), yOf(i), 0.09]} fontSize={0.22} color={copy ? '#d5e0ee' : '#f8fafc'}>
+                {prettyNum(value)}
+              </BoardText>
+            </group>
+          )
+        }),
+      )}
+      {plusLines.map((line, index) => {
+        const [from, to] = shiftLine(line[0], line[1], 0.055, 0.12)
+        return <BoardStroke key={`p-${index}`} from={from} to={to} color={PLUS_LINE} />
+      })}
+      {minusLines.map((line, index) => {
+        const [from, to] = shiftLine(line[0], line[1], -0.055, 0.12)
+        return <BoardStroke key={`m-${index}`} from={from} to={to} color={MINUS_LINE} />
+      })}
+      <mesh position={[cx, -1.12, 0.03]}>
+        <boxGeometry args={[right - left - 0.35, 0.015, 0.015]} />
+        <meshStandardMaterial color="#7f9bb8" />
+      </mesh>
+      {formula.map((row, index) => (
+        <BoardText key={row.label} position={[left + 0.22, -1.42 - index * 0.46, 0.08]} fontSize={0.135} color={row.color} anchorX="left">
+          {`${row.label}   ${row.expr}   =  ${row.total}`}
+        </BoardText>
+      ))}
+      <BoardText position={[left + 0.28, -2.34, 0.08]} fontSize={0.17} color="#fde68a" anchorX="left">
+        {`S₊ − S₋   =  ${prettyNum(plusSum)} − ${minusSum < -1e-8 ? `(${prettyNum(minusSum)})` : prettyNum(minusSum)}   =  ${prettyNum(plusSum - minusSum)}`}
+      </BoardText>
+    </group>
+  )
+}
+
 export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<string, Pose> }) {
   const isCross = kind.startsWith('cross')
   const a = poseDisp(poses.a)
   const b = poseDisp(poses.b)
   const c = poseDisp(poses.c)
+  if (!isCross) {
+    return (
+      <group position={[-7.05, 2.85, 2.05]} rotation={[-0.16, 0.78, 0]}>
+        <TripleSarrus a={a} b={b} c={c} />
+      </group>
+    )
+  }
   const hasLive = Boolean(poses.a && poses.b && (isCross || poses.c))
   const rows = isCross
     ? hasLive
@@ -681,45 +1272,135 @@ export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<s
   const result = isCross
     ? `S₊ − S₋ = ${cell(n[0])}î ${n[1] < 0 ? '−' : '+'} ${cell(Math.abs(n[1]))}ĵ ${n[2] < 0 ? '−' : '+'} ${cell(Math.abs(n[2]))}k̂`
     : `S₊ − S₋ = ${cell(S)}`
+  const rowName = ['a', 'b', 'c']
   return (
-    <group position={[5.4, 2.6, 0]}>
-      <mesh position={[1.1, -0.15, -0.04]}>
-        <boxGeometry args={[3.4, 2.4, 0.06]} />
-        <meshStandardMaterial color="#0b1220" transparent opacity={0.92} />
+    <group position={[-7.2, 2.35, 0.4]}>
+      <mesh position={[1.35, -0.2, -0.05]}>
+        <boxGeometry args={[4.6, 3.7, 0.08]} />
+        <meshStandardMaterial color="#10192b" />
       </mesh>
-      <WorldLabel position={[1.1, 0.95, 0.04]} fontSize={0.13} color="#67e8f9">
+      <mesh position={[1.35, -0.2, -0.02]}>
+        <boxGeometry args={[4.42, 3.52, 0.02]} />
+        <meshStandardMaterial color="#1a2740" />
+      </mesh>
+      <WorldLabel position={[1.35, 1.22, 0.06]} fontSize={0.18} color="#d6ecff">
         {title}
       </WorldLabel>
+      {!isCross &&
+        rowName.map((name, i) => (
+          <WorldLabel key={name} position={[-0.55, 0.52 - i * 0.42, 0.06]} fontSize={0.18} color="#9ecbff">
+            {name}
+          </WorldLabel>
+        ))}
       {rows.map((row, i) =>
-        row.map((cell, j) => (
-          <WorldLabel key={`${i}${j}`} position={[j * 0.42, 0.45 - i * 0.32, 0.04]} fontSize={0.14} color="#e8eef8">
-            {cell}
+        row.map((value, j) => (
+          <WorldLabel key={`${i}${j}`} position={[j * 0.55, 0.52 - i * 0.42, 0.06]} fontSize={0.2} color="#f8fafc">
+            {value}
           </WorldLabel>
         )),
       )}
       {copy &&
         extra.map((row, i) =>
-          row.map((cell, j) => (
-            <WorldLabel key={`e${i}${j}`} position={[1.4 + j * 0.42, 0.45 - i * 0.32, 0.04]} fontSize={0.14} color="#9aa7c2">
-              {cell}
+          row.map((value, j) => (
+            <WorldLabel key={`e${i}${j}`} position={[1.85 + j * 0.5, 0.52 - i * 0.42, 0.06]} fontSize={0.18} color="#94a3b8">
+              {value}
             </WorldLabel>
           )),
         )}
       {plus && (
-        <WorldLabel position={[1.1, -0.6, 0.04]} fontSize={0.11} color="#5dff8a">
+        <WorldLabel position={[1.35, -1.05, 0.06]} fontSize={0.13} color="#86efac">
           {plusText}
         </WorldLabel>
       )}
       {minus && (
-        <WorldLabel position={[1.1, -0.82, 0.04]} fontSize={0.11} color="#ff6b6b">
+        <WorldLabel position={[1.35, -1.42, 0.06]} fontSize={0.13} color="#fca5a5">
           {minusText}
         </WorldLabel>
       )}
       {(kind === 'cross-result' || kind === 'triple') && (
-        <WorldLabel position={[1.1, -1.08, 0.04]} fontSize={0.12} color="#ffd166">
+        <WorldLabel position={[1.35, -1.78, 0.06]} fontSize={0.16} color="#fde68a">
           {result}
         </WorldLabel>
       )}
+    </group>
+  )
+}
+
+function hexMix(from: string, to: string, t: number): string {
+  const channel = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
+  const a = channel(from)
+  const b = channel(to)
+  const u = Math.min(1, Math.max(0, t))
+  return `#${a.map((v, i) => Math.round(v + ((b[i] ?? v) - v) * u).toString(16).padStart(2, '0')).join('')}`
+}
+
+function BivectorMesh({ corners, fill }: { corners: Vector3[]; fill: string }) {
+  const geometry = useQuadGeometry(corners[0]!, corners[1]!, corners[2]!, corners[3]!)
+  return (
+    <mesh geometry={geometry}>
+      <meshStandardMaterial
+        color={fill}
+        emissive={fill}
+        emissiveIntensity={0.28}
+        transparent
+        opacity={0.34}
+        side={DoubleSide}
+        depthWrite={false}
+      />
+    </mesh>
+  )
+}
+
+/** Kwadrat na środku strzałki a×b schodzi i rozciąga się w równoległobok podstawy. Potem tę podstawę można podnieść. */
+export function BivectorToBase({
+  spec,
+  poses,
+  lid,
+}: {
+  spec: PairRef
+  poses: Record<string, Pose>
+  lid?: Vec3
+}) {
+  const a = poses[spec.aId]
+  const b = poses[spec.bId]
+  const arrow = poses.axb
+  const [u, setU] = useState(0)
+  const uRef = useRef(0)
+  useFrame((_, dt) => {
+    if (uRef.current >= 1) return
+    uRef.current = Math.min(1, uRef.current + dt / 2.2)
+    setU(uRef.current)
+  })
+  if (!a || !b) return null
+  if (u >= 1 && lid) {
+    return (
+      <group>
+        <ParallelogramFill spec={spec} poses={poses} color="#ffb020" opacity={0.16} />
+        <LidCopy spec={spec} poses={poses} lid={lid} />
+      </group>
+    )
+  }
+  const ease = u * u * (3 - 2 * u)
+  const base = pairCorners(a, b)
+  const arrowDir = arrow ? sub(arrow.to, arrow.from) : cross(poseVec(a), poseVec(b))
+  const startCenter = arrow ? v3(arrow.from) : base[0].clone().add(base[2]).multiplyScalar(0.5)
+  const endCenter = base[0].clone().add(base[2]).multiplyScalar(0.5)
+  const { x, y } = bivectorAxes(v3(arrowDir))
+  const side = Math.sqrt(Math.max(length(arrowDir), 0.2))
+  const ea = x.clone().multiplyScalar(side).lerp(v3(poseVec(a)), ease)
+  const eb = y.clone().multiplyScalar(side).lerp(v3(poseVec(b)), ease)
+  const center = startCenter.lerp(endCenter, ease)
+  const corners = [
+    center.clone().addScaledVector(ea, -0.5).addScaledVector(eb, -0.5),
+    center.clone().addScaledVector(ea, 0.5).addScaledVector(eb, -0.5),
+    center.clone().addScaledVector(ea, 0.5).addScaledVector(eb, 0.5),
+    center.clone().addScaledVector(ea, -0.5).addScaledVector(eb, 0.5),
+  ]
+  const fill = hexMix('#ffb020', '#5dff8a', ease)
+  return (
+    <group>
+      <BivectorMesh corners={corners} fill={fill} />
+      <OrientedEdges corners={corners} />
     </group>
   )
 }

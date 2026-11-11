@@ -8,32 +8,8 @@ title: Lekcja 3
 subtitle: "Warunki równowagi"
 color: "#feca57"
 blurb: "Równowaga punktu i bryły: suma sił oraz suma momentów na płaszczyźnie i w przestrzeni."
+konsultacjeStudenckie: ""
 kroki:
-  - id: 8.1.01
-    section: 8.1 Równowaga
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 8.1.02
     section: 8.1 Równowaga
     title: "Punkt: suma pchań zero"

@@ -91,6 +91,8 @@ export type VectorSpec = {
   grabAnchor?: 'body' | 'tip' | 'tail'
   lineOfAction?: boolean
   bivector?: boolean
+  /** 'center': środek kartki w połowie strzałki. Domyślnie kartka siedzi na początku. */
+  bivectorAnchor?: 'tail' | 'center'
   opacity?: number
   dashed?: boolean
   hiddenShaft?: boolean
@@ -117,7 +119,7 @@ export type MatrixSpec = {
   aId: string
   bId: string
   normalized?: boolean
-  highlight?: 'diag' | 'aybz' | 'axbx' | 'off' | 'yz' | 'xz' | 'xy' | 'antisym'
+  highlight?: 'diag' | 'aybz' | 'axbx' | 'ayby' | 'azbz' | 'axby' | 'off' | 'yz' | 'xz' | 'xy' | 'antisym'
   mode?: 'tensor' | 'antisym' | 'compare'
 }
 
@@ -129,11 +131,21 @@ export type SarrusKind = 'cross-frame' | 'cross-copy' | 'cross-plus' | 'cross-mi
 
 export type SolidKind = '1' | '1/2' | '1/6'
 
+/** Animacja podziału równoległościanu: cięcie, połówki, ostrosłup, trzy ostrosłupy, ułamki. */
+export type DivisionMode = 'cut' | 'halves' | 'pyramid' | 'three' | 'fractions'
+
 export type BrickSpec = {
   i: number
   j: number
   k: number
   merge?: boolean
+}
+
+/** Animacja dokładania wersorów a i b (suma) albo odejmowania ich oś po osi. */
+export type VersorMovieSpec = {
+  mode: 'sum' | 'diff'
+  a: { i: number; j: number; k: number }
+  b: { i: number; j: number; k: number }
 }
 
 export type SceneSpec = {
@@ -158,15 +170,26 @@ export type SceneSpec = {
   lambdaControl?: boolean
   angleControl?: boolean
   bricks?: BrickSpec
+  versorMovie?: VersorMovieSpec
   rightHand?: boolean
+  /** `cross`: kciuk wzdłuż a×b, palce wzdłuż a. Domyślnie dłoń pokazuje osie. */
+  rightHandAlign?: 'axes' | 'cross'
   parallelogram?: PairRef
+  /** Kwadrat biwektora a×b schodzi na równoległobok podstawy, który potem się podnosi. */
+  bivectorToBase?: boolean
   parallelepiped?: TripleRef
+  /** Czworościan o krawędziach od wspólnego początku trzech wektorów. */
+  tetrahedron?: TripleRef
   crossProduct?: boolean
   faceShadows?: boolean
+  /** Minory 2×2 na ścianach, obok cieni równoległoboku. Wyznacznik = zorientowane pole cienia. */
+  wallMinors?: boolean
   chainComponents?: boolean
   sarrus?: SarrusKind
   heightLine?: boolean
   solids?: SolidKind[]
+  /** Animowany podział równoległościanu na graniastosłup i ostrosłupy. */
+  division?: DivisionMode
   permutationBoard?: boolean
   antisymToggle?: boolean
   swapCrossToggle?: boolean
@@ -174,6 +197,22 @@ export type SceneSpec = {
   sumGhost?: boolean
   integerSnap?: boolean
   hideReadouts?: boolean
+  /** Pokaż w panelu żywą wartość a·b. Bez tej flagi liczba pojawia się tylko przy celu dot-zero / dot-value. */
+  showScalar?: boolean
+  /** Zaokrąglenie grotu do kratki całkowitej dopiero po puszczeniu. */
+  releaseIntegerSnap?: boolean
+  /** Łuk kąta między c a a×b. */
+  angleMark?: boolean
+  /** Żywa niebieska ramka iloczynu mieszanego. */
+  tripleReadout?: 'components' | 'angle' | 'vectors' | 'perm' | 'half' | 'sixth' | 'summary' | 'crossVolume'
+  /** Docelowe współrzędne a, b, c pokazywane z lewej podczas ustawiania wektorów. */
+  vectorTargets?: { a: Vec3; b: Vec3; c: Vec3 }
+  /** Id wektora, którego składowe zmieniają przyciski + i −. */
+  componentPad?: string
+  /** Przełącznik dzielenia tablicy przez normę Frobeniusa. Przed lekcją o tej normie zostaje wyłączony. */
+  normalizeToggle?: boolean
+  /** Kreski składowych a i b na osiach, żeby komórka kratki była iloczynem dwóch kresek. */
+  axisComponents?: boolean
   guideRadius?: number
   /** Środek okręgu `guideRadius` (domyślnie O). */
   guideCenter?: Vec3
@@ -195,16 +234,17 @@ export type Goal =
   | { type: 'snap'; objectId: string; zoneId: string }
   | { type: 'lambda'; value: number; tolerance: number }
   | { type: 'place'; objectId: string; position: Vec3; tolerance: number }
-  | { type: 'quiz'; options: string[]; correct: number }
+  | { type: 'quiz'; options: string[]; correct: number; locked?: boolean }
   | { type: 'dot-zero'; aId: string; bId: string; tolerance: number }
   | { type: 'angle'; value: number; tolerance: number }
-  | { type: 'product-xx'; value: number }
+  | { type: 'product-xx'; value: number; row?: 0 | 1 | 2; col?: 0 | 1 | 2 }
   | { type: 'orientation'; mode: 'parallel' | 'perpendicular'; aId: string; bId: string }
   | { type: 'toggle-antisym' }
   | { type: 'moved-both'; ids: string[] }
+  | { type: 'moved-any'; ids: string[] }
   | { type: 'area-extrema' }
   | { type: 'swap-cross' }
-  | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' | 'abs'; value?: number }
+  | { type: 'triple-volume'; mode: 'max' | 'half' | 'zero' | 'negative' | 'abs' | 'band'; value?: number; min?: number; max?: number; closed?: boolean }
   | { type: 'permutation'; count: number }
   | { type: 'length'; objectId: string; value: number; tolerance: number }
   | { type: 'components'; objectId: string; to: Vec3; from?: Vec3; tolerance: number }
@@ -221,6 +261,8 @@ export type Step = {
   mode: 'auto' | 'explore' | 'goal'
   narration: Narration
   hint?: string
+  /** Zastępuje automatyczny podpis „Cel:” na karcie. */
+  goalLabel?: string
   scene: SceneSpec
   goal: Goal
   wrongText?: string
@@ -233,6 +275,12 @@ export type Step = {
   goalByPath?: Partial<Record<PathId, Goal>>
 }
 
+/** Osoba w slocie konsultacji studenckich. `notatka` jest komentarzem, nie częścią imienia. */
+export type StudentConsultation = {
+  imie: string
+  notatka?: string
+}
+
 export type ModuleDef = {
   id: ModuleId
   title: string
@@ -240,6 +288,8 @@ export type ModuleDef = {
   color: string
   dzial?: string
   blurb?: string
+  /** Pusta lista: kafelek nie pokazuje linii konsultacji. */
+  konsultacjeStudenckie: StudentConsultation[]
   /** Fałsz: karta na sali nie ma losowanych ćwiczeń. */
   hasPractice?: boolean
   steps: Step[]

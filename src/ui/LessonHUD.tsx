@@ -8,16 +8,18 @@ import {
   X,
 } from 'lucide-react'
 import { useState } from 'react'
+import { AUTHOR } from '../content/credits'
 import { getModule } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { xrStore } from '../lab/xr'
 import { VR_ENVS, enterWithEnv } from '../lab/vrEnv'
-import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
+import { cross, fmt, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
 import { EXAM_DIFFICULTY } from '../exam/difficulty'
 import { JumpList } from './JumpList.tsx'
-import { goalCaption } from './goalCopy'
+import { tripleCard } from '../lib/tripleCard'
+import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from './lessonCard'
 
 export function LessonHUD() {
   const path = useSession((s) => s.path)
@@ -55,6 +57,8 @@ export function LessonHUD() {
   const vrEnv = useSession((s) => s.vrEnv)
   const setVrEnv = useSession((s) => s.setVrEnv)
   const skipExamQuestion = useSession((s) => s.skipExamQuestion)
+  const verdict = useSession((s) => s.verdict)
+  const nudge = useSession((s) => s.nudgeVectorComponent)
   const [vrError, setVrError] = useState<string | null>(null)
   const [taskOpen, setTaskOpen] = useState(() =>
     typeof window === 'undefined' ? true : window.matchMedia('(min-width: 768px)').matches,
@@ -69,8 +73,10 @@ export function LessonHUD() {
   const a = poses.ta ?? poses.a
   const b = poses.tb ?? poses.b
   const hideReadouts = Boolean(step.scene.hideReadouts)
+  const scalarGoal = step.goal.type === 'dot-zero' || step.goal.type === 'dot-value'
+  const showScalar = !hideReadouts && (scalarGoal || step.scene.showScalar === true)
   const liveDot =
-    a && b && !hideReadouts
+    a && b && showScalar
       ? (a.to[0] - a.from[0]) * (b.to[0] - b.from[0]) +
         (a.to[1] - a.from[1]) * (b.to[1] - b.from[1]) +
         (a.to[2] - a.from[2]) * (b.to[2] - b.from[2])
@@ -101,6 +107,18 @@ export function LessonHUD() {
   const modTitle =
     track === 'exam' ? 'Egzamin' : currentModule.dzial ? `${currentModule.dzial} · ${currentModule.subtitle}` : currentModule.subtitle
   const showFormulas = path !== 'A'
+  const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout, permutation) : null
+  const equationText = tripleText ?? equationCard(step, showFormulas, [
+    liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
+    liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
+    liveCross && (moduleId === 4 || moduleId === 5)
+      ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})`
+      : '',
+    liveCross && (moduleId === 4 || moduleId === 5) ? `|a×b| = ${fmt(length(liveCross), 2)}` : '',
+    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)}` : '',
+    liveTriple != null && moduleId === 5 ? `V = |${fmt(liveTriple, 2)}|` : '',
+  ])
+  const canNext = dalejEnabled(step.goal, verdict === 'ok')
   const antisymLabel =
     path === 'A' ? 'Włącz lustrzane odbicie kratki' : path === 'B' ? 'Włącz różnicę tabel (kolejność a, b)' : 'Włącz antysymetrię a⊗b − b⊗a'
   const normalizeLabel = path === 'A' ? 'Wyrównaj kolory kratki' : path === 'B' ? 'Normalizacja tabeli' : 'Normalizacja Frobeniusa'
@@ -117,6 +135,7 @@ export function LessonHUD() {
               <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
                 {modTitle} · {practiceLabel}
               </div>
+              <p className="truncate text-sm text-slate-100">Autor: {AUTHOR}</p>
               {track === 'exam' ? (
                 <div className="truncate px-2 py-1 text-sm text-white">
                   Pytanie {current} / {total}
@@ -169,6 +188,15 @@ export function LessonHUD() {
             </div>
         </header>
 
+        {step.scene.vectorTargets && (
+          <VectorTargetPad
+            targets={step.scene.vectorTargets}
+            activeId={step.scene.componentPad}
+            poses={poses}
+            nudge={nudge}
+          />
+        )}
+
         <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(18.25rem,calc(100vw-5.5rem))] flex-col items-end gap-2 sm:right-4">
           {!taskOpen ? (
             <button
@@ -198,14 +226,13 @@ export function LessonHUD() {
                 <div className="h-full rounded-full bg-cyan-300" style={{ width: `${(current / total) * 100}%` }} />
               </div>
               {step.goal.type === 'touch-all' && (
-                <p className="mb-2 text-xs text-cyan-200">
+                <p className="mb-2 text-xs text-slate-400">
                   Zaznaczono {touched.length} / {step.goal.ids.length}
                 </p>
               )}
               <p className="max-h-[7.5rem] overflow-y-auto font-serif text-[14px] leading-relaxed text-slate-100 hud-scroll">
-                {text || '—'}
+                {lessonText(text, formulaNote(step))}
               </p>
-              {step.hint && <p className="mt-2 text-xs text-cyan-200/90">{step.hint}</p>}
               {step.scene.lambdaControl && (
                 <label className="mt-2 block text-sm">
                   <span className="text-slate-400">λ = {fmt(lambda, 2)}</span>
@@ -234,7 +261,7 @@ export function LessonHUD() {
                   />
                 </label>
               )}
-              {step.scene.matrix && (
+              {step.scene.normalizeToggle && step.scene.matrix && (
                 <label className="mt-2 flex items-center gap-2 text-sm text-slate-200">
                   <input
                     type="checkbox"
@@ -288,36 +315,10 @@ export function LessonHUD() {
                   ))}
                 </div>
               )}
-              {step.scene.formula && showFormulas && (
-                <p className="mt-2 whitespace-pre-line rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-2.5 py-1.5 font-serif text-sm text-cyan-100">
-                  {step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}
-                  {step.scene.formula}
+              {equationText && (
+                <p className="mt-2 whitespace-pre-line rounded-xl border border-sky-300/55 bg-sky-400/10 px-2.5 py-1.5 font-serif text-sm text-sky-50">
+                  {equationText}
                 </p>
-              )}
-              {step.scene.board && (
-                <div className="mt-2 whitespace-pre-line rounded-xl border border-amber-300/25 bg-amber-300/8 px-2.5 py-1.5 text-sm text-amber-50">
-                  <div className="text-[11px] uppercase tracking-[0.16em] text-amber-200/80">{step.scene.board.title}</div>
-                  {step.scene.board.text}
-                </div>
-              )}
-              {showFormulas && (liveLen != null || liveDot != null || liveCross || liveTriple != null) && (
-                <div className="mt-2 space-y-0.5 font-serif text-xs text-cyan-100">
-                  {liveLen != null && <p>|v| = {fmt(liveLen, 2)}</p>}
-                  {liveDot != null && <p>a · b = {fmt(liveDot, 2)}</p>}
-                  {liveCross && (moduleId === 4 || moduleId === 5) && (
-                    <p className="text-amber-100">
-                      {swapCross ? 'b×a' : 'a×b'} = (
-                      {fmt(swapCross ? -liveCross[0] : liveCross[0], 1)},{' '}
-                      {fmt(swapCross ? -liveCross[1] : liveCross[1], 1)},{' '}
-                      {fmt(swapCross ? -liveCross[2] : liveCross[2], 1)}) · |a×b| = {fmt(length(liveCross), 2)}
-                    </p>
-                  )}
-                  {liveTriple != null && moduleId === 5 && (
-                    <p className="text-pink-100">
-                      S = {fmt(liveTriple, 2)} · V = {fmt(Math.abs(liveTriple), 2)}
-                    </p>
-                  )}
-                </div>
               )}
               {step.scene.chips && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -341,7 +342,12 @@ export function LessonHUD() {
               {step.goal.type === 'quiz' && (
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {step.goal.options.map((opt, i) => (
-                    <Button key={opt} variant="outline" onClick={() => answerQuiz(i)}>
+                    <Button
+                      key={opt}
+                      variant="outline"
+                      className="h-auto whitespace-pre-line px-2 py-2 text-left text-xs leading-snug"
+                      onClick={() => answerQuiz(i)}
+                    >
                       {opt}
                     </Button>
                   ))}
@@ -360,7 +366,9 @@ export function LessonHUD() {
                   ))}
                 </div>
               )}
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Cel: {goalCaption(step.goal, areaPhase)}</p>
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+                Cel: {goalLine(step, areaPhase)}
+              </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {track !== 'exam' && (
                   <Button variant="ghost" size="sm" onClick={prev}>
@@ -371,12 +379,30 @@ export function LessonHUD() {
                   <RotateCcw size={14} /> Reset
                 </Button>
                 {track === 'exam' ? (
-                  <Button className="ml-auto" variant="outline" size="sm" onClick={skipExamQuestion}>
-                    Pomiń
-                  </Button>
+                  <>
+                    <Button className="ml-auto" variant="outline" size="sm" onClick={skipExamQuestion}>
+                      Pomiń
+                    </Button>
+                    {!isMenu && (
+                      <Button
+                        className="disabled:border-slate-600 disabled:bg-slate-700 disabled:text-slate-400"
+                        size="sm"
+                        onClick={next}
+                        disabled={!canNext}
+                      >
+                        {last ? 'Zakończ' : 'Dalej'}
+                        <ChevronRight size={14} />
+                      </Button>
+                    )}
+                  </>
                 ) : (
                   !isMenu && (
-                    <Button className="ml-auto" size="sm" onClick={next}>
+                    <Button
+                      className="ml-auto disabled:border-slate-600 disabled:bg-slate-700 disabled:text-slate-400"
+                      size="sm"
+                      onClick={next}
+                      disabled={!canNext}
+                    >
                       {last ? 'Zakończ' : 'Dalej'}
                       <ChevronRight size={14} />
                     </Button>
@@ -389,6 +415,69 @@ export function LessonHUD() {
       </div>
       {celebrate && <Confetti />}
     </>
+  )
+}
+
+function signedCoord(n: number): string {
+  const r = Math.round(n)
+  return r < 0 ? `−${Math.abs(r)}` : String(r)
+}
+
+function VectorTargetPad({
+  targets,
+  activeId,
+  poses,
+  nudge,
+}: {
+  targets: { a: Vec3; b: Vec3; c: Vec3 }
+  activeId?: string
+  poses: Record<string, { from: Vec3; to: Vec3 }>
+  nudge: (id: string, axis: 0 | 1 | 2, delta: number) => void
+}) {
+  const rows = ['a', 'b', 'c'] as const
+  const colors = { a: '#5dff8a', b: '#5aa7ff', c: '#ff5a5a' }
+  const active = activeId ? poses[activeId] : undefined
+  const current = active ? sub(active.to, active.from) : null
+  const goal = activeId === 'a' || activeId === 'b' || activeId === 'c' ? targets[activeId] : null
+  return (
+    <aside className="pointer-events-auto absolute left-3 top-[4.85rem] z-20 w-[15.5rem] rounded-2xl border border-white/10 bg-[#0c1422]/90 p-3 text-sm text-slate-100 shadow-lg backdrop-blur">
+      {rows.map((id) => (
+        <p key={id} className="font-serif leading-snug" style={{ color: activeId === id ? colors[id] : '#cbd5e1' }}>
+          {id} = ({signedCoord(targets[id][0])}, {signedCoord(targets[id][1])}, {signedCoord(targets[id][2])})
+        </p>
+      ))}
+      {activeId && current && goal && (
+        <div className="mt-3 space-y-1.5 border-t border-white/10 pt-2">
+          {([0, 1, 2] as const).map((axis) => {
+            const value = Math.round(current[axis])
+            const wanted = Math.round(goal[axis])
+            const ok = value === wanted
+            return (
+              <div key={axis} className="flex items-center gap-1.5">
+                <span className="w-4 text-xs text-slate-400">{['x', 'y', 'z'][axis]}</span>
+                <button
+                  type="button"
+                  className="rounded-md border border-white/15 px-2 py-0.5 hover:bg-white/10"
+                  onClick={() => nudge(activeId, axis, -1)}
+                  aria-label={`zmniejsz ${['x', 'y', 'z'][axis]}`}
+                >
+                  −
+                </button>
+                <span className={`w-8 text-center font-serif ${ok ? 'text-emerald-300' : 'text-white'}`}>{signedCoord(value)}</span>
+                <button
+                  type="button"
+                  className="rounded-md border border-white/15 px-2 py-0.5 hover:bg-white/10"
+                  onClick={() => nudge(activeId, axis, 1)}
+                  aria-label={`zwiększ ${['x', 'y', 'z'][axis]}`}
+                >
+                  +
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </aside>
   )
 }
 

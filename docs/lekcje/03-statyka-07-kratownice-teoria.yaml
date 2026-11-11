@@ -8,32 +8,8 @@ title: Lekcja 7
 subtitle: "Kratownice"
 color: "#7ed6df"
 blurb: "Metoda węzłów i metoda sekcji: cięcie przez trzy pręty i moment, który zostawia jedną siłę."
+konsultacjeStudenckie: ""
 kroki:
-  - id: 24.1.01
-    section: 24.1 Kratownica
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 24.1.02
     section: 24.1 Kratownica
     title: Pięć węzłów

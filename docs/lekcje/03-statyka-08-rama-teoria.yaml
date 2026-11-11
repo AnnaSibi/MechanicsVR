@@ -8,32 +8,8 @@ title: Lekcja 8
 subtitle: "Rama"
 color: "#feca57"
 blurb: "Rama statycznie wyznaczalna oraz mechanizm i więzy nadliczbowe, gdy stopni swobody jest za dużo albo za mało."
+konsultacjeStudenckie: ""
 kroki:
-  - id: 25.1.01
-    section: 25.1 Rama
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 25.1.02
     section: 25.1 Rama
     title: Podpory A i B

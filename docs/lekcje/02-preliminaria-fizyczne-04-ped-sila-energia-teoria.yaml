@@ -8,32 +8,8 @@ title: Lekcja 4
 subtitle: "Pęd, siła i energia"
 color: "#ff9ff3"
 blurb: "p = mv, F = dp/dt, popęd oraz most do energii: praca po drodze, popęd po czasie, E_k = p²/(2m)."
+konsultacjeStudenckie: ""
 kroki:
-  - id: 34.1.01
-    section: Pęd, siła i energia
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 34.1.02
     section: Pęd, siła i energia
     title: p = m v

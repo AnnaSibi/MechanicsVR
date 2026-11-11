@@ -8,32 +8,8 @@ title: Lekcja 3
 subtitle: Ciało sztywne
 color: "#48dbfb"
 blurb: Translacja i obrót, ω, v = ω × r, złożenie Chaslesa.
+konsultacjeStudenckie: ""
 kroki:
-  - id: 11.1.01
-    section: 11.1 Ciało sztywne
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 3
-      axisRange: 5
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      xyPlane: false
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 11.1.02
     section: 11.1 Ciało sztywne
     title: Translacja

@@ -52,23 +52,27 @@ describe('lekcje mechaniki z YAML', () => {
     }
     for (const id of listedIds) {
       const exercises = getModule(id).steps.filter((step) => step.section === 'Ćwiczenia')
-      expect(exercises.length).toBeGreaterThanOrEqual(12)
+      if (id === 5) {
+        expect(exercises.map((step) => step.id)).toEqual(['5.c.01', '5.c.02', '5.t.01', '5.c.04', '5.t.02', '5.t.03', '5.t.04', '5.c.07'])
+      } else {
+        expect(exercises.length).toBeGreaterThanOrEqual(12)
+      }
     }
     expect(getModule(29).hasPractice).toBe(true)
     expect(getModule(36).hasPractice).toBe(true)
     expect(getModule(1).hasPractice).toBe(true)
     expect(getModule(9).hasPractice).toBe(false)
     expect(getModule(12).hasPractice).toBe(false)
-    expect(getModule(9).steps).toHaveLength(7)
-    expect(getModule(10).steps).toHaveLength(14)
-    expect(getModule(11).steps).toHaveLength(7)
-    expect(getModule(19).steps).toHaveLength(9)
-    expect(getModule(20).steps).toHaveLength(8)
-    expect(getModule(12).steps).toHaveLength(6)
-    expect(getModule(13).steps).toHaveLength(6)
-    expect(getModule(14).steps).toHaveLength(7)
-    expect(getModule(21).steps).toHaveLength(8)
-    expect(getModule(22).steps).toHaveLength(7)
+    expect(getModule(9).steps).toHaveLength(6)
+    expect(getModule(10).steps).toHaveLength(13)
+    expect(getModule(11).steps).toHaveLength(6)
+    expect(getModule(19).steps).toHaveLength(8)
+    expect(getModule(20).steps).toHaveLength(7)
+    expect(getModule(12).steps).toHaveLength(5)
+    expect(getModule(13).steps).toHaveLength(5)
+    expect(getModule(14).steps).toHaveLength(6)
+    expect(getModule(21).steps).toHaveLength(7)
+    expect(getModule(22).steps).toHaveLength(6)
   })
 
   it('układa działy w kolejności kursu, nie według numeru pliku', () => {

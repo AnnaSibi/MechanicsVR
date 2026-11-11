@@ -21,8 +21,12 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
       return 'obróć b aż a·b ≈ 0'
     case 'angle':
       return `ustaw kąt ≈ ${goal.value}°`
-    case 'product-xx':
-      return 'uzyskaj aₓbₓ = 6'
+    case 'product-xx': {
+      const mark = ['ₓ', 'ᵧ', '_z']
+      const row = goal.row ?? 0
+      const col = goal.col ?? 0
+      return `uzyskaj a${mark[row]}b${mark[col]} = ${goal.value}`
+    }
     case 'orientation':
       return 'ustaw wektory prostopadle'
     case 'continue':
@@ -33,6 +37,8 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
       return 'włącz antysymetrię'
     case 'moved-both':
       return 'porusz grotami a i b'
+    case 'moved-any':
+      return 'zmień położenie dowolnego wektora'
     case 'area-extrema':
       return areaPhase === 0
         ? 'ustaw maksymalne pole, potem minimalne'
@@ -40,7 +46,11 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
     case 'swap-cross':
       return 'włącz b×a'
     case 'triple-volume':
-      if (goal.mode === 'max') return 'obróć c aż V = Vmax'
+      if (goal.mode === 'band') {
+        if (goal.closed) return `ustaw objętość od ${goal.min ?? 0} do ${goal.max ?? 0}`
+        return `ustaw ${goal.min ?? 0} < V < ${goal.max ?? 0}`
+      }
+      if (goal.mode === 'max') return 'obróć c aż cosinus wynosi 1'
       if (goal.mode === 'half') return 'obróć c aż V ≈ Vmax/2'
       if (goal.mode === 'zero') return 'ustaw S ≈ 0 (koplanarność)'
       if (goal.mode === 'abs') return `ustaw |[a, b, c]| ≈ ${goal.value ?? 0}`

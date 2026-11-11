@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { acceptDragHit, keepMinLength, MIN_TIP_LEN, snapIntegerTip } from './dragPose'
+import { acceptDragHit, keepMinLength, MIN_TIP_LEN, offsetOnPlane, snapIntegerTip } from './dragPose'
 import { dist, length, sub } from './vec'
 
 describe('keepMinLength', () => {
@@ -36,6 +36,15 @@ describe('snapIntegerTip', () => {
 
   it('w 2D zostawia z = z początku', () => {
     expect(snapIntegerTip([0, 0, 0], [0.2, 1.4, 9], 2)).toEqual([0, 1, 0])
+  })
+})
+
+describe('offsetOnPlane', () => {
+  it('usuwa składową wzdłuż normalnej, żeby kotwica została na płaszczyźnie celu', () => {
+    const offset = offsetOnPlane([2, -1, 4], [0, 0, 1])
+    expect(offset[0]).toBeCloseTo(2)
+    expect(offset[1]).toBeCloseTo(-1)
+    expect(offset[2]).toBeCloseTo(0)
   })
 })
 

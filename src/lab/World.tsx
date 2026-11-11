@@ -7,20 +7,25 @@ import type { SceneSpec } from '../curriculum/types'
 import { add, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { CoordinateSystem } from './CoordinateSystem'
-import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks } from './Interactives'
+import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBricks, VersorMovie } from './Interactives'
 import {
   ComponentChain,
+  ComponentPanel,
   DemoOrbitB,
   FaceShadows,
   FractionSolids,
+  BivectorToBase,
+  AngleMark,
   HeightLine,
   LidCopy,
   LiveCross,
   ParallelepipedFill,
+  TetrahedronFill,
   ParallelogramFill,
   SarrusBoard,
   useQuadGeometry,
 } from './Solids'
+import { VolumeDivision } from './Division'
 import { VectorArrow } from './VectorArrow'
 import { Atmosphere, envGridTone } from './Atmosphere'
 
@@ -41,6 +46,7 @@ function CameraRig({ dim }: { dim: 2 | 3 }) {
 }
 
 export function World() {
+  const moduleId = useSession((s) => s.moduleId)
   const stepIndex = useSession((s) => s.stepIndex)
   const steps = useSession((s) => s.steps)
   const poses = useSession((s) => s.poses)
@@ -72,7 +78,7 @@ export function World() {
     remapped.a && remapped.b && remapped.c
       ? scalarTriple(poseVec(remapped.a), poseVec(remapped.b), poseVec(remapped.c))
       : 0
-  const planeColor = S >= 0 ? '#ff6b6b' : '#5aa7ff'
+  const planeColor = S >= 0 ? '#ff3b4e' : '#3d8dff'
   const hasStaticCross = scene.vectors.some((v) => v.id === 'cross-fixed' || v.id === 'axb' || v.id === 'cross')
   const pair = scene.parallelogram
 
@@ -94,8 +100,13 @@ export function World() {
         dim={scene.dim}
         gridTone={envGridTone(vrEnv)}
       />
-      {pair && (
-        <ParallelogramFill spec={pair} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : pair.color} />
+      {pair && !scene.bivectorToBase && (
+        <ParallelogramFill
+          spec={pair}
+          poses={scene.permutationBoard ? remapped : poses}
+          color={scene.permutationBoard ? planeColor : pair.color}
+          opacity={scene.permutationBoard ? 0.42 : undefined}
+        />
       )}
       {scene.snaps.map((z) =>
         z.marker === false ? null : <SnapRing key={z.id} spec={z} dim={scene.dim} />,
@@ -111,6 +122,13 @@ export function World() {
       {scene.sumGhost !== false && !scene.parallelogram && !scene.crossProduct && !scene.parallelepiped && (
         <SumGhost poses={poses} sceneHasSum={scene.vectors.some((v) => v.id === 'sum')} dim={scene.dim} />
       )}
+      {scene.tetrahedron && <TetrahedronFill spec={scene.tetrahedron} poses={poses} />}
+      {scene.parallelepiped && !scene.tetrahedron && !scene.solids && !scene.division && (
+        <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} />
+      )}
+      {scene.division && scene.parallelepiped && (
+        <VolumeDivision key={scene.division} mode={scene.division} spec={scene.parallelepiped} poses={poses} />
+      )}
       {scene.vectors.map((v) => (
         <VectorArrow
           key={v.id}
@@ -119,19 +137,41 @@ export function World() {
           dim={scene.dim}
           active={touched.includes(v.id)}
           integerSnap={Boolean(scene.integerSnap)}
+          releaseIntegerSnap={Boolean(scene.releaseIntegerSnap)}
         />
       ))}
-      {scene.parallelepiped && !scene.solids && (
-        <ParallelepipedFill spec={scene.parallelepiped} poses={scene.permutationBoard ? remapped : poses} color={scene.permutationBoard ? planeColor : undefined} />
-      )}
       {scene.crossProduct && !hasStaticCross && (
         <LiveCross poses={scene.permutationBoard ? remapped : poses} swapped={swapCross} dim={scene.dim} />
       )}
-      {scene.faceShadows && pair && <FaceShadows spec={pair} poses={poses} />}
+      {scene.faceShadows && pair && (
+        <FaceShadows
+          spec={pair}
+          poses={poses}
+          minors={scene.wallMinors}
+          focus={
+            scene.matrix?.highlight === 'yz' || scene.matrix?.highlight === 'xz' || scene.matrix?.highlight === 'xy'
+              ? scene.matrix.highlight
+              : 'all'
+          }
+        />
+      )}
       {scene.chainComponents && <ComponentChain poses={poses} dim={scene.dim} />}
+      {moduleId === 3 && scene.matrix?.visible && (
+        <ComponentPanel poses={poses} aId={scene.matrix.aId} bId={scene.matrix.bId} />
+      )}
       {scene.sarrus && <SarrusBoard kind={scene.sarrus} poses={poses} />}
       {scene.heightLine && scene.parallelepiped && <HeightLine spec={scene.parallelepiped} poses={poses} />}
-      {pointPos['lid-handle'] && pair && <LidCopy spec={pair} poses={poses} lid={pointPos['lid-handle']} />}
+      {scene.angleMark && scene.parallelepiped && <AngleMark spec={scene.parallelepiped} poses={poses} />}
+      {scene.bivectorToBase && pair && (
+        <BivectorToBase
+          spec={pair}
+          poses={poses}
+          lid={pointPos['lid-handle'] ?? scene.points.find((point) => point.id === 'lid-handle')?.position}
+        />
+      )}
+      {pointPos['lid-handle'] && pair && !scene.bivectorToBase && (
+        <LidCopy spec={pair} poses={poses} lid={pointPos['lid-handle']} />
+      )}
       {scene.solids && scene.parallelepiped && (
         <FractionSolids kinds={scene.solids} spec={scene.parallelepiped} poses={poses} />
       )}
@@ -139,7 +179,8 @@ export function World() {
         <TensorGrid spec={scene.matrix} poses={poses} normalized={matrixNormalized || Boolean(scene.matrix.normalized)} />
       )}
       {scene.bricks && <UnitBricks spec={scene.bricks} />}
-      {scene.rightHand && <RightHandHint />}
+      {scene.versorMovie && <VersorMovie spec={scene.versorMovie} />}
+      {scene.rightHand && <RightHandHint align={scene.rightHandAlign === 'cross' ? 'cross' : 'axes'} />}
       {step.id === '3.5.02' && <PerpCircle />}
       {scene.demoOrbit && <DemoOrbitB poses={poses} />}
       {scene.guideRadius != null && <GuideRing radius={scene.guideRadius} center={scene.guideCenter} />}
@@ -233,7 +274,6 @@ function SumGhost({
       pose={{ from: a.from, to }}
       dim={dim}
       active={false}
-      tipLift={0.02}
     />
   )
 }

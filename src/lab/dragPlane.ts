@@ -11,6 +11,14 @@ export class DragPlane {
     else this.plane.setFromNormalAndCoplanarPoint(ray.direction.clone().normalize(), v3(point))
   }
 
+  /** Płaszczyzna przez cel, ustawiona przodem do kamery, żeby grot dało się wprowadzić w okrąg. */
+  captureFacing(point: Vec3, normal: Vector3) {
+    const n = normal.clone()
+    if (n.lengthSq() < 1e-8) n.set(0, 0, 1)
+    else n.normalize()
+    this.plane.setFromNormalAndCoplanarPoint(n, v3(point))
+  }
+
   intersect(ray: Ray): Vec3 | null {
     if (!ray.intersectPlane(this.plane, this.hit)) return null
     return toVec3(this.hit)

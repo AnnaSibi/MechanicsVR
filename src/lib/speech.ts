@@ -1,4 +1,5 @@
 let speaking: SpeechSynthesisUtterance | null = null
+let clip: HTMLAudioElement | null = null
 
 function pickPolishVoice(): SpeechSynthesisVoice | undefined {
   const voices = window.speechSynthesis.getVoices()
@@ -34,9 +35,40 @@ export function speakPolish(text: string, onEnd?: () => void): void {
 
 export function stopSpeech(): void {
   speaking = null
+  if (clip) {
+    clip.onended = null
+    clip.onerror = null
+    clip.pause()
+    clip.src = ''
+    clip = null
+  }
   if (typeof window !== 'undefined' && window.speechSynthesis) {
     window.speechSynthesis.cancel()
   }
+}
+
+export function speakNarration(text: string, clipUrl: string | null, onEnd?: () => void): void {
+  stopSpeech()
+  if (!clipUrl || typeof Audio === 'undefined') {
+    speakPolish(text, onEnd)
+    return
+  }
+  const audio = new Audio(clipUrl)
+  clip = audio
+  let handed = false
+  const fallback = () => {
+    if (handed || clip !== audio) return
+    handed = true
+    clip = null
+    speakPolish(text, onEnd)
+  }
+  audio.onended = () => {
+    if (clip !== audio) return
+    clip = null
+    onEnd?.()
+  }
+  audio.onerror = fallback
+  void audio.play().catch(fallback)
 }
 
 export function primeVoices(): void {

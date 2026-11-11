@@ -8,32 +8,8 @@ title: Lekcja 4
 subtitle: Moment pędu
 color: "#ff6b81"
 blurb: L = r × p, zachowanie gdy M_O = 0, zadanie |L| krok po kroku.
+konsultacjeStudenckie: ""
 kroki:
-  - id: 21.1.01
-    section: 21.1 Moment pędu
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 3
-      axisRange: 5
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      xyPlane: false
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 21.1.02
     section: 21.1 Moment pędu
     title: Ramię i pęd

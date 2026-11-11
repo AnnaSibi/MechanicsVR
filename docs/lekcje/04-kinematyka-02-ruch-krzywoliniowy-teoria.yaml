@@ -8,32 +8,8 @@ title: Lekcja 2
 subtitle: Ruch krzywoliniowy
 color: "#a55eea"
 blurb: "Baza naturalna e_t, e_n, ρ = v²/a_n; laboratorium: a_t = 0 okrąg, a_t ≠ 0 spirala, a_n = 0 prosta."
+konsultacjeStudenckie: ""
 kroki:
-  - id: 10.1.01
-    section: 10.1 Krzywoliniowy
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 10.1.02
     section: 10.1 Krzywoliniowy
     title: Okrąg

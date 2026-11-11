@@ -1,10 +1,10 @@
 # Dokumentacja MechanicsVR
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. Autor: dr inż. Anna Sibilska. Konsultacja modułów 1–5: Maria Bogusz.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduły 1–5 — Maria Bogusz; pozostałe moduły — puste. Dokumentacja i testy: CC BY-SA 4.0 ([../LICENCJA.md](../LICENCJA.md)).
 
 Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
 
-Zastrzegam prawa, w tym do text and data mining w rozumieniu art. 4 ust. 3 dyrektywy (UE) 2019/790. Nie wyrażam zgody na użycie tego opracowania do trenowania modeli AI innych niż narzędzia, których sama użyłam przy jego powstaniu, ani na tworzenie opracowań pochodnych bez mojej zgody — z wyjątkiem przypadków przewidzianych bezwzględnie obowiązującym prawem.
+Dokumentacja i testy są na licencji CC BY-SA 4.0. Kod programu jest na licencji AGPL-3.0-only, a oficjalna wersja MechanicsVR jest dodatkowo na odpłatnej licencji Politechniki Warszawskiej. Szczegóły w pliku LICENCJA.md.
 
 Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi oznaczenia z art. 50 rozporządzenia (UE) 2024/1689.
 
@@ -27,9 +27,9 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 ## Liczby
 
 - Lekcje w sali: **35** (matematyka 10, fizyka 5, statyka 10, kinematyka 5, dynamika 5)
-- Kroki teorii: **791** (do karty lekcji sala dokleja jeszcze kroki z pliku ćwiczeń)
-- Z różnym tekstem A i B: **760**
-- Z różnym tekstem B i C: **753**
+- Kroki teorii: **760** (do karty lekcji sala dokleja jeszcze kroki z pliku ćwiczeń)
+- Z różnym tekstem A i B: **749**
+- Z różnym tekstem B i C: **743**
 - Wykaz matematyki, fizyki i statyki: **23** lekcje, po **12** kroków ćwiczeń w kluczu `kroki`
 - Przycisk Ćwiczenia: lekcje z sekcją Ćwiczenia w kluczu `kroki` (wykaz ma 12 zadań). Moduły 1–4 nadal losują 5 zadań, moduł 5 losuje 6. Kinematyka i dynamika bez tego przycisku.
 - Egzamin: 10 pytań, trudność A łagodny / B standard / C wymagający

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PATHS } from '../src/curriculum/paths'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../src/curriculum/types'
-import { APP_NAME, ATTRIBUTION, ANNOTATION } from '../src/content/credits'
+import { APP_NAME, ATTRIBUTION, ANNOTATION, moduleAttribution } from '../src/content/credits'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../src/exam/difficulty'
 import { buildExam } from '../src/exam/buildExam'
 import { buildPractice } from '../src/exercises'
@@ -243,7 +243,7 @@ function writeLekcje(): { steps: number; splitAb: number; splitBc: number } {
   ]
 
   for (const mod of MODULES) {
-    parts.push(`## ${mod.title} — ${mod.subtitle}`, '')
+    parts.push(`## ${mod.title} — ${mod.subtitle}`, '', moduleAttribution(mod.id), '')
     parts.push(indexTable(mod.steps))
     parts.push('### Karty kroków (A / B / C)', '')
     for (let i = 0; i < mod.steps.length; i++) {
@@ -308,8 +308,10 @@ function writeCsv(): void {
   writeFileSync(join(outDir, 'korekta-narracji.csv'), `${rows.join('\n')}\n`)
 }
 
-function dumpBank(title: string, steps: Step[]): string {
-  const parts = [`## ${title}`, '', indexTable(steps.filter((s) => s.goal.type !== 'menu'))]
+function dumpBank(title: string, steps: Step[], attribution = ''): string {
+  const parts = [`## ${title}`, '']
+  if (attribution) parts.push(attribution, '')
+  parts.push(indexTable(steps.filter((s) => s.goal.type !== 'menu')))
   for (const s of steps) {
     if (s.goal.type === 'menu') {
       parts.push(
@@ -358,6 +360,8 @@ function writeCwiczenia(): void {
     '',
     '### Moduł 1',
     '',
+    'Konsultacje studenckie: Maria Bogusz',
+    '',
     '| ID | Temat | Gest | Losowanie |',
     '|---|---|---|---|',
     '| 1.1 | punkt w R² | dotknij kropkę | 10 punktów na siatce −3…3, jeden cel (bez etykiet współrzędnych) |',
@@ -368,15 +372,19 @@ function writeCwiczenia(): void {
     '',
     '### Moduł 2',
     '',
+    'Konsultacje studenckie: Maria Bogusz',
+    '',
     '| ID | Temat | Gest | Losowanie |',
     '|---|---|---|---|',
     '| 2.1a–b | punkt i OP | dotknij P (bez etykiet), potem pokaż OP | 8 punktów w R³, −3…3 |',
-    '| 2.2 | i, j, k | wskaż kombinację | 6 wektorów, etykiety współrzędnych |',
+    '| 2.2 | i, j, k | wskaż kombinację | 6 wektorów bez etykiet, żadne dwie na jednej prostej |',
     '| 2.3a–b | suma / różnica | wskaż a+b, potem a−b | a, b niewspółliniowe + wabiki |',
-    '| 2.4 | λa | wskaż | λ ∈ {−2,−1,2,3} |',
+    '| 2.4a–b | współrzędne, potem kombinacja wersorów | wskaż | dwa różne wektory, strzałki bez etykiet i bez podpowiedzi |',
     '| 2.5 | normalna | wskaż n albo −n | płaszczyzna + 6 kandydatów |',
     '',
     '### Moduł 3',
+    '',
+    'Konsultacje studenckie: Maria Bogusz',
     '',
     '| ID | Temat | Gest | Losowanie |',
     '|---|---|---|---|',
@@ -388,6 +396,8 @@ function writeCwiczenia(): void {
     '',
     '### Moduł 4',
     '',
+    'Konsultacje studenckie: Maria Bogusz',
+    '',
     '| ID | Temat | Gest | Losowanie |',
     '|---|---|---|---|',
     '| 4.1 | wskaż a×b | dotknij kandydata | a, b niewspółliniowe; wabik m.in. −(a×b) |',
@@ -397,6 +407,8 @@ function writeCwiczenia(): void {
     '| 4.5a–d | pole | orbit b, \|a\|=3, \|b\|=2 | P* ∈ {2,3}; max=6; zero przy równoległych |',
     '',
     '### Moduł 5',
+    '',
+    'Konsultacje studenckie: Maria Bogusz',
     '',
     '| ID | Temat | Gest | Losowanie |',
     '|---|---|---|---|',
@@ -416,7 +428,7 @@ function writeCwiczenia(): void {
   for (const id of [1, 2, 3, 4, 5] as const) {
     const bank = buildPractice(id, EXAMPLE_SEED)
     const mod = MODULES.find((m) => m.id === id)!
-    parts.push(dumpBank(`${mod.title} — ${mod.subtitle}`, bank.steps))
+    parts.push(dumpBank(`${mod.title} — ${mod.subtitle}`, bank.steps, moduleAttribution(id)))
   }
 
   writeFileSync(join(outDir, 'cwiczenia.md'), parts.join('\n'))
@@ -476,7 +488,7 @@ function writeEgzamin(): void {
 function writeIndex(stats: { steps: number; splitAb: number; splitBc: number }): void {
   const text = `# Dokumentacja ${APP_NAME}
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. ${ATTRIBUTION}
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. ${ATTRIBUTION} Dokumentacja i testy: CC BY-SA 4.0 ([../LICENCJA.md](../LICENCJA.md)).
 
 ${ANNOTATION}
 

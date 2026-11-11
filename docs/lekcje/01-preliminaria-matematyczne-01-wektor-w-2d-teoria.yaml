@@ -8,56 +8,40 @@ subtitle: "Wektor w 2D"
 color: "#66f0ff"
 dzial: I. Preliminaria matematyczne
 blurb: "Wektor na płaszczyźnie: składowe, długość, skalowanie i suma metodą trójkąta."
+konsultacjeStudenckie: "Maria Bogusz"
 kroki:
-  - id: 1.1.01
-    section: 1.1 Układ R²
-    title: Aktywacja laboratorium
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 1.1.02
     section: 1.1 Układ R²
     title: Dotknij początku układu
     mode: goal
     narration:
       A: Zacznij od tego punktu. To O — punkt, od którego mierzymy wszystko na planszy. Dotknij go.
-      B: Witaj na wirtualnej lekcji algebry wektorowej. Na wstępie zagłębimy się w tajemnice dwuwymiarowego układu współrzędnych, oznaczanego jako R².
+      B: Witaj na wirtualnej lekcji algebry wektorowej. Na wstępie zagłębimy się w tajemnice dwuwymiarowego układu współrzędnych, oznaczanego jako R². Dotknij złotej sfery w środku układu współrzędnych.
       C: Witaj w wirtualnym laboratorium. Ten punkt to początek układu współrzędnych, oznaczany literą O (origin). Dotknij go, aby wyruszyć ku R².
-    hint: Dotknij złotej sfery w środku — to początek układu.
     scene:
       dim: 2
       axisRange: 4
-      showX: false
-      showY: false
+      showX: true
+      showY: true
       showZ: false
-      ticksX: false
-      ticksY: false
+      ticksX: true
+      ticksY: true
       ticksZ: false
       origin: true
       originId: origin
       originLabel: O
       xyPlane: true
-      points: []
-      vectors: []
+      points:
+        - id: p
+          position: [3, -2, 0]
+          color: "#ff5a5a"
+          label: P
+      vectors:
+        - id: v
+          from: [-2, 1, 0]
+          to: [1, 3, 0]
+          color: "#5dff8a"
+          label: v
       snaps: []
     goal:
       type: touch
@@ -122,7 +106,6 @@ kroki:
       A: Dotknij osi X.
       B: Dotknij osi X.
       C: Dotknij osi X — poziomej osi układu kartezjańskiego.
-    hint: Czerwona pozioma oś — kliknij lub dotknij laserem.
     scene:
       dim: 2
       axisRange: 4
@@ -174,7 +157,7 @@ kroki:
     mode: explore
     narration:
       A: Oś Y stoi pionowo, prostopadle do osi X. Razem tworzą kratkę planszy.
-      B: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
+      B: Oś igrek jest prostopadła do osi iks. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych, układ kartezjański.
       C: Oś Y jest prostopadła do osi X. Razem tworzą dwuwymiarowy prostokątny układ współrzędnych — układ kartezjański.
     scene:
       dim: 2
@@ -255,7 +238,6 @@ kroki:
       A: Najpierw idź w bok. Wybierz pole, które ma pierwszą liczbę równą 2.
       B: Pierwsza liczba to współrzędna na osi X, np. x równe dwa. Wybierz odpowiadający temu punkt.
       C: Pierwsza współrzędna to x. Wybierz punkt leżący na prostej x = 2.
-    hint: Szukamy punktu leżącego na pionowej prostej x = 2.
     wrongText: To nie jest punkt o współrzędnej x = 2. Spróbuj ponownie.
     scene:
       dim: 2
@@ -303,6 +285,7 @@ kroki:
             - 0
       vectors: []
       snaps: []
+      formula: x = 2
     goal:
       type: touch-any
       ids:
@@ -316,7 +299,6 @@ kroki:
       A: Wskaż pole (−2, −1). Ujemne liczby leżą na lewo i w dół od O.
       B: "Kolejność jest ustalona: pierwsza liczba to x = −2, druga to y = −1. Dotknij ten punkt."
       C: W dwuwymiarowym układzie punkt reprezentowany jest przez parę współrzędnych x i y. Np. x minus dwa i y minus jeden. Dotknij odpowiadający temu punkt.
-    hint: "Trzeci oktant płaszczyzny: x ujemne, y ujemne."
     wrongText: To nie jest poprawny punkt.
     scene:
       dim: 2
@@ -364,6 +346,7 @@ kroki:
             - 0
       vectors: []
       snaps: []
+      formula: "x = -2; y = -1"
     goal:
       type: touch
       id: p5
@@ -424,62 +407,6 @@ kroki:
     goal:
       type: continue
     celebrate: true
-  - id: 1.2.01
-    section: 1.2 Definicja wektora
-    title: Aktywacja 1.2
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: true
-      showY: true
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      originLabel: O
-      xyPlane: true
-      points:
-        - id: p1
-          position:
-            - 2
-            - 3
-            - 0
-        - id: p2
-          position:
-            - 2
-            - 0
-            - 0
-        - id: p3
-          position:
-            - 0
-            - 2
-            - 0
-        - id: p4
-          position:
-            - 1
-            - -2
-            - 0
-        - id: p5
-          position:
-            - -2
-            - -1
-            - 0
-        - id: p6
-          position:
-            - -1
-            - 2
-            - 0
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 1.2.02
     section: 1.2 Definicja wektora
     title: Zlokalizuj punkt (2, 3)
@@ -535,6 +462,7 @@ kroki:
             - 0
       vectors: []
       snaps: []
+      formula: "(2,3)"
     goal:
       type: touch
       id: p1
@@ -580,8 +508,10 @@ kroki:
           label: a
           constraint: none
       snaps: []
-      formula: a = B − O = (2, 3)
-      formulaTitle: Składowe przy starcie w O
+      formula: |-
+        B = (2, 3)
+        O = (0, 0)
+        a = B − O = (2, 3) - (0, 0) = (2, 3)
     goal:
       type: touch
       id: hooked
@@ -591,7 +521,7 @@ kroki:
     mode: goal
     narration:
       A: "Krok dzieli się na składowe: aₓ = 2 w prawo i aᵧ = 3 w górę. Zgadzają się ze współrzędnymi końca B, bo start jest w O. Dotknij pionowej składowej aᵧ."
-      B: "Składowe aₓ i aᵧ to koniec minus początek, tu (2, 3). Współrzędne punktu B są takie same tylko dlatego, że początek leży w O. Dotknij pionowej składowej aᵧ."
+      B: "Składowe a iks i a igrek to koniec minus początek, tu dwa i trzy. Współrzędne punktu B są takie same tylko dlatego, że początek leży w O. Dotknij pionowej składowej a igrek."
       C: "Składowe to przesunięcia wzdłuż osi: aₓ = 2, aᵧ = 3. Równają się współrzędnym końca, ponieważ początek wektora leży w O. Dotknij składowej aᵧ."
     scene:
       dim: 2
@@ -606,7 +536,14 @@ kroki:
       originId: origin
       originLabel: O
       xyPlane: true
-      points: []
+      points:
+        - id: B
+          position:
+            - 2
+            - 3
+            - 0
+          label: B
+          color: "#ffd166"
       vectors:
         - id: hooked
           from:
@@ -644,7 +581,6 @@ kroki:
           label: aₓ
       snaps: []
       formula: a = (aₓ, aᵧ) = (2, 3)
-      formulaTitle: Składowe wektora
     goal:
       type: touch
       id: comp-y
@@ -706,6 +642,7 @@ kroki:
           color: "#ff5a5a"
           label: aₓ
       snaps: []
+      formula: a = (aₓ, aᵧ) = (2, 3)
     goal:
       type: touch
       id: comp-x
@@ -715,7 +652,7 @@ kroki:
     mode: explore
     narration:
       A: "Długość liczymy ze składowych. Złota ma aₓ = 2 i aᵧ = 3. Błękitna ma te same składowe, więc tę samą długość, ale startuje w P i jej koniec Q = (3, 2) to inne miejsce."
-      B: "Długość liczymy ze składowych: |a| = √(aₓ² + aᵧ²). Złota strzałka startuje w O, więc jej składowe są równe współrzędnym końca B. Błękitna ma te same składowe (2, 3), więc |v| = |a|, a współrzędne jej końca Q to (3, 2)."
+      B: "Długość liczymy ze składowych. Długość wektora a to pierwiastek z sumy: a iks do kwadratu plus a igrek do kwadratu. Złota strzałka startuje w O, więc jej składowe są równe współrzędnym końca B. Błękitna ma te same składowe, dwa i trzy, więc długość wektora v równa się długości wektora a, a współrzędne jej końca Q to trzy, dwa."
       C: "Moduł zależy tylko od składowych. Równość składowych i współrzędnych końca zachodzi dla strzałki z O: a = B − O. Dla v = Q − P składowe to (2, 3), więc |v| = |a| = √13, a punkt Q leży w (3, 2)."
     scene:
       dim: 2
@@ -802,8 +739,13 @@ kroki:
           label: aₓ
           opacity: 0.7
       snaps: []
-      formula: "|a| = √(aₓ² + aᵧ²) = √13 = |v|.  v = Q − P = (2, 3), Q = (3, 2)"
-      formulaTitle: Twierdzenie Pitagorasa
+      formula: |-
+        a = (aₓ, aᵧ) = (2, 3)
+        |a| = √(aₓ² + aᵧ²) = √(4 + 9) = √13
+        Q = (3, 2)
+        P = (1, -1)
+        v = Q − P = (3, 2) - (1, -1) = (2, 3)
+        |a| = |v|
     goal:
       type: continue
   - id: 1.2.08
@@ -814,7 +756,7 @@ kroki:
       A: Wektor ślizgowy to krok, który możemy przesuwać tylko wzdłuż jednej prostej linii. Przesuń go po tej linii.
       B: "Wektor przesuwny, po angielsku sliding, nazywamy też ślizgowym. Wolno go przesuwać tylko wzdłuż jednej prostej, czyli linii działania. Długość, kierunek i zwrot zostają. Przesuń a(ℓ) po tej prostej."
       C: "Wektor ślizgowy, inaczej przesuwny, ma ustaloną prostą działania. Wolno zmieniać tylko położenie wzdłuż tej prostej. Przesuń a(ℓ)."
-    hint: Chwyć trzon strzałki. Wolno jej jechać wyłącznie po różowej prostej — do świecącego pierścienia.
+    goalLabel: przeciągnij początek wektora do zaznaczonego punktu
     scene:
       dim: 2
       axisRange: 4
@@ -852,7 +794,6 @@ kroki:
           forObject: sliding
           anchor: tail
           radius: 0.45
-      formula: "1 stopień swobody: ruch wzdłuż linii działania"
     goal:
       type: snap
       objectId: sliding
@@ -865,7 +806,7 @@ kroki:
       A: Tę samą strzałkę wolno przenieść na inne pole. Długość, kierunek i zwrot zostają takie same — to wektor swobodny. Przesuń go.
       B: "To ta sama strzałka co a(ℓ), o składowych (2, 1). Wektor swobodny wolno przenieść równolegle: długość, kierunek i zwrot zostają. Złap a i przesuń go do pierścienia."
       C: "Wektor swobodny przenosimy równolegle po płaszczyźnie. Długość, kierunek i zwrot są ustalone; zmienia się tylko położenie. Składowe zostają (2, 1). Złap a i przesuń go."
-    hint: Chwyć i przenieś strzałkę równolegle — kierunek zostaje zamrożony.
+    goalLabel: przeciągnij początek wektora do zaznaczonego punktu
     scene:
       dim: 2
       axisRange: 4
@@ -902,7 +843,6 @@ kroki:
           forObject: free
           anchor: tail
           radius: 0.5
-      formula: "Translacja równoległa: |a|, kierunek i zwrot stałe"
     goal:
       type: snap
       objectId: free
@@ -952,6 +892,7 @@ kroki:
             - 0
           color: "#ff4dcd"
           label: "a(ℓ)"
+          constraint: line
           lineOfAction: true
         - id: free
           from:
@@ -964,6 +905,7 @@ kroki:
             - 0
           color: "#66f0ff"
           label: a
+          constraint: free
       snaps: []
     goal:
       type: continue
@@ -1029,7 +971,7 @@ kroki:
       A: "Suwak powyżej 1 wydłuża krok i nie zmienia strony. Między 0 a 1 krok się skraca. Ustaw λ = 2."
       B: "Dla λ > 0 mnożymy każdą składową przez λ. Kierunek i zwrot zostają, a długość staje się λ|a|. Przy λ = 1 długość się nie zmienia. Ustaw λ = 2."
       C: "Mnożenie przez skalar λ > 0 mnoży każdą składową przez λ. Kierunek i zwrot zostają, |λa| = λ|a|. Długość rośnie tylko dla λ > 1. Ustaw λ = 2."
-    hint: Chwyć grot cyjanowej strzałki i wyciągnij ją do świecącego pierścienia (λ ≈ 2).
+    goalLabel: przeciągnij koniec wektora do zaznaczonego punktu
     scene:
       dim: 2
       axisRange: 4
@@ -1079,7 +1021,7 @@ kroki:
           forObject: scaled-a
           anchor: tip
           radius: 0.55
-      formula: "λ > 0 → ten sam kierunek i zwrot, |λa| = λ|a|"
+      formula: λa = (λ aₓ, λ aᵧ)
       lambdaControl: true
     goal:
       type: snap
@@ -1093,7 +1035,7 @@ kroki:
       A: "Suwak na minus odwraca krok: ta sama linia, druga strona. Ustaw wartość ujemną."
       B: Gdy λ jest ujemna, zwrot odwraca się, ale prosta zostaje ta sama. Ustaw wartość ujemną na suwaku.
       C: Pomnożenie wektora przez liczbę ujemną powoduje odwrócenie jego zwrotu, ale zachowanie kierunku.
-    hint: Przeciągnij grot przez początek układu, na ujemną półprostą.
+    goalLabel: przeciągnij koniec wektora do zaznaczonego punktu
     scene:
       dim: 2
       axisRange: 4
@@ -1143,7 +1085,7 @@ kroki:
           forObject: scaled-a
           anchor: tip
           radius: 0.45
-      formula: λ < 0  →  ten sam kierunek, przeciwny zwrot
+      formula: λa = (λ aₓ, λ aᵧ)
       lambdaControl: true
     goal:
       type: snap
@@ -1157,6 +1099,7 @@ kroki:
       A: Krok wstecz o tej samej długości to wektor przeciwny. Ustaw λ = −1.
       B: Wektor przeciwny to wektor pomnożony przez −1. Ma tę samą długość i ten sam kierunek, a zwrot przeciwny.
       C: "Wektor przeciwny do a to (−1)·a. Składowe zmieniają znak, długość i kierunek zostają, zwrot się odwraca."
+    goalLabel: przeciągnij koniec wektora do zaznaczonego punktu
     scene:
       dim: 2
       axisRange: 4
@@ -1206,7 +1149,7 @@ kroki:
           forObject: scaled-a
           anchor: tip
           radius: 0.55
-      formula: −a = (−1) · a
+      formula: (-1)a = (- aₓ, - aᵧ)
       lambdaControl: true
     goal:
       type: snap
@@ -1295,8 +1238,22 @@ kroki:
             - 0
           color: "#ffd166"
           label: a
+        - id: b
+          from:
+            - 0
+            - 0
+            - 0
+          to:
+            - 1
+            - 2
+            - 0
+          color: "#66f0ff"
+          label: b
       snaps: []
-      formula: a = (2, 1)
+      sumGhost: false
+      formula: |-
+        a = (2, 1)
+        b = (1, 2)
     goal:
       type: continue
   - id: 1.4.02
@@ -1305,9 +1262,9 @@ kroki:
     mode: goal
     narration:
       A: Dołóż drugi krok na koniec pierwszego. Razem dają jeden duży krok — sumę. Przeciągnij b na koniec a.
-      B: "Dodając wektory, sumujemy osobno ich poziome i pionowe składowe. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem. Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi X i Y. Graficznie widać to w metodzie trójkąta: początek wektora b zaczepiamy na końcu wektora a."
+      B: "Dodając wektory, sumujemy osobno ich poziome i pionowe składowe. Chwyć wektor b i przeciągnij go, żeby stworzyć trójkąt z drugim wektorem. Sumę wektorów liczymy, dodając osobno składowe wzdłuż osi iks i osi igrek. Graficznie widać to w metodzie trójkąta: początek wektora b zaczepiamy na końcu wektora a."
       C: Rachunkowo dodawanie polega na dodaniu odpowiednich składowych, a graficznie korzystamy z metody trójkąta. Chwyć wektor b i przeciągnij go na koniec wektora a.
-    hint: Chwyć jasną kulkę na wektorze b i dociągnij ogon do grotu a (świecący pierścień). Zielona strzałka pokazuje sumę.
+    goalLabel: przeciągnij wektor b w zaznaczone miejsce
     scene:
       dim: 2
       axisRange: 4
@@ -1534,8 +1491,7 @@ kroki:
       points: []
       vectors: []
       snaps: []
-      formula: "składowe 0 = (0, 0)"
-      formulaTitle: Wektor zerowy
+      formula: O = (0, 0)
     goal:
       type: touch
       id: origin
@@ -1673,7 +1629,6 @@ kroki:
             - -1
             - 0.06
           color: "#5dff8a"
-          label: a−b
         - id: decoy
           from:
             - 0
@@ -1719,6 +1674,7 @@ kroki:
           color: "#d7c4a8"
           label: f
       snaps: []
+      sumGhost: false
       formula: a − b = (2−1, 1−2) = (1, −1)
     goal:
       type: touch

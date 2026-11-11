@@ -1,12 +1,19 @@
 import { create } from 'zustand'
 import { getModule, type ModuleId, type PathId } from '../curriculum'
 import { lessonStepsForPath } from '../curriculum/forPath'
+import { shuffleQuizOptions } from '../curriculum/shuffleQuiz'
 import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
 import { buildPractice } from '../exercises'
 import { buildExam } from '../exam/buildExam'
 import type { ExamAnswer } from '../exam/types'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
-import { speakPolish, stopSpeech } from '../lib/speech'
+import { PRACTICE_VOICE_SEED, practiceNarrationClip } from '../content/cwiczeniaNarracja'
+import { modul2NarrationClip } from '../content/modul2SciezkaB'
+import { modul3NarrationClip } from '../content/modul3SciezkaB'
+import { modul4NarrationClip } from '../content/modul4SciezkaB'
+import { modul5NarrationClip } from '../content/modul5SciezkaB'
+import { narrationClip } from '../content/modul1SciezkaB'
+import { speakNarration, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
 
 function requestExitVR() {
@@ -81,8 +88,11 @@ type SessionState = {
   prev: () => void
   resetStepRuntime: () => void
   touch: (id: string) => void
+  /** Po animacji cięcia równoległościanu. */
+  advanceAfterDivision: () => void
   answerQuiz: (index: number) => void
   updateVectorPose: (id: string, pose: Pose) => void
+  nudgeVectorComponent: (id: string, axis: 0 | 1 | 2, delta: number) => void
   updatePoint: (id: string, position: Vec3) => void
   checkSnap: (objectId: string, zoneId: string) => void
   setAntisymOn: (v: boolean) => void
@@ -142,10 +152,9 @@ function scheduleNext(get: () => SessionState, ms = SUCCEED_MS) {
 }
 
 function succeed(get: () => SessionState, set: SetState) {
-  if (liveLock) return
+  if (get().verdict === 'ok') return
   noteExam(get, set, true)
   set({ verdict: 'ok', feedback: null })
-  scheduleNext(get, SUCCEED_MS)
 }
 
 function fail(get: () => SessionState, set: SetState, text: string, extra?: { chosen?: string }) {
@@ -230,9 +239,11 @@ function maybeAdvanceFromLive(
     const a = poses.ta
     const b = poses.tb
     if (!a || !b) return
-    const ax = a.to[0] - a.from[0]
-    const bx = b.to[0] - b.from[0]
-    if (Math.abs(ax * bx - goal.value) <= 0.75) succeed(get, set)
+    const row = goal.row ?? 0
+    const col = goal.col ?? 0
+    const ai = a.to[row] - a.from[row]
+    const bj = b.to[col] - b.from[col]
+    if (Math.abs(ai * bj - goal.value) <= 0.75) succeed(get, set)
     return
   }
   if (goal.type === 'dot-zero' || goal.type === 'orientation') {
@@ -261,6 +272,10 @@ function maybeAdvanceFromLive(
   }
   if (goal.type === 'moved-both') {
     if (goal.ids.every((id) => get().movedIds.includes(id))) succeed(get, set)
+    return
+  }
+  if (goal.type === 'moved-any') {
+    if (goal.ids.some((id) => get().movedIds.includes(id))) succeed(get, set)
     return
   }
   if (goal.type === 'area-extrema') {
@@ -294,10 +309,21 @@ function maybeAdvanceFromLive(
       if (Math.abs(Math.abs(S) - goal.value) <= 0.4) succeed(get, set)
       return
     }
+    if (goal.mode === 'band' && goal.min != null && goal.max != null) {
+      const volume = Math.abs(S)
+      const inside = goal.closed
+        ? volume >= goal.min - 1e-6 && volume <= goal.max + 1e-6
+        : volume > goal.min && volume < goal.max
+      if (inside) succeed(get, set)
+      return
+    }
     const vmax = length(cross(da, db)) * length(dc)
     if (vmax < 0.4) return
     const ratio = Math.abs(S) / vmax
-    if (goal.mode === 'max' && ratio >= 0.9) succeed(get, set)
+    if (goal.mode === 'max') {
+      if (get().movedIds.includes('c') && ratio >= 0.995) succeed(get, set)
+      return
+    }
     if (goal.mode === 'half' && Math.abs(ratio - 0.5) <= 0.12) succeed(get, set)
     if (goal.mode === 'zero' && ratio <= 0.08) succeed(get, set)
     if (goal.mode === 'negative' && S < -0.12 * vmax) succeed(get, set)
@@ -407,7 +433,8 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   enterLab: (moduleId) => {
-    const steps = lessonStepsForPath(getModule(moduleId).steps, get().path)
+    const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
+    const steps = shuffleQuizOptions(lessonStepsForPath(getModule(moduleId).steps, get().path), seed)
     const first = steps[0]
     cancelPending()
     stopSpeech()
@@ -425,15 +452,17 @@ export const useSession = create<SessionState>((set, get) => ({
 
   enterPractice: (moduleId) => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
-    const bank = buildPractice(moduleId, seed)
-    const first = bank.steps[0]
+    const voiceSeed = moduleId <= 4 ? PRACTICE_VOICE_SEED : seed
+    const bank = buildPractice(moduleId, voiceSeed)
+    const steps = shuffleQuizOptions(bank.steps, seed)
+    const first = steps[0]
     cancelPending()
     stopSpeech()
     set({
       screen: 'lab',
       track: 'practice',
       moduleId,
-      steps: bank.steps,
+      steps,
       practiceSeed: seed,
       exerciseStarts: bank.starts,
       ...runtimeFrom(first, 0),
@@ -443,7 +472,7 @@ export const useSession = create<SessionState>((set, get) => ({
 
   enterExam: () => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0
-    const steps = buildExam(get().path, seed)
+    const steps = shuffleQuizOptions(buildExam(get().path, seed), seed)
     const first = steps[0]
     cancelPending()
     stopSpeech()
@@ -487,13 +516,15 @@ export const useSession = create<SessionState>((set, get) => ({
       return
     }
     const seed = practiceSeed + 17 + current * 997
-    const bank = buildPractice(moduleId, seed)
+    const voiceSeed = moduleId <= 4 ? PRACTICE_VOICE_SEED : seed
+    const bank = buildPractice(moduleId, voiceSeed)
+    const shuffled = shuffleQuizOptions(bank.steps, seed)
     const start = bank.starts[current] ?? 0
-    const first = bank.steps[start]
+    const first = shuffled[start]
     cancelPending()
     stopSpeech()
     set({
-      steps: bank.steps,
+      steps: shuffled,
       practiceSeed: seed,
       exerciseStarts: bank.starts,
       ...runtimeFrom(first, start),
@@ -547,7 +578,7 @@ export const useSession = create<SessionState>((set, get) => ({
   resetHudPos: () => set({ hudPos: DEFAULT_HUD_POS }),
   setMatrixNormalized: (matrixNormalized) => {
     set({ matrixNormalized, hasInteracted: true })
-    if (get().step().id === '3.3.02' && matrixNormalized) succeed(get, set)
+    if (get().step().id === '3.2.02' && matrixNormalized) succeed(get, set)
   },
 
   setLambda: (lambda) => {
@@ -593,7 +624,7 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   speakCurrent: () => {
-    const { path, muted } = get()
+    const { path, muted, moduleId, track } = get()
     const step = get().step()
     const text = step.narration[path]
     set({ speechEnded: false })
@@ -601,7 +632,14 @@ export const useSession = create<SessionState>((set, get) => ({
       set({ speechEnded: true })
       return
     }
-    speakPolish(text, () => {
+    const clip =
+      narrationClip(moduleId, path, track, step.id) ??
+      modul2NarrationClip(moduleId, path, track, step.id) ??
+      modul3NarrationClip(moduleId, path, track, step.id) ??
+      modul4NarrationClip(moduleId, path, track, step.id) ??
+      modul5NarrationClip(moduleId, path, track, step.id) ??
+      practiceNarrationClip(moduleId, track, step.id)
+    speakNarration(text, clip, () => {
       if (get().screen !== 'lab') return
       set({ speechEnded: true })
     })
@@ -667,6 +705,16 @@ export const useSession = create<SessionState>((set, get) => ({
     })
   },
 
+  advanceAfterDivision: () => {
+    const step = get().step()
+    if (step.scene.division !== 'cut') return
+    if (get().verdict === 'ok') return
+    const goal = step.goal
+    if (goal.type !== 'touch-all') return
+    if (!goal.ids.every((id) => get().touched.includes(id))) return
+    succeed(get, set)
+  },
+
   touch: (id) => {
     const step = get().step()
     const goal = step.goal
@@ -716,7 +764,10 @@ export const useSession = create<SessionState>((set, get) => ({
       }
       const nextTouched = get().touched.includes(id) ? get().touched : [...get().touched, id]
       set({ touched: nextTouched, feedback: null })
-      if (goal.ids.every((x) => nextTouched.includes(x))) succeed(get, set)
+      if (goal.ids.every((x) => nextTouched.includes(x))) {
+        if (step.scene.division === 'cut') return
+        succeed(get, set)
+      }
     }
   },
 
@@ -731,6 +782,17 @@ export const useSession = create<SessionState>((set, get) => ({
     } else {
       fail(get, set, step.wrongText ?? 'To nie ta wartość. Dodaj jeszcze raz wyrazy z przekątnej.', { chosen })
     }
+  },
+
+  nudgeVectorComponent: (id, axis, delta) => {
+    const pose = get().poses[id]
+    if (!pose) return
+    const to: Vec3 = [pose.to[0], pose.to[1], pose.to[2]]
+    let next = Math.round(to[axis]) + delta
+    next = Math.max(-6, Math.min(6, next))
+    to[axis] = next
+    if (to[0] === 0 && to[1] === 0 && to[2] === 0) to[axis] = delta > 0 ? 1 : -1
+    get().updateVectorPose(id, { from: [pose.from[0], pose.from[1], pose.from[2]], to })
   },
 
   updateVectorPose: (id, pose) => {

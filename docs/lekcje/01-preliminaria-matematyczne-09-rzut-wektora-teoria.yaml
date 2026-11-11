@@ -8,32 +8,8 @@ title: Lekcja 9
 subtitle: "Rzut wektora"
 color: "#7bed9f"
 blurb: Rzut prostokątny na oś, składowe a_∥ i a_⊥, zadanie 3-4-5 krok po kroku.
+konsultacjeStudenckie: ""
 kroki:
-  - id: 15.1.01
-    section: 15.1 Rzut
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 15.1.02
     section: 15.1 Rzut
     title: Strzałka i jej cień

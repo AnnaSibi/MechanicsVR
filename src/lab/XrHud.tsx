@@ -2,6 +2,7 @@ import { Text } from '@react-three/drei'
 import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
+import { AUTHOR } from '../content/credits'
 import { getModule, PATHS } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
 import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
@@ -12,7 +13,8 @@ import { toVec3, yawTowardXZ } from './math3'
 import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpGroups.ts'
-import { goalCaption } from '../ui/goalCopy'
+import { tripleCard } from '../lib/tripleCard'
+import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from '../ui/lessonCard'
 
 const PANEL_W = 1.24
 const PANEL_H = 1.96
@@ -147,7 +149,7 @@ export function XrHud() {
   const step = steps[stepIndex]
   if (!step) return null
 
-  const text = step.narration[path]
+  const text = lessonText(step.narration[path], formulaNote(step))
   const isMenu = step.goal.type === 'menu'
   const current = stepIndex + 1
   const total = steps.length
@@ -164,8 +166,10 @@ export function XrHud() {
   const a = poses.ta ?? poses.a
   const b = poses.tb ?? poses.b
   const hideReadouts = Boolean(step.scene.hideReadouts)
+  const scalarGoal = step.goal.type === 'dot-zero' || step.goal.type === 'dot-value'
+  const showScalar = !hideReadouts && (scalarGoal || step.scene.showScalar === true)
   const liveDot =
-    a && b && !hideReadouts
+    a && b && showScalar
       ? (a.to[0] - a.from[0]) * (b.to[0] - b.from[0]) +
         (a.to[1] - a.from[1]) * (b.to[1] - b.from[1]) +
         (a.to[2] - a.from[2]) * (b.to[2] - b.from[2])
@@ -199,6 +203,17 @@ export function XrHud() {
             : 'student+'
   const mod = getModule(moduleId)
   const showFormulas = path !== 'A'
+  const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout, permutation) : null
+  const equationText = tripleText ?? equationCard(step, showFormulas, [
+    liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
+    liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
+    liveCross && (moduleId === 4 || moduleId === 5)
+      ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})`
+      : '',
+    liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)}` : '',
+    liveTriple != null && moduleId === 5 ? `V = |${fmt(liveTriple, 2)}|` : '',
+  ])
+  const canNext = dalejEnabled(step.goal, verdict === 'ok')
   const antisymLabel = path === 'A' ? 'Lustro kratki' : path === 'B' ? 'Różnica tabel' : 'Antysymetria'
   const normalizeLabel = path === 'A' ? 'Wyrównaj kolory' : 'Normalizacja'
 
@@ -215,11 +230,8 @@ export function XrHud() {
   const pathY = track === 'exam' ? null : place(0.11)
   const narrH = Math.min(0.52, 0.12 + Math.ceil(text.length / 48) * 0.042)
   const narrY = place(narrH)
-  const hintY = step.hint ? place(0.1) : null
-  const formulaY = step.scene.formula && showFormulas ? place(0.16) : null
-  const boardY = step.scene.board ? place(0.16) : null
-  const liveY =
-    showFormulas && (liveLen != null || liveDot != null || liveCross || liveTriple != null) ? place(0.1) : null
+  const equationLines = equationText ? equationText.split('\n').length : 0
+  const formulaY = equationText ? place(Math.min(0.34, 0.06 + equationLines * 0.038)) : null
   const feedbackY = feedback ? place(0.12) : null
   const chipsY = step.scene.chips ? place(0.12) : null
   const quizY = step.goal.type === 'quiz' ? place(0.28) : null
@@ -249,6 +261,9 @@ export function XrHud() {
           emissiveIntensity={held ? 0.55 : 0.28}
         />
       </mesh>
+      <HudText position={[0, PANEL_H / 2 + 0.18, 0.08]} fontSize={0.034} color="#f8fafc" maxWidth={PANEL_W}>
+        {`Autor: ${AUTHOR}`}
+      </HudText>
       <HudText position={[0, PANEL_H / 2 + 0.07, 0.08]} fontSize={0.03} color="#ecfeff">
         przesuń panel
       </HudText>
@@ -295,37 +310,16 @@ export function XrHud() {
         {text || '—'}
       </HudText>
 
-      {hintY != null && step.hint && (
-        <HudText position={[0, hintY, 0.01]} fontSize={0.03} color="#67e8f9" maxWidth={INNER}>
-          {step.hint}
-        </HudText>
-      )}
-
-      {formulaY != null && step.scene.formula && (
-        <HudText position={[0, formulaY, 0.01]} fontSize={0.032} color="#a5f3fc" maxWidth={INNER}>
-          {`${step.scene.formulaTitle ? `${step.scene.formulaTitle}: ` : ''}${step.scene.formula}`}
-        </HudText>
-      )}
-
-      {boardY != null && step.scene.board && (
-        <HudText position={[0, boardY, 0.01]} fontSize={0.03} color="#fde68a" maxWidth={INNER}>
-          {`${step.scene.board.title}: ${step.scene.board.text}`}
-        </HudText>
-      )}
-
-      {liveY != null && (
-        <HudText position={[0, liveY, 0.01]} fontSize={0.032} color="#fef3c7" maxWidth={INNER}>
-          {[
-            liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : null,
-            liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : null,
-            liveCross && (moduleId === 4 || moduleId === 5)
-              ? `${swapCross ? 'b×a' : 'a×b'} = (${fmt(swapCross ? -liveCross[0] : liveCross[0], 1)}, ${fmt(swapCross ? -liveCross[1] : liveCross[1], 1)}, ${fmt(swapCross ? -liveCross[2] : liveCross[2], 1)})`
-              : null,
-            liveTriple != null && moduleId === 5 ? `S = ${fmt(liveTriple, 2)}` : null,
-          ]
-            .filter(Boolean)
-            .join('   ')}
-        </HudText>
+      {formulaY != null && equationText && (
+        <group position={[0, formulaY, 0]}>
+          <mesh position={[0, 0, -0.008]}>
+            <planeGeometry args={[INNER, Math.min(0.32, 0.05 + equationLines * 0.036)]} />
+            <meshBasicMaterial color="#082f49" transparent opacity={0.92} />
+          </mesh>
+          <HudText position={[0, 0, 0.01]} fontSize={0.03} color="#e0f2fe" maxWidth={INNER - 0.06}>
+            {equationText}
+          </HudText>
+        </group>
       )}
 
       {feedbackY != null && feedback && (
@@ -436,7 +430,7 @@ export function XrHud() {
               onClick={() => setSwapCross(!swapCross)}
             />
           )}
-          {step.scene.matrix && (
+          {step.scene.normalizeToggle && step.scene.matrix && (
             <XrBtn
               position={[0.38, 0, 0]}
               w={0.36}
@@ -470,14 +464,25 @@ export function XrHud() {
       )}
 
       <HudText position={[0, goalY, 0.01]} fontSize={0.028} color="#94a3b8" maxWidth={INNER}>
-        {`Cel: ${goalCaption(step.goal, areaPhase)}`}
+        {`Cel: ${goalLine(step, areaPhase)}`}
       </HudText>
 
       <group position={[0, navY, 0.02]}>
         {track === 'exam' ? (
           <>
-            <XrBtn position={[-0.22, 0, 0]} w={0.36} h={0.11} label="Reset" onClick={reset} />
-            <XrBtn position={[0.28, 0, 0]} w={0.42} h={0.11} label="Pomiń" onClick={skipExamQuestion} />
+            <XrBtn position={[-0.36, 0, 0]} w={0.3} h={0.11} label="Reset" onClick={reset} />
+            <XrBtn position={[0.02, 0, 0]} w={0.34} h={0.11} label="Pomiń" onClick={skipExamQuestion} />
+            {!isMenu && (
+              <XrBtn
+                position={[0.4, 0, 0]}
+                w={0.34}
+                h={0.11}
+                label={last ? 'Zakończ' : 'Dalej'}
+                active={canNext}
+                disabled={!canNext}
+                onClick={next}
+              />
+            )}
           </>
         ) : (
           <>
@@ -489,7 +494,8 @@ export function XrHud() {
                 w={0.36}
                 h={0.11}
                 label={last ? 'Zakończ' : 'Dalej'}
-                active
+                active={canNext}
+                disabled={!canNext}
                 onClick={next}
               />
             )}
@@ -612,6 +618,7 @@ function XrBtn({
   label,
   onClick,
   active = false,
+  disabled = false,
 }: {
   position: [number, number, number]
   w: number
@@ -619,14 +626,16 @@ function XrBtn({
   label: string
   onClick: () => void
   active?: boolean
+  disabled?: boolean
 }) {
   const [hov, setHov] = useState(false)
-  const color = active ? '#155e75' : hov ? '#1e3a5f' : '#152033'
+  const color = disabled ? '#1e293b' : active ? '#155e75' : hov ? '#1e3a5f' : '#152033'
   return (
     <group position={position}>
       <mesh
         onClick={(e) => {
           e.stopPropagation()
+          if (disabled) return
           onClick()
         }}
         onPointerDown={(e) => e.stopPropagation()}
@@ -645,7 +654,7 @@ function XrBtn({
         position={[0, 0, 0.02]}
         font={FONT}
         fontSize={Math.min(0.038, w / Math.max(label.length * 0.55, 4))}
-        color="#f8fafc"
+        color={disabled ? '#64748b' : '#f8fafc'}
         anchorX="center"
         anchorY="middle"
         maxWidth={w - 0.04}

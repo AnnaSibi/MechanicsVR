@@ -1,6 +1,7 @@
 import { almostEqual, cross, length, scale, sub, type Vec3 } from '../lib/vec'
 import { assemble, arrow, C_A, C_B, C_K, C_R, r2, r3, st, startTip } from './helpers'
 import { decoys, fmtV, ivec, key, notCollinear, pick, quiz, type Rng, shuffle } from './rng'
+import { speakNum, speakVec } from './speak'
 
 export function buildModule4(rng: Rng) {
   return assemble('m4', [ex41(rng), ex42(rng), ex43(rng), ex44(rng), ex45(rng)])
@@ -18,7 +19,7 @@ function ex41(rng: Rng) {
       '4.1',
       'Ćwiczenie 4.1 — wskaż a × b',
       'Iloczyn wektorowy',
-      'Wskaż wektor a × b. Zielony to a, niebieski to b. Pamiętaj o regule prawej dłoni — wektor przeciwny nie jest poprawny.',
+      'Przed tobą dwa wektory: zielone a i niebieskie b. Wskaż ich iloczyn wektorowy, wektor prostopadły do obu, o zwrocie zgodnym z regułą prawej dłoni. Wektor przeciwny nie jest poprawny.',
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -59,11 +60,11 @@ function ex42(rng: Rng) {
       '4.2',
       'Ćwiczenie 4.2 — odtwórz czynnik',
       `Znajdź ${missing}`,
-      `Dany jest wynik r = a × b (złoty) oraz ${missing === 'a' ? 'b' : 'a'} (niebieski). Wskaż brakujący wektor ${missing}.`,
+      `Znasz wynik iloczynu wektorowego oraz jeden czynnik. Wskaż drugi czynnik, który razem z danym wektorem daje złoty wynik. Szukasz wektora ${missing}.`,
       r3({
         vectors: [
           arrow('r', r, C_R, { label: 'r = a×b' }),
-          arrow('known', known, C_B, { label: missing === 'a' ? 'b' : 'a' }),
+          arrow('known', known, missing === 'a' ? C_B : C_A, { label: missing === 'a' ? 'b' : 'a' }),
           ...pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `k${i + 1}` })),
         ],
         rightHand: true,
@@ -91,7 +92,7 @@ function ex43(rng: Rng) {
       '4.3a',
       'Ćwiczenie 4.3 — wyznacznik i Sarrus',
       'Wypełnij macierz',
-      `Wpisz składowe do macierzy iloczynu wektorowego. Dotykaj etykiet w kolejności: aₓ, aᵧ, a_z, potem bₓ, bᵧ, b_z. a = ${fmtV(a)}, b = ${fmtV(b)}.`,
+      `Iloczyn wektorowy zapiszesz jako wyznacznik: w pierwszym wierszu wersory, pod spodem składowe a i b. a równa się ${speakVec(a)}. b równa się ${speakVec(b)}. Dotykaj etykiet w kolejności podświetlanego pola: najpierw wiersz a, potem wiersz b.`,
       r3({
         vectors: [arrow('a', a, C_A, { label: 'a' }), arrow('b', b, C_B, { label: 'b' })],
         sarrus: 'cross-frame',
@@ -106,7 +107,7 @@ function ex43(rng: Rng) {
       '4.3b',
       'Ćwiczenie 4.3 — wynik Sarrusa',
       'Odczytaj a × b',
-      'Schemat Sarrusa jest gotowy. Który wektor to a × b?',
+      'Macierz jest gotowa. Reguła Sarrusa zbiera iloczyny przy wersorach. Wynikiem jest wektor, nie liczba. Który zapis to a krzyżyk b?',
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -130,7 +131,7 @@ function ex44(rng: Rng) {
       '4.4a',
       'Ćwiczenie 4.4 — siatka całkowita',
       'Ustaw a',
-      `Ustaw wektor a w punkcie ${fmtV(a)}. Przeciągnij koniec do całkowitych współrzędnych.`,
+      `Ustaw zielony wektor a według tablicy docelowej ${speakVec(a)}. Gdy składowa jest poprawna, grot siada na siatce całkowitej.`,
       r3({
         vectors: [arrow('a', startTip(a, [1, 0, 0]), C_A, { label: 'a', constraint: 'tip', grabAnchor: 'tip' })],
         integerSnap: true,
@@ -141,7 +142,7 @@ function ex44(rng: Rng) {
       '4.4b',
       'Ćwiczenie 4.4 — siatka całkowita',
       'Ustaw b',
-      `Ustaw wektor b w punkcie ${fmtV(b)}.`,
+      `Teraz niebieski wektor b według tablicy ${speakVec(b)}. Te same zasady: docelowe składowe i przyciągnięcie do siatki.`,
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -155,7 +156,7 @@ function ex44(rng: Rng) {
       '4.4c',
       'Ćwiczenie 4.4 — siatka całkowita',
       'Ustaw a × b',
-      `Ustaw złoty wektor w a × b = ${fmtV(r)}.`,
+      `a i b są ustawione. Ustaw pomarańczowy wektor wyniku w a krzyżyk b równa się ${speakVec(r)}. Kierunek i zwrot zgodne z regułą prawej dłoni, długość równa polu równoległoboku.`,
       r3({
         vectors: [
           arrow('a', a, C_A, { label: 'a' }),
@@ -189,7 +190,7 @@ function ex45(rng: Rng) {
       '4.5a',
       'Ćwiczenie 4.5 — pole równoległoboku',
       `P = ${Pstar}`,
-      `Długości zablokowane: |a| = ${la}, |b| = ${lb}. Ustaw kąt tak, aby pole |a × b| wynosiło ${Pstar}.`,
+      `Długości a i b są ustalone: moduł a równa się ${speakNum(la)}, moduł b równa się ${speakNum(lb)}. Możesz tylko zmieniać kąt. Pierwszy cel: pole równoległoboku ma wynosić ${speakNum(Pstar)}.`,
       scene([0, lb, 0]),
       { type: 'area-value', aId: 'a', bId: 'b', value: Pstar, tolerance: 0.35 },
     ),
@@ -197,7 +198,7 @@ function ex45(rng: Rng) {
       '4.5b',
       'Ćwiczenie 4.5 — pole trójkąta',
       `½P = ${Pstar}`,
-      `Ustaw kąt tak, aby pole trójkąta ½ |a × b| wynosiło ${Pstar}. Równoległobok ma wtedy pole ${2 * Pstar}.`,
+      `Drugi cel: pole trójkąta między a i b ma wynosić ${Pstar}. Trójkąt to połowa równoległoboku, więc pole równoległoboku ma być ${2 * Pstar}.`,
       scene([lb * Math.cos(Math.PI / 9), lb * Math.sin(Math.PI / 9), 0]),
       { type: 'area-value', aId: 'a', bId: 'b', value: 2 * Pstar, tolerance: 0.35 },
     ),
@@ -205,7 +206,7 @@ function ex45(rng: Rng) {
       '4.5c',
       'Ćwiczenie 4.5 — pole maksymalne',
       `P_max = ${Pmax}`,
-      `Ustaw wektory prostopadle — pole maksymalne wynosi ${Pmax}.`,
+      `Trzeci cel: największe możliwe pole przy tych długościach, czyli ${Pmax}. Ustaw wektory prostopadle.`,
       scene([lb, 0, 0]),
       { type: 'area-value', aId: 'a', bId: 'b', value: Pmax, tolerance: 0.3 },
     ),
@@ -213,7 +214,7 @@ function ex45(rng: Rng) {
       '4.5d',
       'Ćwiczenie 4.5 — pole zero',
       'P = 0',
-      'Ustaw wektory równolegle, aby pole wynosiło 0.',
+      'Czwarty cel: sprowadź pole do zera. Ustaw wektory równolegle, kąt zero albo sto osiemdziesiąt stopni.',
       scene([0, lb, 0]),
       { type: 'area-value', aId: 'a', bId: 'b', value: 0, tolerance: 0.28 },
     ),

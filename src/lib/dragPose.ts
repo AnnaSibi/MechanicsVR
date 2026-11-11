@@ -1,4 +1,4 @@
-import { add, dist, length, scale, sub, type Vec3 } from './vec'
+import { add, dist, dot, length, lengthSq, scale, sub, type Vec3 } from './vec'
 
 /** Minimalna długość grota przy przeciąganiu (tip / orbit), żeby strzałka nie znikała. */
 export const MIN_TIP_LEN = 0.35
@@ -15,6 +15,17 @@ export function acceptDragHit(world: Vec3, prev: Vec3): Vec3 | null {
   if (!isFiniteVec(world) || !isFiniteVec(prev)) return null
   if (dist(world, prev) > MAX_DRAG_JUMP) return null
   return world
+}
+
+/**
+ * Zostaw składową przesunięcia równoległą do płaszczyzny.
+ * Dzięki temu początek strzałki sunie po płaszczyźnie celu i da się wjechać w okrąg,
+ * także gdy cel leży głębiej niż punkt chwytu.
+ */
+export function offsetOnPlane(offset: Vec3, normal: Vec3): Vec3 {
+  const n2 = lengthSq(normal)
+  if (n2 < 1e-12) return offset
+  return sub(offset, scale(normal, dot(offset, normal) / n2))
 }
 
 export function keepMinLength(from: Vec3, to: Vec3, fallback: Vec3): Vec3 {

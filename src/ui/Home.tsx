@@ -1,8 +1,8 @@
 import { Headphones, VolumeX } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { APP_NAME, ANNOTATION, ATTRIBUTION } from '../content/credits'
+import { APP_NAME, ANNOTATION, ATTRIBUTION, AUTHOR } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
-import { modulesByChapter } from '../curriculum/chapters'
+import { modulesByChapter, START_CHAPTER_ID } from '../curriculum/chapters'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
 import { primeVoices } from '../lib/speech'
 import { useSession } from '../store/session'
@@ -23,7 +23,7 @@ export function Home() {
   const [questUrls, setQuestUrls] = useState<string[]>([])
   const [previewReady, setPreviewReady] = useState(false)
   const [chapterId, setChapterId] = useState(
-    CHAPTERS.find((item) => item.id === 'II. Statyka')?.id ?? CHAPTERS[0]?.id ?? '',
+    CHAPTERS.find((item) => item.id === START_CHAPTER_ID)?.id ?? CHAPTERS[0]?.id ?? '',
   )
   const chapter = CHAPTERS.find((item) => item.id === chapterId) ?? CHAPTERS[0]
 
@@ -62,19 +62,21 @@ export function Home() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/88 to-[#070b14]/35" />
       <div className="relative z-10 flex h-full flex-col overflow-y-auto px-5 py-6 sm:px-10">
         <header className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-cyan-300/80">laboratorium</p>
-            <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">{APP_NAME}</h1>
+          <div className="min-w-0">
+            <h1 className="truncate font-serif text-3xl tracking-tight text-white sm:text-5xl">{APP_NAME}</h1>
+            <p className="mt-1 truncate text-sm text-slate-100 sm:text-base">Autor: {AUTHOR}</p>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
-            {muted ? <VolumeX size={18} /> : <Headphones size={18} />}
-          </Button>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <img
+              src="/wydzial-mechatroniki.png"
+              alt="Wydział Mechatroniki Politechniki Warszawskiej"
+              className="h-9 w-auto max-w-[38vw] sm:h-14 sm:max-w-[220px]"
+            />
+            <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
+              {muted ? <VolumeX size={18} /> : <Headphones size={18} />}
+            </Button>
+          </div>
         </header>
-
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Pięć działów kursu: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i
-          dynamika. Ścieżka A, B albo C zmienia słowa narracji w lekcji — i trudność egzaminu.
-        </p>
 
         <nav className="mt-5 flex max-w-3xl flex-wrap gap-2" aria-label="Działy kursu">
           {CHAPTERS.map((item) => {
@@ -110,7 +112,21 @@ export function Home() {
                   {m.title} · {m.steps.length} kroków
                 </div>
                 <h3 className="mt-1 font-serif text-2xl text-white">{m.subtitle}</h3>
-                <p className="mt-2 flex-1 text-sm text-slate-400">{m.blurb}</p>
+                <p className="mt-2 text-sm text-slate-400">{m.blurb}</p>
+                {m.konsultacjeStudenckie.length > 0 && (
+                  <div className="mt-3 flex-1 border-t border-white/10 pt-3">
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-slate-500">Konsultacje studenckie</p>
+                    <ul className="mt-1 space-y-1.5">
+                      {m.konsultacjeStudenckie.map((osoba) => (
+                        <li key={`${osoba.imie}-${osoba.notatka ?? ''}`}>
+                          <p className="text-sm text-slate-100">{osoba.imie}</p>
+                          {osoba.notatka ? <p className="text-xs leading-snug text-slate-400">{osoba.notatka}</p> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {m.konsultacjeStudenckie.length === 0 && <div className="flex-1" />}
                 <div className={`mt-4 grid gap-2 ${m.hasPractice === false ? 'grid-cols-1' : 'grid-cols-2'}`}>
                   <Button className="w-full" onClick={() => enterLab(m.id)}>
                     Start lekcji

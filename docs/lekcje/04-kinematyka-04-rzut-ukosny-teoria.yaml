@@ -8,32 +8,8 @@ title: Lekcja 4
 subtitle: Rzut ukośny
 color: "#7ed6df"
 blurb: v₀x, v₀y, czas wznoszenia, H, t_lot i zasięg — zadanie z g = 10 krok po kroku.
+konsultacjeStudenckie: ""
 kroki:
-  - id: 19.1.01
-    section: 19.1 Rzut ukośny
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 2
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: false
-      origin: true
-      originId: origin
-      xyPlane: true
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 19.1.02
     section: 19.1 Rzut ukośny
     title: Start w bok i w górę

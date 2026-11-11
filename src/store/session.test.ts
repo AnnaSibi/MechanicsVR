@@ -3,7 +3,7 @@ import { getModule } from '../curriculum'
 import { FINISH_MS, SUCCEED_MS, useSession } from './session'
 
 vi.mock('../lib/speech', () => ({
-  speakPolish: vi.fn((_text: string, onEnd?: () => void) => {
+  speakNarration: vi.fn((_text: string, _clip: string | null, onEnd?: () => void) => {
     onEnd?.()
   }),
   stopSpeech: vi.fn(),
@@ -71,7 +71,7 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
     expect(useSession.getState().steps[5]?.id).toBe(getModule(1).steps[5].id)
   })
 
-  it('quiz: błąd daje verdict err, trafienie ok i idzie dalej', () => {
+  it('quiz: błąd daje verdict err, trafienie ok zostawia krok', () => {
     useSession.getState().enterPractice(1)
     const quizIndex = useSession.getState().steps.findIndex((s) => s.goal.type === 'quiz')
     if (quizIndex < 0) {
@@ -89,6 +89,8 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
     expect(useSession.getState().verdict).toBe('ok')
     const before = useSession.getState().stepIndex
     vi.advanceTimersByTime(SUCCEED_MS + 20)
+    expect(useSession.getState().stepIndex).toBe(before)
+    useSession.getState().next()
     expect(useSession.getState().stepIndex).toBeGreaterThan(before)
   })
 

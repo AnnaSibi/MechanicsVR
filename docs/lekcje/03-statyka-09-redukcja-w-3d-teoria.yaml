@@ -8,32 +8,8 @@ title: Lekcja 9
 subtitle: "Redukcja sił w 3D"
 color: "#c44569"
 blurb: "Wypadkowa i moment w przestrzeni oraz przeniesienie redukcji do innego bieguna."
+konsultacjeStudenckie: ""
 kroki:
-  - id: 26.1.01
-    section: 26.1 Redukcja 3D
-    title: Aktywacja
-    mode: auto
-    narration:
-      A: ""
-      B: ""
-      C: ""
-    scene:
-      dim: 3
-      axisRange: 5
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: true
-      ticksY: true
-      ticksZ: true
-      origin: true
-      originId: origin
-      xyPlane: false
-      points: []
-      vectors: []
-      snaps: []
-    goal:
-      type: none
   - id: 26.1.02
     section: 26.1 Redukcja 3D
     title: Pudełko w przestrzeni
