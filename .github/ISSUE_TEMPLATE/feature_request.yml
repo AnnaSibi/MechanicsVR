@@ -1,0 +1,40 @@
+name: Propozycja ulepszenia / nowej lekcji
+description: Zaproponuj nową lekcję, ćwiczenie lub usprawnienie interfejsu 3D/VR
+title: "[FEAT]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Masz pomysł na nową funkcję lub usprawnienie dydaktyczne w MechanicsVR? Podziel się nim!
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategoria propozycji
+      options:
+        - "Nowa treść dydaktyczna (lekcja / moduł / ćwiczenie)"
+        - "Interakcja 3D / manipulacja wektorami"
+        - "Funkcje WebXR / gogle VR"
+        - "Interfejs użytkownika (HUD / menu / dostępność)"
+        - "Dźwięk / narracja lektora"
+        - "Wydajność i narzędzia deweloperskie"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Cel / uzasadnienie
+      description: Jaki problem dydaktyczny rozwiązuje ta propozycja lub dlaczego warto ją wprowadzić?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Opis proponowanego rozwiązania
+      description: Jak ta funkcja lub lekcja powinna działać w praktyce?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatywne rozwiązania
+      description: Czy rozważano inne podejścia?

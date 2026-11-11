@@ -1,0 +1,59 @@
+name: Zgłoszenie błędu
+description: Zgłoś problem z działaniem aplikacji, lekcji lub symulacji 3D
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Dziękujemy za zgłoszenie błędu w MechanicsVR!
+  - type: input
+    id: lesson
+    attributes:
+      label: Moduł i krok lekcji
+      description: Wskaż, w którym module i kroku występuje błąd (np. Moduł 2, Krok 4 / Ćwiczenie 5.1).
+      placeholder: np. Lekcja 02, krok 3
+    validations:
+      required: false
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Środowisko uruchomieniowe
+      description: Gdzie występuje problem?
+      options:
+        - "Przeglądarka Desktop (mysz / klawiatura)"
+        - "Gogle VR (Meta Quest / WebXR)"
+        - "Emulator WebXR (np. wtyczka Chrome / iwer)"
+        - "Przeglądarka mobilna"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Opis błędu
+      description: Jasny i zwięzły opis tego, co działa nieprawidłowo.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Kroki do odtworzenia
+      description: Jak wywołać błąd krok po kroku?
+      value: |
+        1. Uruchom lekcję '...'
+        2. Przejdź do kroku '...'
+        3. Kliknij / przesuń '...'
+        4. Zobacz błąd
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Oczekiwane zachowanie
+      description: Co powinno się wydarzyć?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logi z konsoli / zrzuty ekranu
+      description: Wklej treść błędów z konsoli przeglądarki (F12) lub dołącz zrzut ekranu.
