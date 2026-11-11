@@ -8,7 +8,10 @@ import type { ExamAnswer } from '../exam/types'
 import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { speakPolish, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
-import { exitVR } from '../lab/xr'
+
+function requestExitVR() {
+  void import('../lab/xr').then((m) => m.exitVR()).catch(() => {})
+}
 
 export const SUCCEED_MS = 720
 export const FINISH_MS = 900
@@ -516,7 +519,7 @@ export const useSession = create<SessionState>((set, get) => ({
   exitLab: () => {
     cancelPending()
     stopSpeech()
-    exitVR()
+    requestExitVR()
     later(() => {
       set({
         screen: 'home',
@@ -611,7 +614,7 @@ export const useSession = create<SessionState>((set, get) => ({
       if (track === 'exam') {
         cancelPending()
         later(() => {
-          exitVR()
+          requestExitVR()
           set({ screen: 'report', verdict: null, feedback: null, celebrate: false, dragging: false, grabHover: false })
         }, SUCCEED_MS)
         return

@@ -1,13 +1,14 @@
 import { Headphones, VolumeX } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { APP_NAME, ANNOTATION, ATTRIBUTION } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
 import { modulesByChapter } from '../curriculum/chapters'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
-import { PreviewCanvas } from '../lab/PreviewCanvas'
 import { primeVoices } from '../lib/speech'
 import { useSession } from '../store/session'
 import { Button } from './Button'
+
+const PreviewCanvas = lazy(() => import('../lab/PreviewCanvas').then((m) => ({ default: m.PreviewCanvas })))
 
 const CHAPTERS = modulesByChapter(MODULES)
 
@@ -50,7 +51,13 @@ export function Home() {
   return (
     <div className="relative h-dvh overflow-hidden bg-[#070b14] text-slate-100">
       <div className="pointer-events-none absolute inset-0 opacity-80">
-        {previewReady ? <PreviewCanvas /> : <div className="h-full w-full bg-[#070b14]" />}
+        {previewReady ? (
+          <Suspense fallback={<div className="h-full w-full bg-[#070b14]" />}>
+            <PreviewCanvas />
+          </Suspense>
+        ) : (
+          <div className="h-full w-full bg-[#070b14]" />
+        )}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/88 to-[#070b14]/35" />
       <div className="relative z-10 flex h-full flex-col overflow-y-auto px-5 py-6 sm:px-10">
