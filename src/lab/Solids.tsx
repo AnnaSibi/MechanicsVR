@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { BufferAttribute, BufferGeometry, DoubleSide, Quaternion, Vector3 } from 'three'
 import type { PairRef, SarrusKind, SolidKind, TripleRef } from '../curriculum/types'
 import {
@@ -28,27 +28,86 @@ function poseOrigin(pose?: Pose): Vec3 {
   return pose?.from ?? [0, 0, 0]
 }
 
-function quad(p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3): BufferGeometry {
-  const g = new BufferGeometry()
-  const v = new Float32Array([
-    ...p0.toArray(),
-    ...p1.toArray(),
-    ...p2.toArray(),
-    ...p0.toArray(),
-    ...p2.toArray(),
-    ...p3.toArray(),
-  ])
-  g.setAttribute('position', new BufferAttribute(v, 3))
-  g.computeVertexNormals()
-  return g
+function setQuadInArray(
+  arr: Float32Array,
+  offset: number,
+  p0: Vector3,
+  p1: Vector3,
+  p2: Vector3,
+  p3: Vector3,
+) {
+  // Triangle 1: p0, p1, p2
+  arr[offset] = p0.x; arr[offset + 1] = p0.y; arr[offset + 2] = p0.z
+  arr[offset + 3] = p1.x; arr[offset + 4] = p1.y; arr[offset + 5] = p1.z
+  arr[offset + 6] = p2.x; arr[offset + 7] = p2.y; arr[offset + 8] = p2.z
+  // Triangle 2: p0, p2, p3
+  arr[offset + 9] = p0.x; arr[offset + 10] = p0.y; arr[offset + 11] = p0.z
+  arr[offset + 12] = p2.x; arr[offset + 13] = p2.y; arr[offset + 14] = p2.z
+  arr[offset + 15] = p3.x; arr[offset + 16] = p3.y; arr[offset + 17] = p3.z
 }
 
-function tri(p0: Vector3, p1: Vector3, p2: Vector3): BufferGeometry {
-  const g = new BufferGeometry()
-  const v = new Float32Array([...p0.toArray(), ...p1.toArray(), ...p2.toArray()])
-  g.setAttribute('position', new BufferAttribute(v, 3))
-  g.computeVertexNormals()
-  return g
+function setTriInArray(arr: Float32Array, offset: number, p0: Vector3, p1: Vector3, p2: Vector3) {
+  arr[offset] = p0.x; arr[offset + 1] = p0.y; arr[offset + 2] = p0.z
+  arr[offset + 3] = p1.x; arr[offset + 4] = p1.y; arr[offset + 5] = p1.z
+  arr[offset + 6] = p2.x; arr[offset + 7] = p2.y; arr[offset + 8] = p2.z
+}
+
+export function useQuadGeometry(p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3): BufferGeometry {
+  const geometry = useMemo(() => {
+    const g = new BufferGeometry()
+    g.setAttribute('position', new BufferAttribute(new Float32Array(18), 3))
+    return g
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose()
+    }
+  }, [geometry])
+
+  const attr = geometry.getAttribute('position') as BufferAttribute
+  const pos = attr.array as Float32Array
+  setQuadInArray(pos, 0, p0, p1, p2, p3)
+  attr.needsUpdate = true
+  geometry.computeVertexNormals()
+
+  return geometry
+}
+
+function useParallelepipedGeometry(
+  O: Vector3,
+  A: Vector3,
+  B: Vector3,
+  C: Vector3,
+  AB: Vector3,
+  AC: Vector3,
+  BC: Vector3,
+  ABC: Vector3,
+): BufferGeometry {
+  const geometry = useMemo(() => {
+    const g = new BufferGeometry()
+    g.setAttribute('position', new BufferAttribute(new Float32Array(108), 3))
+    return g
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose()
+    }
+  }, [geometry])
+
+  const attr = geometry.getAttribute('position') as BufferAttribute
+  const pos = attr.array as Float32Array
+  setQuadInArray(pos, 0, O, A, AB, B)
+  setQuadInArray(pos, 18, C, AC, ABC, BC)
+  setQuadInArray(pos, 36, O, B, BC, C)
+  setQuadInArray(pos, 54, A, AB, ABC, AC)
+  setQuadInArray(pos, 72, O, C, AC, A)
+  setQuadInArray(pos, 90, B, BC, ABC, AB)
+  attr.needsUpdate = true
+  geometry.computeVertexNormals()
+
+  return geometry
 }
 
 export function ParallelogramFill({
@@ -64,13 +123,14 @@ export function ParallelogramFill({
 }) {
   const a = poses[spec.aId]
   const b = poses[spec.bId]
-  const geometry = useMemo(() => {
-    if (!a || !b) return new BufferGeometry()
-    const o = poseOrigin(a)
-    const ua = poseVec(a)
-    const vb = poseVec(b)
-    return quad(v3(o), v3(add(o, ua)), v3(add(o, add(ua, vb))), v3(add(o, vb)))
-  }, [a, b])
+  const o = poseOrigin(a)
+  const ua = poseVec(a)
+  const vb = poseVec(b)
+  const p0 = v3(o)
+  const p1 = v3(add(o, ua))
+  const p2 = v3(add(o, add(ua, vb)))
+  const p3 = v3(add(o, vb))
+  const geometry = useQuadGeometry(p0, p1, p2, p3)
   if (!a || !b) return null
   const fill = color ?? spec.color ?? '#ff8ad4'
   return (
@@ -101,47 +161,66 @@ export function ParallelepipedFill({
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
   const cP = poses[spec.cId]
-  const faces = useMemo(() => {
-    if (!aP || !bP || !cP) return []
-    const o = poseOrigin(aP)
-    const a = poseVec(aP)
-    const b = poseVec(bP)
-    const c = poseVec(cP)
-    const O = v3(o)
-    const A = v3(add(o, a))
-    const B = v3(add(o, b))
-    const C = v3(add(o, c))
-    const AB = v3(add(o, add(a, b)))
-    const AC = v3(add(o, add(a, c)))
-    const BC = v3(add(o, add(b, c)))
-    const ABC = v3(add(o, add(add(a, b), c)))
-    return [
-      quad(O, A, AB, B),
-      quad(C, AC, ABC, BC),
-      quad(O, B, BC, C),
-      quad(A, AB, ABC, AC),
-      quad(O, C, AC, A),
-      quad(B, BC, ABC, AB),
-    ]
-  }, [aP, bP, cP])
+  const o = poseOrigin(aP)
+  const a = poseVec(aP)
+  const b = poseVec(bP)
+  const c = poseVec(cP)
+  const O = v3(o)
+  const A = v3(add(o, a))
+  const B = v3(add(o, b))
+  const C = v3(add(o, c))
+  const AB = v3(add(o, add(a, b)))
+  const AC = v3(add(o, add(a, c)))
+  const BC = v3(add(o, add(b, c)))
+  const ABC = v3(add(o, add(add(a, b), c)))
+  const geometry = useParallelepipedGeometry(O, A, B, C, AB, AC, BC, ABC)
   if (!aP || !bP || !cP) return null
   const fill = color ?? (hot ? '#9af7ff' : '#66f0ff')
   return (
-    <group>
-      {faces.map((g, i) => (
-        <mesh key={i} geometry={g} raycast={() => null}>
-          <meshStandardMaterial
-            color={fill}
-            emissive={fill}
-            emissiveIntensity={hot ? 0.62 : 0.16}
-            transparent
-            opacity={hot ? 0.38 : 0.18}
-            side={DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-      ))}
-    </group>
+    <mesh geometry={geometry} raycast={() => null}>
+      <meshStandardMaterial
+        color={fill}
+        emissive={fill}
+        emissiveIntensity={hot ? 0.62 : 0.16}
+        transparent
+        opacity={hot ? 0.38 : 0.18}
+        side={DoubleSide}
+        depthWrite={false}
+      />
+    </mesh>
+  )
+}
+
+function ShadowFace({
+  pts,
+  color,
+  id,
+  onTouch,
+}: {
+  pts: Vector3[]
+  color: string
+  id: string
+  onTouch: (id: string) => void
+}) {
+  const geometry = useQuadGeometry(pts[0], pts[1], pts[2], pts[3])
+  return (
+    <mesh
+      geometry={geometry}
+      onClick={(e) => {
+        e.stopPropagation()
+        onTouch(id)
+      }}
+    >
+      <meshStandardMaterial
+        color={color}
+        emissive={color}
+        emissiveIntensity={0.45}
+        transparent
+        opacity={0.38}
+        side={DoubleSide}
+        depthWrite={false}
+      />
+    </mesh>
   )
 }
 
@@ -149,7 +228,6 @@ export function FaceShadows({ spec, poses }: { spec: PairRef; poses: Record<stri
   const touch = useSession((s) => s.touch)
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
-  if (!aP || !bP) return null
   const o = poseOrigin(aP)
   const a = poseVec(aP)
   const b = poseVec(bP)
@@ -157,33 +235,12 @@ export function FaceShadows({ spec, poses }: { spec: PairRef; poses: Record<stri
   const yz = corners.map((p) => v3([0, p[1], p[2]]))
   const xz = corners.map((p) => v3([p[0], 0, p[2]]))
   const xy = corners.map((p) => v3([p[0], p[1], 0]))
-  const faces = [
-    { pts: yz, color: AXIS.x, id: 'shadow-yz' },
-    { pts: xz, color: AXIS.y, id: 'shadow-xz' },
-    { pts: xy, color: AXIS.z, id: 'shadow-xy' },
-  ]
+  if (!aP || !bP) return null
   return (
     <group>
-      {faces.map((f) => (
-        <mesh
-          key={f.id}
-          geometry={quad(f.pts[0], f.pts[1], f.pts[2], f.pts[3])}
-          onClick={(e) => {
-            e.stopPropagation()
-            touch(f.id)
-          }}
-        >
-          <meshStandardMaterial
-            color={f.color}
-            emissive={f.color}
-            emissiveIntensity={0.45}
-            transparent
-            opacity={0.38}
-            side={DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-      ))}
+      <ShadowFace pts={yz} color={AXIS.x} id="shadow-yz" onTouch={touch} />
+      <ShadowFace pts={xz} color={AXIS.y} id="shadow-xz" onTouch={touch} />
+      <ShadowFace pts={xy} color={AXIS.z} id="shadow-xy" onTouch={touch} />
     </group>
   )
 }
@@ -313,13 +370,14 @@ export function LidCopy({
   const handle = useSession((s) => s.steps[s.stepIndex]?.scene.points.find((p) => p.id === 'lid-handle'))
   const setGrabHover = useSession((s) => s.setGrabHover)
   const { handlers, drag } = usePointDrag('lid-handle', handle ?? {})
-  if (!a || !b) return null
   const ua = poseVec(a)
   const vb = poseVec(b)
   const p0 = v3(lid)
   const p1 = v3(add(lid, ua))
   const p2 = v3(add(lid, add(ua, vb)))
   const p3 = v3(add(lid, vb))
+  const geometry = useQuadGeometry(p0, p1, p2, p3)
+  if (!a || !b) return null
   const edges = [p0, p1, p2, p3]
   const normal = new Vector3().crossVectors(v3(ua), v3(vb))
   const ringQuat =
@@ -336,7 +394,7 @@ export function LidCopy({
         </mesh>
       )}
       <mesh
-        geometry={quad(p0, p1, p2, p3)}
+        geometry={geometry}
         {...handlers}
         onPointerOver={() => {
           document.body.style.cursor = 'grab'
@@ -380,13 +438,71 @@ export function LidCopy({
   )
 }
 
+function useTetraGeometry(O: Vector3, A: Vector3, B: Vector3, C: Vector3): BufferGeometry {
+  const geometry = useMemo(() => {
+    const g = new BufferGeometry()
+    g.setAttribute('position', new BufferAttribute(new Float32Array(36), 3))
+    return g
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose()
+    }
+  }, [geometry])
+
+  const attr = geometry.getAttribute('position') as BufferAttribute
+  const pos = attr.array as Float32Array
+  setTriInArray(pos, 0, O, A, B)
+  setTriInArray(pos, 9, O, A, C)
+  setTriInArray(pos, 18, O, B, C)
+  setTriInArray(pos, 27, A, B, C)
+  attr.needsUpdate = true
+  geometry.computeVertexNormals()
+
+  return geometry
+}
+
+function usePrismGeometry(
+  O: Vector3,
+  A: Vector3,
+  B: Vector3,
+  C: Vector3,
+  AC: Vector3,
+  BC: Vector3,
+): BufferGeometry {
+  const geometry = useMemo(() => {
+    const g = new BufferGeometry()
+    g.setAttribute('position', new BufferAttribute(new Float32Array(72), 3))
+    return g
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose()
+    }
+  }, [geometry])
+
+  const attr = geometry.getAttribute('position') as BufferAttribute
+  const pos = attr.array as Float32Array
+  setTriInArray(pos, 0, O, A, B)
+  setTriInArray(pos, 9, C, AC, BC)
+  setQuadInArray(pos, 18, O, A, AC, C)
+  setQuadInArray(pos, 36, O, B, BC, C)
+  setQuadInArray(pos, 54, A, B, BC, AC)
+  attr.needsUpdate = true
+  geometry.computeVertexNormals()
+
+  return geometry
+}
+
 function TetraMesh({ o, a, b, c, color, id }: { o: Vec3; a: Vec3; b: Vec3; c: Vec3; color: string; id: string }) {
   const touch = useSession((s) => s.touch)
   const O = v3(o)
   const A = v3(add(o, a))
   const B = v3(add(o, b))
   const C = v3(add(o, c))
-  const faces = [tri(O, A, B), tri(O, A, C), tri(O, B, C), tri(A, B, C)]
+  const geometry = useTetraGeometry(O, A, B, C)
   return (
     <group
       onClick={(e) => {
@@ -394,19 +510,17 @@ function TetraMesh({ o, a, b, c, color, id }: { o: Vec3; a: Vec3; b: Vec3; c: Ve
         touch(id)
       }}
     >
-      {faces.map((g, i) => (
-        <mesh key={i} geometry={g}>
-          <meshStandardMaterial
-            color={color}
-            emissive={color}
-            emissiveIntensity={0.25}
-            transparent
-            opacity={0.4}
-            side={DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-      ))}
+      <mesh geometry={geometry}>
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={0.25}
+          transparent
+          opacity={0.4}
+          side={DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
     </group>
   )
 }
@@ -419,13 +533,7 @@ function PrismHalf({ o, a, b, c, color, id }: { o: Vec3; a: Vec3; b: Vec3; c: Ve
   const C = v3(add(o, c))
   const AC = v3(add(o, add(a, c)))
   const BC = v3(add(o, add(b, c)))
-  const faces = [
-    tri(O, A, B),
-    tri(C, AC, BC),
-    quad(O, A, AC, C),
-    quad(O, B, BC, C),
-    quad(A, B, BC, AC),
-  ]
+  const geometry = usePrismGeometry(O, A, B, C, AC, BC)
   return (
     <group
       onClick={(e) => {
@@ -433,19 +541,17 @@ function PrismHalf({ o, a, b, c, color, id }: { o: Vec3; a: Vec3; b: Vec3; c: Ve
         touch(id)
       }}
     >
-      {faces.map((g, i) => (
-        <mesh key={i} geometry={g}>
-          <meshStandardMaterial
-            color={color}
-            emissive={color}
-            emissiveIntensity={0.22}
-            transparent
-            opacity={0.35}
-            side={DoubleSide}
-            depthWrite={false}
-          />
-        </mesh>
-      ))}
+      <mesh geometry={geometry}>
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={0.22}
+          transparent
+          opacity={0.35}
+          side={DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
     </group>
   )
 }

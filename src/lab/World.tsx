@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { useThree } from '@react-three/fiber'
 import { useXR } from '@react-three/xr'
-import { DoubleSide, BufferAttribute, BufferGeometry, Vector3 } from 'three'
+import { DoubleSide, Vector3 } from 'three'
 import { permuteTriple } from '../curriculum/permutations'
 import type { SceneSpec } from '../curriculum/types'
 import { add, scalarTriple, sub, type Vec3 } from '../lib/vec'
@@ -19,6 +19,7 @@ import {
   ParallelepipedFill,
   ParallelogramFill,
   SarrusBoard,
+  useQuadGeometry,
 } from './Solids'
 import { VectorArrow } from './VectorArrow'
 import { Atmosphere, envGridTone } from './Atmosphere'
@@ -182,29 +183,13 @@ function CauchyCube({ spec }: { spec: NonNullable<SceneSpec['cube']> }) {
 }
 
 function GuidePlane({ u, w, color = '#5aa7ff' }: { u: Vec3; w: Vec3; color?: string }) {
-  const origin = new Vector3()
   const uu = new Vector3(...u)
   const ww = new Vector3(...w)
-  const p0 = origin.clone().sub(uu).sub(ww)
-  const p1 = origin.clone().add(uu).sub(ww)
-  const p2 = origin.clone().add(uu).add(ww)
-  const p3 = origin.clone().sub(uu).add(ww)
-  const geometry = new BufferGeometry()
-  geometry.setAttribute(
-    'position',
-    new BufferAttribute(
-      new Float32Array([
-        ...p0.toArray(),
-        ...p1.toArray(),
-        ...p2.toArray(),
-        ...p0.toArray(),
-        ...p2.toArray(),
-        ...p3.toArray(),
-      ]),
-      3,
-    ),
-  )
-  geometry.computeVertexNormals()
+  const p0 = new Vector3().sub(uu).sub(ww)
+  const p1 = new Vector3().add(uu).sub(ww)
+  const p2 = new Vector3().add(uu).add(ww)
+  const p3 = new Vector3().sub(uu).add(ww)
+  const geometry = useQuadGeometry(p0, p1, p2, p3)
   return (
     <mesh geometry={geometry}>
       <meshStandardMaterial
