@@ -68,21 +68,22 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 
 # Przykładowy zestaw (ziarno 7)
 
-## Moduł 1 — Wektory w R²
+## Lekcja 1 — Wektor w 2D
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `1.1` | Ćwiczenie 1.1 — punkt w R² | Wskaż punkt | goal | `touch` | dotknij wskazany obiekt (id: p5). Scena: siatka całkowita | — | — |
-| `1.2a` | Ćwiczenie 1.2 — wektor zaczepiony | Początek w P | goal | `snap` | przeciągnij do świecącego pierścienia (hooked → at-P). Scena: siatka całkowita; v: przenieś całą strzałkę; strefa przyciągania (1) | — | — |
-| `1.2b` | Ćwiczenie 1.2 — wektor zaczepiony | Koniec w Q | goal | `snap` | przeciągnij do świecącego pierścienia (hooked → at-Q). Scena: siatka całkowita; v: przeciągnij grot (kierunek i długość); strefa przyciągania (1) | — | — |
+| `1.2a` | Ćwiczenie 1.2 — wektor zaczepiony | Początek wektora | goal | `snap` | przeciągnij do świecącego pierścienia (hooked → at-P). Scena: siatka całkowita; v: przenieś całą strzałkę; strefa przyciągania (10) | — | — |
+| `1.2b` | Ćwiczenie 1.2 — wektor zaczepiony | Koniec wektora | goal | `snap` | przeciągnij do świecącego pierścienia (hooked → at-Q). Scena: siatka całkowita; v: przeciągnij grot (kierunek i długość); strefa przyciągania (10) | — | — |
+| `1.2c` | Ćwiczenie 1.2 — wektor zaczepiony | Długość wektora | goal | `quiz` | wybierz odpowiedź: ✓ √5; ○ √9; ○ 2; ○ √2 | — | — |
 | `1.3` | Ćwiczenie 1.3 — długość | Ustaw długość | goal | `length` | ustaw \|v\| ≈ 4 (a, tolerancja 0.22). Scena: okrąg przewodnik \|v\|=4; v: przeciągnij grot (kierunek i długość) | — | — |
-| `1.4.0` | Ćwiczenie 1.4 — skalar | λ = -1 | goal | `lambda` | ustaw λ ≈ -1 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | — | — |
+| `1.4.0` | Ćwiczenie 1.4 — skalar | λ = 2 | goal | `lambda` | ustaw λ ≈ 2 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | — | — |
 | `1.4.1` | Ćwiczenie 1.4 — skalar | λ = 0.5 | goal | `lambda` | ustaw λ ≈ 0.5 (tolerancja 0.1). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | — | — |
-| `1.4.2` | Ćwiczenie 1.4 — skalar | λ = 2 | goal | `lambda` | ustaw λ ≈ 2 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | — | — |
-| `1.5.0` | Ćwiczenie 1.5 — kombinacje | a+b | goal | `touch` | dotknij wskazany obiekt (id: c3) | — | — |
-| `1.5.1` | Ćwiczenie 1.5 — kombinacje | a−b | goal | `touch` | dotknij wskazany obiekt (id: c4) | — | — |
-| `1.5.2` | Ćwiczenie 1.5 — kombinacje | −a | goal | `touch` | dotknij wskazany obiekt (id: c0) | — | — |
-| `1.5.3` | Ćwiczenie 1.5 — kombinacje | 2a | goal | `touch` | dotknij wskazany obiekt (id: c1) | — | — |
+| `1.4.2` | Ćwiczenie 1.4 — skalar | λ = -1 | goal | `lambda` | ustaw λ ≈ -1 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | — | — |
+| `1.5.0` | Ćwiczenie 1.5 — kombinacje | a+b | goal | `touch` | dotknij wskazany obiekt (id: c1). Scena: bez odczytów na żywo | — | — |
+| `1.5.1` | Ćwiczenie 1.5 — kombinacje | a−b | goal | `touch` | dotknij wskazany obiekt (id: c0). Scena: bez odczytów na żywo | — | — |
+| `1.5.2` | Ćwiczenie 1.5 — kombinacje | −a | goal | `touch` | dotknij wskazany obiekt (id: c3). Scena: bez odczytów na żywo | — | — |
+| `1.5.3` | Ćwiczenie 1.5 — kombinacje | 2a | goal | `touch` | dotknij wskazany obiekt (id: c2). Scena: bez odczytów na żywo | — | — |
 
 ### 1.1 — Wskaż punkt
 
@@ -97,17 +98,26 @@ Narracja ćwiczeń jest jedna (funkcja `say(text)`), więc A = B = C.
 
 Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`sala`).
 
-### 1.2a — Początek w P
+### 1.2a — Początek wektora
 
 - **Sekcja:** Ćwiczenie 1.2 — wektor zaczepiony
-- **Interakcja:** przeciągnij do świecącego pierścienia (hooked → at-P). Scena: siatka całkowita; v: przenieś całą strzałkę; strefa przyciągania (1)
-- **Treść (A=B=C w ćwiczeniach):** Ustaw początek wektora w punkcie P = (3, 0). Przeciągnij początek strzałki do świecącego pierścienia.
+- **Interakcja:** przeciągnij do świecącego pierścienia (hooked → at-P). Scena: siatka całkowita; v: przenieś całą strzałkę; strefa przyciągania (10)
+- **Treść (A=B=C w ćwiczeniach):** Wśród nieopisanych punktów ustaw początek wektora w miejscu o współrzędnych (3, 0).
+- **Po błędzie:** To inny punkt. Szukaj podanych współrzędnych.
 
-### 1.2b — Koniec w Q
+### 1.2b — Koniec wektora
 
 - **Sekcja:** Ćwiczenie 1.2 — wektor zaczepiony
-- **Interakcja:** przeciągnij do świecącego pierścienia (hooked → at-Q). Scena: siatka całkowita; v: przeciągnij grot (kierunek i długość); strefa przyciągania (1)
-- **Treść (A=B=C w ćwiczeniach):** Ustaw koniec wektora w punkcie Q = (1, 1).
+- **Interakcja:** przeciągnij do świecącego pierścienia (hooked → at-Q). Scena: siatka całkowita; v: przeciągnij grot (kierunek i długość); strefa przyciągania (10)
+- **Treść (A=B=C w ćwiczeniach):** Ustaw koniec wektora w nieopisanym punkcie o współrzędnych (1, 1).
+- **Po błędzie:** To inny punkt. Szukaj podanych współrzędnych.
+
+### 1.2c — Długość wektora
+
+- **Sekcja:** Ćwiczenie 1.2 — wektor zaczepiony
+- **Interakcja:** wybierz odpowiedź: ✓ √5; ○ √9; ○ 2; ○ √2
+- **Treść (A=B=C w ćwiczeniach):** Jaką długość ma wektor od (3, 0) do (1, 1)?
+- **Po błędzie:** To inna długość. Zsumuj kwadraty składowych i wyciągnij pierwiastek.
 
 ### m1-loop-1 — menu pętli
 
@@ -127,11 +137,11 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 
 Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`sala`).
 
-### 1.4.0 — λ = -1
+### 1.4.0 — λ = 2
 
 - **Sekcja:** Ćwiczenie 1.4 — skalar
-- **Interakcja:** ustaw λ ≈ -1 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ)
-- **Treść (A=B=C w ćwiczeniach):** Przeskaluj wektor a wzdłuż jego prostej działania tak, aby λ = -1.
+- **Interakcja:** ustaw λ ≈ 2 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ)
+- **Treść (A=B=C w ćwiczeniach):** Przeskaluj wektor a wzdłuż jego prostej działania tak, aby λ = 2.
 
 ### 1.4.1 — λ = 0.5
 
@@ -139,11 +149,11 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 - **Interakcja:** ustaw λ ≈ 0.5 (tolerancja 0.1). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ)
 - **Treść (A=B=C w ćwiczeniach):** Przeskaluj wektor a wzdłuż jego prostej działania tak, aby λ = 0.5.
 
-### 1.4.2 — λ = 2
+### 1.4.2 — λ = -1
 
 - **Sekcja:** Ćwiczenie 1.4 — skalar
-- **Interakcja:** ustaw λ ≈ 2 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ)
-- **Treść (A=B=C w ćwiczeniach):** Przeskaluj wektor a wzdłuż jego prostej działania tak, aby λ = 2.
+- **Interakcja:** ustaw λ ≈ -1 (tolerancja 0.14). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ)
+- **Treść (A=B=C w ćwiczeniach):** Przeskaluj wektor a wzdłuż jego prostej działania tak, aby λ = -1.
 
 ### m1-loop-3 — menu pętli
 
@@ -154,28 +164,28 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 ### 1.5.0 — a+b
 
 - **Sekcja:** Ćwiczenie 1.5 — kombinacje
-- **Interakcja:** dotknij wskazany obiekt (id: c3)
+- **Interakcja:** dotknij wskazany obiekt (id: c1). Scena: bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Wskaż wektor a plus b. Zielony to a, niebieski to b.
 - **Po błędzie:** To inna kombinacja. Porównaj z a i b.
 
 ### 1.5.1 — a−b
 
 - **Sekcja:** Ćwiczenie 1.5 — kombinacje
-- **Interakcja:** dotknij wskazany obiekt (id: c4)
+- **Interakcja:** dotknij wskazany obiekt (id: c0). Scena: bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Wskaż wektor a minus b. Zielony to a, niebieski to b.
 - **Po błędzie:** To inna kombinacja. Porównaj z a i b.
 
 ### 1.5.2 — −a
 
 - **Sekcja:** Ćwiczenie 1.5 — kombinacje
-- **Interakcja:** dotknij wskazany obiekt (id: c0)
+- **Interakcja:** dotknij wskazany obiekt (id: c3). Scena: bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Wskaż wektor minus a. Zielony to a, niebieski to b.
 - **Po błędzie:** To inna kombinacja. Porównaj z a i b.
 
 ### 1.5.3 — 2a
 
 - **Sekcja:** Ćwiczenie 1.5 — kombinacje
-- **Interakcja:** dotknij wskazany obiekt (id: c1)
+- **Interakcja:** dotknij wskazany obiekt (id: c2). Scena: bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Wskaż wektor dwa a. Zielony to a, niebieski to b.
 - **Po błędzie:** To inna kombinacja. Porównaj z a i b.
 
@@ -185,15 +195,15 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 
 Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
-## Moduł 2 — Wektory w R³ i wersory
+## Lekcja 2 — Wektor w 3D
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `2.1a` | Ćwiczenie 2.1 — punkt i wektor wodzący | Wskaż punkt | goal | `touch` | dotknij wskazany obiekt (id: p3). Scena: siatka całkowita | — | — |
 | `2.1b` | Ćwiczenie 2.1 — punkt i wektor wodzący | Wektor wodzący | explore | `continue` | przeczytaj i idź dalej | — | — |
 | `2.2` | Ćwiczenie 2.2 — kombinacja i, j, k | Wskaż kombinację | goal | `touch` | dotknij wskazany obiekt (id: c2) | — | — |
-| `2.3a` | Ćwiczenie 2.3 — suma i różnica | a plus b | goal | `touch` | dotknij wskazany obiekt (id: c0) | — | — |
-| `2.3b` | Ćwiczenie 2.3 — suma i różnica | a minus b | goal | `touch` | dotknij wskazany obiekt (id: c2) | — | — |
+| `2.3a` | Ćwiczenie 2.3 — suma i różnica | a plus b | goal | `touch` | dotknij wskazany obiekt (id: c0). Scena: bez odczytów na żywo | — | — |
+| `2.3b` | Ćwiczenie 2.3 — suma i różnica | a minus b | goal | `touch` | dotknij wskazany obiekt (id: c2). Scena: bez odczytów na żywo | — | — |
 | `2.4` | Ćwiczenie 2.4 — mnożenie przez skalar | λ = 3 | goal | `touch` | dotknij wskazany obiekt (id: c3) | — | — |
 | `2.5` | Ćwiczenie 2.5 — normalna do płaszczyzny | Wskaż normalną | goal | `touch-any` | wybierz właściwy punkt (id: c0 \| c2) | — | — |
 
@@ -232,14 +242,14 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 ### 2.3a — a plus b
 
 - **Sekcja:** Ćwiczenie 2.3 — suma i różnica
-- **Interakcja:** dotknij wskazany obiekt (id: c0)
+- **Interakcja:** dotknij wskazany obiekt (id: c0). Scena: bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Wskaż a plus b. Zielony to a, niebieski to b.
 - **Po błędzie:** To nie ta kombinacja.
 
 ### 2.3b — a minus b
 
 - **Sekcja:** Ćwiczenie 2.3 — suma i różnica
-- **Interakcja:** dotknij wskazany obiekt (id: c2)
+- **Interakcja:** dotknij wskazany obiekt (id: c2). Scena: bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Wskaż a minus b. Zielony to a, niebieski to b.
 - **Po błędzie:** To nie ta kombinacja.
 
@@ -275,7 +285,7 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 
 Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
-## Moduł 3 — Iloczyn skalarny
+## Lekcja 3 — Iloczyn skalarny
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -419,7 +429,7 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 
 Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
-## Moduł 4 — Iloczyn wektorowy
+## Lekcja 4 — Iloczyn wektorowy
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -536,7 +546,7 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 
 Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
-## Moduł 5 — Iloczyn mieszany
+## Lekcja 5 — Iloczyn mieszany
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|

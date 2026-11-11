@@ -27,13 +27,21 @@ Niniejsza nota nie stanowi oświadczenia, że dokument podlega obowiązkowi ozna
 ## Liczby
 
 - Lekcje w sali: **35** (matematyka 10, fizyka 5, statyka 10, kinematyka 5, dynamika 5)
-- Kroki teorii: **485** (do karty lekcji sala dokleja jeszcze kroki z pliku ćwiczeń)
+- Kroki teorii: **791** (do karty lekcji sala dokleja jeszcze kroki z pliku ćwiczeń)
+- Z różnym tekstem A i B: **760**
+- Z różnym tekstem B i C: **753**
 - Wykaz matematyki, fizyki i statyki: **23** lekcje, po **12** kroków ćwiczeń w kluczu `kroki`
 - Przycisk Ćwiczenia: lekcje z sekcją Ćwiczenia w kluczu `kroki` (wykaz ma 12 zadań). Moduły 1–4 nadal losują 5 zadań, moduł 5 losuje 6. Kinematyka i dynamika bez tego przycisku.
 - Egzamin: 10 pytań, trudność A łagodny / B standard / C wymagający
 
 ## Regeneracja
 
+```bash
+npm run docs
+# lub bezpośrednio: npx --yes tsx scripts/export-docs.ts
+```
+
+Oraz dla wersji Word (.docx):
 ```bash
 python3 scripts/export_docx.py
 ```

@@ -97,6 +97,7 @@ export function ParallelepipedFill({
   poses: Record<string, Pose>
   color?: string
 }) {
+  const hot = useSession((s) => s.steps[s.stepIndex]?.goal.type === 'triple-volume')
   const aP = poses[spec.aId]
   const bP = poses[spec.bId]
   const cP = poses[spec.cId]
@@ -124,7 +125,6 @@ export function ParallelepipedFill({
     ]
   }, [aP, bP, cP])
   if (!aP || !bP || !cP) return null
-  const hot = useSession((s) => s.steps[s.stepIndex]?.goal.type === 'triple-volume')
   const fill = color ?? (hot ? '#9af7ff' : '#66f0ff')
   return (
     <group>

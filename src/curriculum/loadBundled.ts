@@ -22,6 +22,9 @@ function withExerciseSteps(modules: ModuleDef[], extras: Map<number, Step[]>): M
 
 /** Teoria z docs/lekcje/*-teoria.yaml. Kroki z bliźniaczego *-cwiczenia.yaml sala dokleja na końcu. */
 export function loadBundledModules(): ModuleDef[] {
+  if (typeof (import.meta as unknown as Record<string, unknown>).glob !== 'function') {
+    return []
+  }
   const teoria = import.meta.glob('../../docs/lekcje/*-teoria.yaml', {
     eager: true,
     query: '?raw',

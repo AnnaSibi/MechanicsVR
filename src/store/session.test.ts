@@ -106,4 +106,16 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
     expect(useSession.getState().examLog).toHaveLength(10)
     expect(useSession.getState().examLog.every((e) => !e.ok)).toBe(true)
   })
+
+  it('setPath w trakcie lekcji aktualizuje kroki, cele i restartuje narrację', () => {
+    useSession.setState({ path: 'A' })
+    useSession.getState().enterLab(35)
+    vi.runOnlyPendingTimers()
+    expect(useSession.getState().path).toBe('A')
+    expect(useSession.getState().steps.some((s) => s.id === '28.4.01')).toBe(false)
+
+    useSession.getState().setPath('B')
+    expect(useSession.getState().path).toBe('B')
+    expect(useSession.getState().steps.some((s) => s.id === '28.4.01')).toBe(true)
+  })
 })

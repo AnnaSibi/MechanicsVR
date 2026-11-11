@@ -208,7 +208,7 @@ function writeLekcje(): { steps: number; splitAb: number; splitBc: number } {
     '',
     'Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się różnią. Pole *Korekta* pod kartą zostaw puste albo wpisz poprawkę.',
     '',
-    `Źródło: \`src/curriculum/module1.ts\` … \`module5.ts\`. ${ATTRIBUTION}.`,
+    `Źródło: \`docs/lekcje/*-teoria.yaml\`. ${ATTRIBUTION}.`,
     '',
     '## Legenda celów (silnik)',
     '',
@@ -476,7 +476,7 @@ function writeEgzamin(): void {
 function writeIndex(stats: { steps: number; splitAb: number; splitBc: number }): void {
   const text = `# Dokumentacja ${APP_NAME}
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. ${ATTRIBUTION}.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. ${ATTRIBUTION}
 
 ${ANNOTATION}
 
@@ -484,29 +484,41 @@ ${ANNOTATION}
 
 | Plik | Dla kogo | Treść |
 |---|---|---|
+| [projekt.md](projekt.md) | całość | architektura, zawartość, YAML i Word, modele CAD i ich interakcja, mowa (bez ElevenLabs), testy, optymalizacja |
 | [architektura.md](architektura.md) | zespół / utrzymanie | stos, ekrany, sesja, WebXR, cele, pliki |
-| [kurs/README.md](kurs/README.md) | **redakcja lekcji** | YAML: scena, interakcja, narracja A/B/C — to czyta aplikacja |
+| [lekcje/README.md](lekcje/README.md) | **redakcja lekcji** | \`RR-rozdział-LL-lekcja-teoria.yaml\` czyta sala; obok jest \`…-cwiczenia.yaml\` |
 | [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
-| [cwiczenia.md](cwiczenia.md) | dydaktyka | szablony 1.1–5.6 + przykładowy zestaw |
-| [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład |
+| [lekcje/00-egzamin-cwiczenia.yaml](lekcje/00-egzamin-cwiczenia.yaml) | redakcja egzaminu | szablon 10 pytań; sala liczy go w kodzie |
+| [cwiczenia.md](cwiczenia.md) | dydaktyka | jedna realizacja (ziarno 7) + skrót gestów |
+| [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład ziarna 7 |
+| [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |
+| [most-zadanie-21.docx](most-zadanie-21.docx) | dydaktyka / wydruk | Statyka lekcja 6 · zadanie 21 (ta sama tabela) |
+| [most-zadanie-21.md](most-zadanie-21.md) | dydaktyka / korekta | karty kroków zadania 21 |
 
-## Liczby (stan eksportu)
+## Liczby
 
-- Kroków lekcji: **${stats.steps}**
+- Lekcje w sali: **35** (matematyka 10, fizyka 5, statyka 10, kinematyka 5, dynamika 5)
+- Kroki teorii: **${stats.steps}** (do karty lekcji sala dokleja jeszcze kroki z pliku ćwiczeń)
 - Z różnym tekstem A i B: **${stats.splitAb}**
 - Z różnym tekstem B i C: **${stats.splitBc}**
-- Moduły: 5 (R², R³, skalarny, wektorowy, mieszany)
-- Ćwiczenia: 5 na moduł 1–4, 6 na moduł 5
+- Wykaz matematyki, fizyki i statyki: **23** lekcje, po **12** kroków ćwiczeń w kluczu \`kroki\`
+- Przycisk Ćwiczenia: lekcje z sekcją Ćwiczenia w kluczu \`kroki\` (wykaz ma 12 zadań). Moduły 1–4 nadal losują 5 zadań, moduł 5 losuje 6. Kinematyka i dynamika bez tego przycisku.
 - Egzamin: ${EXAM_LENGTH} pytań, trudność A łagodny / B standard / C wymagający
 
 ## Regeneracja
 
 \`\`\`bash
-npx --yes tsx scripts/export-docs.ts
+npm run docs
+# lub bezpośrednio: npx --yes tsx scripts/export-docs.ts
 \`\`\`
 
-Eksport czyta kroki z \`docs/lekcje/*-teoria.yaml\`, a ćwiczenia i egzamin z \`src/exercises\` i \`src/exam\`. Tabel A/B/C nie poprawiaj ręcznie — zmień YAML teorii i odpal skrypt.
+Oraz dla wersji Word (.docx):
+\`\`\`bash
+python3 scripts/export_docx.py
+\`\`\`
+
+Word czyta \`docs/lekcje\`: teorię i, gdy jest, listę \`kroki\`. Arkusz korekty (\`export-docs.ts\`) czyta teorię oraz przykładowy zestaw z \`src/exercises\` i \`src/exam\` (ziarno 7). Szablon \`gen\` w plikach ćwiczeń zostaje. Tabele poprawiasz w YAML, potem odpalasz skrypt.
 `
   writeFileSync(join(outDir, 'README.md'), text)
 }

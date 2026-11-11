@@ -207,7 +207,7 @@ W punktach do wskazania **nie ma etykiet współrzędnych** — uczeń czyta pol
 | `e4` | Pytanie 4 — skalar | λ = -3 | goal | `touch` | dotknij wskazany obiekt (id: c2) | — | — |
 | `e5` | Pytanie 5 — długość | \|a\| | goal | `quiz` | wybierz odpowiedź: ✓ 3.74; ○ 6; ○ 1; ○ 3. Scena: bez odczytów na żywo | — | — |
 | `e6` | Pytanie 6 — iloczyn skalarny | a · b | goal | `quiz` | wybierz odpowiedź: ○ 3; ○ -8; ✓ -3; ○ 1. Scena: bez odczytów na żywo | — | — |
-| `e7` | Pytanie 7 — typ wyrażenia | a × b | goal | `quiz` | wybierz odpowiedź: ○ SKALAR; ✓ WEKTOR; ○ BEZ SENSU | — | — |
+| `e7` | Pytanie 7 — typ wyrażenia | a × b | goal | `quiz` | wybierz odpowiedź: ○ SKALAR; ✓ WEKTOR; ○ BEZ SENSU. Scena: równoległobok | — | — |
 | `e8` | Pytanie 8 — a × b | Iloczyn wektorowy | goal | `quiz` | wybierz odpowiedź: ○ (3, 0, -3); ✓ (-3, 0, 3); ○ (1, 3, 1); ○ (2, 3, 2). Scena: równoległobok; schemat Sarrusa (cross-result); bez odczytów na żywo | — | — |
 | `e9` | Pytanie 9 — \|a × b\| | Pole | goal | `quiz` | wybierz odpowiedź: ○ 10; ✓ 6; ○ 1; ○ -6. Scena: równoległobok; bez odczytów na żywo | — | — |
 | `e10` | Pytanie 10 — iloczyn mieszany | [a, b, c] | goal | `quiz` | wybierz odpowiedź: ○ -20; ○ 24; ✓ 20; ○ 15. Scena: równoległościan; schemat Sarrusa (triple); bez odczytów na żywo | — | — |
@@ -257,7 +257,7 @@ W punktach do wskazania **nie ma etykiet współrzędnych** — uczeń czyta pol
 ### e7 — a × b
 
 - **Polecenie:** Sklasyfikuj a × b.
-- **Interakcja:** wybierz odpowiedź: ○ SKALAR; ✓ WEKTOR; ○ BEZ SENSU
+- **Interakcja:** wybierz odpowiedź: ○ SKALAR; ✓ WEKTOR; ○ BEZ SENSU. Scena: równoległobok
 - **Oczekiwane:** WEKTOR
 - **Po błędzie:** a × b to WEKTOR.
 

@@ -381,7 +381,27 @@ export const useSession = create<SessionState>((set, get) => ({
     return { current: get().stepIndex + 1, total: steps.length, section: step?.section ?? '' }
   },
 
-  setPath: (path) => set({ path }),
+  setPath: (path) => {
+    const { screen, track, moduleId, stepIndex, steps } = get()
+    if (screen === 'lab' && track === 'lesson') {
+      const currentId = steps[stepIndex]?.id
+      const newSteps = lessonStepsForPath(getModule(moduleId).steps, path)
+      const matchedIndex = currentId ? newSteps.findIndex((s) => s.id === currentId) : -1
+      const nextIndex = matchedIndex >= 0 ? matchedIndex : Math.min(stepIndex, Math.max(0, newSteps.length - 1))
+      const step = newSteps[nextIndex] ?? newSteps[0]
+      cancelPending()
+      stopSpeech()
+      set({
+        path,
+        steps: newSteps,
+        ...runtimeFrom(step, nextIndex, { celebrate: false }),
+      })
+      queueMicrotask(() => get().speakCurrent())
+      if (step?.goal?.type === 'none') later(() => get().next(), 400)
+      return
+    }
+    set({ path })
+  },
 
   enterLab: (moduleId) => {
     const steps = lessonStepsForPath(getModule(moduleId).steps, get().path)
