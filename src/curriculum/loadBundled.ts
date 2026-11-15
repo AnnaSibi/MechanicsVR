@@ -22,7 +22,11 @@ function withExerciseSteps(modules: ModuleDef[], extras: Map<number, Step[]>): M
 
 /** Teoria z docs/lekcje/*-teoria.yaml. Kroki z bliźniaczego *-cwiczenia.yaml sala dokleja na końcu. */
 export function loadBundledModules(): ModuleDef[] {
-  if (typeof (import.meta as unknown as Record<string, unknown>).glob !== 'function') {
+  // Poza Vite (np. skrypty uruchamiane przez tsx) import.meta.glob nie istnieje.
+  // Nie sprawdzamy typeof import.meta.glob: Vite podmienia tylko wywołania glob,
+  // więc w przeglądarce ta właściwość jest undefined i lekcje by zniknęły.
+  // import.meta.env Vite definiuje zawsze (dev, build, vitest), tsx nie.
+  if (!(import.meta as { env?: unknown }).env) {
     return []
   }
   const teoria = import.meta.glob('../../docs/lekcje/*-teoria.yaml', {
