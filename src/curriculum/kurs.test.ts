@@ -396,6 +396,21 @@ kroki:
     expect(steps.find((step) => step.id === '1.2.08')?.goalLabel).toBe('przeciągnij początek wektora do zaznaczonego punktu')
     expect(steps.find((step) => step.id === '1.2.10')?.hint).toBeUndefined()
     expect(steps.find((step) => step.id === '1.2.10')?.scene.formula).toBeUndefined()
+    for (const id of ['1.3.01', '1.3.02', '1.3.03', '1.3.04', '1.3.05']) {
+      const vectors = steps.find((step) => step.id === id)?.scene.vectors
+      expect(vectors?.find((vector) => vector.id === 'original-a')?.pick, id).toBe(false)
+      if (id !== '1.3.05') {
+        expect(vectors?.find((vector) => vector.id === 'scaled-a'), id).toMatchObject({
+          constraint: 'scale',
+          grabAnchor: 'tip',
+        })
+      }
+    }
+    const przezZero = steps.find((step) => step.id === '1.e.16')
+    expect(przezZero?.scene.vectors.find((vector) => vector.id === 'odwrot')).toMatchObject({
+      constraint: 'scale',
+      grabAnchor: 'tip',
+    })
     expect(steps.find((step) => step.id === '1.3.03')?.goalLabel).toBe('przeciągnij koniec wektora do zaznaczonego punktu')
     expect(steps.find((step) => step.id === '1.3.03')?.hint).toBeUndefined()
     expect(steps.find((step) => step.id === '1.3.03')?.scene.formula).toBe('λa = (λ aₓ, λ aᵧ)')

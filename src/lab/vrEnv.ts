@@ -9,7 +9,15 @@ export const VR_ENVS: { id: VrEnv; label: string }[] = [
   { id: 'story', label: 'Bajka' },
 ]
 
-export const DEFAULT_HUD_POS: Vec3 = [-0.68, 1.22, -1.52]
+/** Na prawo od planszy, żeby nie zasłaniać osi X przy wektorach do x = 4. */
+export const DEFAULT_HUD_POS: Vec3 = [1.3, 1.15, -1.65]
+
+/** Mniejszy niż 1, żeby panel nie nachodził na oś. */
+export const DEFAULT_HUD_SCALE = 0.75
+
+/** Szerokość i wysokość karty w XrHud, przed skalą. */
+export const HUD_PANEL_W = 1.24
+export const HUD_PANEL_H = 1.96
 
 export async function enterWithEnv(env: VrEnv): Promise<void> {
   const state = xrStore.getState()

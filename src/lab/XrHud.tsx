@@ -10,14 +10,15 @@ import { useSession } from '../store/session'
 import { DragPlane } from './dragPlane'
 import { FONT } from './font'
 import { toVec3, yawTowardXZ } from './math3'
-import { DEFAULT_HUD_POS, VR_ENVS, enterWithEnv } from './vrEnv'
+import { nudgeLambda } from './lambdaStep'
+import { DEFAULT_HUD_POS, DEFAULT_HUD_SCALE, HUD_PANEL_H, HUD_PANEL_W, VR_ENVS, enterWithEnv } from './vrEnv'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpGroups.ts'
 import { tripleCard } from '../lib/tripleCard'
 import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from '../ui/lessonCard'
 
-const PANEL_W = 1.24
-const PANEL_H = 1.96
+const PANEL_W = HUD_PANEL_W
+const PANEL_H = HUD_PANEL_H
 const INNER = 1.1
 const _camWorld = new Vector3()
 const _camLocal = new Vector3()
@@ -246,7 +247,7 @@ export function XrHud() {
   const exitY = place(0.12)
 
   return (
-    <group ref={group} position={DEFAULT_HUD_POS}>
+    <group ref={group} position={DEFAULT_HUD_POS} scale={DEFAULT_HUD_SCALE}>
       {held && (
         <mesh renderOrder={-10} {...handlers}>
           <sphereGeometry args={[80, 12, 12]} />
@@ -390,11 +391,13 @@ export function XrHud() {
 
       {lambdaY != null && (
         <group position={[0, lambdaY, 0.02]}>
-          <HudText position={[-0.42, 0, 0.01]} fontSize={0.034} color="#cbd5e1">
+          <HudText position={[-0.46, 0, 0.01]} fontSize={0.03} color="#cbd5e1">
             {`λ = ${fmt(lambda, 2)}`}
           </HudText>
-          <XrBtn position={[0.12, 0, 0]} w={0.16} h={0.1} label="−" onClick={() => setLambda(lambda - 0.1)} />
-          <XrBtn position={[0.32, 0, 0]} w={0.16} h={0.1} label="+" onClick={() => setLambda(lambda + 0.1)} />
+          <XrBtn position={[-0.1, 0, 0]} w={0.2} h={0.1} label="−0.5" onClick={() => setLambda(nudgeLambda(lambda, -1, true))} />
+          <XrBtn position={[0.1, 0, 0]} w={0.14} h={0.1} label="−" onClick={() => setLambda(nudgeLambda(lambda, -1))} />
+          <XrBtn position={[0.26, 0, 0]} w={0.14} h={0.1} label="+" onClick={() => setLambda(nudgeLambda(lambda, 1))} />
+          <XrBtn position={[0.46, 0, 0]} w={0.2} h={0.1} label="+0.5" onClick={() => setLambda(nudgeLambda(lambda, 1, true))} />
         </group>
       )}
 

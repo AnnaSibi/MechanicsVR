@@ -6,6 +6,7 @@ import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec, VersorMovieSpec } from
 import { tensorCellRgb } from '../lib/tensorColor'
 import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
+import { sameDragPointer } from './dragPointer'
 import { DragPlane, slideRayOnAxis } from './dragPlane'
 import { lookAlong, v3 } from './math3'
 import { WorldLabel } from './WorldLabel'
@@ -23,6 +24,8 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
   const { camera, gl } = useThree()
   const [drag, setDrag] = useState(false)
   const dragRef = useRef(false)
+  const pointerIdRef = useRef<number | null>(null)
+  const [pointerId, setPointerId] = useState<number | null>(null)
   const posRef = useRef<Vec3>(pos ?? [0, 0, 0])
   const offsetRef = useRef<Vec3>([0, 0, 0])
   const plane = useMemo(() => new DragPlane(), [])
@@ -89,6 +92,7 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
 
   function stop(e?: ThreeEvent<PointerEvent>) {
     if (!dragRef.current) return
+    if (e && !sameDragPointer(pointerIdRef.current, e.pointerId)) return
     if (e) {
       try {
         e.object.releasePointerCapture(e.pointerId)
@@ -101,6 +105,8 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
       commit(posRef.current, 'hard')
     }
     dragRef.current = false
+    pointerIdRef.current = null
+    setPointerId(null)
     setDrag(false)
     setDragging(false)
   }
@@ -108,12 +114,16 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
   useEffect(() => {
     if (!drag) return
     const move = (ev: PointerEvent) => {
+      if (!sameDragPointer(pointerIdRef.current, ev.pointerId)) return
       if (ev.pointerType !== 'mouse' && ev.pointerType !== 'touch' && ev.pointerType !== 'pen') return
       ev.preventDefault()
       const ray = plane.aimFromClient(ev, gl.domElement, camera, raycaster, ndc)
       applyRay(ray, 'soft')
     }
-    const up = () => stop()
+    const up = (ev: PointerEvent) => {
+      if (!sameDragPointer(pointerIdRef.current, ev.pointerId)) return
+      stop()
+    }
     window.addEventListener('pointermove', move, { passive: false })
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', up)
@@ -126,8 +136,10 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
 
   return {
     drag,
+    pointerId,
     handlers: {
       onPointerDown: (e: ThreeEvent<PointerEvent>) => {
+        if (pointerIdRef.current != null && !sameDragPointer(pointerIdRef.current, e.pointerId)) return
         e.stopPropagation()
         e.object.setPointerCapture(e.pointerId)
         const current = posRef.current
@@ -138,33 +150,57 @@ export function usePointDrag(id: string, spec: PointDragSpec) {
         } else {
           offsetRef.current = [0, 0, 0]
         }
+        pointerIdRef.current = e.pointerId
+        setPointerId(e.pointerId)
         dragRef.current = true
         setDrag(true)
         setDragging(true)
       },
       onPointerMove: (e: ThreeEvent<PointerEvent>) => {
-        if (!dragRef.current) return
+        if (!sameDragPointer(pointerIdRef.current, e.pointerId)) return
         e.stopPropagation()
         if (e.ray) applyRay(e.ray, 'soft')
       },
       onPointerUp: (e: ThreeEvent<PointerEvent>) => stop(e),
       onPointerCancel: (e: ThreeEvent<PointerEvent>) => stop(e),
-      onLostPointerCapture: () => stop(),
+      onLostPointerCapture: (e: ThreeEvent<PointerEvent>) => {
+        if (!sameDragPointer(pointerIdRef.current, e.pointerId)) return
+        if (e.nativeEvent.buttons !== 0) return
+        stop()
+      },
     },
   }
 }
 
 export function DragSpaceCatcher({
   handlers,
+  pointerId,
 }: {
+  pointerId: number
   handlers: {
     onPointerMove: (e: ThreeEvent<PointerEvent>) => void
     onPointerUp: (e: ThreeEvent<PointerEvent>) => void
     onPointerCancel: (e: ThreeEvent<PointerEvent>) => void
   }
 }) {
+  const owned = (e: ThreeEvent<PointerEvent>) => sameDragPointer(pointerId, e.pointerId)
   return (
-    <mesh renderOrder={-10} pointerEventsType={{ deny: 'grab' }} {...handlers}>
+    <mesh
+      renderOrder={-10}
+      pointerEventsType={{ deny: 'grab' }}
+      onPointerMove={(e) => {
+        if (!owned(e)) return
+        handlers.onPointerMove(e)
+      }}
+      onPointerUp={(e) => {
+        if (!owned(e)) return
+        handlers.onPointerUp(e)
+      }}
+      onPointerCancel={(e) => {
+        if (!owned(e)) return
+        handlers.onPointerCancel(e)
+      }}
+    >
       <sphereGeometry args={[80, 12, 12]} />
       <meshBasicMaterial transparent opacity={0} depthWrite={false} side={DoubleSide} />
     </mesh>
@@ -220,7 +256,7 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
   const touch = useSession((s) => s.touch)
   const movable = spec.id.endsWith('-handle')
   const color = spec.color ?? (active ? '#66f0ff' : '#d7e6ff')
-  const { drag, handlers } = usePointDrag(spec.id, spec)
+  const { drag, pointerId, handlers } = usePointDrag(spec.id, spec)
   const setGrabHover = useSession((s) => s.setGrabHover)
   if (spec.marker === 'none') return null
   const radius = spec.ghost ? 0.22 : movable ? 0.38 : active ? 0.18 : 0.14
@@ -236,7 +272,7 @@ export function PointSphere({ spec, position, active }: { spec: PointSpec; posit
           drag={drag}
         />
       )}
-      {drag && <DragSpaceCatcher handlers={handlers} />}
+      {drag && pointerId != null && <DragSpaceCatcher handlers={handlers} pointerId={pointerId} />}
       <mesh
         position={position}
         pointerEventsType={{ deny: 'grab' }}
