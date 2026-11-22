@@ -20,21 +20,30 @@ function withExerciseSteps(modules: ModuleDef[], extras: Map<number, Step[]>): M
   })
 }
 
-/** Teoria z docs/lekcje/*-teoria.yaml. Kroki z bliźniaczego *-cwiczenia.yaml sala dokleja na końcu. */
+/**
+ * Teoria z docs/lekcje/*-teoria.yaml. Kroki z bliźniaczego *-cwiczenia.yaml sala dokleja na końcu.
+ * `import.meta.glob(...)` Vite podmienia przy kompilacji. Nie wolno pytać `typeof import.meta.glob`:
+ * ta właściwość w runtime nie jest funkcją, więc taki warunek zawsze odcinał lekcje.
+ * W tsx (`npm run docs`) wywołanie rzuca wyjątek — wtedy zwracamy pustą listę, a skrypt czyta YAML z dysku.
+ */
 export function loadBundledModules(): ModuleDef[] {
-  if (typeof (import.meta as unknown as Record<string, unknown>).glob !== 'function') {
+  let teoria: Record<string, string>
+  let cwiczenia: Record<string, string>
+  try {
+    teoria = import.meta.glob('../../docs/lekcje/*-teoria.yaml', {
+      eager: true,
+      query: '?raw',
+      import: 'default',
+    }) as Record<string, string>
+    cwiczenia = import.meta.glob('../../docs/lekcje/*-cwiczenia.yaml', {
+      eager: true,
+      query: '?raw',
+      import: 'default',
+    }) as Record<string, string>
+  } catch {
     return []
   }
-  const teoria = import.meta.glob('../../docs/lekcje/*-teoria.yaml', {
-    eager: true,
-    query: '?raw',
-    import: 'default',
-  }) as Record<string, string>
-  const cwiczenia = import.meta.glob('../../docs/lekcje/*-cwiczenia.yaml', {
-    eager: true,
-    query: '?raw',
-    import: 'default',
-  }) as Record<string, string>
+  if (!teoria || typeof teoria !== 'object') return []
   const extras = new Map<number, Step[]>()
   for (const [file, text] of Object.entries(cwiczenia)) {
     if (file.endsWith('/00-egzamin-cwiczenia.yaml')) continue

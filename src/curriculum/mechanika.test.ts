@@ -29,7 +29,7 @@ describe('numeracja plików dokumentacji', () => {
 })
 
 describe('lekcje mechaniki z YAML', () => {
-  it('sala układa wykaz: osiem lekcji matematyki, pięć fizyki, dziesięć statyki', () => {
+  it('sala układa wykaz: dziesięć lekcji matematyki, pięć fizyki, dziesięć statyki', () => {
     expect(getModule(15).subtitle).toBe('Rzut wektora')
     expect(getModule(16).subtitle).toBe('Rozkład w bazie')
     expect(getModule(29).dzial).toBe('I. Preliminaria matematyczne')
