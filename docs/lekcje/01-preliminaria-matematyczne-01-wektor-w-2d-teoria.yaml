@@ -945,6 +945,7 @@ kroki:
           color: "#9aa7c2"
           label: a
           dashed: true
+          pick: false
         - id: scaled-a
           from:
             - 0
@@ -999,6 +1000,7 @@ kroki:
           color: "#9aa7c2"
           label: a
           dashed: true
+          pick: false
         - id: scaled-a
           from:
             - 0
@@ -1063,6 +1065,7 @@ kroki:
           color: "#9aa7c2"
           label: a
           dashed: true
+          pick: false
         - id: scaled-a
           from:
             - 0
@@ -1127,6 +1130,7 @@ kroki:
           color: "#9aa7c2"
           label: a
           dashed: true
+          pick: false
         - id: scaled-a
           from:
             - 0
@@ -1189,6 +1193,7 @@ kroki:
             - 0
           color: "#9aa7c2"
           label: a
+          pick: false
         - id: opp
           from:
             - 0

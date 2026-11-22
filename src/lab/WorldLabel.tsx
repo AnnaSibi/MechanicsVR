@@ -24,6 +24,7 @@ export function WorldLabel({
         anchorY="middle"
         outlineWidth={fontSize * 0.08}
         outlineColor="#07090f"
+        raycast={onClick ? undefined : () => null}
         onClick={
           onClick
             ? (e) => {

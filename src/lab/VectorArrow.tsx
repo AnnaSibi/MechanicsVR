@@ -5,8 +5,22 @@ import type { SnapSpec, VectorSpec } from '../curriculum/types'
 import { acceptDragHit, keepMinLength, offsetOnPlane, snapIntegerTip } from '../lib/dragPose'
 import { add, dist, length, scale, sub, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
+import { sameDragPointer } from './dragPointer'
 import { DragSpaceCatcher } from './Interactives'
 import { AXIS, lookAlong, v3 } from './math3'
+import {
+  SHAFT_HIT_RADIUS,
+  TIP_HIT_RADIUS,
+  TIP_HIT_RADIUS_HOT,
+  ZERO_HANDLE_ORDER,
+  ZERO_HANDLE_RADIUS,
+  ZERO_LEN,
+  grabHandlePoint,
+  isGrabbable,
+  isTipGrab,
+  showFatHitCylinder,
+  vectorMeshRaycast,
+} from './vectorGrab'
 import { bivectorAxes } from './bivectorAxes'
 import { OrientedEdges } from './orientedEdges'
 import { WorldLabel } from './WorldLabel'
@@ -146,6 +160,8 @@ export function VectorArrow({
   const offsetRef = useRef<Vec3>([0, 0, 0])
   const magnetRef = useRef<string | null>(null)
   const grabbingRef = useRef<'body' | 'tip' | null>(null)
+  const pointerIdRef = useRef<number | null>(null)
+  const [pointerId, setPointerId] = useState<number | null>(null)
 
   useEffect(() => {
     poseRef.current = pose
@@ -227,8 +243,14 @@ export function VectorArrow({
     return true
   }
 
+  function claimPointer(e: ThreeEvent<PointerEvent>) {
+    pointerIdRef.current = e.pointerId
+    setPointerId(e.pointerId)
+  }
+
   function start(kind: 'body' | 'tip', e: ThreeEvent<PointerEvent>) {
     if (!spec.constraint || spec.constraint === 'none') return
+    if (pointerIdRef.current != null && !sameDragPointer(pointerIdRef.current, e.pointerId)) return
     e.stopPropagation()
     e.object.setPointerCapture(e.pointerId)
     const grab: 'body' | 'tip' =
@@ -243,6 +265,7 @@ export function VectorArrow({
     if (!aimed && e.ray) plane.capture(e.ray, dim, [e.point.x, e.point.y, e.point.z])
     const world = worldFromEvent(e)
     if (!world) return
+    claimPointer(e)
     if (grab === 'tip') {
       offsetRef.current = [0, 0, 0]
       grabbingRef.current = 'tip'
@@ -263,6 +286,7 @@ export function VectorArrow({
 
   function finish(e?: ThreeEvent<PointerEvent>) {
     if (!grabbingRef.current) return
+    if (e && 'pointerId' in e && !sameDragPointer(pointerIdRef.current, e.pointerId)) return
     if (releaseIntegerSnap) {
       const poseNow = poseRef.current
       const to = snapIntegerTip(poseNow.from, poseNow.to, dim)
@@ -278,6 +302,8 @@ export function VectorArrow({
       }
     }
     grabbingRef.current = null
+    pointerIdRef.current = null
+    setPointerId(null)
     setGrabbing(null)
     setNearSnap(false)
     setDragging(false)
@@ -287,7 +313,7 @@ export function VectorArrow({
   }
 
   function onMove(e: ThreeEvent<PointerEvent>) {
-    if (!grabbingRef.current) return
+    if (!sameDragPointer(pointerIdRef.current, e.pointerId)) return
     e.stopPropagation()
     const world = worldFromEvent(e)
     if (world) applyWorld(world)
@@ -296,12 +322,16 @@ export function VectorArrow({
   useEffect(() => {
     if (!grabbing) return
     const move = (ev: PointerEvent) => {
+      if (!sameDragPointer(pointerIdRef.current, ev.pointerId)) return
       if (ev.pointerType !== 'mouse' && ev.pointerType !== 'touch' && ev.pointerType !== 'pen') return
       ev.preventDefault()
       const world = worldFromClient(ev)
       if (world) applyWorld(world)
     }
-    const up = () => finish()
+    const up = (ev: PointerEvent) => {
+      if (!sameDragPointer(pointerIdRef.current, ev.pointerId)) return
+      finish()
+    }
     window.addEventListener('pointermove', move, { passive: false })
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', up)
@@ -318,9 +348,11 @@ export function VectorArrow({
     mat.emissiveIntensity = active || grabbing ? 0.75 + Math.sin(clock.elapsedTime * 5) * 0.25 : 0.22
   })
 
-  const grabbable = Boolean(spec.constraint && spec.constraint !== 'none')
-  const pass = spec.pick === false ? () => null : undefined
-  const zero = len < 0.08
+  const grabbable = isGrabbable(spec)
+  // pick: false gasi promień na trzonie. Gruby walec 0.34 dostaje tylko chwyt albo jawne pick: true.
+  const pass = vectorMeshRaycast(spec) ? undefined : () => null
+  const fatHit = showFatHitCylinder(spec)
+  const zero = len < ZERO_LEN
   const labelSide = new Vector3(-unit.y, unit.x, 0)
   if (labelSide.lengthSq() < 1e-8) labelSide.set(1, 0, 0)
   labelSide.normalize()
@@ -333,7 +365,17 @@ export function VectorArrow({
     spec.constraint !== 'spin' &&
     spec.constraint !== 'pivot' &&
     snaps.some((zone) => zone.forObject === spec.id && zone.anchor !== 'tip')
-  const handleAt = spec.constraint === 'spin' || spec.constraint === 'pivot' ? shaftCenter : tailAim ? from : handle
+  const tipGrab = isTipGrab(spec)
+  const handleAt = v3(
+    grabHandlePoint(
+      spec,
+      pose.from,
+      pose.to,
+      [shaftCenter.x, shaftCenter.y, shaftCenter.z],
+      tailAim,
+      [handle.x, handle.y, handle.z],
+    ),
+  )
   const dragHandlers = {
     onPointerDown: (e: ThreeEvent<PointerEvent>) => {
       if (spec.constraint === 'carry') return
@@ -343,7 +385,11 @@ export function VectorArrow({
     onPointerMove: onMove,
     onPointerUp: (e: ThreeEvent<PointerEvent>) => finish(e),
     onPointerCancel: (e: ThreeEvent<PointerEvent>) => finish(e),
-    onLostPointerCapture: () => finish(),
+    onLostPointerCapture: (e: ThreeEvent<PointerEvent>) => {
+      if (!sameDragPointer(pointerIdRef.current, e.pointerId)) return
+      if (e.nativeEvent.buttons !== 0) return
+      finish()
+    },
   }
 
   const showLine = Boolean(spec.lineOfAction) && len > 0.08
@@ -376,13 +422,16 @@ export function VectorArrow({
           anchor={spec.bivectorAnchor}
         />
       )}
-      {grabbing && <DragSpaceCatcher handlers={dragHandlers} />}
+      {grabbing && pointerId != null && <DragSpaceCatcher handlers={dragHandlers} pointerId={pointerId} />}
       {zero ? (
+        tipGrab && grabbable ? null : (
         <mesh
           position={from.toArray()}
           pointerEventsType={denyGrab}
+          raycast={pass}
           {...(grabbable ? dragHandlers : {})}
           onClick={(e) => {
+            if (spec.pick === false) return
             e.stopPropagation()
             touch(spec.id)
           }}
@@ -398,6 +447,7 @@ export function VectorArrow({
           <sphereGeometry args={[grabbable ? 0.28 : 0.12, 16, 16]} />
           <meshStandardMaterial color={spec.color} emissive={spec.color} emissiveIntensity={0.5} />
         </mesh>
+        )
       ) : (
         <group
           pointerEventsType={denyGrab}
@@ -417,10 +467,12 @@ export function VectorArrow({
             setGrabHover(false)
           }}
         >
+          {fatHit && (
           <mesh position={shaftCenter.toArray()} quaternion={quat} renderOrder={2} raycast={pass}>
-            <cylinderGeometry args={[active ? 0.42 : 0.34, active ? 0.42 : 0.34, shaftLen + 0.28, 10]} />
+            <cylinderGeometry args={[active ? 0.42 : SHAFT_HIT_RADIUS, active ? 0.42 : SHAFT_HIT_RADIUS, shaftLen + 0.28, 10]} />
             <meshBasicMaterial transparent opacity={grabbable || active ? 0.08 : 0} color={spec.color} depthWrite={false} />
           </mesh>
+          )}
           <mesh ref={shaft} position={shaftCenter.toArray()} quaternion={quat} raycast={pass}>
             <cylinderGeometry args={[0.055, 0.055, shaftLen, 14]} />
             <meshStandardMaterial
@@ -461,19 +513,11 @@ export function VectorArrow({
               <meshStandardMaterial color={spec.color} emissive={spec.color} emissiveIntensity={0.4} />
             </mesh>
           )}
-          {grabbable && spec.constraint !== 'carry' && (
+          {grabbable && spec.constraint !== 'carry' && !tipGrab && (
             <mesh position={handleAt.toArray()}>
               <sphereGeometry
                 args={[
-                  spec.constraint === 'tip' || spec.constraint === 'scale' || spec.constraint === 'orbit'
-                    ? magnetHot
-                      ? 0.24
-                      : 0.2
-                    : spec.constraint === 'spin' || spec.constraint === 'pivot' || tailAim
-                      ? 0.16
-                      : magnetHot
-                        ? 0.16
-                        : 0.12,
+                  spec.constraint === 'spin' || spec.constraint === 'pivot' || tailAim ? 0.16 : magnetHot ? 0.16 : 0.12,
                   16,
                   16,
                 ]}
@@ -488,6 +532,37 @@ export function VectorArrow({
             </mesh>
           )}
         </group>
+      )}
+      {grabbable && spec.constraint !== 'carry' && tipGrab && (
+        <mesh
+          position={handleAt.toArray()}
+          renderOrder={ZERO_HANDLE_ORDER}
+          pointerEventsType={denyGrab}
+          {...dragHandlers}
+          onPointerDown={(e) => start('tip', e)}
+          onClick={(e) => {
+            if (grabbing || spec.pick === false) return
+            e.stopPropagation()
+            touch(spec.id)
+          }}
+          onPointerOver={() => {
+            document.body.style.cursor = 'grab'
+            setGrabHover(true)
+          }}
+          onPointerOut={() => {
+            if (!grabbing) document.body.style.cursor = 'default'
+            setGrabHover(false)
+          }}
+        >
+          <sphereGeometry args={[zero ? ZERO_HANDLE_RADIUS : magnetHot ? TIP_HIT_RADIUS_HOT : TIP_HIT_RADIUS, 18, 18]} />
+          <meshStandardMaterial
+            color="#ffffff"
+            emissive={magnetHot ? '#66f0ff' : spec.color}
+            emissiveIntensity={magnetHot ? 0.9 : 0.45}
+            transparent
+            opacity={0.95}
+          />
+        </mesh>
       )}
       {(spec.constraint === 'carry' || spec.constraint === 'pivot') && (
         <mesh position={to.toArray()} onPointerDown={(e) => start('tip', e)}>
