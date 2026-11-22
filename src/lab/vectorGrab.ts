@@ -43,12 +43,12 @@ export function vectorMeshRaycast(spec: Pick<VectorSpec, 'pick'>): boolean {
 }
 
 /**
- * Gruby walec o promieniu 0.34 tylko przy chwycie albo jawnym `pick: true`.
- * Wektor tła (bez więzu i bez `pick: true`) nie zasłania sąsiada tym walcem.
+ * Duży walec trafień (r = 0.34) dla każdego klikalnego wektora:
+ * cel „dotknij” i każdy z `pick !== false`. `pick: false` (tło, np. original-a) go nie dostaje.
+ * Sam walec nie rysuje pikseli — tylko obszar trafienia, bez poświaty.
  */
-export function showFatHitCylinder(spec: GrabSpec): boolean {
-  if (spec.pick === true) return true
-  return isGrabbable(spec) && spec.pick !== false
+export function showFatHitCylinder(spec: Pick<VectorSpec, 'pick'>): boolean {
+  return spec.pick !== false
 }
 
 export function grabHandlePoint(

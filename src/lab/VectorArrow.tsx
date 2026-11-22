@@ -349,7 +349,7 @@ export function VectorArrow({
   })
 
   const grabbable = isGrabbable(spec)
-  // pick: false gasi promień na trzonie. Gruby walec 0.34 dostaje tylko chwyt albo jawne pick: true.
+  // pick: false gasi promień. Każdy inny wektor ma gruby, niewidoczny walec trafień.
   const pass = vectorMeshRaycast(spec) ? undefined : () => null
   const fatHit = showFatHitCylinder(spec)
   const zero = len < ZERO_LEN
@@ -468,9 +468,9 @@ export function VectorArrow({
           }}
         >
           {fatHit && (
-          <mesh position={shaftCenter.toArray()} quaternion={quat} renderOrder={2} raycast={pass}>
-            <cylinderGeometry args={[active ? 0.42 : SHAFT_HIT_RADIUS, active ? 0.42 : SHAFT_HIT_RADIUS, shaftLen + 0.28, 10]} />
-            <meshBasicMaterial transparent opacity={grabbable || active ? 0.08 : 0} color={spec.color} depthWrite={false} />
+          <mesh position={shaftCenter.toArray()} quaternion={quat} raycast={pass}>
+            <cylinderGeometry args={[SHAFT_HIT_RADIUS, SHAFT_HIT_RADIUS, shaftLen + 0.28, 10]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
           </mesh>
           )}
           <mesh ref={shaft} position={shaftCenter.toArray()} quaternion={quat} raycast={pass}>
