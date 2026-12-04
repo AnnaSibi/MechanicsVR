@@ -20,6 +20,10 @@ import { EXAM_DIFFICULTY } from '../exam/difficulty'
 import { JumpList } from './JumpList.tsx'
 import { tripleCard } from '../lib/tripleCard'
 import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from './lessonCard'
+import { VerdictMark } from './VerdictToast'
+
+const HUD_PANEL =
+  'border border-cyan-100/50 bg-[#0b1220]/[0.97] shadow-[0_12px_32px_rgba(0,0,0,0.55)]'
 
 export function LessonHUD() {
   const path = useSession((s) => s.path)
@@ -127,12 +131,12 @@ export function LessonHUD() {
     <>
       <div className="pointer-events-none absolute inset-0 z-10 p-3 sm:p-4">
         <header className="pointer-events-auto relative z-40 flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 bg-[#0c1422]/80 px-3 py-2 backdrop-blur">
-            <button type="button" onClick={exitLab} className="rounded-lg p-1 text-slate-300 hover:bg-white/10" aria-label="Wyjście">
+          <div className={`flex min-w-0 items-center gap-2 rounded-2xl px-3 py-2 ${HUD_PANEL}`}>
+            <button type="button" onClick={exitLab} className="rounded-lg p-1 text-slate-100 hover:bg-white/10" aria-label="Wyjście">
               <X size={16} />
             </button>
             <div className="min-w-0">
-              <div className="truncate text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
+              <div className="truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100">
                 {modTitle} · {practiceLabel}
               </div>
               <p className="truncate text-sm text-slate-100">Autor: {AUTHOR}</p>
@@ -202,16 +206,17 @@ export function LessonHUD() {
             <button
               type="button"
               onClick={() => setTaskOpen(true)}
-              className="pointer-events-auto max-w-full truncate rounded-2xl border border-white/15 bg-[#0c1422]/90 px-3 py-2 text-left text-xs text-slate-100 shadow-lg backdrop-blur"
+              className={`pointer-events-auto max-w-full rounded-2xl px-3 py-2 text-left ${HUD_PANEL}`}
             >
-              Zadanie · {step.title}
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Cel kroku</span>
+              <span className="block truncate font-serif text-base font-semibold text-white">{goalLine(step, areaPhase)}</span>
             </button>
           ) : (
-            <article className="pointer-events-auto max-h-[min(32vh,19rem)] w-full overflow-y-auto hud-scroll rounded-2xl border border-white/10 bg-[#0c1422]/90 p-3 backdrop-blur">
-              <div className="mb-1.5 flex items-start justify-between gap-2 text-[11px] text-slate-400">
+            <article className={`pointer-events-auto flex max-h-[min(42vh,24rem)] w-full flex-col overflow-hidden rounded-2xl p-3 ${HUD_PANEL}`}>
+              <div className="mb-1.5 flex items-start justify-between gap-2 text-[11px] text-slate-200">
                 <span className="min-w-0 leading-snug">
                   {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total}`}
-                  <span className="ml-1 text-slate-200">· {step.title}</span>
+                  <span className="ml-1 font-medium text-white">· {step.title}</span>
                 </span>
                 <button
                   type="button"
@@ -222,15 +227,25 @@ export function LessonHUD() {
                   <ChevronDown size={14} className="rotate-180" />
                 </button>
               </div>
-              <div className="mb-2 h-1 overflow-hidden rounded-full bg-white/10">
+              <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-white/15">
                 <div className="h-full rounded-full bg-cyan-300" style={{ width: `${(current / total) * 100}%` }} />
               </div>
+              <div className="mb-2 flex items-start gap-2.5 rounded-xl border border-cyan-200/80 bg-[#083344] px-3 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100">Cel kroku</p>
+                  <p className="mt-0.5 font-serif text-[1.2rem] font-semibold leading-snug text-white">
+                    {goalLine(step, areaPhase)}
+                  </p>
+                </div>
+                <VerdictMark />
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto hud-scroll pr-1">
               {step.goal.type === 'touch-all' && (
-                <p className="mb-2 text-xs text-slate-400">
+                <p className="mb-2 text-xs text-slate-300">
                   Zaznaczono {touched.length} / {step.goal.ids.length}
                 </p>
               )}
-              <p className="max-h-[7.5rem] overflow-y-auto font-serif text-[14px] leading-relaxed text-slate-100 hud-scroll">
+              <p className="font-serif text-[15px] leading-relaxed text-white">
                 {lessonText(text, formulaNote(step))}
               </p>
               {step.scene.lambdaControl && (
@@ -316,7 +331,7 @@ export function LessonHUD() {
                 </div>
               )}
               {equationText && (
-                <p className="mt-2 whitespace-pre-line rounded-xl border border-sky-300/55 bg-sky-400/10 px-2.5 py-1.5 font-serif text-sm text-sky-50">
+                <p className="mt-2 whitespace-pre-line rounded-xl border border-sky-200/70 bg-sky-950/80 px-2.5 py-1.5 font-serif text-sm text-sky-50">
                   {equationText}
                 </p>
               )}
@@ -335,7 +350,7 @@ export function LessonHUD() {
                 </div>
               )}
               {feedback && (
-                <p className="mt-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-2.5 py-1.5 text-sm text-rose-100">
+                <p className="mt-2 rounded-xl border border-rose-300/70 bg-rose-950/85 px-2.5 py-1.5 text-sm text-rose-50">
                   {feedback}
                 </p>
               )}
@@ -366,9 +381,6 @@ export function LessonHUD() {
                   ))}
                 </div>
               )}
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
-                Cel: {goalLine(step, areaPhase)}
-              </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {track !== 'exam' && (
                   <Button variant="ghost" size="sm" onClick={prev}>
@@ -409,6 +421,7 @@ export function LessonHUD() {
                   )
                 )}
               </div>
+              </div>
             </article>
           )}
         </div>
@@ -440,7 +453,7 @@ function VectorTargetPad({
   const current = active ? sub(active.to, active.from) : null
   const goal = activeId === 'a' || activeId === 'b' || activeId === 'c' ? targets[activeId] : null
   return (
-    <aside className="pointer-events-auto absolute left-3 top-[4.85rem] z-20 w-[15.5rem] rounded-2xl border border-white/10 bg-[#0c1422]/90 p-3 text-sm text-slate-100 shadow-lg backdrop-blur">
+    <aside className="pointer-events-auto absolute left-3 top-[4.85rem] z-20 w-[15.5rem] rounded-2xl border border-cyan-100/50 bg-[#0b1220]/[0.97] p-3 text-sm text-white shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
       {rows.map((id) => (
         <p key={id} className="font-serif leading-snug" style={{ color: activeId === id ? colors[id] : '#cbd5e1' }}>
           {id} = ({signedCoord(targets[id][0])}, {signedCoord(targets[id][1])}, {signedCoord(targets[id][2])})
