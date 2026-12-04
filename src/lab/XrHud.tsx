@@ -9,6 +9,18 @@ import { cross, fmt, length, scalarTriple, sub } from '../lib/vec'
 import { useSession } from '../store/session'
 import { DragPlane } from './dragPlane'
 import { FONT } from './font'
+import {
+  HUD_BODY_FONT,
+  HUD_GOAL_FONT,
+  HUD_HINT_FONT,
+  HUD_INNER,
+  HUD_KICKER_FONT,
+  HUD_META_FONT,
+  HUD_TITLE_FONT,
+  VERDICT_BADGE_FONT,
+  layoutHud,
+  verdictBadgeCenter,
+} from './hudLayout'
 import { toVec3, yawTowardXZ } from './math3'
 import { nudgeLambda } from './lambdaStep'
 import { DEFAULT_HUD_POS, DEFAULT_HUD_SCALE, HUD_PANEL_H, HUD_PANEL_W, VR_ENVS, enterWithEnv } from './vrEnv'
@@ -19,7 +31,7 @@ import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from '.
 
 const PANEL_W = HUD_PANEL_W
 const PANEL_H = HUD_PANEL_H
-const INNER = 1.1
+const INNER = HUD_INNER
 const _camWorld = new Vector3()
 const _camLocal = new Vector3()
 const _toQ = new Quaternion()
@@ -218,33 +230,42 @@ export function XrHud() {
   const antisymLabel = path === 'A' ? 'Lustro kratki' : path === 'B' ? 'Różnica tabel' : 'Antysymetria'
   const normalizeLabel = path === 'A' ? 'Wyrównaj kolory' : 'Normalizacja'
 
-  let cursor = PANEL_H / 2 - 0.08
-  const gap = 0.026
-  const place = (h: number) => {
-    cursor -= h / 2
-    const y = cursor
-    cursor -= h / 2 + gap
-    return y
-  }
-
-  const headerY = place(0.14)
-  const pathY = track === 'exam' ? null : place(0.11)
-  const narrH = Math.min(0.52, 0.12 + Math.ceil(text.length / 48) * 0.042)
-  const narrY = place(narrH)
   const equationLines = equationText ? equationText.split('\n').length : 0
-  const formulaY = equationText ? place(Math.min(0.34, 0.06 + equationLines * 0.038)) : null
-  const feedbackY = feedback ? place(0.12) : null
-  const chipsY = step.scene.chips ? place(0.12) : null
-  const quizY = step.goal.type === 'quiz' ? place(0.28) : null
-  const menuY = isMenu ? place(0.14) : null
-  const lambdaY = step.scene.lambdaControl ? place(0.12) : null
-  const angleY = step.scene.angleControl ? place(0.12) : null
-  const togY = step.scene.antisymToggle || step.scene.swapCrossToggle || step.scene.matrix ? place(0.12) : null
-  const permY = step.scene.permutationBoard ? place(0.28) : null
-  const goalY = place(0.08)
-  const navY = place(0.13)
-  const envY = place(0.12)
-  const exitY = place(0.12)
+  const layout = layoutHud({
+    exam: track === 'exam',
+    textLen: text.length,
+    equationLines,
+    feedback: Boolean(feedback),
+    chips: Boolean(step.scene.chips?.length),
+    quiz: step.goal.type === 'quiz',
+    menu: isMenu,
+    lambda: Boolean(step.scene.lambdaControl),
+    angle: Boolean(step.scene.angleControl),
+    toggles: Boolean(
+      step.scene.antisymToggle || step.scene.swapCrossToggle || (step.scene.normalizeToggle && step.scene.matrix),
+    ),
+    perm: Boolean(step.scene.permutationBoard),
+  })
+  const headerY = layout.header.y
+  const pathY = layout.path?.y ?? null
+  const narrH = layout.narr.h
+  const narrY = layout.narr.y
+  const formulaY = layout.formula?.y ?? null
+  const feedbackY = layout.feedback?.y ?? null
+  const chipsY = layout.chips?.y ?? null
+  const quizY = layout.quiz?.y ?? null
+  const menuY = layout.menu?.y ?? null
+  const lambdaY = layout.lambda?.y ?? null
+  const angleY = layout.angle?.y ?? null
+  const togY = layout.toggles?.y ?? null
+  const permY = layout.perm?.y ?? null
+  const goalY = layout.goal.y
+  const goalH = layout.goal.h
+  const navY = layout.nav.y
+  const envY = layout.env.y
+  const exitY = layout.exit.y
+  const badge = verdictBadgeCenter(goalY)
+  const goalLineText = goalLine(step, areaPhase)
 
   return (
     <group ref={group} position={DEFAULT_HUD_POS} scale={DEFAULT_HUD_SCALE}>
@@ -256,33 +277,72 @@ export function XrHud() {
       )}
       <mesh position={[0, PANEL_H / 2 + 0.07, 0.03]} {...handlers}>
         <boxGeometry args={[0.62, 0.1, 0.07]} />
-        <meshStandardMaterial
-          color={held ? '#67e8f9' : '#155e75'}
-          emissive="#22d3ee"
-          emissiveIntensity={held ? 0.55 : 0.28}
-        />
+        <meshBasicMaterial color={held ? '#67e8f9' : '#155e75'} toneMapped={false} />
       </mesh>
-      <HudText position={[0, PANEL_H / 2 + 0.18, 0.08]} fontSize={0.034} color="#f8fafc" maxWidth={PANEL_W}>
+      <HudText position={[0, PANEL_H / 2 + 0.18, 0.08]} fontSize={HUD_META_FONT} color="#f8fafc" maxWidth={PANEL_W}>
         {`Autor: ${AUTHOR}`}
       </HudText>
-      <HudText position={[0, PANEL_H / 2 + 0.07, 0.08]} fontSize={0.03} color="#ecfeff">
+      <HudText position={[0, PANEL_H / 2 + 0.07, 0.08]} fontSize={HUD_KICKER_FONT} color="#ecfeff">
         przesuń panel
       </HudText>
       <mesh position={[0, 0, -0.035]} renderOrder={-1} {...handlers}>
         <boxGeometry args={[PANEL_W, PANEL_H, 0.05]} />
-        <meshStandardMaterial color="#0b1220" metalness={0.12} roughness={0.55} />
+        <meshBasicMaterial color="#0b1220" toneMapped={false} />
       </mesh>
       <mesh position={[0, 0, -0.062]}>
-        <boxGeometry args={[PANEL_W + 0.03, PANEL_H + 0.03, 0.02]} />
-        <meshStandardMaterial color="#164e63" emissive="#164e63" emissiveIntensity={0.35} />
+        <boxGeometry args={[PANEL_W + 0.04, PANEL_H + 0.04, 0.02]} />
+        <meshBasicMaterial color="#22d3ee" toneMapped={false} />
       </mesh>
 
-      <HudText position={[0, headerY + 0.028, 0.01]} fontSize={0.032} color="#67e8f9">
+      <HudText position={[0, headerY + 0.028, 0.01]} fontSize={HUD_META_FONT} color="#67e8f9">
         {`${track === 'exam' ? 'Egzamin' : mod.subtitle} · ${practiceLabel} · ${current}/${total}`}
       </HudText>
-      <HudText position={[0, headerY - 0.028, 0.01]} fontSize={0.04} color="#f8fafc">
+      <HudText position={[0, headerY - 0.028, 0.01]} fontSize={HUD_TITLE_FONT} color="#f8fafc">
         {step.title}
       </HudText>
+
+      <group position={[0, goalY, 0.02]}>
+        <mesh position={[0, 0, -0.012]}>
+          <planeGeometry args={[INNER + 0.02, goalH + 0.012]} />
+          <meshBasicMaterial color="#67e8f9" toneMapped={false} />
+        </mesh>
+        <mesh position={[0, 0, -0.008]}>
+          <planeGeometry args={[INNER, goalH]} />
+          <meshBasicMaterial color="#083344" toneMapped={false} />
+        </mesh>
+        <HudText
+          position={[-INNER / 2 + 0.04, goalH / 2 - 0.028, 0.01]}
+          fontSize={HUD_KICKER_FONT}
+          color="#a5f3fc"
+          anchorX="left"
+          anchorY="top"
+          maxWidth={INNER - 0.16}
+        >
+          Cel kroku
+        </HudText>
+        <HudText
+          position={[-INNER / 2 + 0.04, goalH / 2 - 0.062, 0.01]}
+          fontSize={HUD_GOAL_FONT}
+          color="#ffffff"
+          anchorX="left"
+          anchorY="top"
+          maxWidth={INNER - 0.16}
+          lineHeight={1.15}
+        >
+          {goalLineText}
+        </HudText>
+        {verdict && (
+          <group position={[badge.x, 0, 0.02]}>
+            <mesh>
+              <circleGeometry args={[badge.r, 24]} />
+              <meshBasicMaterial color={verdict === 'ok' ? '#4ade80' : '#fb7185'} toneMapped={false} />
+            </mesh>
+            <HudText position={[0, 0, 0.01]} fontSize={VERDICT_BADGE_FONT} color={verdict === 'ok' ? '#052e16' : '#fff1f2'}>
+              {verdict === 'ok' ? '✓' : '✕'}
+            </HudText>
+          </group>
+        )}
+      </group>
 
       {pathY != null && (
       <group position={[0, pathY, 0.02]}>
@@ -302,8 +362,8 @@ export function XrHud() {
 
       <HudText
         position={[-INNER / 2, narrY + narrH / 2 - 0.02, 0.01]}
-        fontSize={0.036}
-        color="#e2e8f0"
+        fontSize={HUD_BODY_FONT}
+        color="#f8fafc"
         anchorX="left"
         anchorY="top"
         maxWidth={INNER}
@@ -317,14 +377,14 @@ export function XrHud() {
             <planeGeometry args={[INNER, Math.min(0.32, 0.05 + equationLines * 0.036)]} />
             <meshBasicMaterial color="#082f49" transparent opacity={0.92} />
           </mesh>
-          <HudText position={[0, 0, 0.01]} fontSize={0.03} color="#e0f2fe" maxWidth={INNER - 0.06}>
+          <HudText position={[0, 0, 0.01]} fontSize={HUD_META_FONT} color="#e0f2fe" maxWidth={INNER - 0.06}>
             {equationText}
           </HudText>
         </group>
       )}
 
       {feedbackY != null && feedback && (
-        <HudText position={[0, feedbackY, 0.01]} fontSize={0.032} color="#fecdd3" maxWidth={INNER}>
+        <HudText position={[0, feedbackY, 0.01]} fontSize={HUD_META_FONT} color="#ffe4e6" maxWidth={INNER}>
           {feedback}
         </HudText>
       )}
@@ -391,7 +451,7 @@ export function XrHud() {
 
       {lambdaY != null && (
         <group position={[0, lambdaY, 0.02]}>
-          <HudText position={[-0.46, 0, 0.01]} fontSize={0.03} color="#cbd5e1">
+          <HudText position={[-0.46, 0, 0.01]} fontSize={HUD_META_FONT} color="#e2e8f0">
             {`λ = ${fmt(lambda, 2)}`}
           </HudText>
           <XrBtn position={[-0.1, 0, 0]} w={0.2} h={0.1} label="−0.5" onClick={() => setLambda(nudgeLambda(lambda, -1, true))} />
@@ -403,7 +463,7 @@ export function XrHud() {
 
       {angleY != null && (
         <group position={[0, angleY, 0.02]}>
-          <HudText position={[-0.42, 0, 0.01]} fontSize={0.034} color="#cbd5e1">
+          <HudText position={[-0.42, 0, 0.01]} fontSize={HUD_BODY_FONT} color="#f8fafc">
             {`α = ${fmt(angleDeg, 0)}°`}
           </HudText>
           <XrBtn position={[0.12, 0, 0]} w={0.16} h={0.1} label="−" onClick={() => setAngle(angleDeg - 5)} />
@@ -466,10 +526,6 @@ export function XrHud() {
         </group>
       )}
 
-      <HudText position={[0, goalY, 0.01]} fontSize={0.028} color="#94a3b8" maxWidth={INNER}>
-        {`Cel: ${goalLine(step, areaPhase)}`}
-      </HudText>
-
       <group position={[0, navY, 0.02]}>
         {track === 'exam' ? (
           <>
@@ -527,20 +583,9 @@ export function XrHud() {
         <XrBtn position={[-0.28, 0, 0]} w={0.48} h={0.11} label={muted ? 'Włącz głos' : 'Wycisz'} onClick={() => setMuted(!muted)} />
         <XrBtn position={[0.32, 0, 0]} w={0.48} h={0.11} label="Wyjdź z VR" onClick={() => exitVR()} />
       </group>
-      <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={0.024} color="#64748b" maxWidth={INNER}>
+      <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={HUD_HINT_FONT} color="#cbd5e1" maxWidth={INNER}>
         Górna krawędź: przesuń panel · drążki: orbit wokół O
       </HudText>
-      {verdict && (
-        <group position={[0.78, PANEL_H / 2 + 0.22, 0.06]}>
-          <mesh>
-            <circleGeometry args={[0.1, 28]} />
-            <meshBasicMaterial color={verdict === 'ok' ? '#4ade80' : '#f43f5e'} />
-          </mesh>
-          <HudText position={[0, 0, 0.01]} fontSize={0.09} color={verdict === 'ok' ? '#052e16' : '#fff1f2'}>
-            {verdict === 'ok' ? '✓' : '✕'}
-          </HudText>
-        </group>
-      )}
       {track !== 'exam' && (
       <group position={[-0.52, PANEL_H / 2 + 0.07, 0.04]}>
         <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="lista" active={listOpen} onClick={() => setListOpen((v) => !v)} />
@@ -553,9 +598,9 @@ export function XrHud() {
         <group position={[PANEL_W / 2 + 0.58, 0, 0.06]}>
           <mesh position={[0, 0, -0.03]}>
             <boxGeometry args={[1.02, PANEL_H, 0.04]} />
-            <meshStandardMaterial color="#0b1220" />
+            <meshBasicMaterial color="#0b1220" toneMapped={false} />
           </mesh>
-          <HudText position={[0, PANEL_H / 2 - 0.08, 0.01]} fontSize={0.032} color="#67e8f9">
+          <HudText position={[0, PANEL_H / 2 - 0.08, 0.01]} fontSize={HUD_META_FONT} color="#67e8f9">
             {track === 'practice' ? 'Ćwiczenia' : 'Rozdziały'}
           </HudText>
           {jumpRows.map((item, i) => (
@@ -586,6 +631,7 @@ function HudText({
   maxWidth,
   anchorX = 'center',
   anchorY = 'middle',
+  lineHeight,
 }: {
   position: [number, number, number]
   children: string
@@ -594,6 +640,7 @@ function HudText({
   maxWidth?: number
   anchorX?: 'left' | 'center' | 'right'
   anchorY?: 'top' | 'middle' | 'bottom'
+  lineHeight?: number
 }) {
   return (
     <Text
@@ -604,9 +651,10 @@ function HudText({
       anchorX={anchorX}
       anchorY={anchorY}
       maxWidth={maxWidth}
+      lineHeight={lineHeight}
       overflowWrap="break-word"
       whiteSpace="normal"
-      outlineWidth={fontSize * 0.04}
+      outlineWidth={fontSize * 0.07}
       outlineColor="#07090f"
     >
       {children}
@@ -632,9 +680,14 @@ function XrBtn({
   disabled?: boolean
 }) {
   const [hov, setHov] = useState(false)
-  const color = disabled ? '#1e293b' : active ? '#155e75' : hov ? '#1e3a5f' : '#152033'
+  const color = disabled ? '#1e293b' : active ? '#0e7490' : hov ? '#1e4976' : '#1e293b'
+  const rim = disabled ? '#334155' : active ? '#67e8f9' : '#94a3b8'
   return (
     <group position={position}>
+      <mesh position={[0, 0, -0.008]}>
+        <boxGeometry args={[w + 0.014, h + 0.014, 0.02]} />
+        <meshBasicMaterial color={rim} toneMapped={false} />
+      </mesh>
       <mesh
         onClick={(e) => {
           e.stopPropagation()
@@ -647,21 +700,19 @@ function XrBtn({
         onPointerOut={() => setHov(false)}
       >
         <boxGeometry args={[w, h, 0.035]} />
-        <meshStandardMaterial
-          color={color}
-          emissive={active || hov ? '#22d3ee' : '#000000'}
-          emissiveIntensity={active ? 0.28 : hov ? 0.18 : 0}
-        />
+        <meshBasicMaterial color={color} toneMapped={false} />
       </mesh>
       <Text
         position={[0, 0, 0.02]}
         font={FONT}
         fontSize={Math.min(0.038, w / Math.max(label.length * 0.55, 4))}
-        color={disabled ? '#64748b' : '#f8fafc'}
+        color={disabled ? '#cbd5e1' : '#ffffff'}
         anchorX="center"
         anchorY="middle"
         maxWidth={w - 0.04}
         overflowWrap="break-word"
+        outlineWidth={0.0016}
+        outlineColor="#07090f"
       >
         {label}
       </Text>

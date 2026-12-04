@@ -29,7 +29,7 @@ describe('karta lekcji', () => {
     expect(dalejEnabled({ type: 'quiz', options: ['a'], correct: 0 }, true)).toBe(true)
   })
 
-  it('szary cel bierze podpis kroku albo opis gestu', () => {
+  it('cel kroku bierze podpis kroku albo opis gestu', () => {
     const drag = {
       goal: { type: 'snap', objectId: 'b', zoneId: 'z' },
       goalLabel: 'przeciągnij koniec wektora do zaznaczonego punktu',
