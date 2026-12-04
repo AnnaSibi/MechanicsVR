@@ -2,6 +2,7 @@
  * Eksport dokumentacji ze źródła kursu (lekcje, ćwiczenia, egzamin).
  * Uruchomienie: npx --yes tsx scripts/export-docs.ts
  */
+import { spawnSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -260,7 +261,55 @@ function writeLekcje(): { steps: number; splitAb: number; splitBc: number } {
   return { steps, splitAb, splitBc }
 }
 
-function writeCsv(): void {
+type KorektaRow = {
+  lekcja: string
+  modul: string
+  id: string
+  sekcja: string
+  tytul: string
+  tryb: string
+  cel: string
+  interakcja: string
+  A: string
+  B: string
+  C: string
+  hint: string
+  wzor: string
+  poBledzie: string
+  ab: string
+  bc: string
+}
+
+function korektaRows(): KorektaRow[] {
+  const rows: KorektaRow[] = []
+  for (const mod of MODULES) {
+    const lekcja = [mod.dzial, `${mod.title} — ${mod.subtitle}`].filter(Boolean).join(' · ')
+    for (const s of mod.steps) {
+      const f = splitFlags(s)
+      rows.push({
+        lekcja,
+        modul: String(mod.id),
+        id: s.id,
+        sekcja: s.section,
+        tytul: s.title,
+        tryb: s.mode,
+        cel: s.goal.type,
+        interakcja: interaction(s),
+        A: s.narration.A,
+        B: s.narration.B,
+        C: s.narration.C,
+        hint: s.hint ?? '',
+        wzor: s.scene.formula ?? '',
+        poBledzie: s.wrongText ?? '',
+        ab: f.ab ? 'tak' : 'nie',
+        bc: f.bc ? 'tak' : 'nie',
+      })
+    }
+  }
+  return rows
+}
+
+function writeCsv(rows: KorektaRow[]): void {
   const header = [
     'modul',
     'id',
@@ -279,33 +328,43 @@ function writeCsv(): void {
     'B_rozni_sie_od_C',
     'korekta',
   ]
-  const rows = [header.join(',')]
-  for (const mod of MODULES) {
-    for (const s of mod.steps) {
-      const f = splitFlags(s)
-      rows.push(
-        [
-          String(mod.id),
-          s.id,
-          csvCell(s.section),
-          csvCell(s.title),
-          s.mode,
-          s.goal.type,
-          csvCell(interaction(s)),
-          csvCell(s.narration.A),
-          csvCell(s.narration.B),
-          csvCell(s.narration.C),
-          csvCell(s.hint ?? ''),
-          csvCell(s.scene.formula ?? ''),
-          csvCell(s.wrongText ?? ''),
-          f.ab ? 'tak' : 'nie',
-          f.bc ? 'tak' : 'nie',
-          '',
-        ].join(','),
-      )
-    }
+  const lines = [header.join(',')]
+  for (const s of rows) {
+    lines.push(
+      [
+        s.modul,
+        s.id,
+        csvCell(s.sekcja),
+        csvCell(s.tytul),
+        s.tryb,
+        s.cel,
+        csvCell(s.interakcja),
+        csvCell(s.A),
+        csvCell(s.B),
+        csvCell(s.C),
+        csvCell(s.hint),
+        csvCell(s.wzor),
+        csvCell(s.poBledzie),
+        s.ab,
+        s.bc,
+        '',
+      ].join(','),
+    )
   }
-  writeFileSync(join(outDir, 'korekta-narracji.csv'), `${rows.join('\n')}\n`)
+  writeFileSync(join(outDir, 'korekta-narracji.csv'), `${lines.join('\n')}\n`)
+}
+
+function writeKorektaDocx(rows: KorektaRow[]): void {
+  const target = join(outDir, 'korekta-narracji.docx')
+  const py = spawnSync('python3', [join(root, 'scripts', 'export_korekta_docx.py'), target], {
+    input: JSON.stringify({ attribution: ATTRIBUTION, annotation: ANNOTATION, rows }),
+    encoding: 'utf8',
+    maxBuffer: 16 * 1024 * 1024,
+  })
+  if (py.status !== 0) {
+    throw new Error(py.stderr || py.stdout || 'Nie udało się zapisać korekta-narracji.docx')
+  }
+  if (py.stdout.trim()) console.log(py.stdout.trim())
 }
 
 function dumpBank(title: string, steps: Step[], attribution = ''): string {
@@ -501,6 +560,7 @@ ${ANNOTATION}
 | [lekcje/README.md](lekcje/README.md) | **redakcja lekcji** | \`RR-rozdział-LL-lekcja-teoria.yaml\` czyta sala; obok jest \`…-cwiczenia.yaml\` |
 | [lekcje-sciezki-i-interakcje.md](lekcje-sciezki-i-interakcje.md) | korekta ze studentami | wydruk kroków, A/B/C i gest |
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
+| [korekta-narracji.docx](korekta-narracji.docx) | korekta w Wordzie | te same kroki teorii: A / B / C i puste pole *Korekta* |
 | [lekcje/00-egzamin-cwiczenia.yaml](lekcje/00-egzamin-cwiczenia.yaml) | redakcja egzaminu | szablon 10 pytań; sala liczy go w kodzie |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | jedna realizacja (ziarno 7) + skrót gestów |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład ziarna 7 |
@@ -537,7 +597,9 @@ Word czyta \`docs/lekcje\`: teorię i, gdy jest, listę \`kroki\`. Arkusz korekt
 
 mkdirSync(outDir, { recursive: true })
 const stats = writeLekcje()
-writeCsv()
+const rows = korektaRows()
+writeCsv(rows)
+writeKorektaDocx(rows)
 writeCwiczenia()
 writeEgzamin()
 writeIndex(stats)
