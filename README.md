@@ -124,6 +124,7 @@ Sala czyta te pięć działów z `docs/lekcje/*.yaml`.
 - [docs/README.md](docs/README.md) — spis
 - [docs/lekcje-sciezki-i-interakcje.md](docs/lekcje-sciezki-i-interakcje.md) — A / B / C i gest przy każdym kroku lekcji
 - [docs/korekta-narracji.csv](docs/korekta-narracji.csv) — ten sam materiał do arkusza
+- [docs/korekta-narracji.docx](docs/korekta-narracji.docx) — ten sam materiał w Wordzie, z pustym polem „Korekta”
 - [docs/cwiczenia.md](docs/cwiczenia.md) · [docs/egzamin.md](docs/egzamin.md)
 
 ```bash
