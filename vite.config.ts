@@ -6,6 +6,14 @@ import { defineConfig, type Plugin } from 'vite'
 
 const PORT = 43141
 
+/** Pusty lub `/` zostawia serwer deweloperski i zwykły build w korzeniu. GitHub Pages ustawia `/MechanicsVR/`. */
+function pagesBase(): string {
+  const raw = process.env.VITE_BASE?.trim()
+  if (!raw || raw === '/') return '/'
+  const withSlash = raw.startsWith('/') ? raw : `/${raw}`
+  return withSlash.endsWith('/') ? withSlash : `${withSlash}/`
+}
+
 function lanIps(): string[] {
   const ips: string[] = []
   for (const addrs of Object.values(networkInterfaces())) {
@@ -36,6 +44,7 @@ function lanHostsPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: pagesBase(),
   plugins: [
     react(),
     tailwindcss(),

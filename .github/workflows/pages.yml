@@ -1,0 +1,84 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for GitHub Pages
+        run: npm run build
+        env:
+          VITE_BASE: /MechanicsVR/
+
+      - name: SPA fallback and Jekyll bypass
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - name: Check the static bundle
+        run: |
+          set -eu
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          test -f dist/favicon.svg
+          test -f dist/fonts/NotoSans.ttf
+          test -f dist/wydzial-mechatroniki.png
+          test -f dist/narracja/modul-1/001.mp3
+          grep -q '/MechanicsVR/assets/' dist/index.html
+          grep -q '/MechanicsVR/fonts/NotoSans.ttf' dist/index.html
+          grep -q '/MechanicsVR/favicon.svg' dist/index.html
+          if grep -E '(src|href)="/assets/|(src|href)="/favicon|(src|href)="/fonts/' dist/index.html; then
+            echo "index.html still points at the domain root"
+            exit 1
+          fi
+          if grep -R --include='*.js' --include='*.css' -E '"/narracja/|"/fonts/|"/wydzial-' dist/assets; then
+            echo "bundle still has a root-absolute public path"
+            exit 1
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

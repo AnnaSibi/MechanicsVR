@@ -1,4 +1,5 @@
 /** Nagrania ścieżki B w lekcji modułu 4, od suwaka 4.0.01 do 4.c.12. */
+import { publicUrl } from '../lib/publicUrl'
 const CLIPS: readonly (readonly [string, string])[] = [
   ['4.0.01', '001'],
   ['4.0.02', '002'],
@@ -57,7 +58,7 @@ const byStep = new Map(CLIPS)
 export function modul4NarrationClip(moduleId: number, path: string, track: string, stepId: string): string | null {
   if (moduleId !== 4 || path !== 'B' || track !== 'lesson') return null
   const file = byStep.get(stepId)
-  return file ? `/narracja/modul-4/${file}.mp3` : null
+  return file ? publicUrl(`narracja/modul-4/${file}.mp3`) : null
 }
 
 export const modul4SciezkaBClips = CLIPS

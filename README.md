@@ -74,6 +74,14 @@ npm run build # produkcja
 
 Produkcja (Vercel / własny HTTPS) nie wymaga samopodpisanego certyfikatu.
 
+## GitHub Pages
+
+Opublikowana sala: [https://annasibi.github.io/MechanicsVR/](https://annasibi.github.io/MechanicsVR/).
+
+W Meta Browser na Quest 3 wpisz ten adres. To zwykły HTTPS, bez lokalnego serwera i bez ostrzeżenia o certyfikacie deweloperskim. Potem **Wejdź do VR**. Wdrożenie jest w [`.github/workflows/pages.yml`](.github/workflows/pages.yml): build przy pushu na `main` oraz ręcznie (`workflow_dispatch`). Źródło Pages w ustawieniach repozytorium musi być **GitHub Actions**.
+
+Adresy LAN z portem `43141` pokazuje tylko `npm run dev` (endpoint `/__dev-hosts`). Na Pages ich nie ma.
+
 ## Quest 3 przez Wi-Fi (bez kabla)
 
 1. Komputer i gogle w **tej samej sieci Wi-Fi**.
