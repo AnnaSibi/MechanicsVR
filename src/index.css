@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Noto Sans";
-  src: url("/fonts/NotoSans.ttf") format("truetype");
-  font-display: swap;
-}
-
 @theme {
   --font-sans: "Outfit", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4", "Noto Sans", ui-serif, Georgia, serif;

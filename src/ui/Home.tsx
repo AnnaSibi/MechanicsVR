@@ -5,6 +5,7 @@ import { MODULES, PATHS } from '../curriculum'
 import { modulesByChapter, START_CHAPTER_ID } from '../curriculum/chapters'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
 import { primeVoices } from '../lib/speech'
+import { publicUrl } from '../lib/publicUrl'
 import { useSession } from '../store/session'
 import { Button } from './Button'
 
@@ -34,7 +35,7 @@ export function Home() {
 
   useEffect(() => {
     let cancelled = false
-    void fetch('/__dev-hosts')
+    void fetch(publicUrl('__dev-hosts'))
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { protocol?: string; port?: number; ips?: string[] } | null) => {
         if (cancelled || !data?.ips?.length) return
@@ -68,7 +69,7 @@ export function Home() {
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <img
-              src="/wydzial-mechatroniki.png"
+              src={publicUrl('wydzial-mechatroniki.png')}
               alt="Wydział Mechatroniki Politechniki Warszawskiej"
               className="h-9 w-auto max-w-[38vw] sm:h-14 sm:max-w-[220px]"
             />
@@ -143,13 +144,23 @@ export function Home() {
         </section>
 
         <aside className="mt-8 max-w-xl rounded-2xl border border-cyan-300/25 bg-cyan-300/8 px-4 py-3 text-sm leading-relaxed text-slate-200">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-200/90">Quest 3 · Wi-Fi · HTTPS</p>
-          <p className="mt-1">
-            Ta sama sieć co komputer. W Meta Browser otwórz adres HTTPS, zaakceptuj certyfikat, wejdź do
-            lekcji i naciśnij <strong className="text-white">Wejdź do VR</strong>.
-          </p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-200/90">Quest 3 · HTTPS</p>
+          {questUrls.length > 0 ? (
+            <p className="mt-1">
+              Ta sama sieć co komputer. W Meta Browser otwórz adres HTTPS, zaakceptuj certyfikat, wejdź do
+              lekcji i naciśnij <strong className="text-white">Wejdź do VR</strong>.
+            </p>
+          ) : (
+            <p className="mt-1">
+              Ten adres jest już na HTTPS. W Meta Browser otwórz go i naciśnij{' '}
+              <strong className="text-white">Wejdź do VR</strong>. Lokalny serwer nie jest potrzebny.
+            </p>
+          )}
           <p className="mt-2 font-mono text-xs text-cyan-100 sm:text-sm">
-            {(questUrls.length > 0 ? questUrls : ['https://127.0.0.1:43141']).join('  ·  ')}
+            {(questUrls.length > 0
+              ? questUrls
+              : [`${window.location.origin}${import.meta.env.BASE_URL}`]
+            ).join('  ·  ')}
           </p>
         </aside>
 
@@ -198,11 +209,11 @@ export function Home() {
             <p className="text-slate-400">{ATTRIBUTION}</p>
             <p className="whitespace-pre-line">{ANNOTATION}</p>
             <p>
-              Na pulpicie: kliknięcie = dotknięcie, przeciąganie = chwyt. Na goglach Quest (Wi-Fi, bez kabla):
-              otwórz ten adres w Meta Browser, zaakceptuj certyfikat HTTPS, wejdź do lekcji i naciśnij{' '}
-              <strong className="text-slate-300">Wejdź do VR</strong>. Lasery kontrolerów, chwyt wektorów i panel
-              panel lekcji A/B/C są w scenie 3D. Panel chwytasz za górną krawędź. Otoczenie: Czarne, Pokój
-              (passthrough) albo Bajka.
+              Na pulpicie: kliknięcie = dotknięcie, przeciąganie = chwyt. Na goglach Quest otwórz ten adres
+              w Meta Browser i naciśnij <strong className="text-slate-300">Wejdź do VR</strong>. Na stronie
+              opublikowanej certyfikat jest już zaufany. Przy lokalnym serwerze deweloperskim zaakceptuj
+              ostrzeżenie o certyfikacie. Lasery kontrolerów, chwyt wektorów i panel lekcji A/B/C są w scenie
+              3D. Panel chwytasz za górną krawędź. Otoczenie: Czarne, Pokój (passthrough) albo Bajka.
             </p>
             {questUrls.length > 0 && (
               <p className="text-cyan-200/90">

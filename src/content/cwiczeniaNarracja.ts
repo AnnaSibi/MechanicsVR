@@ -1,4 +1,5 @@
 /** Nagrania ćwiczeń modułów 1–5, ziarno 7, w kolejności wypowiedzi. */
+import { publicUrl } from '../lib/publicUrl'
 export const PRACTICE_VOICE_SEED = 7
 const CLIPS: Record<number, Record<string, string>> = {
   1: {
@@ -103,5 +104,5 @@ const CLIPS: Record<number, Record<string, string>> = {
 export function practiceNarrationClip(moduleId: number, track: string, stepId: string): string | null {
   if (track !== "practice") return null
   const file = CLIPS[moduleId]?.[stepId]
-  return file ? `/narracja/cwiczenia/m${moduleId}/${file}.mp3` : null
+  return file ? publicUrl(`narracja/cwiczenia/m${moduleId}/${file}.mp3`) : null
 }

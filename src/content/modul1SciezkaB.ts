@@ -1,4 +1,5 @@
 /** Nagrania ścieżki B w lekcji modułu 1. Numer pliku to numer kroku na liście (Krok N). */
+import { publicUrl } from '../lib/publicUrl'
 const CLIPS: readonly (readonly [string, string])[] = [
   ['1.1.02', '001'],
   ['1.1.03', '002'],
@@ -57,7 +58,7 @@ const byStep = new Map(CLIPS)
 export function narrationClip(moduleId: number, path: string, track: string, stepId: string): string | null {
   if (moduleId !== 1 || path !== 'B' || track !== 'lesson') return null
   const file = byStep.get(stepId)
-  return file ? `/narracja/modul-1/${file}.mp3` : null
+  return file ? publicUrl(`narracja/modul-1/${file}.mp3`) : null
 }
 
 export const modul1SciezkaBClips = CLIPS
