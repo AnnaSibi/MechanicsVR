@@ -6,6 +6,7 @@ import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec, VersorMovieSpec } from
 import { tensorCellRgb } from '../lib/tensorColor'
 import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
+import { highlightColumns } from './crossMinor'
 import { sameDragPointer } from './dragPointer'
 import { DragPlane, slideRayOnAxis } from './dragPlane'
 import { lookAlong, v3 } from './math3'
@@ -361,11 +362,11 @@ function cellLit(highlight: MatrixSpec['highlight'], i: number, j: number): bool
     case 'diag':
       return i === j
     case 'aybz':
-    case 'yz':
       return i === 1 && j === 2
+    case 'yz':
     case 'xz':
-      return i === 0 && j === 2
     case 'xy':
+      return highlightColumns(highlight).includes(j)
     case 'axby':
       return i === 0 && j === 1
     case 'antisym':
