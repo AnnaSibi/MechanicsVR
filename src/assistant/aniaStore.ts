@@ -1,6 +1,14 @@
 import { useSyncExternalStore } from 'react'
 import { stopSpeech } from '../lib/speech'
-import { aniaContextText, aniaErrorMessage, applyAniaStepChange, type AniaVariables } from './aniaCopy'
+import {
+  ANIA_OFF_TOPIC,
+  aniaContextText,
+  aniaErrorMessage,
+  aniaUserQuestion,
+  applyAniaStepChange,
+  isMathOrStemQuestion,
+  type AniaVariables,
+} from './aniaCopy'
 import { openAniaSession, type AniaLive } from './aniaSession'
 import { setAssistantActive } from './assistantGate'
 
@@ -16,6 +24,7 @@ let state: AniaState = { phase: 'idle', message: null }
 let live: AniaLive | null = null
 let generation = 0
 let volume = 1
+let pendingQuestion: string | null = null
 
 function emit(next: AniaState) {
   state = next
@@ -57,6 +66,7 @@ export async function startAnia(variables: AniaVariables): Promise<void> {
         if (token !== generation) return
         emit({ phase: 'listening', message: null })
         applyVolume()
+        flushQuestion()
       },
       onDisconnect: () => {
         if (token !== generation) return
@@ -84,9 +94,36 @@ export async function startAnia(variables: AniaVariables): Promise<void> {
     }
     live = session
     applyVolume()
+    flushQuestion()
   } catch (error) {
+    pendingQuestion = null
     fail(token, aniaErrorMessage(error))
   }
+}
+
+function flushQuestion() {
+  if (!pendingQuestion || !live?.sendUserMessage) return
+  live.sendUserMessage(pendingQuestion)
+  pendingQuestion = null
+}
+
+export async function askAnia(variables: AniaVariables, question: string): Promise<void> {
+  const trimmed = question.trim()
+  if (!trimmed) return
+  if (!isMathOrStemQuestion(trimmed)) {
+    emit({
+      phase: state.phase === 'speaking' || state.phase === 'listening' ? state.phase : 'idle',
+      message: ANIA_OFF_TOPIC,
+    })
+    return
+  }
+  const spoken = aniaUserQuestion(trimmed)
+  if (live && (state.phase === 'listening' || state.phase === 'speaking')) {
+    live.sendUserMessage?.(spoken)
+    return
+  }
+  pendingQuestion = spoken
+  await startAnia(variables)
 }
 
 function fail(token: number, message: string) {
@@ -109,6 +146,7 @@ async function endLive() {
 
 export async function endAnia(): Promise<void> {
   generation += 1
+  pendingQuestion = null
   setAssistantActive(false)
   await endLive()
   emit({ phase: 'idle', message: null })

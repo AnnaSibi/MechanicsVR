@@ -1,10 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { getModule } from '../curriculum'
+import type { ModuleId, PathId, Step } from '../curriculum/types'
 import { goalLine } from '../ui/lessonCard'
-import { usePhoneView } from '../ui/usePhoneView'
 import { useSession } from '../store/session'
 import { ANIA_DISCLAIMER, aniaVariables } from './aniaCopy'
-import { endAnia, setAniaOutputVolume, startAnia, syncAniaStep, useAnia } from './aniaStore'
+import { askAnia, endAnia, setAniaOutputVolume, startAnia, syncAniaStep, useAnia } from './aniaStore'
 
 function useAniaLesson(): void {
   const phase = useAnia().phase
@@ -58,45 +58,74 @@ export function useAniaControls() {
       void endAnia()
       return
     }
-    const module = getModule(moduleId)
-    void startAnia(
-      aniaVariables({
-        modul: module.dzial ?? module.title,
-        lekcja: module.subtitle,
-        krok: step.id,
-        cel: goalLine(step, areaPhase),
-        sciezka: path,
-        tekst: step.narration[path] ?? '',
-      }),
-    )
+    void startAnia(lessonVariables(moduleId, step, path, areaPhase))
   }
 
-  return { phase, message, label, status, vrLabel, toggle }
+  function ask(question: string) {
+    if (!step) return
+    void askAnia(lessonVariables(moduleId, step, path, areaPhase), question)
+  }
+
+  return { phase, message, label, status, vrLabel, toggle, ask }
 }
 
-export function AniaDock() {
-  const phone = usePhoneView()
-  const { message, label, status, toggle, phase } = useAniaControls()
+function lessonVariables(moduleId: ModuleId, step: Step, path: PathId, areaPhase: 0 | 1) {
+  const module = getModule(moduleId)
+  return aniaVariables({
+    modul: module.dzial ?? module.title,
+    lekcja: module.subtitle,
+    krok: step.id,
+    cel: goalLine(step, areaPhase),
+    sciezka: path,
+    tekst: step.narration[path] ?? '',
+  })
+}
+
+export function AniaPromptField() {
+  const [draft, setDraft] = useState('')
+  const { message, status, phase, toggle, ask } = useAniaControls()
+  const live = phase === 'listening' || phase === 'speaking'
+
+  function submit(event: { preventDefault: () => void }) {
+    event.preventDefault()
+    if (!draft.trim() || phase === 'connecting') return
+    const question = draft
+    setDraft('')
+    ask(question)
+  }
 
   return (
-    <div
-      className={`pointer-events-auto absolute z-30 flex flex-col items-start gap-1 rounded-2xl border border-white/10 bg-[#0b1220]/92 p-2 ${
-        phone
-          ? 'bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-2 max-w-[11.5rem]'
-          : 'bottom-3 left-3 max-w-[18rem]'
-      }`}
-    >
-      <button
-        type="button"
-        onClick={toggle}
-        disabled={phase === 'connecting'}
-        className="min-h-11 rounded-full border border-cyan-300/70 bg-cyan-300/15 px-3 py-2 text-sm text-white disabled:opacity-60"
-      >
-        {label}
-      </button>
-      {status && <p className="text-xs text-cyan-100">{status}</p>}
-      {message && <p className="text-xs leading-snug text-amber-200">{message}</p>}
-      <p className="text-[11px] leading-snug text-slate-300">{ANIA_DISCLAIMER}</p>
-    </div>
+    <form onSubmit={submit} className="pointer-events-auto mt-2 w-full">
+      <label htmlFor="ania-prompt" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">
+        Pytanie do Ani
+      </label>
+      <div className="mt-1 flex gap-1.5">
+        <input
+          id="ania-prompt"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          placeholder="Matematyka i STEM"
+          aria-label="Pytanie do Ani z matematyki lub STEM"
+          className="min-h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-[#070b14] px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-300/70"
+        />
+        <button
+          type="submit"
+          disabled={phase === 'connecting' || !draft.trim()}
+          className="min-h-11 shrink-0 rounded-xl bg-cyan-300 px-3 text-sm font-medium text-slate-950 disabled:opacity-50"
+        >
+          Zapytaj
+        </button>
+      </div>
+      <div className="mt-1.5 flex flex-wrap items-center gap-2">
+        {status && <p className="text-xs text-cyan-100">{status}</p>}
+        {live && (
+          <button type="button" onClick={toggle} className="text-xs text-slate-300 underline">
+            Zakończ
+          </button>
+        )}
+      </div>
+      {message && <p className="mt-1 text-xs leading-snug text-amber-200">{message}</p>}
+      <p className="mt-1 text-[11px] leading-snug text-slate-400">{ANIA_DISCLAIMER}</p>
+    </form>
   )
 }

@@ -4,8 +4,10 @@ import {
   ANIA_MIC_BLOCKED,
   aniaContextText,
   aniaErrorMessage,
+  aniaUserQuestion,
   aniaVariables,
   applyAniaStepChange,
+  isMathOrStemQuestion,
 } from './aniaCopy'
 
 describe('zmienne Ani', () => {
@@ -28,6 +30,16 @@ describe('zmienne Ani', () => {
     })
     expect(aniaContextText(vars)).toContain('4.3.04')
     expect(aniaContextText(vars)).toContain('kolumny Z i X')
+  })
+
+  it('przyjmuje matematykę i STEM, a odrzuca pytania spoza nich', () => {
+    expect(isMathOrStemQuestion('Czemu minor Z i X ma znak plus?')).toBe(true)
+    expect(isMathOrStemQuestion('Oblicz 2 + 2')).toBe(true)
+    expect(isMathOrStemQuestion('Jaka jest siła przy przyspieszeniu 2?')).toBe(true)
+    expect(isMathOrStemQuestion('Jaka jest pogoda w Warszawie?')).toBe(false)
+    expect(isMathOrStemQuestion('Opowiedz żart')).toBe(false)
+    expect(isMathOrStemQuestion('Kto wygrał mecz?')).toBe(false)
+    expect(aniaUserQuestion('Co to jest iloczyn wektorowy?')).toContain('Tylko matematyka i STEM')
   })
 
   it('rozróżnia zablokowany mikrofon i przerwane połączenie', () => {

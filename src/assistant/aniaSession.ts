@@ -5,6 +5,7 @@ export type AniaLinkStatus = 'disconnected' | 'connecting' | 'connected' | 'disc
 
 export type AniaLive = {
   sendContextualUpdate?: (text: string) => void
+  sendUserMessage?: (text: string) => void
   setVolume: (volume: number) => void
   end: () => Promise<void>
 }
@@ -32,6 +33,7 @@ export async function openAniaSession(variables: AniaVariables, handlers: AniaOp
   })
   return {
     sendContextualUpdate: (text) => conversation.sendContextualUpdate(text),
+    sendUserMessage: (text) => conversation.sendUserMessage(text),
     setVolume: (volume) => conversation.setVolume({ volume }),
     end: () => conversation.endSession(),
   }

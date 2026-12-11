@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { endAnia, setAniaOutputVolume, startAnia, syncAniaStep } from './aniaStore'
+import { ANIA_OFF_TOPIC } from './aniaCopy'
+import { askAnia, endAnia, getAniaState, setAniaOutputVolume, startAnia, syncAniaStep } from './aniaStore'
 
 const session = {
   sendContextualUpdate: vi.fn(),
+  sendUserMessage: vi.fn(),
   setVolume: vi.fn(),
   end: vi.fn(async () => undefined),
 }
@@ -22,6 +24,7 @@ describe('sterowanie rozmową', () => {
   beforeEach(async () => {
     await endAnia()
     session.sendContextualUpdate.mockClear()
+    session.sendUserMessage.mockClear()
     session.setVolume.mockClear()
     session.end.mockClear()
   })
@@ -63,5 +66,23 @@ describe('sterowanie rozmową', () => {
     expect(session.sendContextualUpdate).toHaveBeenCalledOnce()
     expect(String(session.sendContextualUpdate.mock.calls[0]?.[0])).toContain('4.3.05')
     expect(session.end).not.toHaveBeenCalled()
+  })
+
+  it('pytania spoza matematyki nie otwierają rozmowy', async () => {
+    const { openAniaSession } = await import('./aniaSession')
+    vi.mocked(openAniaSession).mockClear()
+    await askAnia(
+      {
+        modul: 'moduł',
+        lekcja: 'lekcja',
+        krok: '1.1.01',
+        cel_kroku: 'Cel.',
+        sciezka: 'A',
+        tekst_kroku: 'Tekst.',
+      },
+      'Jaka jest pogoda?',
+    )
+    expect(openAniaSession).not.toHaveBeenCalled()
+    expect(getAniaState().message).toBe(ANIA_OFF_TOPIC)
   })
 })

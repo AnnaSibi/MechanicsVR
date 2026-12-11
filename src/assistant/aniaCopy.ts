@@ -10,6 +10,29 @@ export const ANIA_MIC_BLOCKED =
 
 export const ANIA_CONNECT_FAILED = 'Nie udało się połączyć z Anią. Spróbuj jeszcze raz.'
 
+export const ANIA_OFF_TOPIC = 'Ania odpowiada tylko na pytania z matematyki i STEM.'
+
+const MATH_OR_STEM =
+  /wektor|macierz|iloczyn|skalar|wyznacznik|minor|osi[aeę]|kąt|sinus|kosinus|pochodn|całk|funkcj|równan|liczb|geometr|algebr|fizyk|mechanik|sił[aęy]|moment|prędko|przyspiesz|energi|rzut|norm[ayę]|permutac|tensor|współrzęd|płaszczyzn|prostopad|równoleg|długoś|objętoś|wersor|układ|laplace|epsilon|levi|gradient|divergen|statyk|kinematyk|dynamik|wymiar|przestrze|składow|zwrot|kierunek|prawoskręt|radian|stopni|trygonometr|tangens|logarytm|potęg|pierwiast|niewiadom|liniow|pochodn|całkow|różniczk|wektorow|tensor|mechatron|algorytm|informat|chem(?:ia|iczn)|electron|atom|cząsteczk|masa|gęstoś|ciśnien|temperatu|jednostk|współczynnik|kombinacj|odwzorow|przekształc|transpozycj|antysymetr|symetr|ślad|frobenius|sarrus|cramer|biwektor|lambda|vector|matrix|equation|deriv|integr|force|velocity|physics|math/i
+
+const MATH_SYMBOL = /[\d=+\-−×·^√∫∑πλ<>≤≥°]|[A-Za-z]\s*[*×·]\s*[A-Za-z]/
+
+const OFF_TOPIC =
+  /pogod|przepis|gotow|film|serial|mecz|piłk|polity|prezydent|wybor|żart|kawał|miłoś|randk|horoskop|plotk|celebryt|piosenk|netflix|stolic|kuchni|restaurac|podróż|wakac|zwierzę|hobby|ubran/i
+
+/** Puste i wyraźnie niematematyczne pytania nie idą do agenta. */
+export function isMathOrStemQuestion(text: string): boolean {
+  const question = text.trim()
+  if (question.length < 2) return false
+  const mathWord = MATH_OR_STEM.test(question)
+  if (OFF_TOPIC.test(question) && !mathWord) return false
+  return mathWord || MATH_SYMBOL.test(question)
+}
+
+export function aniaUserQuestion(question: string): string {
+  return `Odpowiedz po polsku głosem tutora. Tylko matematyka i STEM. Jeśli pytanie wychodzi poza matematykę i STEM, odmów jednym zdaniem i nie rozwijaj tematu. Pytanie ucznia: ${question.trim()}`
+}
+
 const TEXT_LIMIT = 6000
 
 export type AniaVariables = {
