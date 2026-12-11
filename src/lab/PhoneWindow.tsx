@@ -20,27 +20,23 @@ export function PhoneWindow() {
 
   useEffect(() => () => setPhoneDriving(false), [])
 
-  useFrame(({ gl, scene, camera: activeCamera }) => {
+  useFrame(({ camera: activeCamera }) => {
     const live = phone && !inXR && orientationFresh()
     setPhoneDriving(live)
-    if (live) {
-      const sample = readOrientation()
-      if (sample) {
-        deviceQuaternion(sample.alpha, sample.beta, sample.gamma, sample.screenAngle, device.current)
-        const stamp = recenter + dim * 1000
-        if (aligned.current !== stamp) {
-          lookQuaternion(PHONE_EYE[dim], PHONE_TARGET, desired.current)
-          offsetToMatch(device.current, desired.current, offset.current)
-          aligned.current = stamp
-        }
-        const eye = PHONE_EYE[dim]
-        activeCamera.position.set(eye[0], eye[1], eye[2])
-        applyWindow(device.current, offset.current, activeCamera.quaternion)
-      }
+    if (!live) return
+    const sample = readOrientation()
+    if (!sample) return
+    deviceQuaternion(sample.alpha, sample.beta, sample.gamma, sample.screenAngle, device.current)
+    const stamp = recenter + dim * 1000
+    if (aligned.current !== stamp) {
+      lookQuaternion(PHONE_EYE[dim], PHONE_TARGET, desired.current)
+      offsetToMatch(device.current, desired.current, offset.current)
+      aligned.current = stamp
     }
-    // Dodatni priorytet wyłącza automatyczne rysowanie. Poza sesją VR ta klatka musi je dokończyć.
-    if (!gl.xr.isPresenting) gl.render(scene, activeCamera)
-  }, 1)
+    const eye = PHONE_EYE[dim]
+    activeCamera.position.set(eye[0], eye[1], eye[2])
+    applyWindow(device.current, offset.current, activeCamera.quaternion)
+  })
 
   return null
 }
