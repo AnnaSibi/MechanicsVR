@@ -6505,15 +6505,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> |a| = 4, |b| = 2, kąt 30°. Jakie jest pole ramki?
+> a = (4, 0, 0), b = (√3, 1, 0). |a| = 4, |b| = 2, kąt 30°. Jakie jest pole ramki?
 
 **B — student (TTS v4.0)**
 
-> Oblicz |a × b|.
+> a = (4, 0, 0), b = (√3, 1, 0). Oblicz |a × b|.
 
 **C — student+ (tom)**
 
-> sin 30° = 1/2, więc 4·2·1/2 = 4. Wskaż pole.
+> a = (4, 0, 0), b = (√3, 1, 0). sin 30° = 1/2, więc 4·2·1/2 = 4. Wskaż pole.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -6602,7 +6602,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wyciągnij skalar przed iloczyn wektorowy.
+> Wyciągnij skalar przed iloczyn wektorowy a × b.
 
 **C — student+ (tom)**
 

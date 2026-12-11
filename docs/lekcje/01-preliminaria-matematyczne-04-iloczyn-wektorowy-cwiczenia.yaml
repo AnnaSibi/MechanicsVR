@@ -720,9 +720,9 @@ kroki:
     title: Sinus
     mode: goal
     narration:
-      A: "|a| = 4, |b| = 2, kąt 30°. Jakie jest pole ramki?"
-      B: Oblicz |a × b|.
-      C: sin 30° = 1/2, więc 4·2·1/2 = 4. Wskaż pole.
+      A: "a = (4, 0, 0), b = (√3, 1, 0). |a| = 4, |b| = 2, kąt 30°. Jakie jest pole ramki?"
+      B: "a = (4, 0, 0), b = (√3, 1, 0). Oblicz |a × b|."
+      C: "a = (4, 0, 0), b = (√3, 1, 0). sin 30° = 1/2, więc 4·2·1/2 = 4. Wskaż pole."
     scene:
       dim: 3
       axisRange: 5
@@ -879,7 +879,7 @@ kroki:
     mode: goal
     narration:
       A: (2a) × b przy a × b = k. Jaki jest wynik?
-      B: Wyciągnij skalar przed iloczyn wektorowy.
+      B: Wyciągnij skalar przed iloczyn wektorowy a × b.
       C: 2(a × b) = 2k. Wskaż wynik.
     scene:
       dim: 3
