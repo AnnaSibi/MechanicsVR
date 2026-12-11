@@ -2,6 +2,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ANIA_OFF_TOPIC } from './aniaCopy'
 import { askAnia, endAnia, getAniaState, setAniaOutputVolume, startAnia, syncAniaStep } from './aniaStore'
 
+vi.mock('./aniaCopy', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./aniaCopy')>()
+  return { ...actual, ANIA_ENABLED: true }
+})
+
 const session = {
   sendContextualUpdate: vi.fn(),
   sendUserMessage: vi.fn(),

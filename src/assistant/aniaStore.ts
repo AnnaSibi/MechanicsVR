@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { stopSpeech } from '../lib/speech'
 import {
+  ANIA_ENABLED,
   ANIA_OFF_TOPIC,
   aniaContextText,
   aniaErrorMessage,
@@ -54,6 +55,7 @@ export function setAniaOutputVolume(next: number): void {
 }
 
 export async function startAnia(variables: AniaVariables): Promise<void> {
+  if (!ANIA_ENABLED) return
   if (state.phase === 'connecting' || state.phase === 'listening' || state.phase === 'speaking') return
   const token = ++generation
   await endLive()
@@ -108,6 +110,7 @@ function flushQuestion() {
 }
 
 export async function askAnia(variables: AniaVariables, question: string): Promise<void> {
+  if (!ANIA_ENABLED) return
   const trimmed = question.trim()
   if (!trimmed) return
   if (!isMathOrStemQuestion(trimmed)) {

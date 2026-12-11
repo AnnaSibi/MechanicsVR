@@ -2,7 +2,7 @@ import { Text } from '@react-three/drei'
 import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
-import { ANIA_DISCLAIMER } from '../assistant/aniaCopy'
+import { ANIA_DISCLAIMER, ANIA_ENABLED } from '../assistant/aniaCopy'
 import { useAniaControls } from '../assistant/AniaDock'
 import { AUTHOR } from '../content/credits'
 import { getModule, PATHS } from '../curriculum'
@@ -586,20 +586,24 @@ export function XrHud() {
       <group position={[0.52, PANEL_H / 2 + 0.07, 0.04]}>
         <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="reset" onClick={() => hudReset()} />
       </group>
-      <group position={[0, PANEL_H / 2 + 0.2, 0.05]}>
-        <XrBtn
-          position={[0, 0, 0]}
-          w={0.5}
-          h={0.09}
-          label={ania.vrLabel}
-          active={ania.phase === 'listening' || ania.phase === 'speaking'}
-          disabled={ania.phase === 'connecting'}
-          onClick={ania.toggle}
-        />
-      </group>
-      <HudText position={[0, PANEL_H / 2 + 0.3, 0.05]} fontSize={0.02} color="#e2e8f0" maxWidth={1.15}>
-        {ania.message ?? ania.status ?? ANIA_DISCLAIMER}
-      </HudText>
+      {ANIA_ENABLED && (
+        <>
+          <group position={[0, PANEL_H / 2 + 0.2, 0.05]}>
+            <XrBtn
+              position={[0, 0, 0]}
+              w={0.5}
+              h={0.09}
+              label={ania.vrLabel}
+              active={ania.phase === 'listening' || ania.phase === 'speaking'}
+              disabled={ania.phase === 'connecting'}
+              onClick={ania.toggle}
+            />
+          </group>
+          <HudText position={[0, PANEL_H / 2 + 0.3, 0.05]} fontSize={0.02} color="#e2e8f0" maxWidth={1.15}>
+            {ania.message ?? ania.status ?? ANIA_DISCLAIMER}
+          </HudText>
+        </>
+      )}
       {listOpen && track !== 'exam' && (
         <group position={[PANEL_W / 2 + 0.58, 0, 0.06]}>
           <mesh position={[0, 0, -0.03]}>

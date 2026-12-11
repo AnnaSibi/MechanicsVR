@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   ANIA_CONNECT_FAILED,
+  ANIA_ENABLED,
   ANIA_MIC_BLOCKED,
   aniaContextText,
   aniaErrorMessage,
@@ -11,6 +12,10 @@ import {
 } from './aniaCopy'
 
 describe('zmienne Ani', () => {
+  it('usługa jest wyłączona, żeby lekcja nie zużywała tokenów', () => {
+    expect(ANIA_ENABLED).toBe(false)
+  })
+
   it('przekazuje moduł, lekcję, krok, cel, ścieżkę i tekst', () => {
     const vars = aniaVariables({
       modul: 'I. Preliminaria matematyczne',

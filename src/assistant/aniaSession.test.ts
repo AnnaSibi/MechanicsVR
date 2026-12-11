@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import { ANIA_AGENT_ID } from './aniaCopy'
 
+vi.mock('./aniaCopy', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./aniaCopy')>()
+  return { ...actual, ANIA_ENABLED: true }
+})
+
 const startSession = vi.fn()
 
 vi.mock('@elevenlabs/client', () => ({

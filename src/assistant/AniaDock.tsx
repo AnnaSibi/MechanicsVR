@@ -3,7 +3,7 @@ import { getModule } from '../curriculum'
 import type { ModuleId, PathId, Step } from '../curriculum/types'
 import { goalLine } from '../ui/lessonCard'
 import { useSession } from '../store/session'
-import { ANIA_DISCLAIMER, aniaVariables } from './aniaCopy'
+import { ANIA_DISCLAIMER, ANIA_ENABLED, aniaVariables } from './aniaCopy'
 import { askAnia, endAnia, setAniaOutputVolume, startAnia, syncAniaStep, useAnia } from './aniaStore'
 
 function useAniaLesson(): void {
@@ -82,6 +82,11 @@ function lessonVariables(moduleId: ModuleId, step: Step, path: PathId, areaPhase
 }
 
 export function AniaPromptField() {
+  if (!ANIA_ENABLED) return null
+  return <AniaPromptFieldLive />
+}
+
+function AniaPromptFieldLive() {
   const [draft, setDraft] = useState('')
   const { message, status, phase, toggle, ask } = useAniaControls()
   const live = phase === 'listening' || phase === 'speaking'

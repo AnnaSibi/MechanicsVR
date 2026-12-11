@@ -2,6 +2,9 @@ import type { PathId } from '../curriculum/types'
 
 export const ANIA_AGENT_ID = 'agent_1101m9kma8k1fk9bh2es4h80mrz4'
 
+/** Wyłączone, żeby lekcja nie otwierała sesji i nie zużywała tokenów. Włączenie: ustaw true. */
+export const ANIA_ENABLED = false
+
 export const ANIA_DISCLAIMER =
   'Rozmawiasz z asystentem AI mówiącym głosem dr Anny Sibilskiej. Rozmowa nie jest nagrywana, zapis tekstowy jest przechowywany przez 7 dni.'
 
