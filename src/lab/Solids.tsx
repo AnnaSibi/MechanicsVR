@@ -19,6 +19,7 @@ import {
 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { FONT } from './font'
+import { layoutSubscripts } from './subIndex'
 import { AXIS, lookAlong, v3 } from './math3'
 import { bivectorAxes } from './bivectorAxes'
 import { OrientedEdges } from './orientedEdges'
@@ -303,6 +304,37 @@ function boardNum(n: number): string {
   return neg ? `−${body}` : body
 }
 
+function IndexedRuns({
+  text,
+  fontSize,
+  color,
+}: {
+  text: string
+  fontSize: number
+  color: string
+}) {
+  const runs = layoutSubscripts(text, fontSize)
+  return (
+    <group raycast={() => null}>
+      {runs.map((run, index) => (
+        <Text
+          key={`${run.text}-${index}`}
+          position={[run.center, run.sub ? -fontSize * 0.28 : 0, 0.02]}
+          font={FONT}
+          fontSize={run.size}
+          color={color}
+          anchorX="center"
+          anchorY="middle"
+          outlineWidth={run.size * 0.08}
+          outlineColor="#07090f"
+        >
+          {run.text}
+        </Text>
+      ))}
+    </group>
+  )
+}
+
 function MinorCard({
   anchor,
   color,
@@ -356,17 +388,15 @@ function MinorCard({
               <planeGeometry args={[0.74, 0.3]} />
               <meshBasicMaterial color={dimmed ? '#1e293b' : '#132033'} transparent opacity={0.95} depthWrite={false} />
             </mesh>
-            <Text position={[0, 0, 0.02]} font={FONT} fontSize={0.13} color={ink} anchorX="center" anchorY="middle" outlineWidth={0.01} outlineColor="#07090f">
-              {label}
-            </Text>
+            <IndexedRuns text={label} fontSize={0.13} color={ink} />
           </group>
         ))}
         <Text position={[0, -0.48, 0.02]} font={FONT} fontSize={0.11} color={ink} anchorX="center" anchorY="middle" maxWidth={1.85} textAlign="center" outlineWidth={0.008} outlineColor="#07090f">
           {detLine}
         </Text>
-        <Text position={[0, -0.68, 0.02]} font={FONT} fontSize={0.12} color={head} anchorX="center" anchorY="middle" maxWidth={1.85} textAlign="center" outlineWidth={0.008} outlineColor="#07090f">
-          {areaLine}
-        </Text>
+        <group position={[0, -0.68, 0]}>
+          <IndexedRuns text={areaLine} fontSize={0.11} color={head} />
+        </group>
       </group>
     </Billboard>
   )
@@ -597,9 +627,9 @@ function ComponentCard({
                 opacity={quiet ? 0.28 : 0.95}
               />
             </mesh>
-            <WorldLabel position={[-0.22, 0, 0.05]} fontSize={0.12} color={axis.color}>
-              {`${letter}${axis.sub}=${compLabel(component)}`}
-            </WorldLabel>
+            <Billboard position={[-0.22, 0, 0.05]} follow>
+              <IndexedRuns text={`${letter}${axis.sub}=${compLabel(component)}`} fontSize={0.12} color={axis.color} />
+            </Billboard>
           </group>
         )
       })}

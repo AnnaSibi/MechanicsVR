@@ -554,6 +554,19 @@ kroki:
     expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-1')?.color).toBe('#ffd166')
     expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-2')?.color).toBe('#66f0ff')
     expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-3')?.color).toBe('#5dff8a')
+    const shift = (id: string) => {
+      const vector = kolejnosc.scene.vectors.find((item) => item.id === id)!
+      return vector.to.map((value, index) => value - vector.from[index])
+    }
+    for (const id of ['abc-1', 'acb-1', 'bac-2', 'bca-3', 'cab-2', 'cba-3']) {
+      expect(shift(id), id).toEqual([2, 0, 0])
+    }
+    for (const id of ['abc-2', 'acb-3', 'bac-1', 'bca-1', 'cab-3', 'cba-2']) {
+      expect(shift(id), id).toEqual([0, 2, 0])
+    }
+    for (const id of ['abc-3', 'acb-2', 'bac-3', 'bca-2', 'cab-1', 'cba-1']) {
+      expect(shift(id), id).toEqual([0, 0, 2])
+    }
     expect(kolejnosc.narration.A).toMatch(/Złoty odcinek to a/)
     expect(odejmowanieWersorow.scene.vectors).toEqual([])
     expect(odejmowanieWersorow.narration.B).toMatch(/2i − \(−i\) = 3i/)

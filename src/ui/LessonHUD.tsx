@@ -21,6 +21,7 @@ import { JumpList } from './JumpList.tsx'
 import { tripleCard } from '../lib/tripleCard'
 import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from './lessonCard'
 import { VerdictMark } from './VerdictToast'
+import { VolumeSlider } from './VolumeSlider'
 
 const HUD_PANEL =
   'border border-cyan-100/50 bg-[#0b1220]/[0.97] shadow-[0_12px_32px_rgba(0,0,0,0.55)]'
@@ -167,7 +168,8 @@ export function LessonHUD() {
                 >
                   Wejdź do VR
                 </Button>
-                <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)}>
+                <VolumeSlider />
+                <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
                   {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
                 </Button>
               </div>
@@ -201,7 +203,7 @@ export function LessonHUD() {
           />
         )}
 
-        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(18.25rem,calc(100vw-5.5rem))] flex-col items-end gap-2 sm:right-4">
+        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(28rem,calc(100vw-1.5rem))] flex-col items-end gap-2 sm:right-4">
           {!taskOpen ? (
             <button
               type="button"
@@ -212,7 +214,7 @@ export function LessonHUD() {
               <span className="block truncate font-serif text-base font-semibold text-white">{goalLine(step, areaPhase)}</span>
             </button>
           ) : (
-            <article className={`pointer-events-auto flex max-h-[min(42vh,24rem)] w-full flex-col overflow-hidden rounded-2xl p-3 ${HUD_PANEL}`}>
+            <article className={`pointer-events-auto flex max-h-[min(76vh,44rem)] w-full flex-col overflow-hidden rounded-2xl p-3 ${HUD_PANEL}`}>
               <div className="mb-1.5 flex items-start justify-between gap-2 text-[11px] text-slate-200">
                 <span className="min-w-0 leading-snug">
                   {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total}`}

@@ -13,7 +13,7 @@ import { modul3NarrationClip } from '../content/modul3SciezkaB'
 import { modul4NarrationClip } from '../content/modul4SciezkaB'
 import { modul5NarrationClip } from '../content/modul5SciezkaB'
 import { narrationClip } from '../content/modul1SciezkaB'
-import { speakNarration, stopSpeech } from '../lib/speech'
+import { setSpeechVolume, speakNarration, stopSpeech } from '../lib/speech'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
 
 function requestExitVR() {
@@ -38,6 +38,8 @@ type SessionState = {
   exerciseStarts: number[]
   examLog: ExamAnswer[]
   muted: boolean
+  /** 0–1, głośność nagrania i mowy. */
+  volume: number
   vrReady: boolean
   feedback: string | null
   verdict: 'ok' | 'err' | null
@@ -74,6 +76,7 @@ type SessionState = {
   gotoStep: (index: number) => void
   exitLab: () => void
   setMuted: (muted: boolean) => void
+  setVolume: (volume: number) => void
   setVrReady: (ready: boolean) => void
   setDragging: (v: boolean) => void
   setGrabHover: (v: boolean) => void
@@ -376,6 +379,7 @@ export const useSession = create<SessionState>((set, get) => ({
   exerciseStarts: [],
   examLog: [],
   muted: false,
+  volume: 1,
   vrReady: false,
   feedback: null,
   verdict: null,
@@ -566,8 +570,21 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   setMuted: (muted) => {
-    set({ muted })
-    if (muted) stopSpeech()
+    if (muted) {
+      set({ muted: true })
+      stopSpeech()
+      return
+    }
+    const volume = get().volume > 0 ? get().volume : 0.8
+    set({ muted: false, volume })
+    setSpeechVolume(volume)
+  },
+
+  setVolume: (volume) => {
+    const next = Math.min(1, Math.max(0, Math.round(volume * 20) / 20))
+    set({ volume: next, muted: next === 0 })
+    setSpeechVolume(next)
+    if (next === 0) stopSpeech()
   },
 
   setVrReady: (vrReady) => set({ vrReady }),
@@ -624,11 +641,12 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   speakCurrent: () => {
-    const { path, muted, moduleId, track } = get()
+    const { path, muted, volume, moduleId, track } = get()
     const step = get().step()
     const text = step.narration[path]
     set({ speechEnded: false })
-    if (muted || !text) {
+    setSpeechVolume(volume)
+    if (muted || volume <= 0 || !text) {
       set({ speechEnded: true })
       return
     }

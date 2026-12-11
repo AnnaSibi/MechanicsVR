@@ -2568,20 +2568,20 @@ kroki:
             - 0
             - 0
           to:
-            - 2.73
-            - -0.73
+            - 2
+            - 0
             - 0
           color: "#ffd166"
           opacity: 0.94
           pick: false
         - id: abc-2
           from:
-            - 2.73
-            - -0.73
+            - 2
+            - 0
             - 0
           to:
-            - 2.73
-            - 1.27
+            - 2
+            - 2
             - 0
           color: "#66f0ff"
           label: "a+b+c"
@@ -2589,8 +2589,8 @@ kroki:
           pick: false
         - id: abc-3
           from:
-            - 2.73
-            - 1.27
+            - 2
+            - 2
             - 0
           to:
             - 2
@@ -2605,30 +2605,30 @@ kroki:
             - 0
             - 0
           to:
-            - 2.73
+            - 2
             - 0
-            - -0.73
+            - 0
           color: "#ffd166"
           opacity: 0.94
           pick: false
         - id: acb-2
           from:
-            - 2.73
+            - 2
             - 0
-            - -0.73
+            - 0
           to:
-            - 2.73
+            - 2
             - 0
-            - 1.27
+            - 2
           color: "#5dff8a"
           label: "a+c+b"
           opacity: 0.94
           pick: false
         - id: acb-3
           from:
-            - 2.73
+            - 2
             - 0
-            - 1.27
+            - 2
           to:
             - 2
             - 2
@@ -2643,29 +2643,29 @@ kroki:
             - 0
           to:
             - 0
-            - 2.73
-            - -0.73
+            - 2
+            - 0
           color: "#66f0ff"
           opacity: 0.94
           pick: false
         - id: bac-2
           from:
             - 0
-            - 2.73
-            - -0.73
+            - 2
+            - 0
           to:
-            - 2.0
-            - 2.73
-            - -0.73
+            - 2
+            - 2
+            - 0
           color: "#ffd166"
           label: "b+a+c"
           opacity: 0.94
           pick: false
         - id: bac-3
           from:
-            - 2.0
-            - 2.73
-            - -0.73
+            - 2
+            - 2
+            - 0
           to:
             - 2
             - 2
@@ -2679,30 +2679,30 @@ kroki:
             - 0
             - 0
           to:
-            - -0.73
-            - 2.73
+            - 0
+            - 2
             - 0
           color: "#66f0ff"
           opacity: 0.94
           pick: false
         - id: bca-2
           from:
-            - -0.73
-            - 2.73
+            - 0
+            - 2
             - 0
           to:
-            - -0.73
-            - 2.73
-            - 2.0
+            - 0
+            - 2
+            - 2
           color: "#5dff8a"
           label: "b+c+a"
           opacity: 0.94
           pick: false
         - id: bca-3
           from:
-            - -0.73
-            - 2.73
-            - 2.0
+            - 0
+            - 2
+            - 2
           to:
             - 2
             - 2
@@ -2716,30 +2716,30 @@ kroki:
             - 0
             - 0
           to:
-            - -0.73
             - 0
-            - 2.73
+            - 0
+            - 2
           color: "#5dff8a"
           opacity: 0.94
           pick: false
         - id: cab-2
           from:
-            - -0.73
             - 0
-            - 2.73
+            - 0
+            - 2
           to:
-            - 1.27
+            - 2
             - 0
-            - 2.73
+            - 2
           color: "#ffd166"
           label: "c+a+b"
           opacity: 0.94
           pick: false
         - id: cab-3
           from:
-            - 1.27
+            - 2
             - 0
-            - 2.73
+            - 2
           to:
             - 2
             - 2
@@ -2754,20 +2754,20 @@ kroki:
             - 0
           to:
             - 0
-            - -0.73
-            - 2.73
+            - 0
+            - 2
           color: "#5dff8a"
           opacity: 0.94
           pick: false
         - id: cba-2
           from:
             - 0
-            - -0.73
-            - 2.73
+            - 0
+            - 2
           to:
             - 0
-            - 1.27
-            - 2.73
+            - 2
+            - 2
           color: "#66f0ff"
           label: "c+b+a"
           opacity: 0.94
@@ -2775,8 +2775,8 @@ kroki:
         - id: cba-3
           from:
             - 0
-            - 1.27
-            - 2.73
+            - 2
+            - 2
           to:
             - 2
             - 2

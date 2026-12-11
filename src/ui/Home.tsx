@@ -8,6 +8,7 @@ import { primeVoices } from '../lib/speech'
 import { publicUrl } from '../lib/publicUrl'
 import { useSession } from '../store/session'
 import { Button } from './Button'
+import { VolumeSlider } from './VolumeSlider'
 
 const PreviewCanvas = lazy(() => import('../lab/PreviewCanvas').then((m) => ({ default: m.PreviewCanvas })))
 
@@ -73,6 +74,7 @@ export function Home() {
               alt="Wydział Mechatroniki Politechniki Warszawskiej"
               className="h-9 w-auto max-w-[38vw] sm:h-14 sm:max-w-[220px]"
             />
+            <VolumeSlider />
             <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
               {muted ? <VolumeX size={18} /> : <Headphones size={18} />}
             </Button>

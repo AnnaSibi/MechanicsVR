@@ -7,6 +7,7 @@ vi.mock('../lib/speech', () => ({
     onEnd?.()
   }),
   stopSpeech: vi.fn(),
+  setSpeechVolume: vi.fn(),
 }))
 
 vi.mock('../lab/xr', () => ({
@@ -119,5 +120,19 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
     useSession.getState().setPath('B')
     expect(useSession.getState().path).toBe('B')
     expect(useSession.getState().steps.some((s) => s.id === '28.4.01')).toBe(true)
+  })
+
+  it('pokrętło głośności trzyma się zakresu, a zero wycisza', () => {
+    useSession.getState().setVolume(0.66)
+    expect(useSession.getState().volume).toBe(0.65)
+    expect(useSession.getState().muted).toBe(false)
+    useSession.getState().setVolume(2)
+    expect(useSession.getState().volume).toBe(1)
+    useSession.getState().setVolume(0)
+    expect(useSession.getState().volume).toBe(0)
+    expect(useSession.getState().muted).toBe(true)
+    useSession.getState().setMuted(false)
+    expect(useSession.getState().muted).toBe(false)
+    expect(useSession.getState().volume).toBe(0.8)
   })
 })

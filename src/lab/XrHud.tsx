@@ -139,6 +139,8 @@ export function XrHud() {
   const chooseMenu = useSession((s) => s.chooseMenu)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
+  const volume = useSession((s) => s.volume)
+  const setVolume = useSession((s) => s.setVolume)
   const feedback = useSession((s) => s.feedback)
   const lambda = useSession((s) => s.lambda)
   const angleDeg = useSession((s) => s.angleDeg)
@@ -580,8 +582,13 @@ export function XrHud() {
       </group>
 
       <group position={[0, exitY, 0.02]}>
-        <XrBtn position={[-0.28, 0, 0]} w={0.48} h={0.11} label={muted ? 'Włącz głos' : 'Wycisz'} onClick={() => setMuted(!muted)} />
-        <XrBtn position={[0.32, 0, 0]} w={0.48} h={0.11} label="Wyjdź z VR" onClick={() => exitVR()} />
+        <XrBtn position={[-0.5, 0, 0]} w={0.16} h={0.11} label="−" onClick={() => setVolume(volume - 0.1)} />
+        <HudText position={[-0.28, 0, 0.02]} fontSize={HUD_HINT_FONT} color="#ecfeff">
+          {`${Math.round(volume * 100)}%`}
+        </HudText>
+        <XrBtn position={[-0.08, 0, 0]} w={0.16} h={0.11} label="+" onClick={() => setVolume(volume + 0.1)} />
+        <XrBtn position={[0.16, 0, 0]} w={0.28} h={0.11} label={muted || volume === 0 ? 'Głos' : 'Cisza'} onClick={() => setMuted(!(muted || volume === 0))} />
+        <XrBtn position={[0.46, 0, 0]} w={0.28} h={0.11} label="Wyjdź" onClick={() => exitVR()} />
       </group>
       <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={HUD_HINT_FONT} color="#cbd5e1" maxWidth={INNER}>
         Górna krawędź: przesuń panel · drążki: orbit wokół O

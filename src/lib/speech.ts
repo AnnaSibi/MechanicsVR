@@ -1,5 +1,12 @@
 let speaking: SpeechSynthesisUtterance | null = null
 let clip: HTMLAudioElement | null = null
+let narrationVolume = 1
+
+export function setSpeechVolume(volume: number): void {
+  narrationVolume = Math.min(1, Math.max(0, volume))
+  if (clip) clip.volume = narrationVolume
+  if (speaking) speaking.volume = narrationVolume
+}
 
 function pickPolishVoice(): SpeechSynthesisVoice | undefined {
   const voices = window.speechSynthesis.getVoices()
@@ -19,6 +26,7 @@ export function speakPolish(text: string, onEnd?: () => void): void {
   u.lang = 'pl-PL'
   u.rate = 1.02
   u.pitch = 1
+  u.volume = narrationVolume
   const voice = pickPolishVoice()
   if (voice) u.voice = voice
   u.onend = () => {
@@ -54,6 +62,7 @@ export function speakNarration(text: string, clipUrl: string | null, onEnd?: () 
     return
   }
   const audio = new Audio(clipUrl)
+  audio.volume = narrationVolume
   clip = audio
   let handed = false
   const fallback = () => {
