@@ -28,6 +28,8 @@ import {
 import { VolumeDivision } from './Division'
 import { VectorArrow } from './VectorArrow'
 import { Atmosphere, envGridTone } from './Atmosphere'
+import { phoneDriving } from './orientationBus'
+import { PHONE_EYE, PHONE_TARGET } from './phoneWindow'
 
 function poseVec(pose: Pose): Vec3 {
   return sub(pose.to, pose.from)
@@ -37,10 +39,10 @@ function CameraRig({ dim }: { dim: 2 | 3 }) {
   const camera = useThree((s) => s.camera)
   const inXR = useXR((s) => s.session != null)
   useLayoutEffect(() => {
-    if (inXR) return
-    if (dim === 2) camera.position.set(6.6, 4.2, 11.2)
-    else camera.position.set(9.4, 6.6, 9.2)
-    camera.lookAt(0, 0.2, 0)
+    if (inXR || phoneDriving()) return
+    const eye = PHONE_EYE[dim]
+    camera.position.set(eye[0], eye[1], eye[2])
+    camera.lookAt(PHONE_TARGET[0], PHONE_TARGET[1], PHONE_TARGET[2])
   }, [camera, dim, inXR])
   return null
 }

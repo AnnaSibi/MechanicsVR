@@ -14,6 +14,7 @@ import { modul4NarrationClip } from '../content/modul4SciezkaB'
 import { modul5NarrationClip } from '../content/modul5SciezkaB'
 import { narrationClip } from '../content/modul1SciezkaB'
 import { setSpeechVolume, speakNarration, stopSpeech } from '../lib/speech'
+import { readViewChoice, writeViewChoice, type ViewChoice } from '../lab/phoneWindow'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
 
 function requestExitVR() {
@@ -52,6 +53,8 @@ type SessionState = {
   dragging: boolean
   grabHover: boolean
   vrEnv: VrEnv
+  viewChoice: ViewChoice
+  phoneRecenter: number
   hudPos: Vec3
   celebrate: boolean
   speechEnded: boolean
@@ -81,6 +84,8 @@ type SessionState = {
   setDragging: (v: boolean) => void
   setGrabHover: (v: boolean) => void
   setVrEnv: (env: VrEnv) => void
+  setViewChoice: (choice: ViewChoice) => void
+  bumpPhoneRecenter: () => void
   setHudPos: (pos: Vec3) => void
   resetHudPos: () => void
   setMatrixNormalized: (v: boolean) => void
@@ -392,6 +397,8 @@ export const useSession = create<SessionState>((set, get) => ({
   dragging: false,
   grabHover: false,
   vrEnv: 'black',
+  viewChoice: readViewChoice(),
+  phoneRecenter: 0,
   hudPos: DEFAULT_HUD_POS,
   celebrate: false,
   speechEnded: false,
@@ -591,6 +598,11 @@ export const useSession = create<SessionState>((set, get) => ({
   setDragging: (dragging) => set({ dragging }),
   setGrabHover: (grabHover) => set({ grabHover }),
   setVrEnv: (vrEnv) => set({ vrEnv }),
+  setViewChoice: (viewChoice) => {
+    writeViewChoice(viewChoice)
+    set({ viewChoice })
+  },
+  bumpPhoneRecenter: () => set({ phoneRecenter: get().phoneRecenter + 1 }),
   setHudPos: (hudPos) => set({ hudPos }),
   resetHudPos: () => set({ hudPos: DEFAULT_HUD_POS }),
   setMatrixNormalized: (matrixNormalized) => {

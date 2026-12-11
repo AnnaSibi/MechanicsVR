@@ -1,11 +1,17 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { Quaternion, Vector3 } from 'three'
+import { usePhoneView } from '../ui/usePhoneView'
 import { lookAlong } from './math3'
 
 export function PreviewCanvas() {
+  const phone = usePhoneView()
   return (
-    <Canvas camera={{ position: [7, 4.5, 9], fov: 42 }} gl={{ antialias: true, powerPreference: 'low-power' }}>
+    <Canvas
+      dpr={phone ? 1 : [1, 1.5]}
+      camera={{ position: [7, 4.5, 9], fov: 42 }}
+      gl={{ antialias: !phone, powerPreference: 'low-power' }}
+    >
       <color attach="background" args={['#070b14']} />
       <hemisphereLight args={['#c9ddff', '#1a1020', 0.7]} />
       <directionalLight position={[6, 8, 4]} intensity={1.1} />
