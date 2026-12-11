@@ -7,8 +7,16 @@ export function dalejEnabled(goal: Goal, solved = false): boolean {
   return solved
 }
 
+/** Cel kroku: zdanie od wielkiej litery, zakończone kropką. */
+export function sentenceGoal(text: string): string {
+  const trimmed = text.trim()
+  if (!trimmed) return trimmed
+  const body = trimmed[0].toLocaleUpperCase('pl') + trimmed.slice(1)
+  return /[.!?…]$/.test(body) ? body : `${body}.`
+}
+
 export function goalLine(step: Pick<Step, 'goal' | 'goalLabel'>, areaPhase: 0 | 1 = 0): string {
-  return step.goalLabel ?? goalCaption(step.goal, areaPhase)
+  return sentenceGoal(step.goalLabel ?? goalCaption(step.goal, areaPhase))
 }
 
 const RELATION = /[=≠≈√Σ×·λϕφ∇|]|[ₓᵧ]|\(\s*-?\d/

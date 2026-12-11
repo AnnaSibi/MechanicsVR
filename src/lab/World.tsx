@@ -180,7 +180,17 @@ export function World() {
       )}
       {scene.bricks && <UnitBricks spec={scene.bricks} />}
       {scene.versorMovie && <VersorMovie spec={scene.versorMovie} />}
-      {scene.rightHand && <RightHandHint align={scene.rightHandAlign === 'cross' ? 'cross' : 'axes'} />}
+      {scene.rightHand && (
+        <RightHandHint
+          align={
+            scene.rightHandAlign === 'cross' || moduleId === 4 || scene.parallelogram
+              ? 'cross'
+              : 'axes'
+          }
+          aId={scene.parallelogram?.aId ?? scene.parallelepiped?.aId ?? 'a'}
+          bId={scene.parallelogram?.bId ?? scene.parallelepiped?.bId ?? 'b'}
+        />
+      )}
       {step.id === '3.5.02' && <PerpCircle />}
       {scene.demoOrbit && <DemoOrbitB poses={poses} />}
       {scene.guideRadius != null && <GuideRing radius={scene.guideRadius} center={scene.guideCenter} />}

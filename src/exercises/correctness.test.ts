@@ -118,7 +118,7 @@ describe('poprawność merytoryczna ćwiczeń', () => {
       const step = bank.steps.find((s) => s.id === '4.2')
       expect(step).toBeTruthy()
       if (!step) continue
-      const known = step.scene.vectors.find((v) => v.id === 'known')!
+      const known = step.scene.vectors.find((v) => v.id === 'a' || v.id === 'b')!
       const r = step.scene.vectors.find((v) => v.id === 'r')!
       const missing = known.label === 'b' ? 'a' : 'b'
       const pool = step.scene.vectors.filter((v) => v.id.startsWith('c'))

@@ -1,7 +1,8 @@
 import { Billboard } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Color, DoubleSide, Matrix4, Quaternion, Ray, Raycaster, Vector2, Vector3, type Group } from 'three'
+import { Color, DoubleSide, Ray, Raycaster, Vector2, Vector3, type Group } from 'three'
+import { POSED_FINGER_META, POSED_THUMB, handAlongCross, handAlongResult } from './handFrame'
 import type { BrickSpec, MatrixSpec, PointSpec, SnapSpec, VersorMovieSpec } from '../curriculum/types'
 import { tensorCellRgb } from '../lib/tensorColor'
 import { add, clampOnAxis, dist, fmt, frobenius, tensor, antisymmetric, type Vec3 } from '../lib/vec'
@@ -733,10 +734,20 @@ function Bone({
   )
 }
 
-/** Prawa dłoń. `axes`: palce od +X ku +Y, kciuk wzdłuż +Z. `cross`: palce wzdłuż a, kciuk wzdłuż a×b. */
-export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) {
-  const aPose = useSession((s) => s.poses.a)
-  const bPose = useSession((s) => s.poses.b)
+/** Prawa dłoń. `axes`: układ współrzędnych. `cross`: śródręcza wzdłuż a, paliczek bliższy kciuka wzdłuż a×b. */
+export function RightHandHint({
+  align = 'axes',
+  aId = 'a',
+  bId = 'b',
+}: {
+  align?: 'axes' | 'cross'
+  aId?: string
+  bId?: string
+}) {
+  const aPose = useSession((s) => s.poses[aId])
+  const bPose = useSession((s) => s.poses[bId])
+  const resultPose = useSession((s) => s.poses.r ?? s.poses['cross-fixed'] ?? s.poses.iloczyn)
+  const swapCross = useSession((s) => s.swapCross)
   const fingers = [
     { z: -0.36, curl: 0.85, r: 0.09 },
     { z: -0.12, curl: 0.98, r: 0.095 },
@@ -761,7 +772,12 @@ export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) 
     }
     node.rotation.z += Math.sign(diff) * Math.min(Math.abs(diff), delta * 1.8)
   })
-  const posed = align === 'cross' ? handAlongCross(aPose, bPose) : null
+  const posed =
+    align === 'cross'
+      ? aPose && bPose
+        ? handAlongCross(aPose, bPose, swapCross)
+        : handAlongResult(aPose, resultPose, swapCross)
+      : null
   const place = posed
     ? { position: posed.position, quaternion: posed.quaternion, scale: posed.scale }
     : { position: [0.85, 0.38, 0.55] as [number, number, number], rotation: [-0.18, 0.42, -0.06] as [number, number, number], scale: 1.2 }
@@ -807,7 +823,11 @@ export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) 
               <sphereGeometry args={[f.r * 0.95, 16, 12]} />
               <meshStandardMaterial color={SKIN} roughness={0.45} />
             </mesh>
-            <Bone from={[0.62, 0.06, f.z * 0.72]} to={[1.12, 0.1, f.z * 0.72]} radius={f.r * 0.92} />
+            <Bone
+              from={[POSED_FINGER_META.from[0], POSED_FINGER_META.from[1], f.z * 0.72]}
+              to={[POSED_FINGER_META.to[0], POSED_FINGER_META.to[1], f.z * 0.72]}
+              radius={f.r * 0.92}
+            />
             <Bone from={[1.12, 0.1, f.z * 0.72]} to={[1.42, 0.1 + f.curl * 0.42, f.z * 0.72]} radius={f.r * 0.78} />
             <Bone from={[1.42, 0.1 + f.curl * 0.42, f.z * 0.72]} to={[1.36, 0.1 + f.curl * 0.95, f.z * 0.72]} radius={f.r * 0.64} />
             <mesh position={[1.36, 0.1 + f.curl * 0.95, f.z * 0.72]}>
@@ -833,9 +853,9 @@ export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) 
       )}
       {posed ? (
         <>
-          <Bone from={[0.02, 0.02, 0.34]} to={[0.04, 0.03, 0.92]} radius={0.095} />
-          <Bone from={[0.04, 0.03, 0.92]} to={[0.03, 0.04, 1.42]} radius={0.078} />
-          <mesh position={[0.03, 0.04, 1.42]}>
+          <Bone from={POSED_THUMB.metacarpal.from} to={POSED_THUMB.metacarpal.to} radius={0.095} />
+          <Bone from={POSED_THUMB.proximal.from} to={POSED_THUMB.proximal.to} radius={0.078} />
+          <mesh position={POSED_THUMB.proximal.to}>
             <sphereGeometry args={[0.082, 12, 10]} />
             <meshStandardMaterial color={SKIN} roughness={0.4} />
           </mesh>
@@ -853,22 +873,6 @@ export function RightHandHint({ align = 'axes' }: { align?: 'axes' | 'cross' }) 
       </group>
     </group>
   )
-}
-
-function handAlongCross(aPose?: Pose, bPose?: Pose): { position: [number, number, number]; quaternion: Quaternion; scale: number } | null {
-  if (!aPose || !bPose) return null
-  const a = new Vector3(aPose.to[0] - aPose.from[0], aPose.to[1] - aPose.from[1], aPose.to[2] - aPose.from[2])
-  const b = new Vector3(bPose.to[0] - bPose.from[0], bPose.to[1] - bPose.from[1], bPose.to[2] - bPose.from[2])
-  if (a.lengthSq() < 1e-6 || b.lengthSq() < 1e-6) return null
-  const thumb = new Vector3().crossVectors(a, b)
-  if (thumb.lengthSq() < 1e-4) return null
-  a.normalize()
-  thumb.normalize()
-  const curl = new Vector3().crossVectors(thumb, a).normalize()
-  const quaternion = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(a, curl, thumb))
-  // Dłoń przy początku układu: palce wzdłuż a, kciuk wzdłuż a×b, tuż obok trzonu strzałki.
-  const position = curl.clone().multiplyScalar(-0.16)
-  return { position: position.toArray() as [number, number, number], quaternion, scale: 0.72 }
 }
 
 export function PerpCircle() {

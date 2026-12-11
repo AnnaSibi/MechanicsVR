@@ -19,5 +19,13 @@ describe('indeks dolny na tablicy', () => {
       { text: 'z', sub: true },
       { text: ' = 4', sub: false },
     ])
+    expect(splitSubscripts('ε_ijk a_j b_k')).toEqual([
+      { text: 'ε', sub: false },
+      { text: 'ijk', sub: true },
+      { text: ' a', sub: false },
+      { text: 'j', sub: true },
+      { text: ' b', sub: false },
+      { text: 'k', sub: true },
+    ])
   })
 })

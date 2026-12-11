@@ -392,9 +392,9 @@ function MinorCard({
             <IndexedRuns text={label} fontSize={0.13} color={ink} />
           </group>
         ))}
-        <Text position={[0, -0.48, 0.02]} font={FONT} fontSize={0.11} color={ink} anchorX="center" anchorY="middle" maxWidth={1.85} textAlign="center" outlineWidth={0.008} outlineColor="#07090f">
-          {detLine}
-        </Text>
+        <group position={[0, -0.48, 0]}>
+          <IndexedRuns text={detLine} fontSize={0.11} color={ink} />
+        </group>
         <group position={[0, -0.68, 0]}>
           <IndexedRuns text={areaLine} fontSize={0.11} color={head} />
         </group>

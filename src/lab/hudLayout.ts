@@ -59,7 +59,6 @@ export type HudLayout = {
   toggles: Placed | null
   perm: Placed | null
   nav: Placed
-  env: Placed
   exit: Placed
   /** Dolna krawędź ostatniego rzędu (Wyjdź z VR). */
   bottom: number
@@ -92,7 +91,6 @@ export function layoutHud(slots: HudSlots, panelH = HUD_PANEL_H): HudLayout {
   if (slots.toggles) push('toggles', 0.12)
   if (slots.perm) push('perm', 0.28)
   push('nav', 0.13)
-  push('env', 0.12)
   push('exit', 0.12)
 
   const start = panelH / 2 - 0.08
@@ -127,7 +125,6 @@ export function layoutHud(slots: HudSlots, panelH = HUD_PANEL_H): HudLayout {
     toggles: get('toggles'),
     perm: get('perm'),
     nav: placed.get('nav')!,
-    env: placed.get('env')!,
     exit,
     bottom,
   }
