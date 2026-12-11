@@ -22,6 +22,8 @@ import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from '.
 import { VerdictMark } from './VerdictToast'
 import { VolumeSlider } from './VolumeSlider'
 import { IndexedText } from './IndexedText'
+import { PhoneControls } from './PhoneControls'
+import { phoneNow, usePhoneView } from './usePhoneView'
 
 const CARD_KEY = 'mechanicsvr-karta'
 
@@ -85,9 +87,8 @@ export function LessonHUD() {
   const verdict = useSession((s) => s.verdict)
   const nudge = useSession((s) => s.nudgeVectorComponent)
   const [vrError, setVrError] = useState<string | null>(null)
-  const [taskOpen, setTaskOpen] = useState(() =>
-    typeof window === 'undefined' ? true : window.matchMedia('(min-width: 768px)').matches,
-  )
+  const phone = usePhoneView()
+  const [taskOpen, setTaskOpen] = useState(() => (typeof window === 'undefined' ? true : !phoneNow() && window.matchMedia('(min-width: 768px)').matches))
   const [cardSize, setCardSize] = useState(readCardSize)
   const step = steps[stepIndex]
   if (!step) return null
@@ -151,8 +152,8 @@ export function LessonHUD() {
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 z-10 p-3 sm:p-4">
-        <header className="pointer-events-auto relative z-40 flex items-center justify-between gap-2">
+      <div className={`pointer-events-none absolute inset-0 z-10 ${phone ? 'p-2 pt-[max(0.5rem,env(safe-area-inset-top))]' : 'p-3 sm:p-4'}`}>
+        <header className={`pointer-events-auto relative z-40 flex gap-2 ${phone ? 'flex-col' : 'items-center justify-between'}`}>
           <div className={`flex min-w-0 items-center gap-2 rounded-2xl px-3 py-2 ${HUD_PANEL}`}>
             <button type="button" onClick={exitLab} className="rounded-lg p-1 text-slate-100 hover:bg-white/10" aria-label="Wyjście">
               <X size={16} />
@@ -171,11 +172,12 @@ export function LessonHUD() {
               )}
             </div>
           </div>
-            <div className="flex flex-col items-end gap-1">
-              <div className="flex items-center gap-2">
+            <div className={phone ? 'flex items-center gap-1 overflow-x-auto' : 'flex flex-col items-end gap-1'}>
+              <div className="flex items-center gap-1">
                 <Button
                   variant="ghost"
                   size="sm"
+                  className={phone ? 'min-h-11 px-3' : undefined}
                   onClick={() => {
                     setVrError(null)
                     void enterWithEnv(vrEnv).catch(() => {
@@ -187,12 +189,13 @@ export function LessonHUD() {
                     })
                   }}
                 >
-                  Wejdź do VR
+                  {phone ? 'VR' : 'Wejdź do VR'}
                 </Button>
-                <VolumeSlider />
-                <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label="Narracja">
+                <VolumeSlider compact={phone} />
+                <Button variant="ghost" size="icon" className={phone ? 'min-h-11 min-w-11' : undefined} onClick={() => setMuted(!muted)} aria-label="Narracja">
                   {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
                 </Button>
+                {phone && <PhoneControls />}
               </div>
               {vrError && <p className="max-w-[16rem] text-right text-[11px] leading-snug text-amber-200">{vrError}</p>}
             </div>
@@ -207,7 +210,13 @@ export function LessonHUD() {
           />
         )}
 
-        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex flex-col items-end gap-2 sm:right-4">
+        <div
+          className={
+            phone
+              ? 'pointer-events-none absolute inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-20 flex flex-col items-end gap-2'
+              : 'pointer-events-none absolute right-3 top-[4.85rem] z-20 flex flex-col items-end gap-2 sm:right-4'
+          }
+        >
           {!taskOpen ? (
             <button
               type="button"
@@ -222,12 +231,21 @@ export function LessonHUD() {
           ) : (
             <article
               className={`pointer-events-auto relative flex w-full flex-col overflow-hidden rounded-2xl p-3 ${HUD_PANEL}`}
-              style={{
-                width: cardSize.w,
-                height: cardSize.h,
-                maxWidth: 'calc(100vw - 1.5rem)',
-                maxHeight: 'calc(100dvh - 6.5rem)',
-              }}
+              style={
+                phone
+                  ? {
+                      width: 'min(28rem, 100%)',
+                      height: 'min(46dvh, 22rem)',
+                      maxWidth: '100%',
+                      maxHeight: 'min(46dvh, 22rem)',
+                    }
+                  : {
+                      width: cardSize.w,
+                      height: cardSize.h,
+                      maxWidth: 'calc(100vw - 1.5rem)',
+                      maxHeight: 'calc(100dvh - 6.5rem)',
+                    }
+              }
             >
               <div className="mb-1.5 flex items-start justify-between gap-2 text-[11px] text-slate-200">
                 <span className="min-w-0 leading-snug">
@@ -438,7 +456,7 @@ export function LessonHUD() {
                 )}
               </div>
               </div>
-              <button
+              {!phone && <button
                 type="button"
                 aria-label="Zmień wielkość okna z treścią"
                 className="absolute bottom-1 left-1 h-4 w-4 cursor-sw-resize rounded-sm border border-cyan-100/80 bg-cyan-300"
@@ -463,7 +481,7 @@ export function LessonHUD() {
                   window.addEventListener('pointermove', move)
                   window.addEventListener('pointerup', stop)
                 }}
-              />
+              />}
             </article>
           )}
         </div>
@@ -489,13 +507,14 @@ function VectorTargetPad({
   poses: Record<string, { from: Vec3; to: Vec3 }>
   nudge: (id: string, axis: 0 | 1 | 2, delta: number) => void
 }) {
+  const phone = usePhoneView()
   const rows = ['a', 'b', 'c'] as const
   const colors = { a: '#5dff8a', b: '#5aa7ff', c: '#ff5a5a' }
   const active = activeId ? poses[activeId] : undefined
   const current = active ? sub(active.to, active.from) : null
   const goal = activeId === 'a' || activeId === 'b' || activeId === 'c' ? targets[activeId] : null
   return (
-    <aside className="pointer-events-auto absolute left-3 top-[4.85rem] z-20 w-[15.5rem] rounded-2xl border border-cyan-100/50 bg-[#0b1220]/[0.97] p-3 text-sm text-white shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+    <aside className={`pointer-events-auto absolute z-20 rounded-2xl border border-cyan-100/50 bg-[#0b1220]/[0.97] text-white shadow-[0_12px_32px_rgba(0,0,0,0.55)] ${phone ? 'left-2 top-28 w-[min(11rem,calc(100vw-1rem))] p-2 text-xs' : 'left-3 top-[4.85rem] w-[15.5rem] p-3 text-sm'}`}>
       {rows.map((id) => (
         <p key={id} className="font-serif leading-snug" style={{ color: activeId === id ? colors[id] : '#cbd5e1' }}>
           {id} = ({signedCoord(targets[id][0])}, {signedCoord(targets[id][1])}, {signedCoord(targets[id][2])})
