@@ -22,6 +22,7 @@ import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from '.
 import { VerdictMark } from './VerdictToast'
 import { VolumeSlider } from './VolumeSlider'
 import { IndexedText } from './IndexedText'
+import { AniaDock } from '../assistant/AniaDock'
 import { PhoneControls } from './PhoneControls'
 import { phoneNow, usePhoneView } from './usePhoneView'
 
@@ -486,6 +487,7 @@ export function LessonHUD() {
           )}
         </div>
       </div>
+      <AniaDock />
       {celebrate && <Confetti />}
     </>
   )
