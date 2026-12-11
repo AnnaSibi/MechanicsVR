@@ -9,8 +9,17 @@ export const CONSULTANT = 'Maria Bogusz'
 /** Konsultacje studenckie są wpisane tylko przy modułach 1–5. Przy pozostałych slot zostaje pusty. */
 export const CONSULTED_MODULE_IDS = [1, 2, 3, 4, 5] as const
 
+/** Nazwisko i imię, w kolejności z karty konsultacji danej lekcji. */
+export const MODULE_CONSULTATIONS: Record<number, string[]> = {
+  1: [CONSULTANT, 'N.S.'],
+  2: [CONSULTANT, 'Ważny Wiktor', 'N.S.'],
+  3: [CONSULTANT, 'Ważny Wiktor', 'Żmijewska Małgorzata', 'Valellis Mateusz'],
+  4: [CONSULTANT, 'Uziembło Kacper', 'Końka Tomasz'],
+  5: [CONSULTANT],
+}
+
 export function studentConsultations(moduleId: number): string {
-  return (CONSULTED_MODULE_IDS as readonly number[]).includes(moduleId) ? CONSULTANT : ''
+  return (MODULE_CONSULTATIONS[moduleId] ?? []).join(', ')
 }
 
 export function moduleAttribution(moduleId: number): string {
@@ -19,7 +28,7 @@ export function moduleAttribution(moduleId: number): string {
   return `Autor: ${AUTHOR}. Prawa majątkowe: Politechnika Warszawska. ${slot}`
 }
 
-export const ATTRIBUTION = `Autor: ${AUTHOR}. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduły 1–5 — ${CONSULTANT}; pozostałe moduły — puste.`
+export const ATTRIBUTION = `Autor: ${AUTHOR}. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduł 1 — ${studentConsultations(1)}; moduł 2 — ${studentConsultations(2)}; moduł 3 — ${studentConsultations(3)}; moduł 4 — ${studentConsultations(4)}; moduł 5 — ${studentConsultations(5)}; pozostałe moduły — puste.`
 
 export const ANNOTATION = `Opracowanie powstało przy użyciu narzędzia AI (Grok, xAI) jako pomocy redakcyjnej. Treść merytoryczna, dobór argumentów i odpowiedzialność za dokument spoczywają na autorze.
 

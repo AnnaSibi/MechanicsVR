@@ -8,7 +8,7 @@ Dokument do korekty ze studentami. Każdy krok ma **tę samą scenę i ten sam g
 
 Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się różnią. Pole *Korekta* pod kartą zostaw puste albo wpisz poprawkę.
 
-Źródło: `docs/lekcje/*-teoria.yaml`. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduły 1–5 — Maria Bogusz; pozostałe moduły — puste..
+Źródło: `docs/lekcje/*-teoria.yaml`. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduł 1 — Maria Bogusz, N.S.; moduł 2 — Maria Bogusz, Ważny Wiktor, N.S.; moduł 3 — Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz; moduł 4 — Maria Bogusz, Uziembło Kacper, Końka Tomasz; moduł 5 — Maria Bogusz; pozostałe moduły — puste..
 
 ## Legenda celów (silnik)
 
@@ -44,7 +44,7 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 
 ## Lekcja 1 — Wektor w 2D
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, N.S.
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -1653,7 +1653,7 @@ _Korekta (A / B / C / interakcja):_
 
 ## Lekcja 2 — Wektor w 3D
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, N.S.
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -2087,7 +2087,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Długość, kierunek i zwrot są już ustalone. Zostaje przesuwanie strzałki równolegle: trzy przesunięcia. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miara to |v|. To nie jest pole |a×b|.
+> Kierunek, zwrot i długość są ustalone. Został wektor swobodny: wolno go przenieść równolegle, zostają 3 przesunięcia w przestrzeni. Kartka to dualna zorientowana płaszczyzna, prostopadła do v. Jej miarę rysujemy jako liczbę |v|. To nie jest iloczyn wektorowy oznaczany wzorem |a×b|. Dotknij kartki.
 
 **C — student+ (tom)**
 
@@ -2521,7 +2521,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Odejmowanie nie jest przemienne. Wektory a−b i b−a mają tę samą długość i ten sam kierunek, ale przeciwny zwrot. Na scenie widać to wprost: jedna strzałka jest odbiciem drugiej.
+> Odejmowanie nie jest przemienne. Wektory a−b i b−a mają taką samą długość (|a−b| = |b−a|), ten sam kierunek, ale przeciwny zwrot. Na scenie widać to wprost: jeden wektor jest odbiciem drugiego.
 
 **C — student+ (tom)**
 
@@ -2946,7 +2946,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | a − b = (3, −1, 0) = 3i − j |
+| Wzór na tablicy | 2i − (−i) = 3i / j − 2j = −j / k − k = 0 / a − b = (3, −1, 0) = 3i − j |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -2955,7 +2955,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Odejmujemy współczynniki przy tych samych wersorach. 2i − (−i) = 3i, j − 2j = −j, k − k = 0. Złota strzałka a−b = (3, −1, 0) = 3i − j zbiera to, co zostało.
+> Odejmując wektory odejmujemy współczynniki przy tych samych wersorach. Złota strzałka pokazuje wynik działania: a−b.
 
 **C — student+ (tom)**
 
@@ -2986,7 +2986,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Biała strzałka to wspólna suma (2, 2, 2).
+> Dodawanie wektorów jest łączne i nie zależy od kolejności składników. Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Biała strzałka to wspólna suma (2, 2, 2).
 
 **C — student+ (tom)**
 
@@ -3110,7 +3110,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Otrzymujemy â = a/|a| = (1/3, 2/3, 2/3). Ten sam kierunek i zwrot co a, długość 1.
+> Otrzymujemy wektor jednostkowy â = a/|a| = (1/3, 2/3, 2/3) = (1/3)i + (2/3)j + (2/3)k, który ma ten sam kierunek i zwrot co wektor a, ale długość równą 1. Litery i, j, k oznaczają wersory odpowiednio osi X, Y i Z.
 
 **C — student+ (tom)**
 
@@ -3132,7 +3132,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | 0 / \|0\|  —  niedozwolone |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -3742,7 +3742,7 @@ _Korekta (A / B / C / interakcja):_
 
 ## Lekcja 3 — Iloczyn skalarny
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -3806,7 +3806,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | aₓ bₓ = 8, reszta = 0 |
+| Wzór na tablicy | aₓ bₓ = 8 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -3868,7 +3868,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | przekątna 1, 4, 9 |
+| Wzór na tablicy | aᵧ b_z = 6 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -3992,7 +3992,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | przekątna: tylko a_z b_z = 2 |
+| Wzór na tablicy | a_z b_z = 2 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -4023,7 +4023,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | wiersz z aᵢ, kolumna z bⱼ |
+| Wzór na tablicy | (a⊗b)ᵢⱼ = aᵢ bⱼ |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -4054,7 +4054,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | oszacuj wielkość całej kratki |
+| Wzór na tablicy | — |
 | Po błędzie | Za blisko albo za daleko. Patrz na długości obu strzałek i na to, jak głośne są okienka. Szukaj rzędu wielkości. |
 
 **A — młodzież**
@@ -4085,7 +4085,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | oszacuj wielkość całej kratki |
+| Wzór na tablicy | — |
 | Po błędzie | Za blisko albo za daleko. Patrz na długości obu strzałek i na to, jak głośne są okienka. Szukaj rzędu wielkości. |
 
 **A — młodzież**
@@ -4116,7 +4116,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | oszacuj wielkość całej kratki |
+| Wzór na tablicy | — |
 | Po błędzie | Za blisko albo za daleko. Patrz na długości obu strzałek i na to, jak głośne są okienka. Szukaj rzędu wielkości. |
 
 **A — młodzież**
@@ -4457,7 +4457,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | płaszczyzna ⊥ a |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -4519,7 +4519,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | α ostry → a·b > 0;   α = 90° → 0;   α rozwarty → < 0 |
+| Wzór na tablicy | α < 90° → a·b > 0;   α = 90° → 0;   α > 90° → a·b < 0 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -4528,7 +4528,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Dwa wektory zaczepione w jednym punkcie wyznaczają płaszczyznę i w niej mierzymy kąt alfa. Im mniejszy kąt, tym większe a·b. Kąt ostry daje plus, prosty zero, rozwarty minus. Ustaw suwak z powrotem na 60°.
+> Dwa wektory zaczepione w jednym punkcie wyznaczają płaszczyznę i w niej mierzymy kąt α. Im mniejszy kąt, tym większe a·b. Kąt ostry daje plus, prosty zero, rozwarty minus. Ustaw suwak z powrotem na 60°.
 
 **C — student+ (tom)**
 
@@ -4555,15 +4555,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Pomnóż cosinus kąta przez długość niebieskiej. Zielona kreska to jej cień na złotą. Przy kącie prostym cień znika, przy rozwartym pada do tyłu. Ustaw 120 stopni.
+> Pomnóż kosinus kąta przez długość niebieskiej. Zielona kreska to jej cień na złotą. Przy kącie prostym cień znika, przy rozwartym pada do tyłu. Ustaw kąt 120°.
 
 **B — student (TTS v4.0)**
 
-> Jeżeli pomnożymy cosinus alfa przez długość b, dostaniemy rzut b na kierunek wersora a. Iloczyn skalarny b i tego wersora jest długością cienia. Przy kącie prostym cienia nie ma i wynik jest zerem. Przy rozwartym cień pada na drugą stronę i wynik jest ujemny. Ustaw 120°.
+> Jeżeli pomnożymy kosinus α przez długość b, dostaniemy rzut b na kierunek wersora a. Iloczyn skalarny b i tego wersora jest długością cienia. Przy kącie prostym cienia nie ma i wynik jest zerem. Przy rozwartym cień pada na drugą stronę i wynik jest ujemny. Ustaw kąt 120°.
 
 **C — student+ (tom)**
 
-> â·b = |b| cos α jest długością cienia b na kierunku wersora a i zgadza się ze śladem, gdy a jest wersorem. Przy 90° cień znika, â·b = 0. Przy kącie rozwartym cień pada na drugą stronę. Ustaw 120°.
+> â·b = |b| cos α jest długością cienia b na kierunku wersora a i zgadza się ze śladem, gdy a jest wersorem. Przy 90° cień znika, â·b = 0. Przy kącie rozwartym cień pada na drugą stronę. Ustaw kąt 120°.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -4590,11 +4590,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Rzut razy długość a daje a·b = |a| |b| cos α. Tu a = (3, 3, 0), b = (3, 0, 3), a·b = 9, a |a| = |b| = √18. Stąd 18 cos α = 9 i cos α = 1/2, więc α = 60°. Gdy skrócimy obie strzałki do wersorów, ślad staje się samym cosinusem.
+> Iloczyn rzutu i długości a daje a·b = |a| |b| cos α. Tu a = (3, 3, 0), b = (3, 0, 3), a·b = 9, a |a| = |b| = √18. Stąd 18 cos α = 9 i cos α = 1/2, więc α = 60°. Gdy skrócimy obie strzałki do wersorów, ślad staje się samym kosinusem.
 
 **C — student+ (tom)**
 
-> a·b = |a| |b| cos α liczy tę samą liczbę co ślad a⊗b. |a| = |b| = √18 i a·b = 9, więc 18 cos α = 9 i cos α = 1/2. Gdy wektory skurczymy do wersorów, ślad staje się czystym cosinusem: cos α = â·b̂ = tr(â⊗b̂).
+> a·b = |a| |b| cos α liczy tę samą liczbę co ślad a⊗b. |a| = |b| = √18 i a·b = 9, więc 18 cos α = 9 i cos α = 1/2. Gdy wektory skurczymy do wersorów, ślad staje się czystym kosinusem: cos α = â·b̂ = tr(â⊗b̂).
 
 _Korekta (A / B / C / interakcja):_
 
@@ -4621,7 +4621,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Zaczęliśmy od przekątnej, potem był wzór ze składowych, a na końcu cosinus. Wszystkie dają tę samą liczbę. Dla siły i drogi nazywamy ją pracą: zależy od zgodności siły i przesunięcia. Tym samym wzorem szukamy kąta. Zawsze pytamy o kolinearność, czyli na ile wektory wskazują ten sam kierunek.
+> Zaczęliśmy od przekątnej, potem był wzór ze składowych, a na końcu kosinus. Wszystkie dają tę samą liczbę. Dla siły i drogi nazywamy ją pracą. Zależy ona od zgodności siły i przesunięcia. Tym samym wzorem szukamy kąta. Zawsze pytamy o kolinearność, czyli na ile wektory wskazują ten sam kierunek.
 
 **C — student+ (tom)**
 
@@ -5191,7 +5191,7 @@ _Korekta (A / B / C / interakcja):_
 
 ## Lekcja 4 — Iloczyn wektorowy
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Uziembło Kacper, Końka Tomasz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -5244,7 +5244,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `4.c.10` | Ćwiczenia | Kolejność osi | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0, −1); ○ (0, 0, 1); ○ (1, 0, 0); ○ (0, 1, 0). Scena: bez odczytów na żywo; tablica: Kolejność osi | tak | tak |
 | `4.i.06` | Ćwiczenia | Pole 2 na 3 | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: równoległobok; bez odczytów na żywo | tak | tak |
 | `4.c.11` | Ćwiczenia | Pole równoległoboku | goal | `quiz` | wybierz odpowiedź: ✓ 6; ○ 5; ○ 1; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Pole równoległoboku | tak | tak |
-| `4.c.12` | Ćwiczenia | Jednostka pola | goal | `quiz` | wybierz odpowiedź: ✓ wektor; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola | tak | tak |
+| `4.c.12` | Ćwiczenia | Jednostka pola | goal | `quiz` | wybierz odpowiedź: ✓ iloczyn wektorowy; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -6505,15 +6505,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> |a| = 4, |b| = 2, kąt 30°. Jakie jest pole ramki?
+> a = (4, 0, 0), b = (√3, 1, 0). |a| = 4, |b| = 2, kąt 30°. Jakie jest pole ramki?
 
 **B — student (TTS v4.0)**
 
-> Oblicz |a × b|.
+> a = (4, 0, 0), b = (√3, 1, 0). Oblicz |a × b|.
 
 **C — student+ (tom)**
 
-> sin 30° = 1/2, więc 4·2·1/2 = 4. Wskaż pole.
+> a = (4, 0, 0), b = (√3, 1, 0). sin 30° = 1/2, więc 4·2·1/2 = 4. Wskaż pole.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -6602,7 +6602,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wyciągnij skalar przed iloczyn wektorowy.
+> Wyciągnij skalar przed iloczyn wektorowy a × b.
 
 **C — student+ (tom)**
 
@@ -6775,7 +6775,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
-| Interakcja | wybierz odpowiedź: ✓ wektor; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola |
+| Interakcja | wybierz odpowiedź: ✓ iloczyn wektorowy; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -6788,7 +6788,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> a × b jest wektorem. Wskaż typ.
+> a × b jest iloczynem wektorowym. Wskaż typ.
 
 **C — student+ (tom)**
 

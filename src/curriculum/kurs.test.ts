@@ -569,7 +569,8 @@ kroki:
     }
     expect(kolejnosc.narration.A).toMatch(/Złoty odcinek to a/)
     expect(odejmowanieWersorow.scene.vectors).toEqual([])
-    expect(odejmowanieWersorow.narration.B).toMatch(/2i − \(−i\) = 3i/)
+    expect(odejmowanieWersorow.narration.B).toMatch(/współczynniki przy tych samych wersorach/)
+    expect(odejmowanieWersorow.scene.formula).toMatch(/2i − \(−i\) = 3i/)
     expect(trojkat.narration.A).toMatch(/\(2, 1, 1\)/)
     expect(trojkat.narration.A).toMatch(/2i \+ j \+ k/)
     expect(trojkat.narration.A).toMatch(/−i \+ 2j \+ k/)

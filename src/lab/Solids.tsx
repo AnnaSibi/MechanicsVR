@@ -1263,9 +1263,9 @@ export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<s
   const c = poseDisp(poses.c)
   if (!isCross) {
     return (
-      <group position={[-7.05, 2.85, 2.05]} rotation={[-0.16, 0.78, 0]}>
+      <Billboard position={[-7.05, 2.85, 2.05]} follow>
         <TripleSarrus a={a} b={b} c={c} />
-      </group>
+      </Billboard>
     )
   }
   const hasLive = Boolean(poses.a && poses.b && (isCross || poses.c))
@@ -1304,14 +1304,14 @@ export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<s
     : `S₊ − S₋ = ${cell(S)}`
   const rowName = ['a', 'b', 'c']
   return (
-    <group position={[-7.2, 2.35, 0.4]}>
+    <Billboard position={[-7.2, 2.35, 0.4]} follow>
       <mesh position={[1.35, -0.2, -0.05]}>
         <boxGeometry args={[4.6, 3.7, 0.08]} />
-        <meshStandardMaterial color="#10192b" />
+        <meshStandardMaterial color="#7dd3fc" emissive="#38bdf8" emissiveIntensity={0.35} />
       </mesh>
       <mesh position={[1.35, -0.2, -0.02]}>
         <boxGeometry args={[4.42, 3.52, 0.02]} />
-        <meshStandardMaterial color="#1a2740" />
+        <meshStandardMaterial color="#0f2744" emissive="#0f2744" emissiveIntensity={0.45} />
       </mesh>
       <WorldLabel position={[1.35, 1.22, 0.06]} fontSize={0.18} color="#d6ecff">
         {title}
@@ -1352,7 +1352,7 @@ export function SarrusBoard({ kind, poses }: { kind: SarrusKind; poses: Record<s
           {result}
         </WorldLabel>
       )}
-    </group>
+    </Billboard>
   )
 }
 

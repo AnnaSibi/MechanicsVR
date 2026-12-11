@@ -22,6 +22,28 @@ import { tripleCard } from '../lib/tripleCard'
 import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from './lessonCard'
 import { VerdictMark } from './VerdictToast'
 import { VolumeSlider } from './VolumeSlider'
+import { IndexedText } from './IndexedText'
+
+const CARD_KEY = 'mechanicsvr-karta'
+
+function clampSize(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value))
+}
+
+function readCardSize(): { w: number; h: number } {
+  const fallback = { w: 448, h: 560 }
+  if (typeof window === 'undefined') return fallback
+  try {
+    const raw = window.localStorage.getItem(CARD_KEY)
+    if (!raw) return fallback
+    const parsed = JSON.parse(raw) as { w?: unknown; h?: unknown }
+    const w = typeof parsed.w === 'number' ? parsed.w : fallback.w
+    const h = typeof parsed.h === 'number' ? parsed.h : fallback.h
+    return { w: clampSize(w, 300, 760), h: clampSize(h, 280, 900) }
+  } catch {
+    return fallback
+  }
+}
 
 const HUD_PANEL =
   'border border-cyan-100/50 bg-[#0b1220]/[0.97] shadow-[0_12px_32px_rgba(0,0,0,0.55)]'
@@ -68,6 +90,7 @@ export function LessonHUD() {
   const [taskOpen, setTaskOpen] = useState(() =>
     typeof window === 'undefined' ? true : window.matchMedia('(min-width: 768px)').matches,
   )
+  const [cardSize, setCardSize] = useState(readCardSize)
   const step = steps[stepIndex]
   if (!step) return null
   const text = step.narration[path]
@@ -203,7 +226,7 @@ export function LessonHUD() {
           />
         )}
 
-        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex w-[min(28rem,calc(100vw-1.5rem))] flex-col items-end gap-2 sm:right-4">
+        <div className="pointer-events-none absolute right-3 top-[4.85rem] z-20 flex flex-col items-end gap-2 sm:right-4">
           {!taskOpen ? (
             <button
               type="button"
@@ -214,7 +237,15 @@ export function LessonHUD() {
               <span className="block truncate font-serif text-base font-semibold text-white">{goalLine(step, areaPhase)}</span>
             </button>
           ) : (
-            <article className={`pointer-events-auto flex max-h-[min(76vh,44rem)] w-full flex-col overflow-hidden rounded-2xl p-3 ${HUD_PANEL}`}>
+            <article
+              className={`pointer-events-auto relative flex w-full flex-col overflow-hidden rounded-2xl p-3 ${HUD_PANEL}`}
+              style={{
+                width: cardSize.w,
+                height: cardSize.h,
+                maxWidth: 'calc(100vw - 1.5rem)',
+                maxHeight: 'calc(100dvh - 6.5rem)',
+              }}
+            >
               <div className="mb-1.5 flex items-start justify-between gap-2 text-[11px] text-slate-200">
                 <span className="min-w-0 leading-snug">
                   {track === 'exam' ? `Pytanie ${current} / ${total}` : `Krok ${current} / ${total}`}
@@ -334,7 +365,7 @@ export function LessonHUD() {
               )}
               {equationText && (
                 <p className="mt-2 whitespace-pre-line rounded-xl border border-sky-200/70 bg-sky-950/80 px-2.5 py-1.5 font-serif text-sm text-sky-50">
-                  {equationText}
+                  <IndexedText text={equationText} />
                 </p>
               )}
               {step.scene.chips && (
@@ -424,6 +455,32 @@ export function LessonHUD() {
                 )}
               </div>
               </div>
+              <button
+                type="button"
+                aria-label="Zmień wielkość okna z treścią"
+                className="absolute bottom-1 left-1 h-4 w-4 cursor-sw-resize rounded-sm border border-cyan-100/80 bg-cyan-300"
+                onPointerDown={(event) => {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  const originX = event.clientX
+                  const originY = event.clientY
+                  const origin = cardSize
+                  const move = (ev: PointerEvent) => {
+                    const next = {
+                      w: clampSize(origin.w - (ev.clientX - originX), 300, Math.min(760, window.innerWidth - 24)),
+                      h: clampSize(origin.h + (ev.clientY - originY), 280, Math.min(900, window.innerHeight - 96)),
+                    }
+                    setCardSize(next)
+                    window.localStorage.setItem(CARD_KEY, JSON.stringify(next))
+                  }
+                  const stop = () => {
+                    window.removeEventListener('pointermove', move)
+                    window.removeEventListener('pointerup', stop)
+                  }
+                  window.addEventListener('pointermove', move)
+                  window.addEventListener('pointerup', stop)
+                }}
+              />
             </article>
           )}
         </div>
