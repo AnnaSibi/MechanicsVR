@@ -13,6 +13,8 @@ import { modul3NarrationClip } from '../content/modul3SciezkaB'
 import { modul4NarrationClip } from '../content/modul4SciezkaB'
 import { modul5NarrationClip } from '../content/modul5SciezkaB'
 import { narrationClip } from '../content/modul1SciezkaB'
+import { endAnia } from '../assistant/aniaStore'
+import { isAssistantActive } from '../assistant/assistantGate'
 import { setSpeechVolume, speakNarration, stopSpeech } from '../lib/speech'
 import { readViewChoice, writeViewChoice, type ViewChoice } from '../lab/phoneWindow'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
@@ -560,6 +562,7 @@ export const useSession = create<SessionState>((set, get) => ({
 
   exitLab: () => {
     cancelPending()
+    void endAnia()
     stopSpeech()
     requestExitVR()
     later(() => {
@@ -658,6 +661,11 @@ export const useSession = create<SessionState>((set, get) => ({
     const text = step.narration[path]
     set({ speechEnded: false })
     setSpeechVolume(volume)
+    if (isAssistantActive()) {
+      stopSpeech()
+      set({ speechEnded: true })
+      return
+    }
     if (muted || volume <= 0 || !text) {
       set({ speechEnded: true })
       return

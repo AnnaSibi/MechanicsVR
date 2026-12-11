@@ -22,6 +22,7 @@ import { dalejEnabled, equationCard, formulaNote, goalLine, lessonText } from '.
 import { VerdictMark } from './VerdictToast'
 import { VolumeSlider } from './VolumeSlider'
 import { IndexedText } from './IndexedText'
+import { AniaPromptField } from '../assistant/AniaDock'
 import { PhoneControls } from './PhoneControls'
 import { phoneNow, usePhoneView } from './usePhoneView'
 
@@ -218,16 +219,15 @@ export function LessonHUD() {
           }
         >
           {!taskOpen ? (
-            <button
-              type="button"
-              onClick={() => setTaskOpen(true)}
-              className={`pointer-events-auto max-w-full rounded-2xl px-3 py-2 text-left ${HUD_PANEL}`}
-            >
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Cel kroku</span>
-              <span className="block truncate font-serif text-base font-semibold text-white">
-                <IndexedText text={goalLine(step, areaPhase)} />
-              </span>
-            </button>
+            <div className={`pointer-events-auto w-full rounded-2xl px-3 py-2 text-left ${HUD_PANEL} ${phone ? 'max-w-[16rem]' : 'max-w-[22rem]'}`}>
+              <button type="button" onClick={() => setTaskOpen(true)} className="w-full text-left">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Cel kroku</span>
+                <span className="block truncate font-serif text-base font-semibold text-white">
+                  <IndexedText text={goalLine(step, areaPhase)} />
+                </span>
+              </button>
+              <AniaPromptField />
+            </div>
           ) : (
             <article
               className={`pointer-events-auto relative flex w-full flex-col overflow-hidden rounded-2xl p-3 ${HUD_PANEL}`}
@@ -273,6 +273,7 @@ export function LessonHUD() {
                 </div>
                 <VerdictMark />
               </div>
+              <AniaPromptField />
               <div className="min-h-0 flex-1 overflow-y-auto hud-scroll pr-1">
               {step.goal.type === 'touch-all' && (
                 <p className="mb-2 text-xs text-slate-300">
