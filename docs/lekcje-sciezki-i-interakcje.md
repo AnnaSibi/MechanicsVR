@@ -5818,20 +5818,20 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | (a×b)ᵧ = a_zbₓ − aₓb_z = −2 |
+| Wzór na tablicy | (a×b)_y = +(a_z b_x − a_x b_z) = −2 |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Na zielonej ścianie XZ kratka liczy 2, a pole cienia bierze znak przeciwny: minus 2. To druga liczba strzałki.
+> Na zielonej ścianie kratka Z i X daje minus 2. To pole cienia i druga liczba strzałki.
 
 **B — student (TTS v4.0)**
 
-> Ściana XZ. Minor ze składowych X i Z ma wyznacznik aₓb_z − a_zbₓ = 2. Para osi X, Z patrzy przeciwnie do osi Y, więc pole cienia i (a×b)ᵧ są równe −det, czyli −2.
+> Minor ze składowych Z i X ma wyznacznik a_z b_x − a_x b_z = −2. Pole cienia i (a×b)_y są równe +det.
 
 **C — student+ (tom)**
 
-> Teraz ściana XZ. Bierzemy składowe X i Z obu wektorów i tak samo liczymy wyznacznik aₓb_z − a_zbₓ = 2. Zorientowane pole rzutu liczymy względem osi Y, która ma zwrot przeciwny do tej pary osi, dlatego pole cienia i składowa (a×b)ᵧ wynoszą −2.
+> Kolumny bierzemy w kolejności Z, X. Wyznacznik a_z b_x − a_x b_z = −2 stoi ze znakiem plus i jest składową (a×b)_y.
 
 _Korekta (A / B / C / interakcja):_
 

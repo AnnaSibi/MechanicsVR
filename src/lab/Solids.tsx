@@ -19,6 +19,7 @@ import {
 } from '../lib/vec'
 import { useSession, type Pose } from '../store/session'
 import { FONT } from './font'
+import { CROSS_MINORS, minorDeterminant } from './crossMinor'
 import { layoutSubscripts } from './subIndex'
 import { AXIS, lookAlong, v3 } from './math3'
 import { bivectorAxes } from './bivectorAxes'
@@ -437,9 +438,10 @@ export function FaceShadows({
   const bx = b[0]
   const by = b[1]
   const bz = b[2]
-  const detYZ = ay * bz - az * by
-  const detXZ = ax * bz - az * bx
-  const detXY = ax * by - ay * bx
+  const detYZ = minorDeterminant('x', a, b)
+  const detZX = minorDeterminant('y', a, b)
+  const detXY = minorDeterminant('z', a, b)
+  const yMinor = CROSS_MINORS.y
   const faces: {
     id: WallId
     pts: Vector3[]
@@ -463,7 +465,7 @@ export function FaceShadows({
       headers: ['Y', 'Z'],
       cells: [`aᵧ=${boardNum(ay)}`, `a_z=${boardNum(az)}`, `bᵧ=${boardNum(by)}`, `b_z=${boardNum(bz)}`],
       detLine: `det = ${boardNum(ay)}·${boardNum(bz)} − ${boardNum(az)}·${boardNum(by)} = ${boardNum(detYZ)}`,
-      areaLine: `pole cienia = (a×b)ₓ = ${boardNum(detYZ)}`,
+      areaLine: `pole cienia = +det = (a×b)ₓ = ${boardNum(detYZ)}`,
       area: detYZ,
     },
     {
@@ -472,12 +474,12 @@ export function FaceShadows({
       color: AXIS.y,
       anchor: [3.85, 0.42, 3.55],
       labelAt: [(xz[0].x + xz[1].x + xz[2].x + xz[3].x) / 4, 0.42, (xz[0].z + xz[1].z + xz[2].z + xz[3].z) / 4],
-      title: 'minor XZ',
-      headers: ['X', 'Z'],
-      cells: [`aₓ=${boardNum(ax)}`, `a_z=${boardNum(az)}`, `bₓ=${boardNum(bx)}`, `b_z=${boardNum(bz)}`],
-      detLine: `det = ${boardNum(ax)}·${boardNum(bz)} − ${boardNum(az)}·${boardNum(bx)} = ${boardNum(detXZ)}`,
-      areaLine: `pole cienia = −det = (a×b)ᵧ = ${boardNum(-detXZ)}`,
-      area: -detXZ,
+      title: yMinor.title,
+      headers: yMinor.headers,
+      cells: [`a_z=${boardNum(az)}`, `aₓ=${boardNum(ax)}`, `b_z=${boardNum(bz)}`, `bₓ=${boardNum(bx)}`],
+      detLine: `det = ${boardNum(az)}·${boardNum(bx)} − ${boardNum(ax)}·${boardNum(bz)} = ${boardNum(detZX)}`,
+      areaLine: `pole cienia = +det = (a×b)ᵧ = ${boardNum(detZX)}`,
+      area: detZX,
     },
     {
       id: 'xy',
@@ -489,7 +491,7 @@ export function FaceShadows({
       headers: ['X', 'Y'],
       cells: [`aₓ=${boardNum(ax)}`, `aᵧ=${boardNum(ay)}`, `bₓ=${boardNum(bx)}`, `bᵧ=${boardNum(by)}`],
       detLine: `det = ${boardNum(ax)}·${boardNum(by)} − ${boardNum(ay)}·${boardNum(bx)} = ${boardNum(detXY)}`,
-      areaLine: `pole cienia = (a×b)_z = ${boardNum(detXY)}`,
+      areaLine: `pole cienia = +det = (a×b)_z = ${boardNum(detXY)}`,
       area: detXY,
     },
   ]

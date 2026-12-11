@@ -238,7 +238,7 @@ export const module4Steps: Step[] = [
     scene: ab({
       faceShadows: true,
       matrix: { visible: true, aId: 'a', bId: 'b', mode: 'antisym', highlight: 'xz' },
-      formula: '(a×b)ᵧ = a_zbₓ − aₓb_z = −2',
+      formula: '(a×b)_y = +(a_z b_x − a_x b_z) = −2',
     }),
     goal: { type: 'continue' },
   },

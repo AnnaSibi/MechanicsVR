@@ -240,8 +240,10 @@ kroki:
     }
     expect(sciany.narration.B).toMatch(/polem cienia/)
     expect(yz.narration.B).toMatch(/polem cienia/)
-    expect(xz.narration.B).toMatch(/−det/)
+    expect(xz.narration.B).toMatch(/\+det/)
+    expect(xz.narration.B).not.toMatch(/−det/)
     expect(xz.narration.A).toMatch(/minus 2/)
+    expect(xz.scene.formula).toBe('(a×b)_y = +(a_z b_x − a_x b_z) = −2')
     expect(xy.narration.B).toMatch(/polem cienia/)
     expect(strzalki.narration.A).toMatch(/pola 4/)
     expect(filled(4, '4')[0]?.narration.A).toMatch(/rozpięta ramka/)
