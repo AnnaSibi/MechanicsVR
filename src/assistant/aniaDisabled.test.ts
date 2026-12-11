@@ -1,5 +1,8 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ANIA_ENABLED, type AniaVariables } from './aniaCopy'
+import { AniaPromptField } from './AniaDock'
+import { ANIA_ENABLED, ANIA_PAUSED, type AniaVariables } from './aniaCopy'
 import { askAnia, endAnia, getAniaState, startAnia } from './aniaStore'
 import { openAniaSession } from './aniaSession'
 
@@ -31,5 +34,13 @@ describe('wyłączona asystentka', () => {
     await expect(openAniaSession(vars, {})).rejects.toThrow(/wyłączona/)
     expect(startSession).not.toHaveBeenCalled()
     expect(getAniaState()).toEqual({ phase: 'idle', message: null })
+  })
+
+  it('zostawia pole pod celem kroku, ale nie da się go wysłać', () => {
+    const html = renderToStaticMarkup(createElement(AniaPromptField))
+    expect(html).toContain('Pytanie do Ani')
+    expect(html).toContain('Zapytaj')
+    expect(html).toContain(ANIA_PAUSED)
+    expect(html).toContain('disabled')
   })
 })

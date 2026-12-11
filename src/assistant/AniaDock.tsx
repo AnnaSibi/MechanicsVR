@@ -3,7 +3,7 @@ import { getModule } from '../curriculum'
 import type { ModuleId, PathId, Step } from '../curriculum/types'
 import { goalLine } from '../ui/lessonCard'
 import { useSession } from '../store/session'
-import { ANIA_DISCLAIMER, ANIA_ENABLED, aniaVariables } from './aniaCopy'
+import { ANIA_DISCLAIMER, ANIA_ENABLED, ANIA_PAUSED, aniaVariables } from './aniaCopy'
 import { askAnia, endAnia, setAniaOutputVolume, startAnia, syncAniaStep, useAnia } from './aniaStore'
 
 function useAniaLesson(): void {
@@ -53,7 +53,7 @@ export function useAniaControls() {
   const vrLabel = phase === 'connecting' ? 'Łączenie' : live ? 'Koniec' : 'Ania'
 
   function toggle() {
-    if (!step) return
+    if (!ANIA_ENABLED || !step) return
     if (live || phase === 'connecting') {
       void endAnia()
       return
@@ -62,7 +62,7 @@ export function useAniaControls() {
   }
 
   function ask(question: string) {
-    if (!step) return
+    if (!ANIA_ENABLED || !step) return
     void askAnia(lessonVariables(moduleId, step, path, areaPhase), question)
   }
 
@@ -82,8 +82,36 @@ function lessonVariables(moduleId: ModuleId, step: Step, path: PathId, areaPhase
 }
 
 export function AniaPromptField() {
-  if (!ANIA_ENABLED) return null
+  if (!ANIA_ENABLED) return <AniaPromptPlace />
   return <AniaPromptFieldLive />
+}
+
+function AniaPromptPlace() {
+  return (
+    <form onSubmit={(event) => event.preventDefault()} className="pointer-events-auto mt-2 w-full">
+      <label htmlFor="ania-prompt" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100">
+        Pytanie do Ani
+      </label>
+      <div className="mt-1 flex gap-1.5">
+        <input
+          id="ania-prompt"
+          value=""
+          disabled
+          placeholder="Matematyka i STEM"
+          aria-label="Pytanie do Ani, na razie wyłączone"
+          className="min-h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-[#070b14] px-3 text-sm text-white outline-none placeholder:text-slate-500 disabled:cursor-not-allowed disabled:opacity-70"
+        />
+        <button
+          type="submit"
+          disabled
+          className="min-h-11 shrink-0 rounded-xl bg-cyan-300 px-3 text-sm font-medium text-slate-950 disabled:opacity-50"
+        >
+          Zapytaj
+        </button>
+      </div>
+      <p className="mt-1 text-[11px] leading-snug text-slate-400">{ANIA_PAUSED}</p>
+    </form>
+  )
 }
 
 function AniaPromptFieldLive() {
