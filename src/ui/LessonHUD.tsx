@@ -11,8 +11,7 @@ import { useState } from 'react'
 import { AUTHOR } from '../content/credits'
 import { getModule } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
-import { xrStore } from '../lab/xr'
-import { VR_ENVS, enterWithEnv } from '../lab/vrEnv'
+import { enterWithEnv } from '../lab/vrEnv'
 import { cross, fmt, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { useSession } from '../store/session'
 import { Button } from './Button'
@@ -82,7 +81,6 @@ export function LessonHUD() {
   const areaPhase = useSession((s) => s.areaPhase)
   const touch = useSession((s) => s.touch)
   const vrEnv = useSession((s) => s.vrEnv)
-  const setVrEnv = useSession((s) => s.setVrEnv)
   const skipExamQuestion = useSession((s) => s.skipExamQuestion)
   const verdict = useSession((s) => s.verdict)
   const nudge = useSession((s) => s.nudgeVectorComponent)
@@ -196,23 +194,6 @@ export function LessonHUD() {
                   {muted ? <VolumeX size={16} /> : <Headphones size={16} />}
                 </Button>
               </div>
-              <div className="flex gap-1">
-                {VR_ENVS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setVrEnv(item.id)
-                      if (xrStore.getState().session) void enterWithEnv(item.id).catch(() => undefined)
-                    }}
-                    className={`rounded-lg px-2 py-1 text-[11px] ${
-                      vrEnv === item.id ? 'bg-cyan-400/20 text-cyan-100' : 'text-slate-400 hover:bg-white/10'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
               {vrError && <p className="max-w-[16rem] text-right text-[11px] leading-snug text-amber-200">{vrError}</p>}
             </div>
         </header>
@@ -234,7 +215,9 @@ export function LessonHUD() {
               className={`pointer-events-auto max-w-full rounded-2xl px-3 py-2 text-left ${HUD_PANEL}`}
             >
               <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Cel kroku</span>
-              <span className="block truncate font-serif text-base font-semibold text-white">{goalLine(step, areaPhase)}</span>
+              <span className="block truncate font-serif text-base font-semibold text-white">
+                <IndexedText text={goalLine(step, areaPhase)} />
+              </span>
             </button>
           ) : (
             <article
@@ -267,7 +250,7 @@ export function LessonHUD() {
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100">Cel kroku</p>
                   <p className="mt-0.5 font-serif text-[1.2rem] font-semibold leading-snug text-white">
-                    {goalLine(step, areaPhase)}
+                    <IndexedText text={goalLine(step, areaPhase)} />
                   </p>
                 </div>
                 <VerdictMark />
@@ -278,8 +261,8 @@ export function LessonHUD() {
                   Zaznaczono {touched.length} / {step.goal.ids.length}
                 </p>
               )}
-              <p className="font-serif text-[15px] leading-relaxed text-white">
-                {lessonText(text, formulaNote(step))}
+              <p className="whitespace-pre-line font-serif text-[15px] leading-relaxed text-white">
+                <IndexedText text={lessonText(text, formulaNote(step))} />
               </p>
               {step.scene.lambdaControl && (
                 <label className="mt-2 block text-sm">
@@ -377,14 +360,14 @@ export function LessonHUD() {
                       variant={touched.includes(chip.id) ? 'default' : 'outline'}
                       onClick={() => touch(chip.id)}
                     >
-                      {chip.label}
+                      <IndexedText text={chip.label} />
                     </Button>
                   ))}
                 </div>
               )}
               {feedback && (
                 <p className="mt-2 rounded-xl border border-rose-300/70 bg-rose-950/85 px-2.5 py-1.5 text-sm text-rose-50">
-                  {feedback}
+                  <IndexedText text={feedback} />
                 </p>
               )}
               {step.goal.type === 'quiz' && (
@@ -396,7 +379,7 @@ export function LessonHUD() {
                       className="h-auto whitespace-pre-line px-2 py-2 text-left text-xs leading-snug"
                       onClick={() => answerQuiz(i)}
                     >
-                      {opt}
+                      <IndexedText text={opt} />
                     </Button>
                   ))}
                 </div>
