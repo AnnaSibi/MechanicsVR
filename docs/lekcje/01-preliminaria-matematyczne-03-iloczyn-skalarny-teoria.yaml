@@ -8,7 +8,11 @@ subtitle: "Iloczyn skalarny"
 color: "#ff8ad4"
 dzial: I. Preliminaria matematyczne
 blurb: "Od tablicy dziewięciu iloczynów do jednej liczby: ślad, kąt, rzut i praca."
-konsultacjeStudenckie: "Maria Bogusz"
+konsultacjeStudenckie:
+  - imie: Maria Bogusz
+  - imie: Ważny Wiktor
+  - imie: Żmijewska Małgorzata
+  - imie: Valellis Mateusz
 kroki:
   - id: 3.1.01
     section: 3.1 Iloczyn tensorowy
@@ -50,7 +54,7 @@ kroki:
         aId: ta
         bId: tb
         highlight: axbx
-      formula: "aₓ bₓ = 8, reszta = 0"
+      formula: "aₓ bₓ = 8"
     goal:
       type: continue
   - id: 3.1.02
@@ -136,7 +140,7 @@ kroki:
         aId: ta
         bId: tb
         highlight: off
-      formula: "przekątna 1, 4, 9"
+      formula: "aᵧ b_z = 6"
     goal:
       type: continue
   - id: 3.1.04
@@ -319,7 +323,7 @@ kroki:
         aId: ta
         bId: tb
         highlight: off
-      formula: "przekątna: tylko a_z b_z = 2"
+      formula: "a_z b_z = 2"
     goal:
       type: continue
   - id: 3.1.08
@@ -366,7 +370,7 @@ kroki:
         aId: ta
         bId: tb
         highlight: off
-      formula: "wiersz z aᵢ, kolumna z bⱼ"
+      formula: "(a⊗b)ᵢⱼ = aᵢ bⱼ"
     goal:
       type: continue
     celebrate: true
@@ -421,7 +425,7 @@ kroki:
         visible: true
         aId: ta
         bId: tb
-      formula: oszacuj wielkość całej kratki
+      formula: ""
     goal:
       type: quiz
       options:
@@ -481,7 +485,7 @@ kroki:
         visible: true
         aId: ta
         bId: tb
-      formula: oszacuj wielkość całej kratki
+      formula: ""
     goal:
       type: quiz
       options:
@@ -541,7 +545,7 @@ kroki:
         visible: true
         aId: ta
         bId: tb
-      formula: oszacuj wielkość całej kratki
+      formula: ""
     goal:
       type: quiz
       options:
@@ -656,7 +660,6 @@ kroki:
         aId: ta
         bId: tb
         normalized: true
-      normalizeToggle: true
     goal:
       type: continue
   - id: 3.2.04
@@ -715,7 +718,6 @@ kroki:
         normalized: true
         highlight: diag
       angleControl: true
-      normalizeToggle: true
     goal:
       type: orientation
       mode: perpendicular
@@ -773,7 +775,6 @@ kroki:
         bId: tb
         normalized: true
         highlight: diag
-      normalizeToggle: true
     goal:
       type: continue
   - id: 3.3.01
@@ -1158,7 +1159,7 @@ kroki:
           color: "#66f0ff"
           label: b
       snaps: []
-      formula: płaszczyzna ⊥ a
+      formula: ""
       showScalar: true
     goal:
       type: continue
@@ -1228,7 +1229,7 @@ kroki:
     mode: goal
     narration:
       A: "Dwie strzałki z jednego punktu rysują kartkę i na niej kąt. Suwakiem zmieniaj go. Ostry daje plus, prosty zero, rozwarty minus. Ustaw 60 stopni."
-      B: "Dwa wektory zaczepione w jednym punkcie wyznaczają płaszczyznę i w niej mierzymy kąt alfa. Im mniejszy kąt, tym większe a·b. Kąt ostry daje plus, prosty zero, rozwarty minus. Ustaw suwak z powrotem na 60°."
+      B: "Dwa wektory zaczepione w jednym punkcie wyznaczają płaszczyznę i w niej mierzymy kąt α. Im mniejszy kąt, tym większe a·b. Kąt ostry daje plus, prosty zero, rozwarty minus. Ustaw suwak z powrotem na 60°."
       C: "Dwa wektory z jednego punktu wyznaczają płaszczyznę, a w niej kąt alfa. Ślad a⊗b maleje, gdy kąt rośnie: dodatni przy ostrym, zero przy prostym, ujemny przy rozwartym. Ustaw 60°."
     scene:
       dim: 3
@@ -1271,7 +1272,7 @@ kroki:
           grabAnchor: tip
       snaps: []
       angleControl: true
-      formula: α ostry → a·b > 0;   α = 90° → 0;   α rozwarty → < 0
+      formula: "α < 90° → a·b > 0;   α = 90° → 0;   α > 90° → a·b < 0"
       showScalar: true
     goal:
       type: angle
@@ -1282,9 +1283,9 @@ kroki:
     title: Rzut na kierunek
     mode: goal
     narration:
-      A: "Pomnóż cosinus kąta przez długość niebieskiej. Zielona kreska to jej cień na złotą. Przy kącie prostym cień znika, przy rozwartym pada do tyłu. Ustaw 120 stopni."
-      B: "Jeżeli pomnożymy cosinus alfa przez długość b, dostaniemy rzut b na kierunek wersora a. Iloczyn skalarny b i tego wersora jest długością cienia. Przy kącie prostym cienia nie ma i wynik jest zerem. Przy rozwartym cień pada na drugą stronę i wynik jest ujemny. Ustaw 120°."
-      C: "â·b = |b| cos α jest długością cienia b na kierunku wersora a i zgadza się ze śladem, gdy a jest wersorem. Przy 90° cień znika, â·b = 0. Przy kącie rozwartym cień pada na drugą stronę. Ustaw 120°."
+      A: "Pomnóż kosinus kąta przez długość niebieskiej. Zielona kreska to jej cień na złotą. Przy kącie prostym cień znika, przy rozwartym pada do tyłu. Ustaw kąt 120°."
+      B: "Jeżeli pomnożymy kosinus α przez długość b, dostaniemy rzut b na kierunek wersora a. Iloczyn skalarny b i tego wersora jest długością cienia. Przy kącie prostym cienia nie ma i wynik jest zerem. Przy rozwartym cień pada na drugą stronę i wynik jest ujemny. Ustaw kąt 120°."
+      C: "â·b = |b| cos α jest długością cienia b na kierunku wersora a i zgadza się ze śladem, gdy a jest wersorem. Przy 90° cień znika, â·b = 0. Przy kącie rozwartym cień pada na drugą stronę. Ustaw kąt 120°."
     scene:
       dim: 3
       axisRange: 4
@@ -1350,8 +1351,8 @@ kroki:
     mode: explore
     narration:
       A: "Tę samą liczbę daje też kąt. Długości są równe pierwiastkowi z 18, iloczyn wynosi 9, więc kąt ma 60 stopni."
-      B: "Rzut razy długość a daje a·b = |a| |b| cos α. Tu a = (3, 3, 0), b = (3, 0, 3), a·b = 9, a |a| = |b| = √18. Stąd 18 cos α = 9 i cos α = 1/2, więc α = 60°. Gdy skrócimy obie strzałki do wersorów, ślad staje się samym cosinusem."
-      C: "a·b = |a| |b| cos α liczy tę samą liczbę co ślad a⊗b. |a| = |b| = √18 i a·b = 9, więc 18 cos α = 9 i cos α = 1/2. Gdy wektory skurczymy do wersorów, ślad staje się czystym cosinusem: cos α = â·b̂ = tr(â⊗b̂)."
+      B: "Iloczyn rzutu i długości a daje a·b = |a| |b| cos α. Tu a = (3, 3, 0), b = (3, 0, 3), a·b = 9, a |a| = |b| = √18. Stąd 18 cos α = 9 i cos α = 1/2, więc α = 60°. Gdy skrócimy obie strzałki do wersorów, ślad staje się samym kosinusem."
+      C: "a·b = |a| |b| cos α liczy tę samą liczbę co ślad a⊗b. |a| = |b| = √18 i a·b = 9, więc 18 cos α = 9 i cos α = 1/2. Gdy wektory skurczymy do wersorów, ślad staje się czystym kosinusem: cos α = â·b̂ = tr(â⊗b̂)."
     scene:
       dim: 3
       axisRange: 4
@@ -1405,7 +1406,7 @@ kroki:
     mode: explore
     narration:
       A: "Jedna liczba mówi, na ile dwie strzałki wskazują ten sam kierunek. Gdy są siłą i drogą, nazywamy ją pracą."
-      B: "Zaczęliśmy od przekątnej, potem był wzór ze składowych, a na końcu cosinus. Wszystkie dają tę samą liczbę. Dla siły i drogi nazywamy ją pracą: zależy od zgodności siły i przesunięcia. Tym samym wzorem szukamy kąta. Zawsze pytamy o kolinearność, czyli na ile wektory wskazują ten sam kierunek."
+      B: "Zaczęliśmy od przekątnej, potem był wzór ze składowych, a na końcu kosinus. Wszystkie dają tę samą liczbę. Dla siły i drogi nazywamy ją pracą. Zależy ona od zgodności siły i przesunięcia. Tym samym wzorem szukamy kąta. Zawsze pytamy o kolinearność, czyli na ile wektory wskazują ten sam kierunek."
       C: "Zaczęliśmy od przekątnej iloczynu tensorowego a⊗b, potem był wzór współrzędnościowy, a na końcu trygonometria. Ślad, suma aᵢ bᵢ oraz |a| |b| cos α dają tę samą liczbę. Dla siły i drogi jest nią praca. We wszystkich przypadkach pytamy o kolinearność."
     scene:
       dim: 3

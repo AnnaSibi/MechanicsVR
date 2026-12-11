@@ -25,7 +25,7 @@ Pole `id` wewnątrz YAML zostaje identyfikatorem sali. Od niego zależą banki w
 
 Na ekranie krok ma numer swojej pozycji na liście lekcji: „Krok N”. Ten sam N jest na liście w menu i w nazwie pliku lektora `NNN.mp3`. Zestawienie modułów 1–5: [numeracja-krokow-1-5.md](../numeracja-krokow-1-5.md).
 
-Pole `konsultacjeStudenckie` jest slotem konsultacji studenckich. Przy lekcjach 01–05 preliminariów matematycznych stoi Maria Bogusz. Przy pozostałych lekcjach pole jest puste i kafelek tej linii nie pokazuje.
+Pole `konsultacjeStudenckie` jest slotem konsultacji studenckich. Przy lekcjach 01–05 preliminariów matematycznych stoi Maria Bogusz, a przy lekcjach 01–04 dopisani są studenci, którzy te moduły opracowywali. Przy pozostałych lekcjach pole jest puste i kafelek tej linii nie pokazuje.
 
 Napis jest jedną osobą, bez notatki:
 
@@ -48,10 +48,10 @@ Wykaz lekcji matematyki, fizyki i statyki ma w pliku ćwiczeń co najmniej 12 kr
 
 | Dokument | RR | Rozdział | LL | Lekcja | Konsultacje studenckie |
 |---|---|---|---|---|---|
-| `01-preliminaria-matematyczne-01-wektor-w-2d` | 01 | preliminaria-matematyczne | 01 | wektor-w-2d | Maria Bogusz |
-| `01-preliminaria-matematyczne-02-wektor-w-3d` | 01 | preliminaria-matematyczne | 02 | wektor-w-3d | Maria Bogusz |
-| `01-preliminaria-matematyczne-03-iloczyn-skalarny` | 01 | preliminaria-matematyczne | 03 | iloczyn-skalarny | Maria Bogusz |
-| `01-preliminaria-matematyczne-04-iloczyn-wektorowy` | 01 | preliminaria-matematyczne | 04 | iloczyn-wektorowy | Maria Bogusz |
+| `01-preliminaria-matematyczne-01-wektor-w-2d` | 01 | preliminaria-matematyczne | 01 | wektor-w-2d | Maria Bogusz, N.S. |
+| `01-preliminaria-matematyczne-02-wektor-w-3d` | 01 | preliminaria-matematyczne | 02 | wektor-w-3d | Maria Bogusz, Ważny Wiktor, N.S. |
+| `01-preliminaria-matematyczne-03-iloczyn-skalarny` | 01 | preliminaria-matematyczne | 03 | iloczyn-skalarny | Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz |
+| `01-preliminaria-matematyczne-04-iloczyn-wektorowy` | 01 | preliminaria-matematyczne | 04 | iloczyn-wektorowy | Maria Bogusz, Uziembło Kacper, Końka Tomasz |
 | `01-preliminaria-matematyczne-05-iloczyn-mieszany` | 01 | preliminaria-matematyczne | 05 | iloczyn-mieszany | Maria Bogusz |
 | `01-preliminaria-matematyczne-06-skalar-wektor-tensor` | 01 | preliminaria-matematyczne | 06 | skalar-wektor-tensor |  |
 | `01-preliminaria-matematyczne-07-pole-skalarne-i-wektorowe` | 01 | preliminaria-matematyczne | 07 | pole-skalarne-i-wektorowe |  |

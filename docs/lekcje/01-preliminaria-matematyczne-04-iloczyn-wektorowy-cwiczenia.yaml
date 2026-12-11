@@ -1331,7 +1331,7 @@ kroki:
     narration:
       A: Iloczyn wektorowy dwóch przemieszczeń daje pole. Jakiego typu wielkością jest
         sam wynik a × b?
-      B: a × b jest wektorem. Wskaż typ.
+      B: a × b jest iloczynem wektorowym. Wskaż typ.
       C: Wynik ma zwrot i długość równą polu. Wskaż typ.
     scene:
       dim: 3
@@ -1386,15 +1386,15 @@ kroki:
       board:
         id: board
         title: Jednostka pola
-        text: a × b jest wektorem. Wskaż typ.
+        text: a × b jest iloczynem wektorowym. Wskaż typ.
       parallelogram: *a1
       hideReadouts: true
     wrongText: Pole jest długością tej strzałki, a zwrot daje prawa dłoń.
-    expectedText: wektor
+    expectedText: iloczyn wektorowy
     goal:
       type: quiz
       options:
-        - wektor
+        - iloczyn wektorowy
         - liczba bez zwrotu
         - kąt
         - masa
