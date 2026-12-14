@@ -6,7 +6,7 @@ Numer **N** w nagłówku („Krok N / …”) i na liście w menu jest tym samym
 
 Identyfikator w YAML zostaje kluczem technicznym. Na ekranie widać numer kroku.
 
-Każdy krok modułów 1–5 na ścieżce B ma plik lektora o tym samym numerze.
+Tabela wskazuje kroki, w których aplikacja korzysta z syntezy aktualnego tekstu do czasu podmiany nagrania.
 
 ## Moduł 1 · lekcja, ścieżka B
 
@@ -200,12 +200,12 @@ Każdy krok modułów 1–5 na ścieżce B ma plik lektora o tym samym numerze.
 | 11 | `4.1.05` | Biwektor a∧b i strzałka a×b | `011.mp3` |
 | 12 | `4.2.01` | Pole i długość — pokaz | `012.mp3` |
 | 13 | `4.2.02` | Pole i długość — manipulacja | `013.mp3` |
-| 14 | `4.2.03` | Duże pole i pole bliskie zeru | `014.mp3` |
+| 14 | `4.2.03` | Duże pole i pole bliskie zeru | synteza tekstu (docelowo `014.mp3`) |
 | 15 | `4.2.04` | Orientacja biwektora | `015.mp3` |
 | 16 | `4.3.01` | Trzy składowe płaszczyzny | `016.mp3` |
-| 17 | `4.3.02` | Trzy ściany, trzy wyznaczniki | `017.mp3` |
+| 17 | `4.3.02` | Trzy ściany, trzy wyznaczniki | synteza tekstu (docelowo `017.mp3`) |
 | 18 | `4.3.03` | Składowa X z cienia YZ | `018.mp3` |
-| 19 | `4.3.04` | Składowa Y z cienia XZ | `019.mp3` |
+| 19 | `4.3.04` | Składowa Y z cienia XZ | synteza tekstu (docelowo `019.mp3`) |
 | 20 | `4.3.05` | Składowa Z z cienia XY | `020.mp3` |
 | 21 | `4.3.06` | Trzy strzałki składowe | `021.mp3` |
 | 22 | `4.3.07` | Wskaż źródło składowych | `022.mp3` |

@@ -1,6 +1,6 @@
-/** Nagrania ścieżki B w lekcji modułu 4, od suwaka 4.0.01 do 4.c.12. */
+/** Mapowanie ścieżki B w module 4. Wartość null uruchamia syntezę bieżącego tekstu. */
 import { publicUrl } from '../lib/publicUrl'
-const CLIPS: readonly (readonly [string, string])[] = [
+const CLIPS: readonly (readonly [string, string | null])[] = [
   ['4.0.01', '001'],
   ['4.0.02', '002'],
   ['4.0.03', '003'],
@@ -14,12 +14,12 @@ const CLIPS: readonly (readonly [string, string])[] = [
   ['4.1.05', '011'],
   ['4.2.01', '012'],
   ['4.2.02', '013'],
-  ['4.2.03', '014'],
+  ['4.2.03', null],
   ['4.2.04', '015'],
   ['4.3.01', '016'],
-  ['4.3.02', '017'],
+  ['4.3.02', null],
   ['4.3.03', '018'],
-  ['4.3.04', '019'],
+  ['4.3.04', null],
   ['4.3.05', '020'],
   ['4.3.06', '021'],
   ['4.3.07', '022'],
