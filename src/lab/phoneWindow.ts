@@ -87,11 +87,11 @@ export function lookQuaternion(
   return out.setFromRotationMatrix(look)
 }
 
-/** Przesunięcie, po którym bieżąca poza telefonu patrzy w zadany kadr. */
+/** Obrót z układu odniesienia czujnika do układu sceny po wyśrodkowaniu. */
 export function offsetToMatch(device: Quaternion, desired: Quaternion, out = new Quaternion()): Quaternion {
-  return out.copy(device).invert().multiply(desired)
+  return out.copy(device).invert().premultiply(desired)
 }
 
 export function applyWindow(device: Quaternion, offset: Quaternion, out = new Quaternion()): Quaternion {
-  return out.copy(device).multiply(offset)
+  return out.copy(device).premultiply(offset)
 }
