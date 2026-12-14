@@ -1,0 +1,22 @@
+{
+  "name": "MechanicsVR — laboratorium mechaniki ogólnej",
+  "short_name": "MechanicsVR",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    {
+      "src": "icons/mechanicsvr-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/mechanicsvr-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
