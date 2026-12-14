@@ -151,6 +151,19 @@ export function LessonHUD() {
     path === 'A' ? 'Włącz lustrzane odbicie kratki' : path === 'B' ? 'Włącz różnicę tabel (kolejność a, b)' : 'Włącz antysymetrię a⊗b − b⊗a'
   const normalizeLabel = path === 'A' ? 'Wyrównaj kolory kratki' : path === 'B' ? 'Normalizacja tabeli' : 'Normalizacja Frobeniusa'
 
+  const goal = goalLine(step, areaPhase)
+  const stepGoal = (
+    <div className="mb-2 flex items-start gap-2.5 rounded-xl border border-cyan-200/80 bg-[#083344] px-3 py-2.5">
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100">Cel kroku</p>
+        <p className="mt-0.5 font-serif text-[1.2rem] font-semibold leading-snug text-white">
+          <IndexedText text={goal} />
+        </p>
+      </div>
+      <VerdictMark />
+    </div>
+  )
+
   return (
     <>
       <div className={`pointer-events-none absolute inset-0 z-10 ${phone ? 'p-2 pt-[max(0.5rem,env(safe-area-inset-top))]' : 'p-3 sm:p-4'}`}>
@@ -223,7 +236,7 @@ export function LessonHUD() {
               <button type="button" onClick={() => setTaskOpen(true)} className="w-full text-left">
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-100">Cel kroku</span>
                 <span className="block truncate font-serif text-base font-semibold text-white">
-                  <IndexedText text={goalLine(step, areaPhase)} />
+                  <IndexedText text={goal} />
                 </span>
               </button>
               <AniaPromptField />
@@ -264,17 +277,10 @@ export function LessonHUD() {
               <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-white/15">
                 <div className="h-full rounded-full bg-cyan-300" style={{ width: `${(current / total) * 100}%` }} />
               </div>
-              <div className="mb-2 flex items-start gap-2.5 rounded-xl border border-cyan-200/80 bg-[#083344] px-3 py-2.5">
-                <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100">Cel kroku</p>
-                  <p className="mt-0.5 font-serif text-[1.2rem] font-semibold leading-snug text-white">
-                    <IndexedText text={goalLine(step, areaPhase)} />
-                  </p>
-                </div>
-                <VerdictMark />
-              </div>
-              <AniaPromptField />
-              <div className="min-h-0 flex-1 overflow-y-auto hud-scroll pr-1">
+              {!phone && stepGoal}
+              {!phone && <AniaPromptField />}
+              <div key={phone ? step.id : undefined} className="min-h-0 flex-1 overflow-y-auto hud-scroll pr-1">
+              {phone && stepGoal}
               {step.goal.type === 'touch-all' && (
                 <p className="mb-2 text-xs text-slate-300">
                   Zaznaczono {touched.length} / {step.goal.ids.length}
@@ -456,6 +462,7 @@ export function LessonHUD() {
                   )
                 )}
               </div>
+              {phone && <AniaPromptField />}
               </div>
               {!phone && <button
                 type="button"
