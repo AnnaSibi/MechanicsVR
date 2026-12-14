@@ -51,6 +51,21 @@ describe('okno orientacji telefonu', () => {
     expect(forward.dot(toward)).toBeCloseTo(1, 5)
   })
 
+  it('utrzymuje środek kadru przy obrocie telefonu wokół osi patrzenia', () => {
+    const device = deviceQuaternion(0, 90, 0, 0)
+    const centered = lookQuaternion(PHONE_EYE[3], PHONE_TARGET)
+    const offset = offsetToMatch(device, centered)
+    const rollAngle = Math.PI / 6
+    const roll = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), rollAngle)
+    const rolledDevice = device.clone().multiply(roll)
+    const rolledView = applyWindow(rolledDevice, offset)
+    const centeredDirection = new Vector3(0, 0, -1).applyQuaternion(centered)
+    const rolledDirection = new Vector3(0, 0, -1).applyQuaternion(rolledView)
+
+    expect(rolledDirection.angleTo(centeredDirection)).toBeCloseTo(0, 5)
+    expect(rolledView.angleTo(centered)).toBeCloseTo(rollAngle, 5)
+  })
+
   it('kolejne wyśrodkowanie po obrocie znowu celuje w środek', () => {
     const eye = PHONE_EYE[2]
     const desired = lookQuaternion(eye, PHONE_TARGET)
