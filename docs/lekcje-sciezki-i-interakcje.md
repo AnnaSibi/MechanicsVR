@@ -5508,7 +5508,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | a⊗b − b⊗a  jest antysymetryczna |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -5672,7 +5672,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Długość iloczynu zależy od kąta: |a×b| = |a| |b| sinθ. Jest największa przy kącie prostym, a znika przy 0° i 180°. Ustaw ekstremum.
+> Długość iloczynu zależy od kąta: |a×b| = |a| |b| sinθ. Jest największa przy kącie prostym, a znika przy 0° i 180°. Ustaw wektory tak, aby ich iloczyn wektorowy był największy, a potem równy 0.
 
 **C — student+ (tom)**
 
@@ -5761,15 +5761,27 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Obok każdego cienia leży kratka dwa na dwa. Liczba pod kratką jest polem tego cienia. Trzy pola dają trzy liczby wystającej strzałki, a wynikiem jest strzałka, nie liczba.
+> Trzy kratki liczą trzy liczby strzałki.
+> Osie idą w kółko, jak karuzela.
+> X, potem Y, potem Z, i znowu X.
+> Przy każdej kratce zostawiamy znak plus.
+> 
 
 **B — student (TTS v4.0)**
 
-> Obok każdego cienia leży minor 2×2 ze składowych a i b, w symbolach i w liczbach. Wyznacznik tej kratki jest zorientowanym polem cienia, a trzy pola są składowymi a×b. Wynikiem jest wektor, nie liczba.
+> Składowa x bierze kolumny Y i Z.
+> Składowa y bierze kolumny Z i X.
+> Składowa z bierze kolumny X i Y.
+> Każdy wyznacznik stoi ze znakiem plus.
+> 
 
 **C — student+ (tom)**
 
-> Pole każdego z tych cieni opisane jest komórką macierzy antysymetrycznej. Obok cienia widać też minor 2×2 — symbole i wartości składowych. Wyznacznik tej macierzy jest zorientowanym polem cienia na ścianie YZ, XZ albo XY.
+> Kolejność kolumn jest cyklem x, y, z.
+> To trzy parzyste permutacje wskaźników.
+> Każda dostaje znak plus.
+> Resztę znaku tłumaczy krok o składowej y.
+> 
 
 _Korekta (A / B / C / interakcja):_
 
@@ -5818,20 +5830,43 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | (a×b)ᵧ = a_zbₓ − aₓb_z = −2 |
+| Wzór na tablicy | (a×b)_y = +(a_z b_x − a_x b_z) = −2 |
 | Po błędzie | — |
 
 **A — młodzież**
 
-> Na zielonej ścianie XZ kratka liczy 2, a pole cienia bierze znak przeciwny: minus 2. To druga liczba strzałki.
+> Karuzela osi kręci się w jedną stronę.
+> Po X jest Y. Po Y jest Z. Po Z wracamy do X.
+> Przy Y bierzemy więc Z, a potem X.
+> Gdyby wziąć X, a potem Z, karuzela kręciłaby się wstecz.
+> Zamiana tych dwóch kolumn odwraca znak kratki.
+> Minus znika.
+> Zostaje plus, a liczba jest ta sama.
+> 
 
 **B — student (TTS v4.0)**
 
-> Ściana XZ. Minor ze składowych X i Z ma wyznacznik aₓb_z − a_zbₓ = 2. Para osi X, Z patrzy przeciwnie do osi Y, więc pole cienia i (a×b)ᵧ są równe −det, czyli −2.
+> Rozwinięcie Laplace'a przy j ma znak (−1) do potęgi 1+2.
+> To jest −1.
+> Minor kolumn X i Z stałby więc z minusem.
+> Zamiana dwóch kolumn zmienia znak wyznacznika.
+> Po zamianie zostaje minor kolumn Z i X.
+> Przed nim stoi plus.
+> (a×b)_y = a_z b_x − a_x b_z.
+> Wynik liczbowy się nie zmienia.
+> 
 
 **C — student+ (tom)**
 
-> Teraz ściana XZ. Bierzemy składowe X i Z obu wektorów i tak samo liczymy wyznacznik aₓb_z − a_zbₓ = 2. Zorientowane pole rzutu liczymy względem osi Y, która ma zwrot przeciwny do tej pary osi, dlatego pole cienia i składowa (a×b)ᵧ wynoszą −2.
+> Składowa to suma ε_ijk a_j b_k.
+> Symbol Leviego-Civity ε_ijk jest równy 1 dla parzystej permutacji, a −1 dla nieparzystej.
+> Cykl 2, 3, 1 jest parzysty, więc przy y stoi plus.
+> Permutacja 1, 3, 2 jest nieparzysta.
+> Dlatego i×k = −j, a k×i = +j.
+> Zamiana kolumn X i Z jest tą transpozycją.
+> Minor |a_z a_x; b_z b_x| stoi ze znakiem plus.
+> Układ jest prawoskrętny.
+> 
 
 _Korekta (A / B / C / interakcja):_
 

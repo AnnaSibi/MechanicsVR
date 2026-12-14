@@ -34,8 +34,8 @@ describe('karta lekcji', () => {
       goal: { type: 'snap', objectId: 'b', zoneId: 'z' },
       goalLabel: 'przeciągnij koniec wektora do zaznaczonego punktu',
     } as Pick<Step, 'goal' | 'goalLabel'>
-    expect(goalLine(drag)).toBe('przeciągnij koniec wektora do zaznaczonego punktu')
-    expect(goalLine({ goal: { type: 'touch', id: 'origin' } })).toBe('dotknij wskazany obiekt')
+    expect(goalLine(drag)).toBe('Przeciągnij koniec wektora do zaznaczonego punktu.')
+    expect(goalLine({ goal: { type: 'touch', id: 'origin' } })).toBe('Dotknij wskazany obiekt.')
   })
 
   it('niebieska ramka trzyma równanie, a złotej tablicy quizu nie pokazuje', () => {

@@ -22,7 +22,7 @@ export function speakPolish(text: string, onEnd?: () => void): void {
     return
   }
   window.speechSynthesis.cancel()
-  const u = new SpeechSynthesisUtterance(text)
+  const u = new SpeechSynthesisUtterance(text.replace(/_([A-Za-z]+)/g, ' $1'))
   u.lang = 'pl-PL'
   u.rate = 1.02
   u.pitch = 1

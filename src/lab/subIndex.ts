@@ -1,11 +1,15 @@
 export type IndexRun = { text: string; sub: boolean }
 
+export function hasAxisSubscript(text: string): boolean {
+  return /_[A-Za-z]/.test(text)
+}
+
 export type PlacedRun = IndexRun & { center: number; size: number }
 
-/** `a_z` i `(a×b)_z` na osobne znaki, żeby z było indeksem, nie podkreśleniem. */
+/** `a_z`, `a_x` i `ε_ijk` na indeks dolny, bez podkreślenia. */
 export function splitSubscripts(text: string): IndexRun[] {
   const runs: IndexRun[] = []
-  const re = /_([A-Za-z])/g
+  const re = /_([A-Za-z]+)/g
   let last = 0
   for (const match of text.matchAll(re)) {
     const index = match.index ?? 0

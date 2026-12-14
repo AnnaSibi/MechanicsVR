@@ -64,7 +64,7 @@ function ex42(rng: Rng) {
       r3({
         vectors: [
           arrow('r', r, C_R, { label: 'r = a×b' }),
-          arrow('known', known, missing === 'a' ? C_B : C_A, { label: missing === 'a' ? 'b' : 'a' }),
+          arrow(missing === 'a' ? 'b' : 'a', known, missing === 'a' ? C_B : C_A, { label: missing === 'a' ? 'b' : 'a' }),
           ...pool.map((p, i) => arrow(`c${i}`, p, C_K, { label: `k${i + 1}` })),
         ],
         rightHand: true,

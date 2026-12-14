@@ -6,8 +6,11 @@ import { modulesByChapter, START_CHAPTER_ID } from '../curriculum/chapters'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
 import { primeVoices } from '../lib/speech'
 import { publicUrl } from '../lib/publicUrl'
+import { VR_ENVS } from '../lab/vrEnv'
 import { useSession } from '../store/session'
 import { Button } from './Button'
+import { PhoneControls } from './PhoneControls'
+import { usePhoneView } from './usePhoneView'
 import { VolumeSlider } from './VolumeSlider'
 
 const PreviewCanvas = lazy(() => import('../lab/PreviewCanvas').then((m) => ({ default: m.PreviewCanvas })))
@@ -22,6 +25,11 @@ export function Home() {
   const enterExam = useSession((s) => s.enterExam)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
+  const vrEnv = useSession((s) => s.vrEnv)
+  const setVrEnv = useSession((s) => s.setVrEnv)
+  const viewChoice = useSession((s) => s.viewChoice)
+  const setViewChoice = useSession((s) => s.setViewChoice)
+  const phone = usePhoneView()
   const [questUrls, setQuestUrls] = useState<string[]>([])
   const [previewReady, setPreviewReady] = useState(false)
   const [chapterId, setChapterId] = useState(
@@ -53,18 +61,18 @@ export function Home() {
   return (
     <div className="relative h-dvh overflow-hidden bg-[#070b14] text-slate-100">
       <div className="pointer-events-none absolute inset-0 opacity-80">
-        {previewReady ? (
+        {phone || !previewReady ? (
+          <div className="h-full w-full bg-[#070b14]" />
+        ) : (
           <Suspense fallback={<div className="h-full w-full bg-[#070b14]" />}>
             <PreviewCanvas />
           </Suspense>
-        ) : (
-          <div className="h-full w-full bg-[#070b14]" />
         )}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/88 to-[#070b14]/35" />
       <div className="relative z-10 flex h-full flex-col overflow-y-auto px-5 py-6 sm:px-10">
-        <header className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-[12rem] flex-1">
             <h1 className="truncate font-serif text-3xl tracking-tight text-white sm:text-5xl">{APP_NAME}</h1>
             <p className="mt-1 truncate text-sm text-slate-100 sm:text-base">Autor: {AUTHOR}</p>
           </div>
@@ -80,6 +88,41 @@ export function Home() {
             </Button>
           </div>
         </header>
+
+        <section className="mt-5 max-w-xl">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Widok</h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Na telefonie obrót i pochylenie ekranu obracają scenę, jak okno na salę. Pulpit i Quest zostają przy
+            dotychczasowym sterowaniu.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Widok">
+            {(
+              [
+                ['auto', 'Automatycznie'],
+                ['desktop', 'Pulpit'],
+                ['phone', 'Telefon'],
+              ] as const
+            ).map(([id, label]) => {
+              const active = viewChoice === id
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setViewChoice(id)}
+                  className={`min-h-11 rounded-full border px-4 py-2 text-sm transition ${
+                    active
+                      ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
+                      : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/30'
+                  }`}
+                  aria-pressed={active}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+          {phone && <PhoneControls className="mt-3" />}
+        </section>
 
         <nav className="mt-5 flex max-w-3xl flex-wrap gap-2" aria-label="Działy kursu">
           {CHAPTERS.map((item) => {
@@ -166,6 +209,34 @@ export function Home() {
           </p>
         </aside>
 
+        <section className="mt-8 max-w-xl">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Otoczenie sceny</h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Czarne, AR albo bajka. Wybór zostaje na lekcję i nie zasłania widoku.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Otoczenie sceny">
+            {VR_ENVS.map((item) => {
+              const label = item.id === 'passthrough' ? 'AR' : item.id === 'story' ? 'Bajka' : 'Czarne'
+              const active = vrEnv === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setVrEnv(item.id)}
+                  className={`rounded-full border px-4 py-2 text-sm transition ${
+                    active
+                      ? 'border-cyan-300/70 bg-cyan-300/15 text-white'
+                      : 'border-white/15 bg-white/5 text-slate-300 hover:border-white/30'
+                  }`}
+                  aria-pressed={active}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+        </section>
+
         <section className="mt-8">
           <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Wybierz ścieżkę narracji</h2>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
@@ -215,7 +286,7 @@ export function Home() {
               w Meta Browser i naciśnij <strong className="text-slate-300">Wejdź do VR</strong>. Na stronie
               opublikowanej certyfikat jest już zaufany. Przy lokalnym serwerze deweloperskim zaakceptuj
               ostrzeżenie o certyfikacie. Lasery kontrolerów, chwyt wektorów i panel lekcji A/B/C są w scenie
-              3D. Panel chwytasz za górną krawędź. Otoczenie: Czarne, Pokój (passthrough) albo Bajka.
+              3D. Panel chwytasz za górną krawędź. Otoczenie wybierasz na tym ekranie: Czarne, AR albo Bajka.
             </p>
             {questUrls.length > 0 && (
               <p className="text-cyan-200/90">

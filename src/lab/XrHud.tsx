@@ -2,6 +2,8 @@ import { Text } from '@react-three/drei'
 import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
+import { ANIA_DISCLAIMER, ANIA_ENABLED, ANIA_PAUSED } from '../assistant/aniaCopy'
+import { useAniaControls } from '../assistant/AniaDock'
 import { AUTHOR } from '../content/credits'
 import { getModule, PATHS } from '../curriculum'
 import { PERMUTATIONS } from '../curriculum/permutations'
@@ -23,7 +25,9 @@ import {
 } from './hudLayout'
 import { toVec3, yawTowardXZ } from './math3'
 import { nudgeLambda } from './lambdaStep'
-import { DEFAULT_HUD_POS, DEFAULT_HUD_SCALE, HUD_PANEL_H, HUD_PANEL_W, VR_ENVS, enterWithEnv } from './vrEnv'
+import { DEFAULT_HUD_POS, DEFAULT_HUD_SCALE, HUD_PANEL_H, HUD_PANEL_W } from './vrEnv'
+import { AxisGlyphs } from './AxisGlyphs'
+import { hasAxisSubscript } from './subIndex'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpGroups.ts'
 import { tripleCard } from '../lib/tripleCard'
@@ -126,8 +130,6 @@ export function XrHud() {
   const exerciseStarts = useSession((s) => s.exerciseStarts)
   const verdict = useSession((s) => s.verdict)
   const [listOpen, setListOpen] = useState(false)
-  const vrEnv = useSession((s) => s.vrEnv)
-  const setVrEnv = useSession((s) => s.setVrEnv)
   const path = useSession((s) => s.path)
   const setPath = useSession((s) => s.setPath)
   const moduleId = useSession((s) => s.moduleId)
@@ -162,6 +164,7 @@ export function XrHud() {
   const touch = useSession((s) => s.touch)
   const skipExamQuestion = useSession((s) => s.skipExamQuestion)
   const step = steps[stepIndex]
+  const ania = useAniaControls()
   if (!step) return null
 
   const text = lessonText(step.narration[path], formulaNote(step))
@@ -264,7 +267,6 @@ export function XrHud() {
   const goalY = layout.goal.y
   const goalH = layout.goal.h
   const navY = layout.nav.y
-  const envY = layout.env.y
   const exitY = layout.exit.y
   const badge = verdictBadgeCenter(goalY)
   const goalLineText = goalLine(step, areaPhase)
@@ -564,23 +566,6 @@ export function XrHud() {
         )}
       </group>
 
-      <group position={[0, envY, 0.02]}>
-        {VR_ENVS.map((item, i) => (
-          <XrBtn
-            key={item.id}
-            position={[(i - 1) * 0.38, 0, 0]}
-            w={0.34}
-            h={0.1}
-            label={item.label}
-            active={vrEnv === item.id}
-            onClick={() => {
-              setVrEnv(item.id)
-              void enterWithEnv(item.id).catch(() => undefined)
-            }}
-          />
-        ))}
-      </group>
-
       <group position={[0, exitY, 0.02]}>
         <XrBtn position={[-0.5, 0, 0]} w={0.16} h={0.11} label="−" onClick={() => setVolume(volume - 0.1)} />
         <HudText position={[-0.28, 0, 0.02]} fontSize={HUD_HINT_FONT} color="#ecfeff">
@@ -601,6 +586,20 @@ export function XrHud() {
       <group position={[0.52, PANEL_H / 2 + 0.07, 0.04]}>
         <XrBtn position={[0, 0, 0]} w={0.2} h={0.09} label="reset" onClick={() => hudReset()} />
       </group>
+      <group position={[0, PANEL_H / 2 + 0.2, 0.05]}>
+        <XrBtn
+          position={[0, 0, 0]}
+          w={0.5}
+          h={0.09}
+          label={ANIA_ENABLED ? ania.vrLabel : 'Ania'}
+          active={ANIA_ENABLED && (ania.phase === 'listening' || ania.phase === 'speaking')}
+          disabled={!ANIA_ENABLED || ania.phase === 'connecting'}
+          onClick={ania.toggle}
+        />
+      </group>
+      <HudText position={[0, PANEL_H / 2 + 0.3, 0.05]} fontSize={0.02} color="#e2e8f0" maxWidth={1.15}>
+        {ANIA_ENABLED ? (ania.message ?? ania.status ?? ANIA_DISCLAIMER) : ANIA_PAUSED}
+      </HudText>
       {listOpen && track !== 'exam' && (
         <group position={[PANEL_W / 2 + 0.58, 0, 0.06]}>
           <mesh position={[0, 0, -0.03]}>
@@ -649,6 +648,19 @@ function HudText({
   anchorY?: 'top' | 'middle' | 'bottom'
   lineHeight?: number
 }) {
+  if (hasAxisSubscript(children)) {
+    return (
+      <AxisGlyphs
+        text={children}
+        fontSize={fontSize}
+        color={color}
+        position={position}
+        maxWidth={maxWidth}
+        anchorX={anchorX}
+        anchorY={anchorY}
+      />
+    )
+  }
   return (
     <Text
       position={position}
@@ -709,20 +721,30 @@ function XrBtn({
         <boxGeometry args={[w, h, 0.035]} />
         <meshBasicMaterial color={color} toneMapped={false} />
       </mesh>
-      <Text
-        position={[0, 0, 0.02]}
-        font={FONT}
-        fontSize={Math.min(0.038, w / Math.max(label.length * 0.55, 4))}
-        color={disabled ? '#cbd5e1' : '#ffffff'}
-        anchorX="center"
-        anchorY="middle"
-        maxWidth={w - 0.04}
-        overflowWrap="break-word"
-        outlineWidth={0.0016}
-        outlineColor="#07090f"
-      >
-        {label}
-      </Text>
+      {hasAxisSubscript(label) ? (
+        <AxisGlyphs
+          text={label}
+          fontSize={Math.min(0.038, w / Math.max(label.length * 0.55, 4))}
+          color={disabled ? '#cbd5e1' : '#ffffff'}
+          position={[0, 0, 0.02]}
+          maxWidth={w - 0.04}
+        />
+      ) : (
+        <Text
+          position={[0, 0, 0.02]}
+          font={FONT}
+          fontSize={Math.min(0.038, w / Math.max(label.length * 0.55, 4))}
+          color={disabled ? '#cbd5e1' : '#ffffff'}
+          anchorX="center"
+          anchorY="middle"
+          maxWidth={w - 0.04}
+          overflowWrap="break-word"
+          outlineWidth={0.0016}
+          outlineColor="#07090f"
+        >
+          {label}
+        </Text>
+      )}
     </group>
   )
 }
