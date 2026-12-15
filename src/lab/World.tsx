@@ -11,6 +11,7 @@ import { PerpCircle, PointSphere, RightHandHint, SnapRing, TensorGrid, UnitBrick
 import {
   ComponentChain,
   ComponentPanel,
+  OrderPaths,
   DemoOrbitB,
   FaceShadows,
   FractionSolids,
@@ -158,6 +159,7 @@ export function World() {
         />
       )}
       {scene.chainComponents && <ComponentChain poses={poses} dim={scene.dim} />}
+      {scene.orderPaths && <OrderPaths poses={poses} dim={scene.dim} />}
       {moduleId === 3 && scene.matrix?.visible && (
         <ComponentPanel poses={poses} aId={scene.matrix.aId} bId={scene.matrix.bId} />
       )}

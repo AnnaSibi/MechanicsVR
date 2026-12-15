@@ -599,7 +599,7 @@ export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
   const { arrows, loop } = useMemo(() => {
     const made: MovieArrow[] = []
     const dt = 0.34
-    if (spec.mode === 'sum') {
+    if (spec.mode === 'sum' || spec.mode === 'cancel') {
       const origin = new Vector3()
       let t = 0.2
       const push = (count: number, axis: 0 | 1 | 2, color: string, label: string) => {
@@ -615,8 +615,39 @@ export function VersorMovie({ spec }: { spec: VersorMovieSpec }) {
       push(spec.b.i, 0, VERSOR.i, 'i')
       push(spec.b.j, 1, VERSOR.j, 'j')
       push(spec.b.k, 2, VERSOR.k, 'k')
-      made.push({ from: new Vector3(), to: origin.clone(), color: '#ffd166', label: 'a+b', appear: t + 0.15 })
+      if (spec.mode === 'cancel') {
+        const note = new Vector3(0.45, 0.45, 0.35)
+        made.push({
+          from: note,
+          to: note,
+          color: '#f8fafc',
+          appear: t + 0.15,
+          caption: 'b + (−b) = 0',
+        })
+      } else {
+        made.push({ from: new Vector3(), to: origin.clone(), color: '#ffd166', label: 'a+b', appear: t + 0.15 })
+      }
       return { arrows: made, loop: t + 2.4 }
+    }
+
+    if (spec.mode === 'mirror') {
+      const axes = [
+        { axis: 0 as const, letter: 'i', color: VERSOR.i, a: spec.a.i, b: spec.b.i },
+        { axis: 1 as const, letter: 'j', color: VERSOR.j, a: spec.a.j, b: spec.b.j },
+        { axis: 2 as const, letter: 'k', color: VERSOR.k, a: spec.a.k, b: spec.b.k },
+      ]
+      let t = 0.25
+      for (const axis of axes) {
+        made.push(
+          ...signedUnits(new Vector3(), axis.axis, axis.a, axis.color, `b: ${versorTerm(axis.a, axis.letter)}`, t),
+        )
+        t += 0.42
+        made.push(
+          ...signedUnits(new Vector3(), axis.axis, axis.b, axis.color, `−b: ${versorTerm(axis.b, axis.letter)}`, t),
+        )
+        t += 0.42
+      }
+      return { arrows: made, loop: t + 2.2 }
     }
 
     const cursor = new Vector3()

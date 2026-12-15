@@ -698,6 +698,75 @@ export function ComponentChain({ poses, dim }: { poses: Record<string, Pose>; di
   )
 }
 
+const ORDER_COLORS = { a: '#ffd166', b: '#66f0ff', c: '#5dff8a' } as const
+const ORDER_PATHS: { keys: Array<'a' | 'b' | 'c'>; label: string }[] = [
+  { keys: ['a', 'b', 'c'], label: 'a+b+c' },
+  { keys: ['a', 'c', 'b'], label: 'a+c+b' },
+  { keys: ['b', 'a', 'c'], label: 'b+a+c' },
+  { keys: ['b', 'c', 'a'], label: 'b+c+a' },
+  { keys: ['c', 'a', 'b'], label: 'c+a+b' },
+  { keys: ['c', 'b', 'a'], label: 'c+b+a' },
+]
+
+/** Sześć kolejności a, b, c i biała suma. Składowe biorą się z żywych wektorów a, b i c. */
+export function OrderPaths({ poses, dim }: { poses: Record<string, Pose>; dim: 2 | 3 }) {
+  const a = poses.a
+  const b = poses.b
+  const c = poses.c
+  if (!a || !b || !c) return null
+  const vec = { a: poseVec(a), b: poseVec(b), c: poseVec(c) }
+  const arrows: { id: string; from: Vec3; to: Vec3; color: string; label?: string; opacity: number }[] = []
+  for (const path of ORDER_PATHS) {
+    let cursor: Vec3 = [0, 0, 0]
+    path.keys.forEach((key, index) => {
+      const next = add(cursor, vec[key])
+      if (length(sub(next, cursor)) > 0.05) {
+        arrows.push({
+          id: `${path.label}-${index}`,
+          from: cursor,
+          to: next,
+          color: ORDER_COLORS[key],
+          label: index === 1 ? path.label : undefined,
+          opacity: 0.72,
+        })
+      }
+      cursor = next
+    })
+  }
+  const sum = add(add(vec.a, vec.b), vec.c)
+  if (length(sum) > 0.05) {
+    arrows.push({
+      id: 'suma',
+      from: [0, 0, 0],
+      to: sum,
+      color: '#ffffff',
+      label: `suma (${fmt(sum[0], 0)}, ${fmt(sum[1], 0)}, ${fmt(sum[2], 0)})`,
+      opacity: 0.95,
+    })
+  }
+  return (
+    <>
+      {arrows.map((arrow) => (
+        <VectorArrow
+          key={arrow.id}
+          spec={{
+            id: arrow.id,
+            from: arrow.from,
+            to: arrow.to,
+            color: arrow.color,
+            label: arrow.label,
+            opacity: arrow.opacity,
+            pick: false,
+          }}
+          pose={{ from: arrow.from, to: arrow.to }}
+          dim={dim}
+          active={false}
+        />
+      ))}
+    </>
+  )
+}
+
 export function HeightLine({ spec, poses }: { spec: TripleRef; poses: Record<string, Pose> }) {
   const touch = useSession((s) => s.touch)
   const aP = poses[spec.aId]
