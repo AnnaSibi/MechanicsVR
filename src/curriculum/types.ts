@@ -141,9 +141,15 @@ export type BrickSpec = {
   merge?: boolean
 }
 
-/** Animacja dokładania wersorów a i b (suma) albo odejmowania ich oś po osi. */
+/**
+ * Animacja wersorów.
+ * `sum`: łańcuch a, potem b.
+ * `diff`: odejmowanie oś po osi.
+ * `mirror`: składowe a i b z O, oś po osi, zostają naprzeciw siebie.
+ * `cancel`: łańcuch a z O, potem b wraca do O i pętla się powtarza.
+ */
 export type VersorMovieSpec = {
-  mode: 'sum' | 'diff'
+  mode: 'sum' | 'diff' | 'mirror' | 'cancel'
   a: { i: number; j: number; k: number }
   b: { i: number; j: number; k: number }
 }
@@ -171,6 +177,8 @@ export type SceneSpec = {
   angleControl?: boolean
   bricks?: BrickSpec
   versorMovie?: VersorMovieSpec
+  /** Sześć kolejności a, b, c i biała suma, liczone na żywo z położeń a, b i c. */
+  orderPaths?: boolean
   rightHand?: boolean
   /** `cross`: kciuk wzdłuż a×b, palce wzdłuż a. Domyślnie dłoń pokazuje osie. */
   rightHandAlign?: 'axes' | 'cross'

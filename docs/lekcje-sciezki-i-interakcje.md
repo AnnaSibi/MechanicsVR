@@ -1697,7 +1697,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `2.5.05` | 2.5 Suma w R³ | Wektor zerowy jako suma | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.5.06` | 2.5 Suma w R³ | Odejmowanie | goal | `snap` | przeciągnij do świecącego pierścienia (neg-b → sub). Scena: bez odczytów na żywo; −b: przenieś całą strzałkę; strefa przyciągania (1) | tak | tak |
 | `2.5.07` | 2.5 Suma w R³ | Wynik a − b | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | tak |
-| `2.5.08` | 2.5 Suma w R³ | Łączność dodawania | explore | `continue` | przeczytaj i idź dalej. Scena: bez odczytów na żywo | tak | tak |
+| `2.5.08` | 2.5 Suma w R³ | Łączność dodawania | explore | `continue` | przeczytaj i idź dalej. Scena: siatka całkowita; bez odczytów na żywo; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość); c: przeciągnij grot (kierunek i długość) | tak | tak |
 | `2.6.01` | 2.6 Wersor wektora | Wersor dowolnego wektora | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.6.02` | 2.6 Wersor wektora | Długość a | explore | `continue` | przeczytaj i idź dalej | tak | tak |
 | `2.6.03` | 2.6 Wersor wektora | Normalizacja | goal | `lambda` | ustaw λ ≈ 0.33 (tolerancja 0.08). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ); strefa przyciągania (1) | tak | tak |
@@ -2025,7 +2025,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Strzałkę można przenieść w całości, bez obrotu. Chwyć biały grot i nakieruj go na oznaczony okrąg.
+> Wektor można przesunąć w całości, bez obrotu. Chwyć biały grot i nakieruj go na oznaczony okrąg.
 
 **C — student+ (tom)**
 
@@ -2056,7 +2056,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wektor z poprzedniego kroku obracasz, łapiąc za środkowy punkt. Długość zostaje, początek stoi w miejscu, zmienia się kierunek. Ustaw strzałkę tak jak jasny wzór.
+> Wektor z poprzedniego kroku obracasz, łapiąc za środkowy punkt. Długość i punkt zaczepienia wektora pozostają niezmienne, a modyfikujemy tylko kierunek i zwrot wektora. Ustaw wektor zgodnie z jasnym wzorem.
 
 **C — student+ (tom)**
 
@@ -2118,7 +2118,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna — biwektor. Orientacja wektora i biwektora pozostają stałe; zmienia się tylko położenie. To właśnie te 3 translacyjne stopnie swobody, które wektorowi jeszcze zostały po ustaleniu kierunku.
+> Przenieś wektor swobodny równolegle do zaznaczonego miejsca. Razem z nim podróżuje dualna płaszczyzna zwana biwektorem. Orientacja wektora i biwektora pozostają stałe w wyniku przemieszczenia. Te trzy niezależne ruchy to 3 translacyjne stopnie swobody.
 
 **C — student+ (tom)**
 
@@ -2149,7 +2149,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Składowe wektora liczymy jako koniec minus początek. A = (−1, 0, 0), B = (0, 2, 2), więc v = B − A = (1, 2, 2). Te składowe opisują krok, a współrzędne punktu B opisują miejsce. Te trójki są równe tylko wtedy, gdy początek leży w początku układu.
+> Składowe wektora liczymy jako różnicę współrzędnych punktu początku i końca wektora. Dla A = (−1, 0, 0) i B = (0, 2, 2) wyliczymy v = B − A = (1, 2, 2). Te składowe opisują krok, a współrzędne punktu B opisują punkt zaczepienia trzonu wektora. Wartości B i v są równe tylko wtedy, gdy początek wektora A leży w początku układu współrzędnych.
 
 **C — student+ (tom)**
 
@@ -2211,7 +2211,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Długość liczymy z twierdzenia Pitagorasa w przestrzeni. Dotknij wektor, którego długość wynosi 3. Pozostałe strzałki są krótsze albo dłuższe.
+> Długość wektora liczymy z twierdzenia Pitagorasa pierwiastkując sumę kwadratów poszczególnych współrzędnych wektora. Zlokalizuj wektor, którego długość wynosi 3.
 
 **C — student+ (tom)**
 
@@ -2242,7 +2242,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Linia działania to prosta wyznaczona przez kierunek wektora i dowolny jego punkt. Zwrot mówi, w którą stronę tej prostej idzie strzałka, ale prostej nie zmienia. Koniec strzałki przesuwa ją równolegle, środek ją obraca. Krok kończy samo dotknięcie tej prostej.
+> Linia działania wektora to prosta wyznaczona przez kierunek wektora. Dotykając końca wektora możemy go przesuwać równolegle. Manipulując środkiem wektora możemy go obracać. Krok kończy dotknięcie tej prostej - linii działania wektora.
 
 **C — student+ (tom)**
 
@@ -2273,7 +2273,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Kierunek jest już ustalony. Teraz wybierasz prostą: przesuń strzałkę równolegle, aż linia działania przejdzie przez początek układu O. Potem wektor ślizgowy ma jeden stopień swobody, ruch wzdłuż tej prostej.
+> Wektor przesuwny, inaczej ślizgowy możemy swobodnie przesuwać wzdłuż linii działania. Teraz wybierasz położenie prostej, której kierunek jest już ustalony. Przesuń wektor równolegle, aż linia działania przejdzie przez początek układu O. Potem wektor ślizgowy ma jeden stopień swobody, ruch wzdłuż tej prostej.
 
 **C — student+ (tom)**
 
@@ -2335,7 +2335,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Umowa wygodna: wektor zaczepiony często startuje w O. Wtedy v = B − O, więc składowe vₓ, vᵧ, v_z równają się współrzędnym punktu B. Definicja zostaje ta sama: składowe to zawsze koniec minus początek. Przy starcie w początku układu początek ma same zera, stąd równość liczb.
+> Przyjmijmy dla wygody umowę, wektor zaczepiony często startuje w O. Wtedy v = B − O, więc składowe x, y i z wektora równają się współrzędnym punktu B.
 
 **C — student+ (tom)**
 
@@ -2366,7 +2366,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Rodzaje wektorów różnią się więzami. Wektor swobodny a: ustalone są długość, kierunek i zwrot; wolno go przenieść równolegle i nie ma jednej stałej prostej. Kartka przy nim jest obrazem tego jednego wektora, nie iloczynem dwóch. Wektor ślizgowy a(ℓ) jedzie tylko wzdłuż ustalonej prostej. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Składowe równają się współrzędnym końca tylko wtedy, gdy początek leży w O. Na tej scenie składowe wszystkich trzech to (1, 2, 2).
+> Rodzaje wektorów różnią się więzami. Wektor swobodny a ma ustaloną długość, kierunek i zwrot; wolno go przenieść równolegle i nie ma jednej stałej prostej działania. Dualny do niego biwektor wizualizujemy jako prostopadłą płaszczyznę. Wektor ślizgowy a(ℓ) przesuwa się tylko wzdłuż ustalonej prostej. Wektor zaczepiony a(p) ma ustalony punkt zaczepienia. Składowe wektora równają się współrzędnym końca tylko wtedy, gdy początek leży w O. Na tej scenie składowe wszystkich trzech wektorów są takie same i równe (1, 2, 2).
 
 **C — student+ (tom)**
 
@@ -2397,7 +2397,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Mając te podstawy, przechodzimy do dodawania i odejmowania wektorów.
+> Znając te podstawy, nauczymy się dodawania i odejmowania wektorów.
 
 **C — student+ (tom)**
 
@@ -2428,7 +2428,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Na każdej osi dodajemy składowe osobno, oś po osi. W trójkącie początek b kładziemy na końcu a. Suma nie zależy od kolejności. Przesuń początek b na koniec a.
+> Przy dodawaniu wektorów sumujemy osobno poszczególne składowe osi. Wynik sumy nie zależy od kolejności dodawania. W wizualizacji metody trójkąta początek wektora b odkładamy na końcu wektora a. Przesuń początek b na koniec a.
 
 **C — student+ (tom)**
 
@@ -2707,7 +2707,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Złóż wektor a = (2, 1, 3) z klocków 2î, ĵ oraz 3k̂. Ten sam wektor: a = (2, 1, 3) oraz a = 2î + ĵ + 3k̂.
+> Wektor a = (2, 1, 3) przedstawiamy jako sumę wersorów 2î, ĵ oraz 3k̂.
 
 **C — student+ (tom)**
 
@@ -2800,7 +2800,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Dwie reprezentacje: a = (2, 1, 1) oraz a = 2î + ĵ + k̂; b = (−1, 2, 1) oraz b = −î + 2ĵ + k̂. Animacja dokłada po kolei wersory a, a potem wersory b, aż powstanie suma. W metodzie trójkąta kładziemy początek b na końcu a. Przesuń początek b na koniec a.
+> Dwie reprezentacje: a = (2, 1, 1) oraz a = 2î + ĵ + k̂; b = (−1, 2, 1) oraz b = −î + 2ĵ + k̂. Animacja przedstawia po kolei wersory a, a potem wersory b, aż powstanie suma wektorów. Przesuń początek wektora b na koniec a.
 
 **C — student+ (tom)**
 
@@ -2831,7 +2831,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Najpierw pojawiają się wersory a, potem wersory b, aż powstaje suma. a = (2, 1, 1) = 2î + ĵ + k̂, b = (−1, 2, 1) = −î + 2ĵ + k̂, a + b = (1, 3, 2) = î + 3ĵ + 2k̂.
+> Najpierw pojawiają się wersory a, potem wersory b, aż powstaje ścieżka prowadząca do końca wektora a + b. a = (2, 1, 1) = 2î + ĵ + k̂, b = (−1, 2, 1) = −î + 2ĵ + k̂, a + b = (1, 3, 2) = î + 3ĵ + 2k̂.
 
 **C — student+ (tom)**
 
@@ -2924,7 +2924,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Cyjanowe b oraz schodki 2i, j, k i −i, 2j, k. Odejmowanie to a + (−b). Przenieś początek −b na koniec a.
+> Cyjanowe b oraz schodki 2i, j, k i −i, 2j, k. Odejmowanie wektorów to a + (−b). Przenieś początek −b na koniec wektora a.
 
 **C — student+ (tom)**
 
@@ -2973,11 +2973,11 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | 2.5 Suma w R³ |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: bez odczytów na żywo |
+| Interakcja | przeczytaj i idź dalej. Scena: siatka całkowita; bez odczytów na żywo; a: przeciągnij grot (kierunek i długość); b: przeciągnij grot (kierunek i długość); c: przeciągnij grot (kierunek i długość) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | a+b+c = a+c+b = b+a+c = b+c+a = c+a+b = c+b+a = (2, 2, 2) |
+| Wzór na tablicy | a+b+c = a+c+b = b+a+c = b+c+a = c+a+b = c+b+a |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -3110,7 +3110,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Otrzymujemy wektor jednostkowy â = a/|a| = (1/3, 2/3, 2/3) = (1/3)i + (2/3)j + (2/3)k, który ma ten sam kierunek i zwrot co wektor a, ale długość równą 1. Litery i, j, k oznaczają wersory odpowiednio osi X, Y i Z.
+> Otrzymujemy wektor jednostkowy â = a/|a| = (1/3, 2/3, 2/3) = (1/3)i + (2/3)j + (2/3)k, który ma ten sam kierunek i zwrot co wektor a, ale długość równą 1.
 
 **C — student+ (tom)**
 
@@ -3172,7 +3172,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Potrafisz opisywać punkty i wektory w R³, rozróżniać typy, składać wersory i normalizować. Fundament pod iloczyn skalarny.
+> Brawo, potrafisz już opisywać punkty i wektory w R³, rozróżniać typy, składać wersory i normalizować. Są to fundamenty pod iloczyn skalarny, wektorowy i mieszany.
 
 **C — student+ (tom)**
 

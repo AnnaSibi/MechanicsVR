@@ -521,7 +521,8 @@ kroki:
     }
     const dodawanie = przestrzen.find((step) => step.id === '2.3.05')!
     expect(dodawanie.narration.B).not.toMatch(/\(1,\s*3,\s*2\)/)
-    expect(dodawanie.narration.B).toMatch(/oś po osi/)
+    expect(dodawanie.narration.B).toMatch(/poszczególne składowe osi/)
+    expect(dodawanie.narration.B).toMatch(/Przesuń początek b na koniec a/)
     expect(dodawanie.narration.B).not.toMatch(/Sumę liczymy składowymi/)
     const roznica3d = przestrzen.find((step) => step.id === '2.3.07')!
     expect(roznica3d.scene.vectors.find((vector) => vector.id === 'b')?.label).toBe('b')
@@ -548,32 +549,27 @@ kroki:
     const odejmowanieWersorow = przestrzen.find((step) => step.id === '2.5.07')!
     expect(odejmowanieWersorow.scene.versorMovie?.mode).toBe('diff')
     const kolejnosc = przestrzen.find((step) => step.id === '2.5.08')!
-    expect(kolejnosc.scene.vectors.map((vector) => vector.label).filter(Boolean)).toEqual([
-      'a+b+c', 'a+c+b', 'b+a+c', 'b+c+a', 'c+a+b', 'c+b+a', 'suma',
-    ])
-    for (const id of ['abc-1', 'acb-1', 'bac-1', 'bca-1', 'cab-1', 'cba-1']) {
-      expect(kolejnosc.scene.vectors.find((vector) => vector.id === id)?.from, id).toEqual([0, 0, 0])
-    }
-    for (const id of ['abc-3', 'acb-3', 'bac-3', 'bca-3', 'cab-3', 'cba-3']) {
-      expect(kolejnosc.scene.vectors.find((vector) => vector.id === id)?.to, id).toEqual([2, 2, 2])
-    }
-    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-1')?.color).toBe('#ffd166')
-    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-2')?.color).toBe('#66f0ff')
-    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'abc-3')?.color).toBe('#5dff8a')
+    expect(kolejnosc.scene.orderPaths).toBe(true)
+    expect(kolejnosc.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b', 'c'])
+    expect(kolejnosc.scene.vectors.every((vector) => vector.constraint === 'tip')).toBe(true)
     const shift = (id: string) => {
       const vector = kolejnosc.scene.vectors.find((item) => item.id === id)!
       return vector.to.map((value, index) => value - vector.from[index])
     }
-    for (const id of ['abc-1', 'acb-1', 'bac-2', 'bca-3', 'cab-2', 'cba-3']) {
-      expect(shift(id), id).toEqual([2, 0, 0])
-    }
-    for (const id of ['abc-2', 'acb-3', 'bac-1', 'bca-1', 'cab-3', 'cba-2']) {
-      expect(shift(id), id).toEqual([0, 2, 0])
-    }
-    for (const id of ['abc-3', 'acb-2', 'bac-3', 'bca-2', 'cab-1', 'cba-1']) {
-      expect(shift(id), id).toEqual([0, 0, 2])
-    }
+    expect(shift('a')).toEqual([2, 0, 0])
+    expect(shift('b')).toEqual([0, 2, 0])
+    expect(shift('c')).toEqual([0, 0, 2])
+    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'a')?.color).toBe('#ffd166')
+    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'b')?.color).toBe('#66f0ff')
+    expect(kolejnosc.scene.vectors.find((vector) => vector.id === 'c')?.color).toBe('#5dff8a')
+    expect(kolejnosc.narration.B).toMatch(/Dodawanie wektorów jest łączne/)
     expect(kolejnosc.narration.A).toMatch(/Złoty odcinek to a/)
+    const przeciwny = przestrzen.find((step) => step.id === '2.5.04')!
+    expect(przeciwny.scene.versorMovie).toEqual({ mode: 'mirror', a: { i: -1, j: 2, k: 1 }, b: { i: 1, j: -2, k: -1 } })
+    expect(przeciwny.narration.B).toMatch(/Przenieś początek −b na koniec b/)
+    const zerowy = przestrzen.find((step) => step.id === '2.5.05')!
+    expect(zerowy.scene.versorMovie?.mode).toBe('cancel')
+    expect(zerowy.narration.B).toMatch(/wektor zerowy/)
     expect(odejmowanieWersorow.scene.vectors).toEqual([])
     expect(odejmowanieWersorow.narration.B).toMatch(/współczynniki przy tych samych wersorach/)
     expect(odejmowanieWersorow.scene.formula).toMatch(/2i − \(−i\) = 3i/)
