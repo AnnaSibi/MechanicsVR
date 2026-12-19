@@ -13,6 +13,9 @@ konsultacjeStudenckie:
   - imie: Ważny Wiktor
   - imie: Żmijewska Małgorzata
   - imie: Valellis Mateusz
+  - imie: Końka Tomasz
+  - imie: Dudek Tomasz
+  - imie: Uziembło Kacper
 kroki:
   - id: 3.1.01
     section: 3.1 Iloczyn tensorowy

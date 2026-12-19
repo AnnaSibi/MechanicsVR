@@ -80,7 +80,7 @@ Konsultacje studenckie: Maria Bogusz
 
 ## Lekcja 1 — Wektor w 2D
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, N.S.
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Nina Sitnik
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -209,7 +209,7 @@ Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Lekcja 2 — Wektor w 3D
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, N.S.
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Nina Sitnik
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -302,7 +302,7 @@ Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Lekcja 3 — Iloczyn skalarny
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz, Końka Tomasz, Dudek Tomasz, Uziembło Kacper
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -458,7 +458,7 @@ Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Lekcja 4 — Iloczyn wektorowy
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Uziembło Kacper, Końka Tomasz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Uziembło Kacper, Końka Tomasz, Dudek Tomasz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -577,7 +577,7 @@ Opcje: **Jeszcze raz** (`retry`), **Sala** (`sala`).
 
 ## Lekcja 5 — Iloczyn mieszany
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Valellis Mateusz, Uziembło Kacper
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|

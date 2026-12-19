@@ -48,11 +48,11 @@ Wykaz lekcji matematyki, fizyki i statyki ma w pliku ćwiczeń co najmniej 12 kr
 
 | Dokument | RR | Rozdział | LL | Lekcja | Konsultacje studenckie |
 |---|---|---|---|---|---|
-| `01-preliminaria-matematyczne-01-wektor-w-2d` | 01 | preliminaria-matematyczne | 01 | wektor-w-2d | Maria Bogusz, N.S. |
-| `01-preliminaria-matematyczne-02-wektor-w-3d` | 01 | preliminaria-matematyczne | 02 | wektor-w-3d | Maria Bogusz, Ważny Wiktor, N.S. |
-| `01-preliminaria-matematyczne-03-iloczyn-skalarny` | 01 | preliminaria-matematyczne | 03 | iloczyn-skalarny | Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz |
-| `01-preliminaria-matematyczne-04-iloczyn-wektorowy` | 01 | preliminaria-matematyczne | 04 | iloczyn-wektorowy | Maria Bogusz, Uziembło Kacper, Końka Tomasz |
-| `01-preliminaria-matematyczne-05-iloczyn-mieszany` | 01 | preliminaria-matematyczne | 05 | iloczyn-mieszany | Maria Bogusz |
+| `01-preliminaria-matematyczne-01-wektor-w-2d` | 01 | preliminaria-matematyczne | 01 | wektor-w-2d | Maria Bogusz, Nina Sitnik |
+| `01-preliminaria-matematyczne-02-wektor-w-3d` | 01 | preliminaria-matematyczne | 02 | wektor-w-3d | Maria Bogusz, Ważny Wiktor, Nina Sitnik |
+| `01-preliminaria-matematyczne-03-iloczyn-skalarny` | 01 | preliminaria-matematyczne | 03 | iloczyn-skalarny | Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz, Końka Tomasz, Dudek Tomasz, Uziembło Kacper |
+| `01-preliminaria-matematyczne-04-iloczyn-wektorowy` | 01 | preliminaria-matematyczne | 04 | iloczyn-wektorowy | Maria Bogusz, Uziembło Kacper, Końka Tomasz, Dudek Tomasz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz |
+| `01-preliminaria-matematyczne-05-iloczyn-mieszany` | 01 | preliminaria-matematyczne | 05 | iloczyn-mieszany | Maria Bogusz, Ważny Wiktor, Valellis Mateusz, Uziembło Kacper |
 | `01-preliminaria-matematyczne-06-skalar-wektor-tensor` | 01 | preliminaria-matematyczne | 06 | skalar-wektor-tensor |  |
 | `01-preliminaria-matematyczne-07-pole-skalarne-i-wektorowe` | 01 | preliminaria-matematyczne | 07 | pole-skalarne-i-wektorowe |  |
 | `01-preliminaria-matematyczne-08-dywergencja-i-rotacja` | 01 | preliminaria-matematyczne | 08 | dywergencja-i-rotacja |  |

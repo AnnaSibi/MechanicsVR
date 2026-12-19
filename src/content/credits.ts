@@ -11,11 +11,11 @@ export const CONSULTED_MODULE_IDS = [1, 2, 3, 4, 5] as const
 
 /** Nazwisko i imię, w kolejności z karty konsultacji danej lekcji. */
 export const MODULE_CONSULTATIONS: Record<number, string[]> = {
-  1: [CONSULTANT, 'N.S.'],
-  2: [CONSULTANT, 'Ważny Wiktor', 'N.S.'],
-  3: [CONSULTANT, 'Ważny Wiktor', 'Żmijewska Małgorzata', 'Valellis Mateusz'],
-  4: [CONSULTANT, 'Uziembło Kacper', 'Końka Tomasz'],
-  5: [CONSULTANT],
+  1: [CONSULTANT, 'Nina Sitnik'],
+  2: [CONSULTANT, 'Ważny Wiktor', 'Nina Sitnik'],
+  3: [CONSULTANT, 'Ważny Wiktor', 'Żmijewska Małgorzata', 'Valellis Mateusz', 'Końka Tomasz', 'Dudek Tomasz', 'Uziembło Kacper'],
+  4: [CONSULTANT, 'Uziembło Kacper', 'Końka Tomasz', 'Dudek Tomasz', 'Ważny Wiktor', 'Żmijewska Małgorzata', 'Valellis Mateusz'],
+  5: [CONSULTANT, 'Ważny Wiktor', 'Valellis Mateusz', 'Uziembło Kacper'],
 }
 
 export function studentConsultations(moduleId: number): string {
