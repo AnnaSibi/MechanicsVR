@@ -10,5 +10,6 @@ describe('publicUrl', () => {
     expect(publicUrl('/narracja/modul-1/001.mp3')).toBe(`${base}narracja/modul-1/001.mp3`)
     expect(publicUrl('fonts/NotoSans.ttf')).toBe(`${base}fonts/NotoSans.ttf`)
     expect(publicUrl('/wydzial-mechatroniki.png').includes('//wydzial')).toBe(false)
+    expect(publicUrl('/enhance.png').includes('//enhance')).toBe(false)
   })
 })
