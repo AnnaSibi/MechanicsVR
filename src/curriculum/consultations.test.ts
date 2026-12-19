@@ -5,25 +5,37 @@ import { parseStudentConsultations } from './parseKurs'
 
 describe('konsultacje studenckie', () => {
   it('czyta napis z YAML jako jedną osobę', () => {
-    expect(getModule(1).konsultacjeStudenckie).toEqual([{ imie: 'Maria Bogusz' }, { imie: 'N.S.' }])
+    expect(getModule(1).konsultacjeStudenckie).toEqual([{ imie: 'Maria Bogusz' }, { imie: 'Nina Sitnik' }])
     expect(getModule(2).konsultacjeStudenckie.map((person) => person.imie)).toEqual([
       'Maria Bogusz',
       'Ważny Wiktor',
-      'N.S.',
+      'Nina Sitnik',
     ])
     expect(getModule(3).konsultacjeStudenckie.map((person) => person.imie)).toEqual([
       'Maria Bogusz',
       'Ważny Wiktor',
       'Żmijewska Małgorzata',
       'Valellis Mateusz',
+      'Końka Tomasz',
+      'Dudek Tomasz',
+      'Uziembło Kacper',
     ])
     expect(getModule(4).konsultacjeStudenckie.map((person) => person.imie)).toEqual([
       'Maria Bogusz',
       'Uziembło Kacper',
       'Końka Tomasz',
+      'Dudek Tomasz',
+      'Ważny Wiktor',
+      'Żmijewska Małgorzata',
+      'Valellis Mateusz',
     ])
     expect(getModule(5).subtitle).toBe('Iloczyn mieszany')
-    expect(getModule(5).konsultacjeStudenckie).toEqual([{ imie: 'Maria Bogusz' }])
+    expect(getModule(5).konsultacjeStudenckie.map((person) => person.imie)).toEqual([
+      'Maria Bogusz',
+      'Ważny Wiktor',
+      'Valellis Mateusz',
+      'Uziembło Kacper',
+    ])
   })
 
   it('nie pokazuje linii, gdy pole jest puste', () => {

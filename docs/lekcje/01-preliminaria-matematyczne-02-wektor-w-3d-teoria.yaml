@@ -11,7 +11,7 @@ blurb: "Wektor w przestrzeni, układ prawoskrętny, wersory i, j, k oraz normali
 konsultacjeStudenckie:
   - imie: Maria Bogusz
   - imie: Ważny Wiktor
-  - imie: N.S.
+  - imie: Nina Sitnik
 kroki:
   - id: 2.1.01
     section: 2.1 Układ R³
@@ -415,7 +415,7 @@ kroki:
     mode: explore
     narration:
       A: W pokoju każdy punkt ma trzy liczby. Plus Z sterczy w tę stronę, którą wskazuje układ prawoskrętny.
-      B: "W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Standardem w matematyce i fizyce jest układ prawoskrętny. W układzie lewoskrętnym wzór na iloczyn wektorowy ze składowych daje wektor przeciwny do reguły prawej dłoni, a iloczyn mieszany zmienia znak. Dalej liczymy w układzie prawoskrętnym."
+      B: "W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Standardem w matematyce i fizyce jest układ prawoskrętny."
       C: "W R³ każdy punkt jest opisany uporządkowaną trójką liczb. Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. W matematyce i fizyce obowiązuje układ prawoskrętny. W układzie lewoskrętnym ten sam wzór na składowe daje przeciwny iloczyn wektorowy i zmienia znak iloczynu mieszanego."
     scene:
       dim: 3
@@ -834,7 +834,7 @@ kroki:
       A: Jedna ze strzałek ma długość 3. Dotknij właśnie jej.
       B: Długość wektora liczymy z twierdzenia Pitagorasa pierwiastkując sumę kwadratów poszczególnych współrzędnych wektora. Zlokalizuj wektor, którego długość wynosi 3.
       C: "Długość wektora v = (1, 2, 2) to √(1²+2²+2²) = 3. Dotknij wektor o tej długości."
-    wrongText: Ta strzałka ma inną długość. Szukaj |v| = 3.
+    wrongText: Ten wektor ma inną długość. Szukaj |v| = 3.
     scene:
       dim: 3
       axisRange: 4
@@ -1864,7 +1864,7 @@ kroki:
     mode: explore
     narration:
       A: "Każdy punkt to trzy liczby przy wersorach. Tu P = (2, 1, 3) = 2i + j + 3k. Schodki prowadzą z O do P."
-      B: "Położenie dowolnego punktu w przestrzeni zapisujemy jako kombinację liniową wersorów. Dla P = (2, 1, 3) jest P = 2î + ĵ + 3k̂. Współrzędne punktu są współczynnikami tej kombinacji, gdy początek leży w O."
+      B: "Położenie dowolnego punktu w przestrzeni zapisujemy jako kombinację liniową wersorów. Dla P = (2, 1, 3) jest P = 2î + ĵ + 3k̂."
       C: "Wektor wodzący OP punktu P = (2, 1, 3) to kombinacja liniowa OP = 2i + j + 3k. Te same liczby opisują miejsce punktu i skład wersorów od O do P."
     scene:
       dim: 3
@@ -2133,7 +2133,7 @@ kroki:
     mode: goal
     narration:
       A: "a = (2, 1, 1) = 2i + j + k. b = (−1, 2, 1) = −i + 2j + k. Animacja dokłada wersory a, potem wersory b. Przesuń początek b na koniec a."
-      B: "Dwie reprezentacje: a = (2, 1, 1) oraz a = 2î + ĵ + k̂; b = (−1, 2, 1) oraz b = −î + 2ĵ + k̂. Animacja przedstawia po kolei wersory a, a potem wersory b, aż powstanie suma wektorów. Przesuń początek wektora b na koniec a."
+      B: "Animacja przedstawia po kolei wersory a, a potem wersory b, aż powstanie suma wektorów. Przesuń początek wektora b na koniec a."
       C: "Wektor a zapisujemy jako a = (2, 1, 1) albo a = 2i + j + k. Wektor b: b = (−1, 2, 1) albo b = −i + 2j + k. Animacja składa wersory a i wersory b w wektor wynikowy. Przesuń początek b na koniec a."
     scene:
       dim: 3
@@ -2206,7 +2206,7 @@ kroki:
     mode: explore
     narration:
       A: "Animacja dokłada wersory a, potem wersory b. a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k. Suma a + b = (1, 3, 2) = i + 3j + 2k."
-      B: "Najpierw pojawiają się wersory a, potem wersory b, aż powstaje ścieżka prowadząca do końca wektora a + b. a = (2, 1, 1) = 2î + ĵ + k̂, b = (−1, 2, 1) = −î + 2ĵ + k̂, a + b = (1, 3, 2) = î + 3ĵ + 2k̂."
+      B: "Najpierw pojawiają się wersory a, potem wersory b, aż powstaje ścieżka prowadząca do końca wektora a + b."
       C: "Animacja składa wersory a = 2i + j + k i wersory b = −i + 2j + k. Wektor a+b = (1, 3, 2) = i + 3j + 2k prowadzi od początku a do końca przesuniętego b."
     scene:
       dim: 3
@@ -2408,7 +2408,7 @@ kroki:
     mode: goal
     narration:
       A: "Widać a, b i schodki ich wersorów. Żeby odjąć, przenieś −b na koniec a."
-      B: "Cyjanowe b oraz schodki 2i, j, k i −i, 2j, k. Odejmowanie wektorów to a + (−b). Przenieś początek −b na koniec wektora a."
+      B: "Odejmowanie wektorów to a + (−b). Przenieś początek −b na koniec wektora a."
       C: "a = (2, 1, 1) = 2i + j + k, b = (−1, 2, 1) = −i + 2j + k. Na scenie są oba wektory i ich wersory. Przesuń początek −b na koniec a."
     scene:
       dim: 3
@@ -2600,7 +2600,7 @@ kroki:
     mode: explore
     narration:
       A: "Złoty odcinek to a, błękitny to b, zielony to c. Sześć dróg wychodzi z O i schodzi się w jednym punkcie. Kolejność nie zmienia sumy."
-      B: "Dodawanie wektorów jest łączne i nie zależy od kolejności składników. Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Biała strzałka to wspólna suma (2, 2, 2)."
+      B: "Dodawanie wektorów jest łączne i nie zależy od kolejności składników."
       C: "Sześć permutacji a, b i c daje ten sam wektor (2, 2, 2). Dodawanie jest łączne i przemienne, dlatego nawiasy i kolejność nie zmieniają sumy."
     scene:
       dim: 3

@@ -8,7 +8,7 @@ Dokument do korekty ze studentami. Każdy krok ma **tę samą scenę i ten sam g
 
 Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się różnią. Pole *Korekta* pod kartą zostaw puste albo wpisz poprawkę.
 
-Źródło: `docs/lekcje/*-teoria.yaml`. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduł 1 — Maria Bogusz, N.S.; moduł 2 — Maria Bogusz, Ważny Wiktor, N.S.; moduł 3 — Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz; moduł 4 — Maria Bogusz, Uziembło Kacper, Końka Tomasz; moduł 5 — Maria Bogusz; pozostałe moduły — puste..
+Źródło: `docs/lekcje/*-teoria.yaml`. Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: moduł 1 — Maria Bogusz, Nina Sitnik; moduł 2 — Maria Bogusz, Ważny Wiktor, Nina Sitnik; moduł 3 — Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz, Końka Tomasz, Dudek Tomasz, Uziembło Kacper; moduł 4 — Maria Bogusz, Uziembło Kacper, Końka Tomasz, Dudek Tomasz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz; moduł 5 — Maria Bogusz, Ważny Wiktor, Valellis Mateusz, Uziembło Kacper; pozostałe moduły — puste..
 
 ## Legenda celów (silnik)
 
@@ -44,7 +44,7 @@ Kolumny **A≠B** / **B≠C** w tabeli spisu mówią, czy teksty naprawdę się 
 
 ## Lekcja 1 — Wektor w 2D
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, N.S.
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Nina Sitnik
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -1653,7 +1653,7 @@ _Korekta (A / B / C / interakcja):_
 
 ## Lekcja 2 — Wektor w 3D
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, N.S.
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Nina Sitnik
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -1994,7 +1994,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Zmiana jednej współrzędnej przesuwa punkt wyłącznie wzdłuż odpowiadającej jej osi. Standardem w matematyce i fizyce jest układ prawoskrętny. W układzie lewoskrętnym wzór na iloczyn wektorowy ze składowych daje wektor przeciwny do reguły prawej dłoni, a iloczyn mieszany zmienia znak. Dalej liczymy w układzie prawoskrętnym.
+> W R³ każdy punkt jest opisany uporządkowaną trójką (x, y, z). Standardem w matematyce i fizyce jest układ prawoskrętny.
 
 **C — student+ (tom)**
 
@@ -2203,7 +2203,7 @@ _Korekta (A / B / C / interakcja):_
 | B ≠ C | tak |
 | Hint | — |
 | Wzór na tablicy | — |
-| Po błędzie | Ta strzałka ma inną długość. Szukaj \|v\| = 3. |
+| Po błędzie | Ten wektor ma inną długość. Szukaj \|v\| = 3. |
 
 **A — młodzież**
 
@@ -2676,7 +2676,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Położenie dowolnego punktu w przestrzeni zapisujemy jako kombinację liniową wersorów. Dla P = (2, 1, 3) jest P = 2î + ĵ + 3k̂. Współrzędne punktu są współczynnikami tej kombinacji, gdy początek leży w O.
+> Położenie dowolnego punktu w przestrzeni zapisujemy jako kombinację liniową wersorów. Dla P = (2, 1, 3) jest P = 2î + ĵ + 3k̂.
 
 **C — student+ (tom)**
 
@@ -2800,7 +2800,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Dwie reprezentacje: a = (2, 1, 1) oraz a = 2î + ĵ + k̂; b = (−1, 2, 1) oraz b = −î + 2ĵ + k̂. Animacja przedstawia po kolei wersory a, a potem wersory b, aż powstanie suma wektorów. Przesuń początek wektora b na koniec a.
+> Animacja przedstawia po kolei wersory a, a potem wersory b, aż powstanie suma wektorów. Przesuń początek wektora b na koniec a.
 
 **C — student+ (tom)**
 
@@ -2831,7 +2831,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Najpierw pojawiają się wersory a, potem wersory b, aż powstaje ścieżka prowadząca do końca wektora a + b. a = (2, 1, 1) = 2î + ĵ + k̂, b = (−1, 2, 1) = −î + 2ĵ + k̂, a + b = (1, 3, 2) = î + 3ĵ + 2k̂.
+> Najpierw pojawiają się wersory a, potem wersory b, aż powstaje ścieżka prowadząca do końca wektora a + b.
 
 **C — student+ (tom)**
 
@@ -2924,7 +2924,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Cyjanowe b oraz schodki 2i, j, k i −i, 2j, k. Odejmowanie wektorów to a + (−b). Przenieś początek −b na koniec wektora a.
+> Odejmowanie wektorów to a + (−b). Przenieś początek −b na koniec wektora a.
 
 **C — student+ (tom)**
 
@@ -2986,7 +2986,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Dodawanie wektorów jest łączne i nie zależy od kolejności składników. Wszystkie kolejności zaczynają się w O: a+b+c, a+c+b, b+a+c, b+c+a, c+a+b i c+b+a. Biała strzałka to wspólna suma (2, 2, 2).
+> Dodawanie wektorów jest łączne i nie zależy od kolejności składników.
 
 **C — student+ (tom)**
 
@@ -3742,7 +3742,7 @@ _Korekta (A / B / C / interakcja):_
 
 ## Lekcja 3 — Iloczyn skalarny
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz, Końka Tomasz, Dudek Tomasz, Uziembło Kacper
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -5191,7 +5191,7 @@ _Korekta (A / B / C / interakcja):_
 
 ## Lekcja 4 — Iloczyn wektorowy
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Uziembło Kacper, Końka Tomasz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Uziembło Kacper, Końka Tomasz, Dudek Tomasz, Ważny Wiktor, Żmijewska Małgorzata, Valellis Mateusz
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -6835,7 +6835,7 @@ _Korekta (A / B / C / interakcja):_
 
 ## Lekcja 5 — Iloczyn mieszany
 
-Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie: Maria Bogusz, Ważny Wiktor, Valellis Mateusz, Uziembło Kacper
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
@@ -7422,7 +7422,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Widzimy podział graniastosłupa na trzy ostrosłupy o tej samej objętości. Jeden z nich jest zbudowany bezpośrednio na wektorach a, b i c. Wskaż 3 powstałe figury.
+> Połówka rozpada się na trzy ostrosłupy o tej samej wielkości. Różowy stoi na a, b i c. Dotknij trzy ostrosłupy.
 
 **C — student+ (tom)**
 
@@ -7484,7 +7484,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Iloczyn mieszany [a, b, c] jest równy wyznacznikowi macierzy, której wiersze to a, b i c.
+> Tę samą liczbę można obliczyć za pomocą tabeli, czyli macierzy. Nie będziemy teraz jej rozwiązywać — wystarczy wiedzieć, że daje ona ten sam wynik.
 
 **C — student+ (tom)**
 

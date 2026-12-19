@@ -8,7 +8,11 @@ subtitle: "Iloczyn mieszany"
 color: "#5aa7ff"
 dzial: I. Preliminaria matematyczne
 blurb: "Pudełko na trzech strzałkach, objętość, podział na graniastosłup i ostrosłup."
-konsultacjeStudenckie: "Maria Bogusz"
+konsultacjeStudenckie:
+  - imie: Maria Bogusz
+  - imie: Ważny Wiktor
+  - imie: Valellis Mateusz
+  - imie: Uziembło Kacper
 kroki:
   - id: 5.1.01
     section: 5.1 Wstęp do iloczynu mieszanego
@@ -1249,7 +1253,7 @@ kroki:
     mode: goal
     narration:
       A: "Połówka rozpada się na trzy ostrosłupy o tej samej wielkości. Różowy stoi na a, b i c. Dotknij O oraz grotów."
-      B: "Widzimy podział graniastosłupa na trzy ostrosłupy o tej samej objętości. Jeden z nich jest zbudowany bezpośrednio na wektorach a, b i c. Wskaż 3 powstałe figury."
+      B: "Połówka rozpada się na trzy ostrosłupy o tej samej wielkości. Różowy stoi na a, b i c. Dotknij trzy ostrosłupy."
       C: "Trzy ostrosłupy wypełniają graniastosłup bez szczelin i mają tę samą objętość. Czworościan na a, b i c jest jednym z nich. Dotknij jego wierzchołków."
     hint: "Dotknij O oraz grotów a, b i c."
     scene:
@@ -1357,7 +1361,7 @@ kroki:
     mode: explore
     narration:
       A: Tę samą liczbę można odczytać z tabeli trzech wierszy. W sali nie układamy skomplikowanego rachunku — wystarczy wiedzieć, że to ten sam wynik.
-      B: Iloczyn mieszany [a, b, c] jest równy wyznacznikowi macierzy, której wiersze to a, b i c.
+      B: Tę samą liczbę można obliczyć za pomocą tabeli, czyli macierzy. Nie będziemy teraz jej rozwiązywać — wystarczy wiedzieć, że daje ona ten sam wynik.
       C: "Podobnie jak przy iloczynie wektorowym, iloczyn mieszany liczymy jako wyznacznik macierzy o wierszach a, b i c. Znasz już regułę Sarrusa. Spójrz na obliczenia na tablicy."
     scene:
       dim: 3
