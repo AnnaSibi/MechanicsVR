@@ -10,6 +10,7 @@ import {
   frobenius,
   length,
   normalize,
+  rotateFromAxis,
   sarrusCrossMinus,
   sarrusCrossPlus,
   sarrusDetMinus,
@@ -135,6 +136,17 @@ describe('algebra wektorowa', () => {
     const aa = length([1, 2, 0])
     const bb = length([0, 1, 2])
     expect(aa * bb * Math.sin(angleBetween([1, 2, 0], [0, 1, 2]))).toBeCloseTo(Math.sqrt(21))
+  })
+
+  it('obraca wektor o zadany kąt względem osi a', () => {
+    const along = rotateFromAxis([2, 1, 3], [3, 2, 1], 0, 2)
+    expect(dot(along, [2, 1, 3])).toBeCloseTo(length(along) * length([2, 1, 3]))
+    const perp = rotateFromAxis([2, 1, 0], [1, 2, 0], 90, 2)
+    expect(dot(perp, [2, 1, 0])).toBeCloseTo(0)
+    expect(length(perp)).toBeCloseTo(2)
+    const fallback = rotateFromAxis([3, 0, 0], [6, 0, 0], 90, 2)
+    expect(fallback[0]).toBeCloseTo(0)
+    expect(Math.abs(fallback[1])).toBeCloseTo(2)
   })
 
   it('rzutuje promień na oś bez skoku', () => {

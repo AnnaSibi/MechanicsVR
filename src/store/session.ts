@@ -6,7 +6,7 @@ import type { Goal, SceneSpec, Step, VectorSpec } from '../curriculum/types'
 import { buildPractice } from '../exercises'
 import { buildExam } from '../exam/buildExam'
 import type { ExamAnswer } from '../exam/types'
-import { angleBetween, cross, dist, dot, length, scalarTriple, sub, type Vec3 } from '../lib/vec'
+import { add, angleBetween, cross, dist, dot, length, projectOnDir, rotateFromAxis, scalarTriple, sub, type Vec3 } from '../lib/vec'
 import { PRACTICE_VOICE_SEED, practiceNarrationClip } from '../content/cwiczeniaNarracja'
 import { modul2NarrationClip } from '../content/modul2SciezkaB'
 import { modul3NarrationClip } from '../content/modul3SciezkaB'
@@ -207,16 +207,47 @@ function noteExam(
   })
 }
 
+function pairPoses(poses: Record<string, Pose>): { a: Pose; b: Pose; bId: string } | null {
+  const a = poses.ta ?? poses.a
+  const b = poses.tb ?? poses.b
+  const bId = poses.tb ? 'tb' : poses.b ? 'b' : null
+  if (!a || !b || !bId) return null
+  return { a, b, bId }
+}
+
+function angleFromPoses(poses: Record<string, Pose>, fallback = 45): number {
+  const pair = pairPoses(poses)
+  if (!pair) return fallback
+  const da = sub(pair.a.to, pair.a.from)
+  const db = sub(pair.b.to, pair.b.from)
+  if (length(da) < 1e-9 || length(db) < 1e-9) return fallback
+  return (angleBetween(da, db) * 180) / Math.PI
+}
+
+function withLiveProjection(poses: Record<string, Pose>): Record<string, Pose> {
+  if (!poses.proj) return poses
+  const pair = pairPoses(poses)
+  if (!pair) return poses
+  const da = sub(pair.a.to, pair.a.from)
+  const db = sub(pair.b.to, pair.b.from)
+  const projected = projectOnDir(db, da)
+  return {
+    ...poses,
+    proj: { from: pair.a.from, to: add(pair.a.from, projected) },
+  }
+}
+
 function runtimeFrom(step: Step, index: number, extra: Partial<SessionState> = {}): Partial<SessionState> {
+  const poses = withLiveProjection(posesFrom(step.scene))
   return {
     stepIndex: index,
     feedback: null,
     verdict: null,
     touched: [],
-    poses: posesFrom(step.scene),
+    poses,
     pointPos: pointsFrom(step.scene),
     lambda: 1,
-    angleDeg: step.id === '3.5.05' ? 90 : 45,
+    angleDeg: step.scene.angleControl ? angleFromPoses(poses) : 45,
     matrixNormalized: Boolean(step.scene.matrix?.normalized),
     celebrate: Boolean(step.celebrate),
     speechEnded: false,
@@ -610,7 +641,7 @@ export const useSession = create<SessionState>((set, get) => ({
   resetHudPos: () => set({ hudPos: DEFAULT_HUD_POS }),
   setMatrixNormalized: (matrixNormalized) => {
     set({ matrixNormalized, hasInteracted: true })
-    if (get().step().id === '3.2.02' && matrixNormalized) succeed(get, set)
+    if (matrixNormalized && get().step().goal.type === 'toggle-normalize') succeed(get, set)
   },
 
   setLambda: (lambda) => {
@@ -637,17 +668,22 @@ export const useSession = create<SessionState>((set, get) => ({
 
   setAngle: (deg) => {
     const poses = get().poses
-    const a = poses.ta ?? poses.a
-    const b = poses.tb ?? poses.b
-    const bId = poses.tb ? 'tb' : poses.b ? 'b' : null
-    if (a && b && bId) {
-      const len = length(sub(b.to, b.from)) || 2.2
-      const rad = (deg * Math.PI) / 180
-      const to: Vec3 = [a.from[0] + Math.cos(rad) * len, a.from[1] + Math.sin(rad) * len, a.from[2]]
+    const pair = pairPoses(poses)
+    if (pair) {
+      const scene = get().scene()
+      const initialB = vectorById(scene, pair.bId)
+      const da = sub(pair.a.to, pair.a.from)
+      const planeHint = initialB ? sub(initialB.to, initialB.from) : sub(pair.b.to, pair.b.from)
+      const len = length(sub(pair.b.to, pair.b.from)) || 2.2
+      const dir = rotateFromAxis(da, planeHint, deg, len)
+      const next = withLiveProjection({
+        ...poses,
+        [pair.bId]: { from: pair.a.from, to: add(pair.a.from, dir) },
+      })
       set({
         angleDeg: deg,
         hasInteracted: true,
-        poses: { ...poses, [bId]: { from: a.from, to } },
+        poses: next,
       })
     } else {
       set({ angleDeg: deg, hasInteracted: true })
@@ -730,9 +766,10 @@ export const useSession = create<SessionState>((set, get) => ({
       feedback: null,
       verdict: null,
       touched: [],
-      poses: posesFrom(step.scene),
+      poses: withLiveProjection(posesFrom(step.scene)),
       pointPos: pointsFrom(step.scene),
       lambda: 1,
+      angleDeg: step.scene.angleControl ? angleFromPoses(withLiveProjection(posesFrom(step.scene))) : 45,
       hasInteracted: false,
       antisymOn: step.scene.matrix?.mode === 'antisym',
       swapCross: false,
@@ -834,7 +871,7 @@ export const useSession = create<SessionState>((set, get) => ({
   },
 
   updateVectorPose: (id, pose) => {
-    const poses = { ...get().poses, [id]: pose }
+    const poses = withLiveProjection({ ...get().poses, [id]: pose })
     const scene = get().scene()
     const orig = scene.vectors.find((v) => v.id === 'original-a') ?? scene.vectors.find((v) => v.id === id)
     let lambda = get().lambda
@@ -847,7 +884,7 @@ export const useSession = create<SessionState>((set, get) => ({
     let angleDeg = get().angleDeg
     const a = poses.ta ?? poses.a
     const b = poses.tb ?? poses.b
-    if (a && b && (id === 'tb' || id === 'b')) {
+    if (a && b && (id === 'tb' || id === 'b' || id === 'ta' || id === 'a')) {
       angleDeg = (angleBetween(sub(a.to, a.from), sub(b.to, b.from)) * 180) / Math.PI
     }
     const movedIds = get().movedIds.includes(id) ? get().movedIds : [...get().movedIds, id]

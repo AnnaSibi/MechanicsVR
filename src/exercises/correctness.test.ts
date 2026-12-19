@@ -280,12 +280,12 @@ describe('poprawność merytoryczna ćwiczeń', () => {
     const kinds3 = new Map([
       ['a · b', 'LICZBA'],
       ['a + b', 'WEKTOR'],
-      ['a · (b ∘ c)', 'WEKTOR'],
-      ['(|a| · b) ∘ c', 'LICZBA'],
-      ['a + (b ∘ c)', 'NIEWYKONALNE'],
-      ['(a ∘ b) − (a ∘ c)', 'LICZBA'],
-      ['(a + 2b) ∘ c', 'LICZBA'],
-      ['a + a', 'WEKTOR'],
+      ['(a · b) a', 'WEKTOR'],
+      ['(a · b) + c', 'NIEWYKONALNE'],
+      ['a · (b + c)', 'LICZBA'],
+      ['|a| b', 'WEKTOR'],
+      ['a · b · c', 'NIEWYKONALNE'],
+      ['(a + b) · (a − b)', 'LICZBA'],
     ])
     const kinds5 = new Map([
       ['a ∘ (b × c)', 'SKALAR'],

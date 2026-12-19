@@ -39,14 +39,14 @@ Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wr�
 Obejrzyj wektory a i b. Nie licz współrzędnych. Oszacuj iloczyn skalarny z kąta, zwrotu i długości, a potem wskaż przedział.
 Oto dokładna wartość iloczynu skalarnego: a kropka b równa się 21. Porównaj ją z przedziałem, który wybrałeś.
 Wybierz, czy chcesz powtórzyć to ćwiczenie, przejść do następnego, czy wrócić do sali.
-Sklasyfikuj wyrażenie: nawias a plus 2 b, kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-Sklasyfikuj wyrażenie a plus, nawias b kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie a kropka b kropka c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie a kropka, nawias b plus c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
 Sklasyfikuj wyrażenie a kropka b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-Sklasyfikuj wyrażenie: nawias a kółko b, minus nawias a kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie: moduł a razy b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
 Sklasyfikuj wyrażenie a plus b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-Sklasyfikuj wyrażenie: nawias moduł a kropka b, kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-Sklasyfikuj wyrażenie a plus a. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-Sklasyfikuj wyrażenie a kropka, nawias b kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie: nawias a kropka b, plus c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie: nawias a plus b, kropka nawias a minus b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+Sklasyfikuj wyrażenie: nawias a kropka b, razy a. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
 To ostatnie ćwiczenie tego modułu. Powtórz je albo wróć do sali.
 
 Przed tobą dwa wektory: zielone a i niebieskie b. Wskaż ich iloczyn wektorowy, wektor prostopadły do obu, o zwrocie zgodnym z regułą prawej dłoni. Wektor przeciwny nie jest poprawny.

@@ -248,6 +248,7 @@ export type Goal =
   | { type: 'product-xx'; value: number; row?: 0 | 1 | 2; col?: 0 | 1 | 2 }
   | { type: 'orientation'; mode: 'parallel' | 'perpendicular'; aId: string; bId: string }
   | { type: 'toggle-antisym' }
+  | { type: 'toggle-normalize' }
   | { type: 'moved-both'; ids: string[] }
   | { type: 'moved-any'; ids: string[] }
   | { type: 'area-extrema' }

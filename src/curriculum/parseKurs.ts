@@ -20,6 +20,7 @@ const GOAL_TYPES = new Set([
   'product-xx',
   'orientation',
   'toggle-antisym',
+  'toggle-normalize',
   'moved-both',
   'moved-any',
   'area-extrema',
