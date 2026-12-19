@@ -10,10 +10,24 @@ describe('nagrania ścieżki B w module 4', () => {
     expect(modul4SciezkaBClips.map(([id]) => id)).toEqual(spoken.map((step) => step.id))
     expect(modul4NarrationClip(4, 'B', 'lesson', '4.0.01')).toBe('/narracja/modul-4/001.mp3')
     expect(modul4NarrationClip(4, 'B', 'lesson', '4.1.01')).toBe('/narracja/modul-4/007.mp3')
-    expect(modul4NarrationClip(4, 'B', 'lesson', '4.c.12')).toBe('/narracja/modul-4/050.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.c.11')).toBe('/narracja/modul-4/049.mp3')
   })
 
-  it.each(['4.2.03', '4.3.02', '4.3.04'])('używa syntezy aktualnego tekstu w kroku %s', (stepId) => {
+  it.each([
+    '4.2.03',
+    '4.3.02',
+    '4.3.03',
+    '4.3.04',
+    '4.3.10',
+    '4.4.03',
+    '4.i.01',
+    '4.c.01',
+    '4.c.02',
+    '4.c.03',
+    '4.c.04',
+    '4.c.08',
+    '4.c.12',
+  ])('używa syntezy aktualnego tekstu w kroku %s', (stepId) => {
     expect(modul4NarrationClip(4, 'B', 'lesson', stepId)).toBeNull()
   })
 

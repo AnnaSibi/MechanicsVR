@@ -142,7 +142,7 @@ kroki:
             - 2
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: z2
           from:
             - 0
@@ -152,7 +152,7 @@ kroki:
             - 1
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: z3
           from:
             - 0
@@ -162,13 +162,14 @@ kroki:
             - -1
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       hideReadouts: true
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor prostopadły do a
     hint: Prostopadły do osi X stoi wzdłuż osi Y.
     wrongText: Iloczyn skalarny z (2, 0) ma wyjść zero.
     expectedText: (0, 2)
@@ -234,13 +235,14 @@ kroki:
         - "|a||b|"
         - −1
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.c.02
     section: Ćwiczenia
     title: Liczby
     mode: goal
     narration:
       A: Oblicz (1, 2) · (3, 4).
-      B: a · b = a_x b_x + a_y b_y. Wskaż (1, 2) · (3, 4).
+      B: a · b = aₓ bₓ + aᵧ bᵧ. Wskaż (1, 2) · (3, 4).
       C: 1·3 + 2·4. Wskaż sumę.
     scene:
       dim: 2
@@ -284,7 +286,7 @@ kroki:
       board:
         id: board
         title: Liczby
-        text: a · b = a_x b_x + a_y b_y. Wskaż (1, 2) · (3, 4).
+        text: a · b = aₓ bₓ + aᵧ bᵧ. Wskaż (1, 2) · (3, 4).
       hideReadouts: true
     wrongText: Pomnóż składowe parami i dodaj.
     expectedText: "11"
@@ -296,6 +298,7 @@ kroki:
         - "14"
         - "5"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.i.02
     section: Ćwiczenia
     title: Ten sam zwrot
@@ -350,7 +353,7 @@ kroki:
             - -2
             - -1.2
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: pion
           from:
             - 1
@@ -360,13 +363,14 @@ kroki:
             - 1
             - 2
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       hideReadouts: true
     goal:
       type: touch
       id: zgodny
+    goalLabel: dotknij wektor o tym samym zwrocie co a
     hint: Szukamy strzałki w prawo, równoległej do a.
     wrongText: Zwrot ma być ten sam co u złotej strzałki.
     expectedText: zgodny zwrot
@@ -377,7 +381,7 @@ kroki:
     narration:
       A: Dwie strzałki w tę samą stronę, kąt 0°. Jaki znak ma iloczyn skalarny, gdy
         obie są niezerowe?
-      B: sgn(a · b) przy θ = 0 i a, b ≠ 0.
+      B: Jaki znak ma a · b przy α = 0°, gdy a i b są niezerowe?
       C: cos 0° = 1, więc iloczyn jest dodatni. Wskaż znak.
     scene:
       dim: 2
@@ -421,7 +425,7 @@ kroki:
       board:
         id: board
         title: Zgodny zwrot
-        text: sgn(a · b) przy θ = 0 i a, b ≠ 0.
+        text: Jaki znak ma a · b przy α = 0°, gdy a i b są niezerowe?
       hideReadouts: true
     wrongText: Ostry kąt daje dodatni iloczyn.
     expectedText: dodatni
@@ -431,15 +435,16 @@ kroki:
         - dodatni
         - ujemny
         - zero
-        - zależy od koloru
+        - zależy od długości wektorów
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.c.04
     section: Ćwiczenia
     title: Przeciwny zwrot
     mode: goal
     narration:
       A: Strzałki w przeciwne strony, kąt 180°. Jaki znak ma iloczyn?
-      B: sgn(a · b) przy θ = 180°.
+      B: Jaki znak ma a · b przy α = 180°?
       C: cos 180° = −1. Wskaż znak iloczynu niezerowych strzałek.
     scene:
       dim: 2
@@ -483,7 +488,7 @@ kroki:
       board:
         id: board
         title: Przeciwny zwrot
-        text: sgn(a · b) przy θ = 180°.
+        text: Jaki znak ma a · b przy α = 180°?
       hideReadouts: true
     wrongText: Kąt rozwarty daje ujemny iloczyn.
     expectedText: ujemny
@@ -495,6 +500,7 @@ kroki:
         - zero
         - równy sumie długości
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.i.03
     section: Ćwiczenia
     title: Rzut na oś X
@@ -562,7 +568,7 @@ kroki:
             - 0
             - 4
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: z2
           from:
             - 0
@@ -572,13 +578,14 @@ kroki:
             - 4
             - 3
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       hideReadouts: true
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij rzut wektora a na oś X
     hint: Zostaje składowa pozioma.
     wrongText: Rzut na i zostawia tylko x.
     expectedText: (3, 0)
@@ -644,6 +651,7 @@ kroki:
         - "5"
         - "0"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.c.06
     section: Ćwiczenia
     title: Rzut
@@ -706,6 +714,7 @@ kroki:
         - "5"
         - "0"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.i.04
     section: Ćwiczenia
     title: Wersory prostopadłe
@@ -735,7 +744,7 @@ kroki:
             - 0
             - 0
           to:
-            - 2
+            - 1
             - 0
             - 0
           color: "#ff8b8b"
@@ -748,7 +757,7 @@ kroki:
             - 0
           to:
             - 0
-            - 2
+            - 1
             - 0
           color: "#66f0ff"
         - id: z1
@@ -757,26 +766,27 @@ kroki:
             - 0
             - 0
           to:
-            - 2
             - 1
+            - 0.5
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: z2
           from:
             - 0
             - 0
             - 0
           to:
-            - 1
-            - 1
+            - 0.6
+            - 0.6
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       hideReadouts: true
     goal:
       type: touch
       id: j
+    goalLabel: dotknij wersor j
     hint: j leży na osi Y.
     wrongText: i · j = 0.
     expectedText: j
@@ -842,13 +852,14 @@ kroki:
         - −1
         - "2"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.c.08
     section: Ćwiczenia
     title: Kwadrat długości
     mode: goal
     narration:
       A: a · a dla a = (2, −1). Ile wychodzi?
-      B: Oblicz a · a.
+      B: Dla a = (2, −1) oblicz a · a.
       C: "|a|² = 4 + 1 = 5. Wskaż a · a."
     scene:
       dim: 2
@@ -881,7 +892,7 @@ kroki:
       board:
         id: board
         title: Kwadrat długości
-        text: Oblicz a · a.
+        text: Dla a = (2, −1) oblicz a · a.
       hideReadouts: true
     wrongText: Iloczyn strzałki przez siebie samą to kwadrat długości.
     expectedText: "5"
@@ -893,13 +904,14 @@ kroki:
         - √5
         - "1"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.i.05
     section: Ćwiczenia
     title: Iloczyn zero
     mode: goal
     narration:
       A: Złota strzałka idzie w prawo. Wskaż pionową.
-      B: Wskaż wektor prostopadły do a = (2, 0). Ich iloczyn skalarny wynosi zero.
+      B: Wskaż wektor prostopadły do a = (1, 2). Ich iloczyn skalarny wynosi zero.
       C: Wskaż b takie, że (2, 0) · b = 0.
     scene:
       dim: 2
@@ -922,8 +934,8 @@ kroki:
             - 0
             - 0
           to:
+            - 1
             - 2
-            - 0
             - 0
           color: "#ffd166"
           label: a
@@ -934,8 +946,8 @@ kroki:
             - 0
             - 0
           to:
-            - 0
-            - 2
+            - -2
+            - 1
             - 0
           color: "#66f0ff"
         - id: z1
@@ -944,36 +956,37 @@ kroki:
             - 0
             - 0
           to:
-            - 1
+            - 2
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: z2
           from:
             - 0
             - 0
             - 0
           to:
-            - 2
             - 1
+            - -1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       hideReadouts: true
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor prostopadły do a
     hint: Jedna składowa pozioma, druga pionowa.
     wrongText: Składowe mają być na różnych osiach.
-    expectedText: (0, 2)
+    expectedText: (−2, 1)
   - id: 3.c.09
     section: Ćwiczenia
-    title: Zero i niezerowy
+    title: Wektory prostopadłe
     mode: goal
     narration:
       A: (2, 0) · (0, 5). Jaki jest wynik?
-      B: Oblicz iloczyn tych dwóch wektorów.
+      B: Dla a = (2, 0) i b = (0, 5) oblicz iloczyn skalarny a · b.
       C: 2·0 + 0·5 = 0. Są prostopadłe. Wskaż wynik.
     scene:
       dim: 2
@@ -1016,8 +1029,8 @@ kroki:
       sumGhost: false
       board:
         id: board
-        title: Zero i niezerowy
-        text: Oblicz iloczyn tych dwóch wektorów.
+        title: Wektory prostopadłe
+        text: Dla a = (2, 0) i b = (0, 5) oblicz iloczyn skalarny a · b.
       hideReadouts: true
     wrongText: Jedna stoi w poziomie, druga w pionie.
     expectedText: "0"
@@ -1029,13 +1042,14 @@ kroki:
         - "7"
         - "2"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.c.10
     section: Ćwiczenia
     title: Skalowanie
     mode: goal
     narration:
       A: (2a) · b przy a · b = 4. Ile wynosi?
-      B: Wyciągnij stałą przed iloczyn.
+      B: Dla a = (2, 0) i b = (2, 0) oblicz (2a) · b.
       C: 2 (a · b) = 8. Wskaż wynik.
     scene:
       dim: 2
@@ -1091,7 +1105,7 @@ kroki:
       board:
         id: board
         title: Skalowanie
-        text: Wyciągnij stałą przed iloczyn.
+        text: Dla a = (2, 0) i b = (2, 0) oblicz (2a) · b.
       hideReadouts: true
     wrongText: Liczbę wolno wyjąć przed kropkę.
     expectedText: "8"
@@ -1103,6 +1117,7 @@ kroki:
         - "6"
         - "2"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.i.06
     section: Ćwiczenia
     title: Kąt ostry
@@ -1157,7 +1172,7 @@ kroki:
             - 0
             - 2
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: rozwarty
           from:
             - 0
@@ -1167,13 +1182,14 @@ kroki:
             - -1
             - 2
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       hideReadouts: true
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor, który z a tworzy kąt ostry
     hint: Kąt ostry jest mniejszy od kąta między osiami.
     wrongText: Dodatni iloczyn skalarny i kąt poniżej 90°.
     expectedText: kąt ostry
@@ -1184,7 +1200,7 @@ kroki:
     narration:
       A: Iloczyn skalarny dwóch niezerowych strzałek jest dodatni. Jaki jest kąt
         między nimi?
-      B: θ przy a · b > 0.
+      B: Jaki jest kąt α, gdy a · b > 0?
       C: cos θ > 0, więc kąt jest ostry. Wskaż opis.
     scene:
       dim: 2
@@ -1228,7 +1244,7 @@ kroki:
       board:
         id: board
         title: Kąt ostry
-        text: θ przy a · b > 0.
+        text: Jaki jest kąt α, gdy a · b > 0?
       hideReadouts: true
     wrongText: Dodatni cosinus oznacza kąt mniejszy niż prosty.
     expectedText: ostry
@@ -1240,14 +1256,15 @@ kroki:
         - rozwarty
         - pełny
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.c.12
     section: Ćwiczenia
-    title: Jednostki pracy
+    title: Znak pracy
     mode: goal
     narration:
       A: Siła i przesunięcie w tę samą stronę. Jaki znak ma iloczyn, który liczy
         pracę?
-      B: sgn(F · dr) przy zgodnych zwrotach.
+      B: Jaki znak ma F · dr, gdy siła i przesunięcie mają zgodne zwroty?
       C: Praca F · dr jest dodatnia, gdy siła pomaga przesunięciu. Wskaż znak.
     scene:
       dim: 2
@@ -1290,8 +1307,8 @@ kroki:
       sumGhost: false
       board:
         id: board
-        title: Jednostki pracy
-        text: sgn(F · dr) przy zgodnych zwrotach.
+        title: Znak pracy
+        text: Jaki znak ma F · dr, gdy siła i przesunięcie mają zgodne zwroty?
       hideReadouts: true
     wrongText: Zgodne zwroty dają dodatnią pracę.
     expectedText: dodatni
@@ -1301,5 +1318,6 @@ kroki:
         - dodatni
         - ujemny
         - zero
-        - równy masie
+        - zależy od masy
       correct: 0
+    goalLabel: wybierz jedną odpowiedź

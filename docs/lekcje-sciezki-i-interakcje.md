@@ -3757,7 +3757,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `3.2.01` | 3.2 Mapa intensywności | Norma Frobeniusa, krótkie i razem | goal | `quiz` | wybierz odpowiedź: ○ blisko zera; ✓ rzędu 1; ○ rzędu 5; ○ rzędu 15. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.2.01b` | 3.2 Mapa intensywności | Norma Frobeniusa, średnie i w poprzek | goal | `quiz` | wybierz odpowiedź: ○ blisko zera; ○ rzędu 1; ✓ rzędu 5; ○ rzędu 15. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.2.01c` | 3.2 Mapa intensywności | Norma Frobeniusa, długie i skośne | goal | `quiz` | wybierz odpowiedź: ○ blisko zera; ○ rzędu 1; ○ rzędu 5; ✓ rzędu 15. Scena: macierz 3×3 na żywo | tak | tak |
-| `3.2.02` | 3.2 Mapa intensywności | Normalizacja macierzy | goal | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
+| `3.2.02` | 3.2 Mapa intensywności | Normalizacja macierzy | goal | `toggle-normalize` | włącz normalizację tabeli. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.2.03` | 3.2 Mapa intensywności | Mapa kolorów | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
 | `3.2.04` | 3.2 Mapa intensywności | Równolegle i prostopadle | goal | `orientation` | ustaw wektory prostopadle (perpendicular, ta i tb). Scena: suwak kąta α; macierz 3×3 na żywo; b: obróć grot (długość zablokowana) | tak | tak |
 | `3.2.05` | 3.2 Mapa intensywności | Podsumowanie mapy | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
@@ -3777,7 +3777,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `3.c.01` | Ćwiczenia | Kąt prosty | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 1; ○ \|a\|\|b\|; ○ −1. Scena: bez odczytów na żywo; tablica: Kąt prosty | tak | tak |
 | `3.c.02` | Ćwiczenia | Liczby | goal | `quiz` | wybierz odpowiedź: ✓ 11; ○ 7; ○ 14; ○ 5. Scena: bez odczytów na żywo; tablica: Liczby | tak | tak |
 | `3.i.02` | Ćwiczenia | Ten sam zwrot | goal | `touch` | dotknij wskazany obiekt (id: zgodny). Scena: bez odczytów na żywo | tak | tak |
-| `3.c.03` | Ćwiczenia | Zgodny zwrot | goal | `quiz` | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od koloru. Scena: bez odczytów na żywo; tablica: Zgodny zwrot | tak | tak |
+| `3.c.03` | Ćwiczenia | Zgodny zwrot | goal | `quiz` | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od długości wektorów. Scena: bez odczytów na żywo; tablica: Zgodny zwrot | tak | tak |
 | `3.c.04` | Ćwiczenia | Przeciwny zwrot | goal | `quiz` | wybierz odpowiedź: ✓ ujemny; ○ dodatni; ○ zero; ○ równy sumie długości. Scena: bez odczytów na żywo; tablica: Przeciwny zwrot | tak | tak |
 | `3.i.03` | Ćwiczenia | Rzut na oś X | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
 | `3.c.05` | Ćwiczenia | Wzór z cosinusem | goal | `quiz` | wybierz odpowiedź: ✓ 3; ○ 6; ○ 5; ○ 0. Scena: bez odczytów na żywo; tablica: Wzór z cosinusem | tak | tak |
@@ -3786,11 +3786,11 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `3.c.07` | Ćwiczenia | Wersory osi | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 1; ○ −1; ○ 2. Scena: bez odczytów na żywo; tablica: Wersory osi | tak | tak |
 | `3.c.08` | Ćwiczenia | Kwadrat długości | goal | `quiz` | wybierz odpowiedź: ✓ 5; ○ 3; ○ √5; ○ 1. Scena: bez odczytów na żywo; tablica: Kwadrat długości | tak | tak |
 | `3.i.05` | Ćwiczenia | Iloczyn zero | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
-| `3.c.09` | Ćwiczenia | Zero i niezerowy | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 10; ○ 7; ○ 2. Scena: bez odczytów na żywo; tablica: Zero i niezerowy | tak | tak |
+| `3.c.09` | Ćwiczenia | Wektory prostopadłe | goal | `quiz` | wybierz odpowiedź: ✓ 0; ○ 10; ○ 7; ○ 2. Scena: bez odczytów na żywo; tablica: Wektory prostopadłe | tak | tak |
 | `3.c.10` | Ćwiczenia | Skalowanie | goal | `quiz` | wybierz odpowiedź: ✓ 8; ○ 4; ○ 6; ○ 2. Scena: bez odczytów na żywo; tablica: Skalowanie | tak | tak |
 | `3.i.06` | Ćwiczenia | Kąt ostry | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: bez odczytów na żywo | tak | tak |
 | `3.c.11` | Ćwiczenia | Kąt ostry | goal | `quiz` | wybierz odpowiedź: ✓ ostry; ○ prosty; ○ rozwarty; ○ pełny. Scena: bez odczytów na żywo; tablica: Kąt ostry | tak | tak |
-| `3.c.12` | Ćwiczenia | Jednostki pracy | goal | `quiz` | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ równy masie. Scena: bez odczytów na żywo; tablica: Jednostki pracy | tak | tak |
+| `3.c.12` | Ćwiczenia | Znak pracy | goal | `quiz` | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od masy. Scena: bez odczytów na żywo; tablica: Znak pracy | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -3899,7 +3899,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | przekątna −2 + 2 + 0 = 0 |
+| Wzór na tablicy | tr(a⊗b) = −2 + 2 + 0 = 0 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -3930,7 +3930,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Chwyć niebieski grot i dociągnij go do pierścienia na wysokości 4. Ma zapalić się kolumna Y. |
-| Wzór na tablicy | po dojściu aₓ bᵧ = 12, aᵧ bᵧ = 4 |
+| Wzór na tablicy | aₓ bᵧ = 12, aᵧ bᵧ = 4 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -3970,7 +3970,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> a = b = (5, 0,2, 0). Duże składowe na X dają 25. Małe składowe na Y dają sprzężenie 1 i kwadrat 0,04. Przeciek na inną oś widać, ale jest o rząd mniejszy.
+> a = b = (5; 0,2; 0). Duże składowe na X dają 25. Małe składowe na Y dają sprzężenie 1 i kwadrat 0,04. Przeciek na inną oś widać, ale jest o rząd mniejszy.
 
 **C — student+ (tom)**
 
@@ -4142,8 +4142,8 @@ _Korekta (A / B / C / interakcja):_
 | Lp. | 12 / 45 |
 | Sekcja | 3.2 Mapa intensywności |
 | Tryb | goal |
-| Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo |
+| Cel (silnik) | `toggle-normalize` |
+| Interakcja | włącz normalizację tabeli. Scena: macierz 3×3 na żywo |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Włącz przełącznik normalizacji. Do tej pory kratka pokazywała surowe iloczyny. |
@@ -4218,7 +4218,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Zmień kąt między wektorami. Ustaw je równolegle: cała moc skupia się na przekątnej. Potem prostopadle: przekątna gaśnie, bo wektory nie mają zgodnych składowych w tych samych kierunkach.
+> Zmień kąt między wektorami. Ustaw je równolegle: cała moc skupia się na przekątnej. Potem prostopadle: suma komórek na przekątnej, czyli ślad, spada do zera. Poszczególne komórki przekątnej nie muszą wtedy gasnąć.
 
 **C — student+ (tom)**
 
@@ -4435,7 +4435,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wektory są prostopadłe wtedy i tylko wtedy, gdy a·b wynosi 0. Obróć b, aż ta suma zaniknie. Zobacz, że wektory mają zupełnie różne składowe.
+> Niezerowe wektory są prostopadłe wtedy i tylko wtedy, gdy a·b = 0. Obróć b, aż ta suma zaniknie.
 
 **C — student+ (tom)**
 
@@ -4466,7 +4466,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> W przestrzeni jest nieskończenie wiele kierunków prostopadłych do danego wektora. Ich końce tworzą okrąg w płaszczyźnie prostopadłej do a.
+> W przestrzeni jest nieskończenie wiele wektorów prostopadłych do a. Wszystkie takie kierunki leżą w jednej płaszczyźnie prostopadłej do a. Końce wektorów prostopadłych o tej samej długości tworzą okrąg w tej płaszczyźnie.
 
 **C — student+ (tom)**
 
@@ -4714,7 +4714,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> a · b = a_x b_x + a_y b_y. Wskaż (1, 2) · (3, 4).
+> a · b = aₓ bₓ + aᵧ bᵧ. Wskaż (1, 2) · (3, 4).
 
 **C — student+ (tom)**
 
@@ -4763,7 +4763,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
-| Interakcja | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od koloru. Scena: bez odczytów na żywo; tablica: Zgodny zwrot |
+| Interakcja | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od długości wektorów. Scena: bez odczytów na żywo; tablica: Zgodny zwrot |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -4776,7 +4776,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> sgn(a · b) przy θ = 0 i a, b ≠ 0.
+> Jaki znak ma a · b przy α = 0°, gdy a i b są niezerowe?
 
 **C — student+ (tom)**
 
@@ -4807,7 +4807,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> sgn(a · b) przy θ = 180°.
+> Jaki znak ma a · b przy α = 180°?
 
 **C — student+ (tom)**
 
@@ -4993,7 +4993,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Oblicz a · a.
+> Dla a = (2, −1) oblicz a · a.
 
 **C — student+ (tom)**
 
@@ -5024,7 +5024,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wskaż wektor prostopadły do a = (2, 0). Ich iloczyn skalarny wynosi zero.
+> Wskaż wektor prostopadły do a = (1, 2). Ich iloczyn skalarny wynosi zero.
 
 **C — student+ (tom)**
 
@@ -5034,7 +5034,7 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 3.c.09 — Zero i niezerowy
+### 3.c.09 — Wektory prostopadłe
 
 | | |
 |---|---|
@@ -5042,7 +5042,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
-| Interakcja | wybierz odpowiedź: ✓ 0; ○ 10; ○ 7; ○ 2. Scena: bez odczytów na żywo; tablica: Zero i niezerowy |
+| Interakcja | wybierz odpowiedź: ✓ 0; ○ 10; ○ 7; ○ 2. Scena: bez odczytów na żywo; tablica: Wektory prostopadłe |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -5055,7 +5055,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Oblicz iloczyn tych dwóch wektorów.
+> Dla a = (2, 0) i b = (0, 5) oblicz iloczyn skalarny a · b.
 
 **C — student+ (tom)**
 
@@ -5086,7 +5086,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wyciągnij stałą przed iloczyn.
+> Dla a = (2, 0) i b = (2, 0) oblicz (2a) · b.
 
 **C — student+ (tom)**
 
@@ -5148,7 +5148,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> θ przy a · b > 0.
+> Jaki jest kąt α, gdy a · b > 0?
 
 **C — student+ (tom)**
 
@@ -5158,7 +5158,7 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 3.c.12 — Jednostki pracy
+### 3.c.12 — Znak pracy
 
 | | |
 |---|---|
@@ -5166,7 +5166,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
-| Interakcja | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ równy masie. Scena: bez odczytów na żywo; tablica: Jednostki pracy |
+| Interakcja | wybierz odpowiedź: ✓ dodatni; ○ ujemny; ○ zero; ○ zależy od masy. Scena: bez odczytów na żywo; tablica: Znak pracy |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -5179,7 +5179,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> sgn(F · dr) przy zgodnych zwrotach.
+> Jaki znak ma F · dr, gdy siła i przesunięcie mają zgodne zwroty?
 
 **C — student+ (tom)**
 
@@ -5200,7 +5200,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `4.0.03` | 4.0 Intensywność wektora i biwektora | λ = 1/2 | goal | `lambda` | ustaw λ ≈ 0.5 (tolerancja 0.1). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
 | `4.0.04` | 4.0 Intensywność wektora i biwektora | λ = −1 | goal | `lambda` | ustaw λ ≈ -1 (tolerancja 0.12). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
 | `4.0.05` | 4.0 Intensywność wektora i biwektora | λ = 0 | goal | `lambda` | ustaw λ ≈ 0 (tolerancja 0.08). Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
-| `4.0.06` | 4.0 Intensywność wektora i biwektora | Podsumowanie skalowania | explore | `continue` | przeczytaj i idź dalej. Scena: suwak λ; a: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
+| `4.0.06` | 4.0 Intensywność wektora i biwektora | Podsumowanie skalowania | explore | `continue` | przeczytaj i idź dalej. Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) | tak | tak |
 | `4.1.01` | 4.1 Antysymetria i a∧b | Macierz a⊗b | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
 | `4.1.02` | 4.1 Antysymetria i a∧b | Część antysymetryczna | goal | `toggle-antisym` | włącz antysymetrię. Scena: przełącznik antysymetrii; macierz 3×3 na żywo | tak | tak |
 | `4.1.03` | 4.1 Antysymetria i a∧b | Wynik a⊗b − b⊗a | explore | `continue` | przeczytaj i idź dalej. Scena: macierz 3×3 na żywo | tak | tak |
@@ -5244,7 +5244,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `4.c.10` | Ćwiczenia | Kolejność osi | goal | `quiz` | wybierz odpowiedź: ✓ (0, 0, −1); ○ (0, 0, 1); ○ (1, 0, 0); ○ (0, 1, 0). Scena: bez odczytów na żywo; tablica: Kolejność osi | tak | tak |
 | `4.i.06` | Ćwiczenia | Pole 2 na 3 | goal | `touch` | dotknij wskazany obiekt (id: cel). Scena: równoległobok; bez odczytów na żywo | tak | tak |
 | `4.c.11` | Ćwiczenia | Pole równoległoboku | goal | `quiz` | wybierz odpowiedź: ✓ 6; ○ 5; ○ 1; ○ 0. Scena: równoległobok; bez odczytów na żywo; tablica: Pole równoległoboku | tak | tak |
-| `4.c.12` | Ćwiczenia | Jednostka pola | goal | `quiz` | wybierz odpowiedź: ✓ iloczyn wektorowy; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola | tak | tak |
+| `4.c.12` | Ćwiczenia | Typ wyniku | goal | `quiz` | wybierz odpowiedź: ✓ wektor (pseudowektor); ○ skalar (liczba); ○ kąt; ○ macierz 3×3. Scena: równoległobok; bez odczytów na żywo; tablica: Typ wyniku | tak | tak |
 
 ### Karty kroków (A / B / C)
 
@@ -5260,7 +5260,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | intensywność = (\|a\|, pole biwektora) |
+| Wzór na tablicy | \|λa\| = \|λ\| \|a\| |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -5322,7 +5322,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | 0,5 a = (0,5, 1, 1) |
+| Wzór na tablicy | ½ a = (½, 1, 1) |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -5411,7 +5411,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | 4.0 Intensywność wektora i biwektora |
 | Tryb | explore |
 | Cel (silnik) | `continue` |
-| Interakcja | przeczytaj i idź dalej. Scena: suwak λ; a: przeciągnij grot wzdłuż prostej działania (λ) |
+| Interakcja | przeczytaj i idź dalej. Scena: suwak λ; λa: przeciągnij grot wzdłuż prostej działania (λ) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -5672,7 +5672,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Długość iloczynu zależy od kąta: |a×b| = |a| |b| sinθ. Jest największa przy kącie prostym, a znika przy 0° i 180°. Ustaw wektory tak, aby ich iloczyn wektorowy był największy, a potem równy 0.
+> Długość iloczynu zależy od kąta: |a×b| = |a| |b| sin α. Jest największa przy kącie prostym, a znika przy 0° i 180°. Ustaw wektory tak, aby ich iloczyn wektorowy był największy, a potem równy 0.
 
 **C — student+ (tom)**
 
@@ -5769,11 +5769,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Składowa x bierze kolumny Y i Z.
-> Składowa y bierze kolumny Z i X.
-> Składowa z bierze kolumny X i Y.
-> Każdy wyznacznik stoi ze znakiem plus.
-> 
+> Składowa x bierze kolumny Y i Z. Składowa y bierze kolumny Z i X. Składowa z bierze kolumny X i Y. Każdy wyznacznik stoi ze znakiem plus.
 
 **C — student+ (tom)**
 
@@ -5799,7 +5795,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | (a×b)ₓ = aᵧb_z − a_zbᵧ = 4 |
+| Wzór na tablicy | (a×b)ₓ = aᵧ b_z − a_z bᵧ = 4 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -5808,7 +5804,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Ściana YZ. Minor ze składowych Y i Z ma wyznacznik aᵧb_z − a_zbᵧ = 4. Ta liczba jest zorientowanym polem cienia i składową (a×b)ₓ.
+> Ściana YZ. Minor ze składowych Y i Z ma wyznacznik aᵧ b_z − a_z bᵧ = 4. Ta liczba jest zorientowanym polem cienia i składową (a×b)ₓ.
 
 **C — student+ (tom)**
 
@@ -5846,15 +5842,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Rozwinięcie Laplace'a przy j ma znak (−1) do potęgi 1+2.
-> To jest −1.
-> Minor kolumn X i Z stałby więc z minusem.
-> Zamiana dwóch kolumn zmienia znak wyznacznika.
-> Po zamianie zostaje minor kolumn Z i X.
-> Przed nim stoi plus.
-> (a×b)_y = a_z b_x − a_x b_z.
-> Wynik liczbowy się nie zmienia.
-> 
+> Rozwinięcie Laplace'a przy j ma znak (−1) do potęgi 1+2, czyli −1. Minor kolumn X i Z stałby więc z minusem. Zamiana dwóch kolumn zmienia znak wyznacznika. Po zamianie zostaje minor kolumn Z i X, a przed nim stoi plus. (a×b)_y = a_z b_x − a_x b_z. Wynik liczbowy się nie zmienia.
 
 **C — student+ (tom)**
 
@@ -5945,7 +5933,7 @@ _Korekta (A / B / C / interakcja):_
 | Interakcja | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (comp-x, comp-y, comp-z). Scena: równoległobok |
 | A ≠ B | tak |
 | B ≠ C | tak |
-| Hint | Kolejność: czerwona 4 î, potem zielona −2 ĵ, na końcu niebieska k̂. |
+| Hint | Kolejność: X ← YZ, potem Y ← XZ, na końcu Z ← XY. |
 | Wzór na tablicy | a=(1,2,0), b=(0,1,2) → (4, −2, 1) |
 | Po błędzie | Inna kolejność. Najpierw X (YZ), potem Y (XZ), na końcu Z (XY). |
 
@@ -6048,7 +6036,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Na tablicy widać rozwinięcie tabeli. W sali v4.0 nie układamy tego rachunku jako osobnego toku — to ten sam wektor (4, −2, 1).
+> Reguła Sarrusa dopisuje dwie pierwsze kolumny obok macierzy i zbiera iloczyny wzdłuż przekątnych. Wynik to ten sam wektor (4, −2, 1).
 
 **C — student+ (tom)**
 
@@ -6234,7 +6222,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Zwrot ustalamy regułą prawej dłoni: palce zawijamy od a do b, a kciuk wskazuje a×b. Niezerowe wektory są równoległe wtedy i tylko wtedy, gdy a×b = 0.
+> Zwrot ustalamy regułą prawej dłoni: palce zawijamy od a do b, a kciuk wskazuje a×b. Niezerowe wektory są równoległe wtedy i tylko wtedy, gdy a×b = 0. Zamiana kolejności daje b×a = −(a×b).
 
 **C — student+ (tom)**
 
@@ -6296,7 +6284,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wskaż wektor prostopadły do ramki rozpiętej przez a i b.
+> Wskaż wektor a × b zgodny z regułą prawej dłoni.
 
 **C — student+ (tom)**
 
@@ -6327,7 +6315,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> |a × b| przy |a| = 2, |b| = 3, θ = 90°.
+> |a × b| przy |a| = 2, |b| = 3, α = 90°.
 
 **C — student+ (tom)**
 
@@ -6358,7 +6346,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> a × b przy sin θ = 0.
+> a × b przy sin α = 0.
 
 **C — student+ (tom)**
 
@@ -6420,7 +6408,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Zwrot a × b dla ramki w płaszczyźnie xy.
+> Kierunek a × b dla ramki w płaszczyźnie xy.
 
 **C — student+ (tom)**
 
@@ -6451,7 +6439,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Użyj antysymetrii iloczynu wektorowego.
+> Czemu równy jest iloczyn b × a?
 
 **C — student+ (tom)**
 
@@ -6637,7 +6625,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Wyciągnij skalar przed iloczyn wektorowy a × b.
+> Dla a = i oraz b = j oblicz (2a) × b.
 
 **C — student+ (tom)**
 
@@ -6802,7 +6790,7 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 4.c.12 — Jednostka pola
+### 4.c.12 — Typ wyniku
 
 | | |
 |---|---|
@@ -6810,7 +6798,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
-| Interakcja | wybierz odpowiedź: ✓ iloczyn wektorowy; ○ liczba bez zwrotu; ○ kąt; ○ masa. Scena: równoległobok; bez odczytów na żywo; tablica: Jednostka pola |
+| Interakcja | wybierz odpowiedź: ✓ wektor (pseudowektor); ○ skalar (liczba); ○ kąt; ○ macierz 3×3. Scena: równoległobok; bez odczytów na żywo; tablica: Typ wyniku |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -6823,7 +6811,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> a × b jest iloczynem wektorowym. Wskaż typ.
+> Jakim obiektem jest wynik iloczynu wektorowego a × b?
 
 **C — student+ (tom)**
 

@@ -53,7 +53,7 @@ export function JumpList() {
           role="listbox"
         >
           {groups.map((group) => (
-            <div key={group.title} className="mb-2 last:mb-0">
+            <div key={`${group.title}-${group.items[0]?.index ?? 0}`} className="mb-2 last:mb-0">
               <div className="sticky top-0 bg-[#0b1524] px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-cyan-200/80">
                 {group.title}
               </div>
