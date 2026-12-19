@@ -100,6 +100,7 @@ kroki:
     goal:
       type: touch
       id: axis-z
+    goalLabel: dotknij niebieską oś Z
   - id: 2.1.04
     section: 2.1 Układ R³
     title: Współrzędne punktu P
@@ -170,6 +171,7 @@ kroki:
       formula: P = (x, y, z) = (2, 1, 3)
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.1.05
     section: 2.1 Układ R³
     title: Wskaż punkt P
@@ -228,6 +230,7 @@ kroki:
     goal:
       type: touch
       id: P
+    goalLabel: dotknij punkt P
   - id: 2.1.06
     section: 2.1 Układ R³
     title: Ujemna współrzędna Z
@@ -330,6 +333,7 @@ kroki:
     goal:
       type: touch
       id: Q
+    goalLabel: dotknij punkt Q
   - id: 2.1.08
     section: 2.1 Układ R³
     title: Ustaw punkt R
@@ -404,6 +408,7 @@ kroki:
       type: snap
       objectId: R-handle
       zoneId: R-ok
+    goalLabel: przeciągnij punkt R do położenia (1, −2, 2)
   - id: 2.1.09
     section: 2.1 Układ R³
     title: Podsumowanie R³
@@ -451,6 +456,7 @@ kroki:
       snaps: []
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true
   - id: 2.2.01
     section: 2.2 Typy wektorów
@@ -501,6 +507,7 @@ kroki:
       type: snap
       objectId: full
       zoneId: full-zone
+    goalLabel: przeciągnij grot złotej strzałki do świecącego okręgu
   - id: 2.2.02
     section: 2.2 Typy wektorów
     title: Ustalenie kierunku
@@ -550,7 +557,6 @@ kroki:
           opacity: 0.4
           pick: false
       snaps: []
-      formula: obrót wokół początku, długość bez zmian
     goal:
       type: components
       objectId: free
@@ -563,6 +569,7 @@ kroki:
         - 1
         - 1
       tolerance: 0.45
+    goalLabel: obróć v za środek, aż pokryje się z jasnym wzorem
   - id: 2.2.03
     section: 2.2 Typy wektorów
     title: Wektor swobodny i biwektor
@@ -599,11 +606,11 @@ kroki:
           label: v
           bivector: true
       snaps: []
-      formula: "miara kartki = |v| = 3. To nie jest |a×b|"
-      formulaTitle: Obraz jednego wektora
+      formula: "|v| = 3"
     goal:
       type: touch
       id: bivector-free
+    goalLabel: dotknij kartkę biwektora przy wektorze v
   - id: 2.2.04
     section: 2.2 Typy wektorów
     title: Przenoszenie wektora swobodnego
@@ -653,6 +660,7 @@ kroki:
       type: snap
       objectId: free
       zoneId: carry-zone
+    goalLabel: przeciągnij początek wektora v do zaznaczonego miejsca
   - id: 2.2.05
     section: 2.2 Typy wektorów
     title: Składowe wektora
@@ -739,9 +747,9 @@ kroki:
           opacity: 0.8
       snaps: []
       formula: "B = (0, 2, 2),  v = B − A = (1, 2, 2)"
-      formulaTitle: Składowe i współrzędne punktu
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.2.06
     section: 2.2 Typy wektorów
     title: Trzy składowe
@@ -817,6 +825,7 @@ kroki:
         - comp-x
         - comp-y
         - comp-z
+    goalLabel: dotknij składowe vₓ, vᵧ i v_z
   - id: 2.2.07
     section: 2.2 Typy wektorów
     title: Długość wektora
@@ -901,6 +910,7 @@ kroki:
     goal:
       type: touch
       id: v
+    goalLabel: dotknij wektor v, którego długość wynosi 3
   - id: 2.2.08
     section: 2.2 Typy wektorów
     title: Linia działania
@@ -942,6 +952,7 @@ kroki:
     goal:
       type: touch
       id: line-free
+    goalLabel: dotknij różową linię działania wektora v
   - id: 2.2.09
     section: 2.2 Typy wektorów
     title: Wektor ślizgowy
@@ -1068,11 +1079,11 @@ kroki:
           radius: 0.6
           countsAs: slide-3d
           marker: false
-      formula: linia działania przez O
     goal:
       type: snap
       objectId: sliding
       zoneId: slide-3d
+    goalLabel: przesuń a(ℓ), aż linia działania przejdzie przez O
   - id: 2.2.10
     section: 2.2 Typy wektorów
     title: Wektor zaczepiony
@@ -1129,6 +1140,7 @@ kroki:
       type: snap
       objectId: hooked
       zoneId: hook-A
+    goalLabel: przeciągnij początek wektora a(p) do punktu A
   - id: 2.2.11
     section: 2.2 Typy wektorów
     title: Zaczepienie w O
@@ -1172,9 +1184,9 @@ kroki:
           label: v
       snaps: []
       formula: v = B − O = (1, 2, 2)
-      formulaTitle: Składowe równe współrzędnym B
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.2.12
     section: 2.2 Typy wektorów
     title: Porównanie typów
@@ -1238,6 +1250,7 @@ kroki:
       snaps: []
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true
   - id: 2.3.04
     section: 2.3 Działania
@@ -1289,6 +1302,7 @@ kroki:
       hideReadouts: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.3.05
     section: 2.3 Działania
     title: Dodawanie — wykonanie
@@ -1349,6 +1363,7 @@ kroki:
       type: snap
       objectId: b
       zoneId: b-on-a
+    goalLabel: przeciągnij początek wektora b na koniec wektora a
   - id: 2.3.06
     section: 2.3 Działania
     title: Wynik dodawania
@@ -1441,6 +1456,7 @@ kroki:
       sumGhost: false
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.3.07
     section: 2.3 Działania
     title: Odejmowanie — wykonanie
@@ -1514,6 +1530,7 @@ kroki:
       type: snap
       objectId: neg-b
       zoneId: negb-on-a
+    goalLabel: przeciągnij początek wektora −b na koniec wektora a
   - id: 2.3.08
     section: 2.3 Działania
     title: Wynik odejmowania
@@ -1586,10 +1603,11 @@ kroki:
           color: "#ff9f6b"
           label: b−a
       snaps: []
-      formula: "|a−b| = |b−a|, ten sam kierunek, przeciwny zwrot"
+      formula: "|a−b| = |b−a|"
       sumGhost: false
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.4.01
     section: 2.4 Wersory osi
     title: Czym jest wersor osi
@@ -1650,6 +1668,7 @@ kroki:
       formula: "|i| = |j| = |k| = 1"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.4.02
     section: 2.4 Wersory osi
     title: Wersor i
@@ -1712,6 +1731,7 @@ kroki:
     goal:
       type: touch
       id: i
+    goalLabel: dotknij czerwony wersor i
   - id: 2.4.03
     section: 2.4 Wersory osi
     title: Wersor j
@@ -1774,6 +1794,7 @@ kroki:
     goal:
       type: touch
       id: j
+    goalLabel: dotknij zielony wersor j
   - id: 2.4.04
     section: 2.4 Wersory osi
     title: Wersor k
@@ -1836,6 +1857,7 @@ kroki:
     goal:
       type: touch
       id: k
+    goalLabel: dotknij niebieski wersor k
   - id: 2.4.05
     section: 2.4 Wersory osi
     title: Punkt jako kombinacja wersorów
@@ -1886,6 +1908,7 @@ kroki:
       formula: P = (2, 1, 3) = 2i + j + 3k
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.4.06
     section: 2.4 Wersory osi
     title: Budowa z klocków-wersorów
@@ -1928,6 +1951,7 @@ kroki:
       formula: a = (2, 1, 3) = 2i + j + 3k
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.4.07
     section: 2.4 Wersory osi
     title: Rozkład na wersory
@@ -1971,6 +1995,7 @@ kroki:
       formula: a = (2, 1, 3) = 2i + j + 3k
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true
   - id: 2.5.01
     section: 2.5 Suma w R³
@@ -2101,6 +2126,7 @@ kroki:
       hideReadouts: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.5.02
     section: 2.5 Suma w R³
     title: Metoda trójkąta
@@ -2173,6 +2199,7 @@ kroki:
       type: snap
       objectId: b
       zoneId: tri
+    goalLabel: przeciągnij początek wektora b na koniec wektora a
   - id: 2.5.03
     section: 2.5 Suma w R³
     title: Wynik a + b
@@ -2244,6 +2271,7 @@ kroki:
       hideReadouts: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.5.04
     section: 2.5 Suma w R³
     title: Dodanie wektora przeciwnego
@@ -2313,6 +2341,7 @@ kroki:
       type: snap
       objectId: neg-b
       zoneId: opp
+    goalLabel: przeciągnij początek wektora −b na koniec wektora b
   - id: 2.5.05
     section: 2.5 Suma w R³
     title: Wektor zerowy jako suma
@@ -2372,6 +2401,7 @@ kroki:
       formula: b + (−b) = 0
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.5.06
     section: 2.5 Suma w R³
     title: Odejmowanie
@@ -2523,6 +2553,7 @@ kroki:
       type: snap
       objectId: neg-b
       zoneId: sub
+    goalLabel: przeciągnij początek wektora −b na koniec wektora a
   - id: 2.5.07
     section: 2.5 Suma w R³
     title: Wynik a − b
@@ -2562,6 +2593,7 @@ kroki:
       sumGhost: false
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.5.08
     section: 2.5 Suma w R³
     title: Łączność dodawania
@@ -2629,6 +2661,7 @@ kroki:
       hideReadouts: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.6.01
     section: 2.6 Wersor wektora
     title: Wersor dowolnego wektora
@@ -2667,6 +2700,7 @@ kroki:
       formula: a = (1, 2, 2),  |a| = 3
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.6.02
     section: 2.6 Wersor wektora
     title: Długość a
@@ -2705,6 +2739,7 @@ kroki:
       formula: "|a| = 3"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.6.03
     section: 2.6 Wersor wektora
     title: Normalizacja
@@ -2769,6 +2804,7 @@ kroki:
       type: lambda
       value: 0.3333333333333333
       tolerance: 0.08
+    goalLabel: skróć grot wektora λa, aż jego długość wyniesie 1
   - id: 2.6.04
     section: 2.6 Wersor wektora
     title: Wynik normalizacji
@@ -2819,6 +2855,7 @@ kroki:
       formula: â = (1/3)i + (2/3)j + (2/3)k
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.6.05
     section: 2.6 Wersor wektora
     title: "Wyjątek: zero"
@@ -2845,6 +2882,7 @@ kroki:
       snaps: []
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 2.6.06
     section: 2.6 Wersor wektora
     title: Koniec Modułu 2
@@ -2915,4 +2953,5 @@ kroki:
       snaps: []
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true

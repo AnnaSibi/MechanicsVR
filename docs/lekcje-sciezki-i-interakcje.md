@@ -2047,7 +2047,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | obrót wokół początku, długość bez zmian |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -2078,7 +2078,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | **Obraz jednego wektora.** miara kartki = \|v\| = 3. To nie jest \|a×b\| |
+| Wzór na tablicy | \|v\| = 3 |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -2140,7 +2140,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | **Składowe i współrzędne punktu.** B = (0, 2, 2),  v = B − A = (1, 2, 2) |
+| Wzór na tablicy | B = (0, 2, 2),  v = B − A = (1, 2, 2) |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -2264,7 +2264,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | Przesuwaj strzałkę równolegle, aż różowa prosta wpadnie w początek układu. |
-| Wzór na tablicy | linia działania przez O |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -2326,7 +2326,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | **Składowe równe współrzędnym B.** v = B − O = (1, 2, 2) |
+| Wzór na tablicy | v = B − O = (1, 2, 2) |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -2512,7 +2512,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | \|a−b\| = \|b−a\|, ten sam kierunek, przeciwny zwrot |
+| Wzór na tablicy | \|a−b\| = \|b−a\| |
 | Po błędzie | — |
 
 **A — młodzież**
