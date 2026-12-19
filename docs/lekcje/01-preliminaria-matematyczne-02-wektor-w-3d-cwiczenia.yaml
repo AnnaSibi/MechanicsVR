@@ -146,6 +146,7 @@ kroki:
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij punkt (1, 0, 2)
     hint: Oś X w prawo, oś Z w głąb.
     wrongText: Porównaj kropkę z podziałką X i Z.
     expectedText: (1, 0, 2)
@@ -214,6 +215,7 @@ kroki:
         - (4, 2, 2)
         - (1, 0, 2)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.c.02
     section: Ćwiczenia
     title: Długość 1-2-2
@@ -265,6 +267,7 @@ kroki:
         - √5
         - "2"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.i.02
     section: Ćwiczenia
     title: Wersor k
@@ -334,6 +337,7 @@ kroki:
     goal:
       type: touch
       id: k
+    goalLabel: dotknij wersor k
     hint: Leży na osi Z i ma długość 1.
     wrongText: k jest równoległy do osi Z.
     expectedText: k
@@ -410,6 +414,7 @@ kroki:
         - (1, 0, 0)
         - (1, 1, 1)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.c.04
     section: Ćwiczenia
     title: Rozkład
@@ -461,6 +466,7 @@ kroki:
         - (0, 2, −1)
         - (2, 1, 0)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.i.03
     section: Ćwiczenia
     title: Złóż sumę
@@ -523,6 +529,7 @@ kroki:
       type: snap
       objectId: b
       zoneId: ogon-b
+    goalLabel: przeciągnij początek b na koniec złotej strzałki
     hint: Początek niebieskiej strzałki ma stanąć na grocie złotej.
     wrongText: Początek b ma stanąć w (1, 0, 0).
     expectedText: (1, 1, 1)
@@ -588,6 +595,7 @@ kroki:
         - (0, 1, 1)
         - (2, 1, 1)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.c.06
     section: Ćwiczenia
     title: Długość wersora
@@ -639,6 +647,7 @@ kroki:
         - "3"
         - √3
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.i.04
     section: Ćwiczenia
     title: Wektor zerowy
@@ -680,6 +689,7 @@ kroki:
     goal:
       type: touch
       id: origin
+    goalLabel: dotknij punkt O
     hint: Złota kula w przecięciu osi.
     wrongText: Szukamy punktu O, nie strzałki.
     expectedText: O
@@ -745,6 +755,7 @@ kroki:
         - (1, 0, 0)
         - (0, 1, 0)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.c.08
     section: Ćwiczenia
     title: Prawa ręka
@@ -819,6 +830,7 @@ kroki:
         - y, x, z
         - z, y, x
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.i.05
     section: Ćwiczenia
     title: Skróć do jedynki
@@ -870,6 +882,7 @@ kroki:
       type: snap
       objectId: a
       zoneId: grot
+    goalLabel: przeciągnij grot wektora a do punktu (0, 1, 0)
     hint: Grot ma stanąć na osi Y w punkcie 1.
     wrongText: Wersor ma długość 1.
     expectedText: (0, 1, 0)
@@ -924,6 +937,7 @@ kroki:
         - (0, 0, 1)
         - (1, 0, 0)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.c.10
     section: Ćwiczenia
     title: Różnica
@@ -986,6 +1000,7 @@ kroki:
         - (4, 2, 3)
         - (2, 2, 1)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.i.06
     section: Ćwiczenia
     title: Wektor przeciwny
@@ -1096,6 +1111,7 @@ kroki:
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor przeciwny do złotego wektora a
     hint: Ten sam kierunek, przeciwny zwrot.
     wrongText: Zmień znak każdej składowej a.
     expectedText: (−1, 2, −3)
@@ -1222,6 +1238,7 @@ kroki:
         - (−1, 2, 3)
         - (−2, 4, −6)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 2.c.12
     section: Ćwiczenia
     title: Długość kwadratu
@@ -1273,3 +1290,4 @@ kroki:
         - "3"
         - √3
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
