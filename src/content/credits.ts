@@ -6,6 +6,10 @@ export const APP_NAME = 'MechanicsVR'
 export const AUTHOR = 'dr inż. Anna Sibilska'
 export const CONSULTANT = 'Maria Bogusz'
 
+/** Oficjalne logo ENHANCE w `public/`. Na ciemnym tle odwracamy czerń do jasnego znaku. */
+export const ENHANCE_LOGO = 'enhance.png'
+export const ENHANCE_LOGO_ALT = 'ENHANCE — European Universities of Technology Alliance'
+
 /** Konsultacje studenckie są wpisane tylko przy modułach 1–5. Przy pozostałych slot zostaje pusty. */
 export const CONSULTED_MODULE_IDS = [1, 2, 3, 4, 5] as const
 

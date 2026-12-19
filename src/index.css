@@ -113,6 +113,11 @@ body {
   }
 }
 
+.enhance-logo {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
 .sarrus-board {
   min-width: 220px;
   border-radius: 14px;

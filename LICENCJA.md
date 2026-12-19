@@ -48,7 +48,7 @@ Nazwa **MechanicsVR** nie wchodzi w AGPL ani w CC BY-SA. Oznacza oficjalną wers
 
 ## Zasoby osób trzecich
 
-Czcionka `public/fonts/NotoSans.ttf` zostaje na SIL Open Font License 1.1. Nie wchodzi w CC BY-SA ani w AGPL. Pozostałe atrybucje: [NOTICE](NOTICE).
+Czcionka `public/fonts/NotoSans.ttf` zostaje na SIL Open Font License 1.1. Nie wchodzi w CC BY-SA ani w AGPL. Znak `public/wydzial-mechatroniki.png` oraz znak `public/enhance.png` są znakami, nie utworami na CC BY-SA ani na AGPL. Pozostałe atrybucje: [NOTICE](NOTICE).
 
 ## Układ REUSE
 
