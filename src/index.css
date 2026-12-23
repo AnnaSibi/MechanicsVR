@@ -19,6 +19,12 @@ body,
   font-family: var(--font-sans);
 }
 
+html.xr-passthrough,
+body.xr-passthrough,
+#root.xr-passthrough {
+  background: transparent;
+}
+
 body {
   overflow: hidden;
 }

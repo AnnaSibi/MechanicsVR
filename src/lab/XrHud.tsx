@@ -28,6 +28,7 @@ import { nudgeLambda } from './lambdaStep'
 import { DEFAULT_HUD_POS, DEFAULT_HUD_SCALE, HUD_PANEL_H, HUD_PANEL_W } from './vrEnv'
 import { AxisGlyphs } from './AxisGlyphs'
 import { hasAxisSubscript } from './subIndex'
+import { useCalibration } from './calibrationStore'
 import { exitVR } from './xr'
 import { buildJumpGroups } from '../ui/jumpGroups.ts'
 import { tripleCard } from '../lib/tripleCard'
@@ -165,6 +166,7 @@ export function XrHud() {
   const skipExamQuestion = useSession((s) => s.skipExamQuestion)
   const step = steps[stepIndex]
   const ania = useAniaControls()
+  const calibration = useCalibration((s) => s.state)
   if (!step) return null
 
   const text = lessonText(step.narration[path], formulaNote(step))
@@ -576,7 +578,9 @@ export function XrHud() {
         <XrBtn position={[0.46, 0, 0]} w={0.28} h={0.11} label="Wyjdź" onClick={() => exitVR()} />
       </group>
       <HudText position={[0, -PANEL_H / 2 + 0.055, 0.01]} fontSize={HUD_HINT_FONT} color="#cbd5e1" maxWidth={INNER}>
-        Górna krawędź: przesuń panel · drążki: orbit wokół O
+        {calibration.phase === 'idle'
+          ? 'Górna krawędź: przesuń panel · drążki: orbit wokół O · X: kalibracja'
+          : (calibration.warning ?? calibration.message)}
       </HudText>
       {track !== 'exam' && (
       <group position={[-0.52, PANEL_H / 2 + 0.07, 0.04]}>

@@ -9,6 +9,8 @@ import { PhoneWindow } from './PhoneWindow'
 import { phoneDriving, subscribePhoneDriving } from './orientationBus'
 import { PHONE_EYE, PHONE_TARGET } from './phoneWindow'
 import { World } from './World'
+import { ArPresentation } from './ArPresentation'
+import { CalibratedRoot, XrCalibration } from './XrCalibration'
 import { XrHud } from './XrHud'
 import { XrOrbitRig } from './XrOrbit'
 import { xrStore } from './xr'
@@ -75,12 +77,16 @@ export function LabCanvas() {
       }}
     >
       <XR store={xrStore}>
+        <ArPresentation />
         <XrOrbitRig>
           <IfInSessionMode allow={['immersive-vr', 'immersive-ar']}>
             <XrHud />
           </IfInSessionMode>
         </XrOrbitRig>
-        <World />
+        <CalibratedRoot>
+          <World />
+        </CalibratedRoot>
+        <XrCalibration />
         <PhoneWindow />
         <LabOrbit />
       </XR>

@@ -19,6 +19,10 @@ export const DEFAULT_HUD_SCALE = 0.75
 export const HUD_PANEL_W = 1.24
 export const HUD_PANEL_H = 1.96
 
+export function sessionModeForEnv(env: VrEnv): 'immersive-ar' | 'immersive-vr' {
+  return env === 'passthrough' ? 'immersive-ar' : 'immersive-vr'
+}
+
 export async function enterWithEnv(env: VrEnv): Promise<void> {
   const state = xrStore.getState()
   const wantAr = env === 'passthrough'

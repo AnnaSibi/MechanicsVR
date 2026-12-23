@@ -117,6 +117,7 @@ W Meta Browser: `https://127.0.0.1:43141` (zaakceptuj certyfikat).
 | Egzamin | 10 pytań, **Pomiń** zalicza błąd | to samo na panelu; raport HTML po ostatnim pytaniu |
 | Orbit wokół początku układu | mysz (OrbitControls) | **prawy drążek:** lewo/prawo (azymut) i bliżej/dalej; **lewy drążek:** góra/dół. Początek układu jest **przed Tobą**, na środku widoku. |
 | Otoczenie | Czarne / Bajka na pasku lekcji | **Czarne** · **Pokój** (passthrough Quest) · **Bajka** (pastelowy ogród). Pokój wymaga sesji AR — wejdź do VR z wybranym Pokojem albo przełącz na panelu. |
+| Kalibracja układu | — | W sesji VR/AR naciśnij **X** na lewym kontrolerze. Grot na czubku kontrolera: 1/3 początek, 2/3 oś +X, 3/3 oś +Y (spust). Ponowne **X** zaczyna od kroku 1. |
 | Wyjście z VR | — | przycisk **Wyjdź z VR** na panelu (albo systemowy Quest) |
 | Narracja | Web Speech API (pl-PL), można wyciszyć | to samo |
 
