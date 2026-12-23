@@ -3,6 +3,7 @@ import { XROrigin, useXR, useXRInputSourceState, type XRControllerState } from '
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Group } from 'three'
 import { useSession } from '../store/session'
+import { useCalibration } from './calibrationStore'
 import { xrOriginPose } from './math3'
 import {
   ORBIT_EYE_HEIGHT,
@@ -44,6 +45,7 @@ export function XrOrbitRig({ children }: { children?: ReactNode }) {
   useFrame((_, dt) => {
     const origin = originRef.current
     if (!origin || !inXR) return
+    if (useCalibration.getState().orbitFrozen) return
     const r = stick(right)
     const l = stick(left)
     orbit.current = stepOrbit(orbit.current, dt, r.x, r.y, l.y)

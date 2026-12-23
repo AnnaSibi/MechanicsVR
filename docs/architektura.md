@@ -134,6 +134,9 @@ Iloczyn wektorowy: \((a_y b_z - a_z b_y,\; a_z b_x - a_x b_z,\; a_x b_y - a_y b_
 | `src/exercises/practice.test.ts` | bank losowany i bank z sekcji Ćwiczenia |
 | `src/lab/orbit.test.ts` | drążki orbity |
 | `src/lab/xrOrigin.test.ts` | kamera VR na początek układu |
+| `src/lab/threePointFrame.test.ts` | kalibracja 3-punktowa, Gram–Schmidt, prawoskrętność |
+| `src/lab/calibrationMachine.test.ts` | kroki kalibracji i reset przyciskiem X |
+| `src/lab/xrButtons.test.ts` | zbocze X / spustu i debounce |
 
 Pełna tabela i liczby kroków: [projekt.md](projekt.md).
 
@@ -165,7 +168,9 @@ scripts/dump-kurs.ts      jednorazowy zrzut ze starych module*.ts — nie po rę
 
 ## 10. VR / Quest
 
-HTTPS wymagany. Adresy LAN: `GET /__dev-hosts`. Wejście: `enterWithEnv` (`black` → `enterVR`, `passthrough` → `enterAR`). Panel 3D: chwyt za górną krawędź, reset wraca przed użytkownika. Podłoga Bajki poniżej osi (`FLOOR_Y`), żeby ujemne Y nie wnikało w trawę.
+HTTPS wymagany. Adresy LAN: `GET /__dev-hosts`. Wejście: `enterWithEnv` (`black` → `enterVR`, `passthrough` → `enterAR` / `immersive-ar`, przezroczyste tło). Sesja prosi o `local-floor` oraz opcjonalnie `anchors`. Panel 3D: chwyt za górną krawędź, reset wraca przed użytkownika. Podłoga Bajki poniżej osi (`FLOOR_Y`), żeby ujemne Y nie wnikało w trawę.
+
+Kalibracja 3-punktowa: **X** na lewym kontrolerze (`xr-standard`, `buttons[4]`) startuje i resetuje procedurę. Trzy spusty zapisują O, Px, Py z grotu kontrolera; baza powstaje ortogonalizacją Grama–Schmidta. Wynik idzie do `XRAnchor` (`frame.createAnchor`), a gdy kotwic brak — do statycznej pozy w `local-floor`.
 
 ## 11. Konwencje dydaktyczne
 
