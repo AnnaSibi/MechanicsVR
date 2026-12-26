@@ -7,6 +7,7 @@ import {
   oneDofKinematics,
   rigidVelocity,
   sidePoint,
+  threadMarkerMotion,
   topContact,
   type Vec3,
 } from './dynamicsKinematics'
@@ -156,6 +157,21 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
 
     expect(layoutIsSafe(params, range.min - 0.02)).toBe(false)
     expect(layoutIsSafe(params, range.max + 0.02)).toBe(false)
+  })
+
+  it('dla s < 0 znaczniki nici 1..11 jadą dokładnie przeciwnie niż dla s > 0', () => {
+    const radii = visualRadii(DEFAULT_DYNAMICS_PARAMS)
+    const down = computeDynamicsLayout(DEFAULT_DYNAMICS_PARAMS).incline.down
+    const s = 0.08
+    const posePlus = oneDofKinematics(s, radii)
+    const poseMinus = oneDofKinematics(-s, radii)
+    for (let id = 1; id <= 11; id += 1) {
+      const plus = threadMarkerMotion(id, posePlus, down)
+      const minus = threadMarkerMotion(id, poseMinus, down)
+      expect(minus[0], `S${id} x`).toBeCloseTo(-plus[0], 12)
+      expect(minus[1], `S${id} y`).toBeCloseTo(-plus[1], 12)
+      expect(minus[2], `S${id} z`).toBeCloseTo(-plus[2], 12)
+    }
   })
 
   it('jojo 10 obraca się bez poślizgu po nieruchomej S11, a klocek 1 jedzie dokładnie o s', () => {
