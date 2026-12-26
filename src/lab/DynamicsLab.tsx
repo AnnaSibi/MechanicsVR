@@ -35,6 +35,33 @@ function tone(color: string, dimmed: boolean, selected: boolean) {
   }
 }
 
+function RotationMarks({
+  radius,
+  dimmed,
+  faceZ,
+}: {
+  radius: number
+  dimmed: boolean
+  faceZ: number
+}) {
+  const spoke = dimmed ? '#1e293b' : '#0f172a'
+  const mark = dimmed ? '#64748b' : '#f97316'
+  return (
+    <group>
+      {[0, 1, 2, 3].map((i) => (
+        <mesh key={i} rotation={[0, 0, (i * Math.PI) / 2]} position={[0, 0, faceZ]}>
+          <boxGeometry args={[radius * 1.72, 0.028, 0.016]} />
+          <meshStandardMaterial color={spoke} transparent opacity={dimmed ? 0.18 : 0.95} />
+        </mesh>
+      ))}
+      <mesh position={[radius * 0.62, 0, faceZ + 0.012]}>
+        <sphereGeometry args={[Math.max(0.026, radius * 0.12), 10, 10]} />
+        <meshStandardMaterial color={mark} emissive={mark} emissiveIntensity={dimmed ? 0 : 0.55} />
+      </mesh>
+    </group>
+  )
+}
+
 function Pulley({
   radius,
   inner,
@@ -76,12 +103,7 @@ function Pulley({
         <cylinderGeometry args={[inner, inner, 0.07, 28]} />
         <meshStandardMaterial {...hub} />
       </mesh>
-      {[0, 1, 2, 3].map((i) => (
-        <mesh key={i} rotation={[0, 0, (i * Math.PI) / 2]}>
-          <boxGeometry args={[radius * 1.7, 0.022, 0.018]} />
-          <meshStandardMaterial color={dimmed ? '#1e293b' : '#0f172a'} transparent opacity={dimmed ? 0.12 : 0.88} />
-        </mesh>
-      ))}
+      <RotationMarks radius={radius} dimmed={dimmed} faceZ={0.036} />
     </group>
   )
 }
@@ -301,16 +323,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
             <cylinderGeometry args={[layout.radii.r10, layout.radii.r10, 0.09, 28]} />
             <meshStandardMaterial {...tone(BODY_COLOR[9], dimBody(10), isolate === 10)} />
           </mesh>
-          {[0, 1, 2, 3].map((i) => (
-            <mesh key={i} rotation={[0, 0, (i * Math.PI) / 2]}>
-              <boxGeometry args={[layout.radii.r10 * 1.7, 0.022, 0.018]} />
-              <meshStandardMaterial color={dimBody(10) ? '#1e293b' : '#0f172a'} transparent opacity={dimBody(10) ? 0.12 : 0.88} />
-            </mesh>
-          ))}
-          <mesh position={[layout.radii.r10 * 0.62, 0, 0.05]}>
-            <sphereGeometry args={[0.028, 10, 10]} />
-            <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={dimBody(10) ? 0 : 0.5} />
-          </mesh>
+          <RotationMarks radius={layout.radii.r10} dimmed={dimBody(10)} faceZ={0.052} />
         </group>
         <WorldLabel position={[0, layout.radii.r10 + 0.12, 0]} fontSize={0.1}>10</WorldLabel>
       </group>
