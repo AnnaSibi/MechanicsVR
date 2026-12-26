@@ -16,6 +16,7 @@ import {
   type SignedTerm,
   type TermId,
 } from './dynamicsEquationBuilder'
+import { travelRange, type TravelRange } from './dynamicsLayout'
 import {
   DEFAULT_DYNAMICS_PARAMS,
   solveDynamics,
@@ -44,7 +45,14 @@ type DynamicsUi = {
   cutMode: boolean
   progress: BuilderProgress
   draft: Draft
+  s: number
+  playing: boolean
+  playDir: 1 | -1
+  range: TravelRange
   setParam: (key: keyof DynamicsParams, value: number) => void
+  setTravel: (s: number) => void
+  togglePlay: () => void
+  tickMotion: (dt: number) => void
   setSelected: (id: number | null) => void
   resetSelection: () => void
   setHighlight: (id: string | null) => void
@@ -64,6 +72,10 @@ type DynamicsUi = {
 
 function solve(params: DynamicsParams): DynamicsResult {
   return solveDynamics(params)
+}
+
+function clampToRange(range: TravelRange, s: number): number {
+  return Math.min(range.max, Math.max(range.min, s))
 }
 
 function blankDraft(equation: DynamicsEquation | null): Draft {
@@ -94,9 +106,53 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   cutMode: false,
   progress: emptyProgress(),
   draft: blankDraft(null),
+  s: 0,
+  playing: false,
+  playDir: 1,
+  range: travelRange(DEFAULT_DYNAMICS_PARAMS),
   setParam: (key, value) => {
     const params = { ...get().params, [key]: value }
-    set({ params, result: solve(params) })
+    const result = solve(params)
+    const range = travelRange(params)
+    const s = clampToRange(range, get().s)
+    const playing = result.status === 'moving' ? get().playing : false
+    set({ params, result, s, playing, range })
+  },
+  setTravel: (value) => {
+    const s = clampToRange(get().range, value)
+    set({ s, playing: false })
+  },
+  togglePlay: () => {
+    const { playing, result, s, range } = get()
+    if (playing) {
+      set({ playing: false })
+      return
+    }
+    if (result.status !== 'moving') return
+    const dir: 1 | -1 = result.solution.a1 >= 0 ? 1 : -1
+    let playDir = dir
+    if (dir > 0 && s >= range.max - 1e-6) playDir = -1
+    if (dir < 0 && s <= range.min + 1e-6) playDir = 1
+    set({ playing: true, playDir })
+  },
+  tickMotion: (dt) => {
+    const { playing, result, s, playDir, range } = get()
+    if (!playing) return
+    if (result.status !== 'moving') {
+      set({ playing: false })
+      return
+    }
+    const speed = Math.max(0.035, Math.min(0.16, 0.07 * Math.abs(result.solution.a1)))
+    let next = s + playDir * speed * dt
+    let nextDir = playDir
+    if (next >= range.max) {
+      next = range.max
+      nextDir = -1
+    } else if (next <= range.min) {
+      next = range.min
+      nextDir = 1
+    }
+    set({ s: next, playDir: nextDir })
   },
   setSelected: (selected) =>
     set({
@@ -175,6 +231,10 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       cutMode: false,
       progress: emptyProgress(),
       draft: blankDraft(null),
+      s: 0,
+      playing: false,
+      playDir: 1,
+      range: travelRange(DEFAULT_DYNAMICS_PARAMS),
     }),
 }))
 
