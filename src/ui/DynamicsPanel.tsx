@@ -3,7 +3,7 @@
 
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
-import { useDynamics } from '../lab/dynamicsStore'
+import { isolatedElement, useDynamics } from '../lab/dynamicsStore'
 import { ELEMENT_EQUATIONS, type DynamicsParams, type UnknownName } from '../lab/dynamicsSystem'
 
 const SLIDERS: { key: keyof DynamicsParams; label: string; min: number; max: number; step: number; deg?: boolean }[] = [
@@ -20,12 +20,13 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const params = useDynamics((s) => s.params)
   const result = useDynamics((s) => s.result)
   const selected = useDynamics((s) => s.selected)
+  const selectionPinned = useDynamics((s) => s.selectionPinned)
   const highlight = useDynamics((s) => s.highlight)
   const setParam = useDynamics((s) => s.setParam)
   const setSelected = useDynamics((s) => s.setSelected)
   const setHighlight = useDynamics((s) => s.setHighlight)
   const touch = useSession((s) => s.touch)
-  const element = spec.focus ?? selected
+  const element = isolatedElement(selected, selectionPinned, spec.focus)
   const lines = element == null ? [] : (ELEMENT_EQUATIONS[element] ?? [])
   const q = result.solution
 
@@ -36,12 +37,17 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
           <button
             key={id}
             type="button"
+            aria-pressed={element === id}
             onClick={() => {
-              const next = selected === id ? null : id
+              const next = element === id ? null : id
               setSelected(next)
               if (next != null) touch(`body-${next}`)
             }}
-            className={`rounded-md border px-2 py-1 text-xs ${selected === id || spec.focus === id ? 'border-cyan-300 bg-cyan-300/20' : 'border-white/15'}`}
+            className={`min-w-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
+              element === id
+                ? 'border-amber-300 bg-amber-300 text-slate-950 shadow-[0_0_14px_rgba(252,211,77,0.85)]'
+                : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
+            }`}
           >
             {id}
           </button>
