@@ -22,6 +22,12 @@ SPDX-FileCopyrightText = "Politechnika Warszawska, Wydział Mechatroniki"
 SPDX-License-Identifier = "LicenseRef-PW-Mechatronika-Znak"
 
 [[annotations]]
+path = ["public/enhance.png"]
+precedence = "override"
+SPDX-FileCopyrightText = "ENHANCE Alliance (European Universities of Technology Alliance)"
+SPDX-License-Identifier = "LicenseRef-ENHANCE-Znak"
+
+[[annotations]]
 path = ["public/fonts/NotoSans.ttf"]
 precedence = "override"
 SPDX-FileCopyrightText = "2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"

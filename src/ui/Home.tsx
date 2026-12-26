@@ -1,6 +1,6 @@
 import { Headphones, VolumeX } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { APP_NAME, ANNOTATION, ATTRIBUTION, AUTHOR } from '../content/credits'
+import { APP_NAME, ANNOTATION, ATTRIBUTION, AUTHOR, ENHANCE_LOGO, ENHANCE_LOGO_ALT } from '../content/credits'
 import { MODULES, PATHS } from '../curriculum'
 import { modulesByChapter, START_CHAPTER_ID } from '../curriculum/chapters'
 import { EXAM_DIFFICULTY, EXAM_LENGTH } from '../exam/difficulty'
@@ -161,7 +161,14 @@ export function Home() {
                 <p className="mt-2 text-sm text-slate-400">{m.blurb}</p>
                 {m.konsultacjeStudenckie.length > 0 && (
                   <div className="mt-3 flex-1 border-t border-white/10 pt-3">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-slate-500">Konsultacje studenckie</p>
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <p className="text-[11px] uppercase tracking-[0.16em] text-slate-500">Konsultacje studenckie</p>
+                      <img
+                        src={publicUrl(ENHANCE_LOGO)}
+                        alt={ENHANCE_LOGO_ALT}
+                        className="enhance-logo h-5 w-auto max-w-[6.25rem] shrink-0 sm:h-6 sm:max-w-[7.25rem]"
+                      />
+                    </div>
                     <ul className="mt-1 space-y-1.5">
                       {m.konsultacjeStudenckie.map((osoba) => (
                         <li key={`${osoba.imie}-${osoba.notatka ?? ''}`}>
@@ -279,7 +286,14 @@ export function Home() {
         </section>
 
         <footer className="mt-8 max-w-3xl space-y-3 pb-10 text-xs leading-relaxed text-slate-500">
-            <p className="text-slate-400">{ATTRIBUTION}</p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+              <img
+                src={publicUrl(ENHANCE_LOGO)}
+                alt={ENHANCE_LOGO_ALT}
+                className="enhance-logo mt-0.5 h-7 w-auto max-w-[9.5rem] shrink-0 self-start sm:h-8 sm:max-w-[11rem]"
+              />
+              <p className="text-slate-400">{ATTRIBUTION}</p>
+            </div>
             <p className="whitespace-pre-line">{ANNOTATION}</p>
             <p>
               Na pulpicie: kliknięcie = dotknięcie, przeciąganie = chwyt. Na goglach Quest otwórz ten adres
