@@ -129,7 +129,7 @@ export function threadMarkerMotion(threadId: number, pose: OneDofPose, down: Vec
   }
   const signedUp =
     threadId === 3 || threadId === 6 || threadId === 10
-      ? -Math.abs(pose.threads[threadId] ?? 0)
+      ? -(pose.threads[threadId] ?? 0)
       : (pose.threads[threadId] ?? 0)
   return [0, signedUp, 0]
 }
