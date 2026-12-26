@@ -10,7 +10,7 @@ import {
   isQuestUa,
   lookQuaternion,
   offsetToMatch,
-} from './phoneWindow'
+} from './phoneWindowMath'
 
 describe('wykrywanie telefonu', () => {
   it('bierze iPhone i Androida, a Questa zostawia przy pulpicie', () => {

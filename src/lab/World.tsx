@@ -31,7 +31,7 @@ import { VectorArrow } from './VectorArrow'
 import { Atmosphere, envGridTone } from './Atmosphere'
 import { DynamicsLab } from './DynamicsLab'
 import { phoneDriving } from './orientationBus'
-import { PHONE_EYE, PHONE_TARGET } from './phoneWindow'
+import { PHONE_EYE, PHONE_TARGET } from './phoneWindowMath'
 
 function poseVec(pose: Pose): Vec3 {
   return sub(pose.to, pose.from)

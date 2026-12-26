@@ -17,7 +17,7 @@ import { narrationClip } from '../content/modul1SciezkaB'
 import { endAnia } from '../assistant/aniaStore'
 import { isAssistantActive } from '../assistant/assistantGate'
 import { setSpeechVolume, speakNarration, stopSpeech } from '../lib/speech'
-import { readViewChoice, writeViewChoice, type ViewChoice } from '../lab/phoneWindow'
+import { readViewChoice, writeViewChoice, type ViewChoice } from '../lab/phoneWindowMath'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
 
 function requestExitVR() {
