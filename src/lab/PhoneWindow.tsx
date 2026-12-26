@@ -5,7 +5,7 @@ import { Quaternion } from 'three'
 import { useSession } from '../store/session'
 import { usePhoneView } from '../ui/usePhoneView'
 import { orientationFresh, readOrientation, setPhoneDriving } from './orientationBus'
-import { PHONE_EYE, PHONE_TARGET, applyWindow, deviceQuaternion, lookQuaternion, offsetToMatch } from './phoneWindow'
+import { PHONE_EYE, PHONE_TARGET, applyWindow, deviceQuaternion, lookQuaternion, offsetToMatch } from './phoneWindowMath'
 
 /** Kamera stoi w miejscu, a obrót telefonu obraca widok jak okno na salę. */
 export function PhoneWindow() {

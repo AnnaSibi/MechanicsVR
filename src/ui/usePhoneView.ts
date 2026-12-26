@@ -6,7 +6,7 @@ import {
   subscribeOrientation,
   type OrientationStatus,
 } from '../lab/orientationBus'
-import { detectPhone, effectiveView, type ViewChoice } from '../lab/phoneWindow'
+import { detectPhone, effectiveView, type ViewChoice } from '../lab/phoneWindowMath'
 import { useSession } from '../store/session'
 
 export function detectPhoneClient(): boolean {
