@@ -137,7 +137,8 @@ export function LessonHUD() {
     track === 'exam' ? 'Egzamin' : currentModule.dzial ? `${currentModule.dzial} · ${currentModule.subtitle}` : currentModule.subtitle
   const showFormulas = path !== 'A'
   const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout, permutation) : null
-  const equationText = tripleText ?? equationCard(step, showFormulas, [
+  const hideDynamicsFormulas = Boolean(step.scene.dynamicsLab && step.id.startsWith('6.') && !step.id.startsWith('6.5'))
+  const equationText = hideDynamicsFormulas ? null : tripleText ?? equationCard(step, showFormulas, [
     liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
     liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
     liveCross && (moduleId === 4 || moduleId === 5)
@@ -254,8 +255,8 @@ export function LessonHUD() {
                       maxHeight: 'min(46dvh, 22rem)',
                     }
                   : {
-                      width: cardSize.w,
-                      height: cardSize.h,
+                      width: step.scene.dynamicsLab ? Math.max(cardSize.w, 500) : cardSize.w,
+                      height: step.scene.dynamicsLab ? Math.max(cardSize.h, 800) : cardSize.h,
                       maxWidth: 'calc(100vw - 1.5rem)',
                       maxHeight: 'calc(100dvh - 6.5rem)',
                     }

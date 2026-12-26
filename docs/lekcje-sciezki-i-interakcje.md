@@ -7937,7 +7937,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> Walec 2 jest bryłą toczącą się z więzem a1 = ε2 r2. Dotknij bryłę 2.
+> Walec 2 toczy się po równi. Porównaj ruch środka z obrotem i ułóż więź z kafelków. Dotknij bryłę 2.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -7986,7 +7986,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | 2 ε2 r2 = ε3 R3 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -7995,11 +7995,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Walec toczy się bez poślizgu, więc punkt zejścia nici S2 ma prędkość 2 v środka. Stąd 2 ε2 r2 = ε3 R3. Dotknij walec 2.
+> Walec toczy się bez poślizgu. Porównaj prędkość środka z prędkością punktu, z którego schodzi nić S2. Ułóż więź z kafelków. Dotknij walec 2.
 
 **C — student+ (tom)**
 
-> Prędkość punktu nawinięcia nici na toczącym się walcu wynosi v + ω r = 2 ω r. Więź: 2 ε2 r2 = ε3 R3. Dotknij walec 2.
+> Punkt nawinięcia nici na toczącym się walcu nie ma tej samej prędkości co środek. Ułóż więź nici S2 z kafelków. Dotknij walec 2.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8017,7 +8017,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | a7 = ε7 r7 − ε6 r6 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8026,11 +8026,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Blok 7 przesuwa się i obraca. Przy a7 dodatnim w dół więź nici S6 ma postać a7 = ε7 r7 − ε6 r6. Dotknij blok 7.
+> Blok 7 przesuwa się i obraca. Dodatnie a7 jest w dół. Porównaj nić S6 z ruchem środka i obu kół. Ułóż więź z kafelków. Dotknij blok 7.
 
 **C — student+ (tom)**
 
-> Dla bloku ruchomego prędkość nici jest sumą prędkości środka i obrotu. a7 = ε7 r7 − ε6 r6. Dotknij blok 7.
+> Dla bloku ruchomego prędkość nici składa się z ruchu środka i obrotu. Ułóż ten więź z kafelków. Dotknij blok 7.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8048,7 +8048,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | 2 ε10 r10 = ε8 r8 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8057,11 +8057,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Jojo 10 odwija się z nici S11 zamocowanej u góry. Prędkość nici S10 jest dwa razy większa od prędkości środka: 2 ε10 r10 = ε8 r8. Dotknij jojo 10.
+> Jojo 10 odwija się z nici S11 zamocowanej u góry. Porównaj prędkość nici S10 z ruchem środka. Ułóż więź z kafelków. Dotknij jojo 10.
 
 **C — student+ (tom)**
 
-> Chwilowy środek obrotu jojo leży na nici nieruchomej, więc v nici swobodnej równa się 2 a10. Stąd 2 ε10 r10 = ε8 r8. Dotknij jojo 10.
+> Chwilowy środek obrotu jojo leży na nici nieruchomej. Porównaj nić swobodną z ruchem środka i ułóż więź z kafelków. Dotknij jojo 10.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8079,7 +8079,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | m1 g sin α − T1 − S1 = m1 a1 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8088,11 +8088,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Na klocek 1 działają ciężar, N1, tarcie T1 = μ N1 i naciąg S1. Dodatnie a1 jest w dół równi. Dotknij klocek 1.
+> Na klocek 1 działają ciężar, N1, tarcie T1 i naciąg S1. Dodatnie a1 jest w dół równi. Ułóż równania klocka z kafelków. Dotknij klocek 1.
 
 **C — student+ (tom)**
 
-> Równania klocka w osiach równi: m1 g sin α − T1 − S1 = m1 a1, N1 = m1 g cos α, T1 = μ N1. Dotknij klocek 1.
+> Rozłóż siły klocka w osiach równi: wzdłuż zjazdu i prostopadle do deski. Tarcie klocka zwiąż z dociskiem. Ułóż równania z kafelków. Dotknij klocek 1.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8110,7 +8110,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | N2 f + S2 r2 − T2 r2 = −½ m2 r2² ε2 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8119,11 +8119,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Tarcie T2 nie jest równe μ N2. Wynika z więzu toczenia. Opór toczenia daje moment N2 f. Dotknij T2.
+> Tarcie T2 nie jest równe μ N2. Wynika z więzu toczenia. Opór toczenia daje moment od N2 i ramienia f. Ułóż równania walca z kafelków. Dotknij T2.
 
 **C — student+ (tom)**
 
-> Dla walca: a1 = ε2 r2 oraz moment N2 f + S2 r2 − T2 r2 = −½ m2 r2² ε2. Dotknij T2.
+> Walec ma równania sił, moment względem środka i więź toczenia. Ułóż je z kafelków, patrząc na wektory. Dotknij T2.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8141,7 +8141,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | 2 ε2 r2 = ε3 R3 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8154,7 +8154,7 @@ _Korekta (A / B / C / interakcja):_
 
 **C — student+ (tom)**
 
-> I3 = ½ (m3 r3² + M3 R3²). Moment: S2 R3 + S3 r3 = I3 ε3. Dotknij koło 3.
+> Koło 3 ma moment bezwładności obu stopni. Ułóż równania sił, momentu i więzi nici z kafelków. Dotknij koło 3.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8172,7 +8172,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | ε4 R4 = −ε6 R6 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8181,11 +8181,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Koło 4 oddaje ruch nicią S5 na koło 6. Przy zgodnych rysunkach obrotu więź ma znak: ε4 R4 = −ε6 R6. Moment koła 6: S5 R6 − S6 r6 = I6 ε6. Dotknij koło 6.
+> Koło 4 oddaje ruch nicią S5 na koło 6. Porównaj nawinięcie obu nici i dodatnie obroty. Ułóż równania kół 4 i 6 z kafelków. Dotknij koło 6.
 
 **C — student+ (tom)**
 
-> Znaki momentu i więzu koła 6 wynikają z nawinięcia S5 i S6. ε4 R4 = −ε6 R6 oraz S5 R6 − S6 r6 = I6 ε6. Dotknij koło 6.
+> Znaki momentu i więzu koła 6 wynikają z nawinięcia S5 i S6. Ułóż te równania z kafelków. Dotknij koło 6.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8203,7 +8203,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | S4 − m5 g = m5 a5 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8212,11 +8212,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Klocek 5 porusza się pionowo, nie poziomo. Dodatnie a5 jest w górę: S4 − m5 g = m5 a5 oraz a5 = ε4 r4. Dotknij klocek 5.
+> Klocek 5 porusza się pionowo, nie poziomo. Dodatnie a5 jest w górę. Ułóż równanie sił i więź z kołem 4. Dotknij klocek 5.
 
 **C — student+ (tom)**
 
-> Ruch klocka 5 jest pionowy. S4 − m5 g = m5 a5, a5 = ε4 r4. Dotknij klocek 5.
+> Ruch klocka 5 jest pionowy. Ułóż równanie sił i więź nici S4 z kafelków. Dotknij klocek 5.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8234,7 +8234,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | ε8 R8 = −a7 − ε7 r7 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8243,11 +8243,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Blok 7: S6 w górę, S7 i S8 w dół. Dodatnie a7 jest w dół. Więzy z kołem 8: ε8 R8 = −a7 − ε7 r7 oraz ε8 R8 = a7 − ε7 R7. Dotknij blok 7.
+> Blok 7: S6 w górę, S7 i S8 w dół. Dodatnie a7 jest w dół. Porównaj obie nici z kołem 8 i ułóż równania z kafelków. Dotknij blok 7.
 
 **C — student+ (tom)**
 
-> Przy a7 w dół prędkości nici S8 i S7 dają ε8 R8 = −a7 − ε7 r7 oraz ε8 R8 = a7 − ε7 R7. Dotknij blok 7.
+> Przy a7 w dół każda nić bloku 7 wiąże jego przesuw i obrót z kołem 8. Ułóż te więzy z kafelków. Dotknij blok 7.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8265,7 +8265,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | a9 = ε8 r8 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8274,11 +8274,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Klocek 9 jedzie pionowo. Przy dodatnim a9 w górę więź z kołem 8 ma postać a9 = ε8 r8. Dotknij klocek 9.
+> Klocek 9 jedzie pionowo. Dodatnie a9 jest w górę. Porównaj nić S9 z obrotem koła 8 i ułóż równania z kafelków. Dotknij klocek 9.
 
 **C — student+ (tom)**
 
-> Obrót koła 8 zgodny z ruchem wskazówek unosi lewą nić S9, więc a9 = ε8 r8. Dotknij klocek 9.
+> Obrót koła 8 zgodny z ruchem wskazówek unosi lewą nić S9. Ułóż równanie klocka i więź z kafelków. Dotknij klocek 9.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8296,7 +8296,7 @@ _Korekta (A / B / C / interakcja):_
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
-| Wzór na tablicy | S10 + S11 − m10 g = −m10 a10 |
+| Wzór na tablicy | — |
 | Po błędzie | — |
 
 **A — młodzież**
@@ -8305,11 +8305,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Jojo 10: a10 dodatnie w dół, S10 + S11 − m10 g = −m10 a10. Razem z poprzednimi bryłami jest 35 równań i 35 niewiadomych. Naciśnij Dalej.
+> Jojo 10: a10 dodatnie w dół. Ułóż równania sił, momentu i więzy jojo z kafelków. Razem z poprzednimi bryłami domkniesz 35 równań. Naciśnij Dalej.
 
 **C — student+ (tom)**
 
-> Domknięcie układu: równania jojo i więź 2 ε10 r10 = ε8 r8. Układ jest oznaczony. Naciśnij Dalej.
+> Domknięcie układu: równania jojo i więź nici swobodnej. Ułóż je z kafelków. Naciśnij Dalej.
 
 _Korekta (A / B / C / interakcja):_
 

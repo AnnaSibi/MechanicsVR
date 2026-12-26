@@ -16,7 +16,9 @@ import {
   type DynamicsLayout,
   type Vec3,
 } from './dynamicsLayout'
+import { DynamicsXrBuilder } from './DynamicsXrBuilder'
 import { isolatedElement, useDynamics } from './dynamicsStore'
+import { useXrImmersed } from './xr'
 import { WorldLabel } from './WorldLabel'
 
 const BODY_COLOR = ['#f6c453', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fdba74', '#67e8f9', '#f9a8d4', '#fde68a', '#a5b4fc']
@@ -176,6 +178,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const setSelected = useDynamics((s) => s.setSelected)
   const resetSelection = useDynamics((s) => s.resetSelection)
   const setHighlight = useDynamics((s) => s.setHighlight)
+  const immersed = useXrImmersed()
   const touch = useSession((s) => s.touch)
   const q = result.solution
   const isolate = isolatedElement(selected, selectionPinned, spec.focus)
@@ -185,7 +188,11 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
   useEffect(() => {
     resetSelection()
-  }, [spec.mode, spec.focus, resetSelection])
+    if (spec.focus != null) {
+      setSelected(spec.focus)
+      touch(`body-${spec.focus}`)
+    }
+  }, [spec.mode, spec.focus, resetSelection, setSelected, touch])
 
   useFrame((_, dt) => {
     if (result.status === 'moving') {
@@ -320,7 +327,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
             to={thread.to}
             speed={speed}
             dimmed={!related}
-            lit={isolate != null && related}
+            lit={(isolate != null && related) || highlight === `S${thread.id}`}
             label={`S${thread.id}`}
           />
         )
@@ -339,10 +346,11 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
         />
       )}
       {spec.mode === 'constraints' && (
-        <WorldLabel position={[0.1, bounds.maxY + 0.18, 0]} fontSize={0.11} color="#67e8f9">
-          {isolate === 10 ? '2 ε10 r10 = ε8 r8' : isolate === 7 ? 'a7 = ε7 r7 − ε6 r6' : '2 ε2 r2 = ε3 R3'}
+        <WorldLabel position={[0.1, bounds.maxY + 0.18, 0]} fontSize={0.1} color="#67e8f9">
+          Ułóż więź z kafelków
         </WorldLabel>
       )}
+      {immersed && <DynamicsXrBuilder focus={spec.focus} />}
       <mesh position={[0, bounds.minY - 0.12, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[3.4, 32]} />
         <meshStandardMaterial color="#0b1220" transparent opacity={0.35} />
