@@ -29,6 +29,7 @@ import {
 import { VolumeDivision } from './Division'
 import { VectorArrow } from './VectorArrow'
 import { Atmosphere, envGridTone } from './Atmosphere'
+import { DynamicsLab } from './DynamicsLab'
 import { phoneDriving } from './orientationBus'
 import { PHONE_EYE, PHONE_TARGET } from './phoneWindow'
 
@@ -200,6 +201,7 @@ export function World() {
       {scene.guideRadius != null && <GuideRing radius={scene.guideRadius} center={scene.guideCenter} />}
       {scene.cube && <CauchyCube spec={scene.cube} />}
       {scene.plane && <GuidePlane u={scene.plane.u} w={scene.plane.w} color={scene.plane.color} />}
+      {scene.dynamicsLab && <DynamicsLab spec={scene.dynamicsLab} />}
     </>
   )
 }

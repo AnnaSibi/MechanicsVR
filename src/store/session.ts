@@ -12,6 +12,7 @@ import { modul2NarrationClip } from '../content/modul2SciezkaB'
 import { modul3NarrationClip } from '../content/modul3SciezkaB'
 import { modul4NarrationClip } from '../content/modul4SciezkaB'
 import { modul5NarrationClip } from '../content/modul5SciezkaB'
+import { modul6NarrationClip } from '../content/modul6SciezkaB'
 import { narrationClip } from '../content/modul1SciezkaB'
 import { endAnia } from '../assistant/aniaStore'
 import { isAssistantActive } from '../assistant/assistantGate'
@@ -712,6 +713,7 @@ export const useSession = create<SessionState>((set, get) => ({
       modul3NarrationClip(moduleId, path, track, step.id) ??
       modul4NarrationClip(moduleId, path, track, step.id) ??
       modul5NarrationClip(moduleId, path, track, step.id) ??
+      modul6NarrationClip(moduleId, path, track, step.id) ??
       practiceNarrationClip(moduleId, track, step.id)
     speakNarration(text, clip, () => {
       if (get().screen !== 'lab') return

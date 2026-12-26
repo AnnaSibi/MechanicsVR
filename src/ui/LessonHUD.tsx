@@ -25,6 +25,7 @@ import { IndexedText } from './IndexedText'
 import { AniaPromptField } from '../assistant/AniaDock'
 import { PhoneControls } from './PhoneControls'
 import { phoneNow, usePhoneView } from './usePhoneView'
+import { DynamicsPanel } from './DynamicsPanel'
 
 const CARD_KEY = 'mechanicsvr-karta'
 
@@ -303,6 +304,7 @@ export function LessonHUD() {
                   />
                 </label>
               )}
+              {step.scene.dynamicsLab && <DynamicsPanel spec={step.scene.dynamicsLab} />}
               {step.scene.angleControl && (
                 <label className="mt-2 block text-sm">
                   <span className="text-slate-400">kąt α = {fmt(angleDeg, 0)}°</span>

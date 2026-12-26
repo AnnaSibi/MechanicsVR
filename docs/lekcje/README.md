@@ -83,6 +83,7 @@ Wykaz lekcji matematyki, fizyki i statyki ma w pliku ćwiczeń co najmniej 12 kr
 | `05-dynamika-03-praca-i-energia` | 05 | dynamika | 03 | praca-i-energia |  |
 | `05-dynamika-04-moment-pedu` | 05 | dynamika | 04 | moment-pedu |  |
 | `05-dynamika-05-zderzenia` | 05 | dynamika | 05 | zderzenia |  |
+| `05-dynamika-06-uklad-bryl-sztywnych` | 05 | dynamika | 06 | uklad-bryl-sztywnych |  |
 
 Każdy wiersz ma dwa pliki: `…-teoria.yaml` i `…-cwiczenia.yaml`. Sala dokleja klucz `kroki` na koniec lekcji. Gdy te kroki mają sekcję Ćwiczenia, karta lekcji dostaje przycisk Ćwiczenia. Przy lekcjach 1–5 ten przycisk nadal losuje bank z kodu. Wykaz matematyki, fizyki i statyki ma co najmniej dwanaście takich kroków. Kinematyka i dynamika nie mają jeszcze tej listy.
 
