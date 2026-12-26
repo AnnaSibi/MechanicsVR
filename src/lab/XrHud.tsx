@@ -224,7 +224,8 @@ export function XrHud() {
   const mod = getModule(moduleId)
   const showFormulas = path !== 'A'
   const tripleText = step.scene.tripleReadout ? tripleCard(poses, step.scene.tripleReadout, permutation) : null
-  const equationText = tripleText ?? equationCard(step, showFormulas, [
+  const hideDynamicsFormulas = Boolean(step.scene.dynamicsLab && step.id.startsWith('6.') && !step.id.startsWith('6.5'))
+  const equationText = hideDynamicsFormulas ? null : tripleText ?? equationCard(step, showFormulas, [
     liveLen != null ? `|v| = ${fmt(liveLen, 2)}` : '',
     liveDot != null ? `a · b = ${fmt(liveDot, 2)}` : '',
     liveCross && (moduleId === 4 || moduleId === 5)

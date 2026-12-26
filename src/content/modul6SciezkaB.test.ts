@@ -42,4 +42,14 @@ describe('moduł 6, ścieżka B', () => {
     expect(modul6NarrationClip(6, 'C', 'lesson', '6.1.01')).toBeNull()
     expect(modul6NarrationClip(1, 'B', 'lesson', '6.1.01')).toBeNull()
   })
+
+  it('w krokach 6.1–6.4 nie podaje gotowych równań ruchu ani więzów', () => {
+    const theory = steps.filter((step) => /^6\.[1-4]\./.test(step.id))
+    expect(theory.length).toBeGreaterThan(8)
+    for (const step of theory) {
+      const blob = `${step.narration.A}\n${step.narration.B}\n${step.narration.C}\n${step.scene.formula ?? ''}`
+      if (step.id !== '6.1.01') expect(blob, step.id).not.toMatch(/=\s*[^=]/)
+      expect(step.narration.B, step.id).not.toMatch(/m1 g sin|2 ε2 r2|S4 − m5 g|S10 \+ S11/)
+    }
+  })
 })
