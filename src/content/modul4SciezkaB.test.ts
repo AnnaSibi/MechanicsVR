@@ -10,16 +10,16 @@ describe('nagrania ścieżki B w module 4', () => {
     expect(modul4SciezkaBClips.map(([id]) => id)).toEqual(spoken.map((step) => step.id))
     expect(modul4NarrationClip(4, 'B', 'lesson', '4.0.01')).toBe('/narracja/modul-4/001.mp3')
     expect(modul4NarrationClip(4, 'B', 'lesson', '4.1.01')).toBe('/narracja/modul-4/007.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.2.03')).toBe('/narracja/modul-4/014.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.3.02')).toBe('/narracja/modul-4/017.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.3.03')).toBe('/narracja/modul-4/018.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.3.04')).toBe('/narracja/modul-4/019.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.3.10')).toBe('/narracja/modul-4/025.mp3')
+    expect(modul4NarrationClip(4, 'B', 'lesson', '4.4.03')).toBe('/narracja/modul-4/031.mp3')
     expect(modul4NarrationClip(4, 'B', 'lesson', '4.c.11')).toBe('/narracja/modul-4/049.mp3')
   })
 
   it.each([
-    '4.2.03',
-    '4.3.02',
-    '4.3.03',
-    '4.3.04',
-    '4.3.10',
-    '4.4.03',
     '4.i.01',
     '4.c.01',
     '4.c.02',
