@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
+import { markerOnThread, threadMarkerMotion } from './dynamicsKinematics'
 import {
   block1Size,
   computeDynamicsLayout,
@@ -38,7 +39,7 @@ function Pulley({
   radius,
   inner,
   color,
-  spin,
+  angle,
   dimmed,
   selected,
   zInner,
@@ -47,20 +48,20 @@ function Pulley({
   radius: number
   inner: number
   color: string
-  spin: number
+  angle: number
   dimmed: boolean
   selected: boolean
   zInner: number
   onPick: () => void
 }) {
   const group = useRef<Group | null>(null)
-  useFrame((_, dt) => {
-    if (group.current) group.current.rotation.z += spin * dt
+  useFrame(() => {
+    if (group.current) group.current.rotation.z = angle
   })
   const outer = tone(color, dimmed, selected)
   const hub = tone('#e2e8f0', dimmed, selected)
   return (
-    <group ref={group} onClick={(e) => { e.stopPropagation(); onPick() }}>
+    <group ref={group} rotation={[0, 0, angle]} onClick={(e) => { e.stopPropagation(); onPick() }}>
       {selected && (
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[radius + 0.035, 0.018, 10, 36]} />
@@ -88,7 +89,9 @@ function Pulley({
 function Thread({
   from,
   to,
-  speed,
+  restFrom,
+  restTo,
+  motion,
   dimmed,
   lit,
   label,
@@ -96,7 +99,9 @@ function Thread({
 }: {
   from: Vec3
   to: Vec3
-  speed: number
+  restFrom?: Vec3
+  restTo?: Vec3
+  motion?: Vec3
   dimmed: boolean
   lit: boolean
   label: string
@@ -111,11 +116,10 @@ function Thread({
     const direction = b.clone().sub(a).normalize()
     return new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), direction)
   }, [a, b])
-  useFrame(({ clock }) => {
-    if (!marker.current || len < 1e-4) return
-    const t = ((clock.elapsedTime * Math.abs(speed) * 0.35) % 1 + 1) % 1
-    const u = speed >= 0 ? t : 1 - t
-    marker.current.position.lerpVectors(a, b, u)
+  const markerAt = markerOnThread(restFrom ?? from, restTo ?? to, from, to, motion ?? [0, 0, 0])
+  useFrame(() => {
+    if (!marker.current) return
+    marker.current.position.set(markerAt[0], markerAt[1], markerAt[2])
   })
   return (
     <group>
@@ -130,7 +134,7 @@ function Thread({
         />
       </mesh>
       {showMarker && (
-        <mesh ref={marker}>
+        <mesh ref={marker} position={markerAt}>
           <sphereGeometry args={[0.032, 10, 10]} />
           <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={dimmed ? 0 : 0.45} transparent opacity={dimmed ? 0.25 : 1} />
         </mesh>
@@ -160,7 +164,7 @@ function ForceArrow({
   const end: Vec3 = [from[0] + dir[0], from[1] + dir[1], from[2] + dir[2]]
   return (
     <group onClick={(e) => { e.stopPropagation(); onPick() }}>
-      <Thread from={from} to={end} speed={0} dimmed={!active} lit={active} label={label} showMarker={false} />
+      <Thread from={from} to={end} dimmed={!active} lit={active} label={label} showMarker={false} />
       <mesh position={end}>
         <sphereGeometry args={[0.04, 8, 8]} />
         <meshStandardMaterial color={color} emissive={active ? color : '#000'} emissiveIntensity={active ? 0.7 : 0} />
@@ -171,20 +175,19 @@ function ForceArrow({
 
 export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab']> }) {
   const params = useDynamics((s) => s.params)
-  const result = useDynamics((s) => s.result)
   const selected = useDynamics((s) => s.selected)
   const selectionPinned = useDynamics((s) => s.selectionPinned)
   const highlight = useDynamics((s) => s.highlight)
   const setSelected = useDynamics((s) => s.setSelected)
   const resetSelection = useDynamics((s) => s.resetSelection)
   const setHighlight = useDynamics((s) => s.setHighlight)
+  const travel = useDynamics((s) => s.s)
+  const tickMotion = useDynamics((s) => s.tickMotion)
   const immersed = useXrImmersed()
   const touch = useSession((s) => s.touch)
-  const q = result.solution
   const isolate = isolatedElement(selected, selectionPinned, spec.focus)
   const dimBody = (id: number) => isolate != null && isolate !== id
-  const [travel, setTravel] = useState(0)
-  const phase = useRef(0)
+  const restLayout = useMemo(() => computeDynamicsLayout(params), [params])
 
   useEffect(() => {
     resetSelection()
@@ -195,17 +198,12 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   }, [spec.mode, spec.focus, resetSelection, setSelected, touch])
 
   useFrame((_, dt) => {
-    if (result.status === 'moving') {
-      phase.current += dt
-      setTravel(Math.sin(phase.current * 0.7) * 0.08)
-    } else if (travel !== 0) {
-      setTravel(0)
-    }
+    tickMotion(dt)
   })
 
   const layout = useMemo(
-    () => computeDynamicsLayout(params, { travel, solution: q }),
-    [params, travel, q],
+    () => computeDynamicsLayout(params, { s: travel }),
+    [params, travel],
   )
   const bounds = layoutBounds(layout)
   const pick = (id: number) => {
@@ -244,7 +242,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
           radius={layout.radii.r2}
           inner={layout.radii.r2 * 0.28}
           color={BODY_COLOR[1]}
-          spin={result.status === 'moving' ? q.e2 : 0}
+          angle={layout.bodies[2].rotationZ}
           dimmed={dimBody(2)}
           selected={isolate === 2}
           zInner={0.02}
@@ -255,14 +253,13 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
       {([3, 4, 6, 7, 8] as const).map((id) => {
         const body = layout.bodies[id]
-        const spin = id === 3 ? q.e3 : id === 4 ? q.e4 : id === 6 ? q.e6 : id === 7 ? q.e7 : q.e8
         return (
           <group key={id} position={body.position}>
             <Pulley
               radius={body.radius ?? 0.2}
               inner={body.inner ?? 0.1}
               color={BODY_COLOR[id - 1]}
-              spin={result.status === 'moving' ? spin : 0}
+              angle={body.rotationZ}
               dimmed={dimBody(id)}
               selected={isolate === id}
               zInner={layout.zSmall - layout.zLarge}
@@ -299,10 +296,22 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
             <meshStandardMaterial color="#fde68a" emissive="#fde68a" emissiveIntensity={0.9} />
           </mesh>
         )}
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[layout.radii.r10, layout.radii.r10, 0.09, 28]} />
-          <meshStandardMaterial {...tone(BODY_COLOR[9], dimBody(10), isolate === 10)} />
-        </mesh>
+        <group rotation={[0, 0, layout.bodies[10].rotationZ]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[layout.radii.r10, layout.radii.r10, 0.09, 28]} />
+            <meshStandardMaterial {...tone(BODY_COLOR[9], dimBody(10), isolate === 10)} />
+          </mesh>
+          {[0, 1, 2, 3].map((i) => (
+            <mesh key={i} rotation={[0, 0, (i * Math.PI) / 2]}>
+              <boxGeometry args={[layout.radii.r10 * 1.7, 0.022, 0.018]} />
+              <meshStandardMaterial color={dimBody(10) ? '#1e293b' : '#0f172a'} transparent opacity={dimBody(10) ? 0.12 : 0.88} />
+            </mesh>
+          ))}
+          <mesh position={[layout.radii.r10 * 0.62, 0, 0.05]}>
+            <sphereGeometry args={[0.028, 10, 10]} />
+            <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={dimBody(10) ? 0 : 0.5} />
+          </mesh>
+        </group>
         <WorldLabel position={[0, layout.radii.r10 + 0.12, 0]} fontSize={0.1}>10</WorldLabel>
       </group>
       <mesh position={layout.ceiling.position}>
@@ -312,20 +321,15 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
       {layout.threads.map((thread) => {
         const related = relatedTo(isolate, thread.bodies)
-        const speed =
-          thread.id === 1 ? q.a1
-            : thread.id === 2 ? 2 * q.a1
-              : thread.id === 4 ? q.a5
-                : thread.id === 9 ? q.a9
-                  : thread.id === 10 ? q.a10
-                    : thread.id === 11 ? 0
-                      : q.a1
+        const rest = restLayout.threads.find((item) => item.id === thread.id)
         return (
           <Thread
             key={thread.id}
             from={thread.from}
             to={thread.to}
-            speed={speed}
+            restFrom={rest?.from}
+            restTo={rest?.to}
+            motion={threadMarkerMotion(thread.id, layout.pose, layout.incline.down)}
             dimmed={!related}
             lit={(isolate != null && related) || highlight === `S${thread.id}`}
             label={`S${thread.id}`}

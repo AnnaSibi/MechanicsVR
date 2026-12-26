@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_DYNAMICS_PARAMS, solveDynamics, type DynamicsParams } from './dynamicsSystem'
+import { DEFAULT_DYNAMICS_PARAMS, type DynamicsParams } from './dynamicsSystem'
 import {
   computeDynamicsLayout,
   inclineBasis,
@@ -90,9 +90,8 @@ describe('geometria układu 10 brył', () => {
 
   it('trzyma walec 2 i klocek 1 na równi, a S2 styczną także w ruchu', () => {
     const params = DEFAULT_DYNAMICS_PARAMS
-    const solution = solveDynamics(params).solution
     const rest = computeDynamicsLayout(params)
-    const moved = computeDynamicsLayout(params, { travel: 0.1, solution })
+    const moved = computeDynamicsLayout(params, { s: 0.1 })
     const r = rest.radii
     const n = rest.incline.normal
     const o = rest.incline.origin

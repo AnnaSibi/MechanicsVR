@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { DynamicsParams, DynamicsSolution } from './dynamicsSystem'
+import { oneDofKinematics, type OneDofPose } from './dynamicsKinematics'
+import type { DynamicsParams } from './dynamicsSystem'
 
 export type Vec3 = [number, number, number]
 
@@ -32,6 +33,8 @@ export type BodyPose = {
   position: Vec3
   radius?: number
   inner?: number
+  /** Obrót wokół Z w konwencji Three.js. */
+  rotationZ: number
 }
 
 export type InclineGeom = {
@@ -54,12 +57,17 @@ export type DynamicsLayout = {
   zLarge: number
   zSmall: number
   zIncline: number
+  pose: OneDofPose
 }
 
 export type LayoutMotion = {
-  /** Signed travel of a1, positive down the incline. */
-  travel: number
-  solution?: DynamicsSolution
+  /** Współrzędna uogólniona: przesunięcie klocka 1 w dół równi. */
+  s: number
+}
+
+export type TravelRange = {
+  min: number
+  max: number
 }
 
 const Z_LARGE = 0
@@ -148,21 +156,15 @@ export function segmentDirection(from: Vec3, to: Vec3): Vec3 {
   return [d[0] / len, d[1] / len, d[2] / len]
 }
 
-function motionShift(motion: LayoutMotion | undefined, key: keyof DynamicsSolution, a1: number): number {
-  if (!motion || !motion.solution || Math.abs(a1) < 1e-9) return 0
-  return motion.travel * (motion.solution[key] / a1)
-}
-
 function computeRawLayout(params: DynamicsParams, motion?: LayoutMotion): DynamicsLayout {
   const radii = visualRadii(params)
   const { up, down, normal } = inclineBasis(params.alpha)
-  const travel = motion?.travel ?? 0
-  const a1 = motion?.solution?.a1 ?? 1
-  const shift1 = motion?.solution ? motionShift(motion, 'a1', a1) : travel
-  const shift5 = motionShift(motion, 'a5', a1)
-  const shift7 = motionShift(motion, 'a7', a1)
-  const shift9 = motionShift(motion, 'a9', a1)
-  const shift10 = motionShift(motion, 'a10', a1)
+  const pose = oneDofKinematics(motion?.s ?? 0, radii)
+  const shift1 = pose.s1
+  const shift5 = pose.s5
+  const shift7 = pose.s7
+  const shift9 = pose.s9
+  const shift10 = pose.s10
 
   const x4 = X4
   const x3 = x4 + radii.R4 - radii.r3
@@ -215,16 +217,16 @@ function computeRawLayout(params: DynamicsParams, motion?: LayoutMotion): Dynami
   ]
 
   const bodies: Record<number, BodyPose> = {
-    1: { id: 1, position: blockCenter },
-    2: { id: 2, position: cylCenter, radius: radii.r2 },
-    3: { id: 3, position: [x3, y3, Z_LARGE], radius: radii.R3, inner: radii.r3 },
-    4: { id: 4, position: [x4, y4, Z_LARGE], radius: radii.R4, inner: radii.r4 },
-    5: { id: 5, position: [x5, y5, Z_SMALL] },
-    6: { id: 6, position: [x6, y6, Z_LARGE], radius: radii.R6, inner: radii.r6 },
-    7: { id: 7, position: [x7, y7, Z_LARGE], radius: radii.R7, inner: radii.r7 },
-    8: { id: 8, position: [x8, y8, Z_LARGE], radius: radii.R8, inner: radii.r8 },
-    9: { id: 9, position: [x9, y9, Z_SMALL] },
-    10: { id: 10, position: [x10, y10, Z_SMALL], radius: radii.r10 },
+    1: { id: 1, position: blockCenter, rotationZ: -params.alpha },
+    2: { id: 2, position: cylCenter, radius: radii.r2, rotationZ: pose.phi2 },
+    3: { id: 3, position: [x3, y3, Z_LARGE], radius: radii.R3, inner: radii.r3, rotationZ: pose.phi3 },
+    4: { id: 4, position: [x4, y4, Z_LARGE], radius: radii.R4, inner: radii.r4, rotationZ: pose.phi4 },
+    5: { id: 5, position: [x5, y5, Z_SMALL], rotationZ: 0 },
+    6: { id: 6, position: [x6, y6, Z_LARGE], radius: radii.R6, inner: radii.r6, rotationZ: pose.phi6 },
+    7: { id: 7, position: [x7, y7, Z_LARGE], radius: radii.R7, inner: radii.r7, rotationZ: pose.phi7 },
+    8: { id: 8, position: [x8, y8, Z_LARGE], radius: radii.R8, inner: radii.r8, rotationZ: pose.phi8 },
+    9: { id: 9, position: [x9, y9, Z_SMALL], rotationZ: 0 },
+    10: { id: 10, position: [x10, y10, Z_SMALL], radius: radii.r10, rotationZ: pose.phi10 },
   }
 
   const threads: ThreadGeom[] = [
@@ -259,6 +261,7 @@ function computeRawLayout(params: DynamicsParams, motion?: LayoutMotion): Dynami
     zLarge: Z_LARGE,
     zSmall: Z_SMALL,
     zIncline: Z_INCLINE,
+    pose,
   }
 }
 
@@ -290,7 +293,105 @@ function shiftLayout(layout: DynamicsLayout, dx: number, dy: number): DynamicsLa
     })),
     ceiling: { ...layout.ceiling, position: translatePoint(layout.ceiling.position, dx, dy) },
     axles: layout.axles.map((axle) => ({ ...axle, position: translatePoint(axle.position, dx, dy) })),
+    pose: layout.pose,
   }
+}
+
+function alongCoord(point: Vec3, layout: DynamicsLayout): number {
+  const o = layout.incline.origin
+  const up = layout.incline.up
+  return (point[0] - o[0]) * up[0] + (point[1] - o[1]) * up[1]
+}
+
+function circlesOverlap(a: Vec3, ra: number, b: Vec3, rb: number, gap = 0.012): boolean {
+  return hypot2(a[0] - b[0], a[1] - b[1]) < ra + rb + gap
+}
+
+function boxHitsCircle(box: Vec3, halfW: number, halfH: number, circle: Vec3, radius: number, gap = 0.012): boolean {
+  const dx = Math.max(Math.abs(box[0] - circle[0]) - halfW, 0)
+  const dy = Math.max(Math.abs(box[1] - circle[1]) - halfH, 0)
+  return hypot2(dx, dy) < radius + gap
+}
+
+function layoutFits(layout: DynamicsLayout): boolean {
+  const r = layout.radii
+  const margin = 0.02
+  const blockAlong = alongCoord(layout.bodies[1].position, layout)
+  const cylAlong = alongCoord(layout.bodies[2].position, layout)
+  if (blockAlong - BLOCK1_HALF_ALONG < margin) return false
+  if (blockAlong + BLOCK1_HALF_ALONG > layout.incline.length - margin) return false
+  if (cylAlong - r.r2 < margin) return false
+  if (cylAlong + r.r2 > layout.incline.length - margin) return false
+
+  const disks: { id: number; radius: number }[] = [
+    { id: 2, radius: r.r2 },
+    { id: 3, radius: r.R3 },
+    { id: 4, radius: r.R4 },
+    { id: 6, radius: r.R6 },
+    { id: 7, radius: r.R7 },
+    { id: 8, radius: r.R8 },
+    { id: 10, radius: r.r10 },
+  ]
+  for (let i = 0; i < disks.length; i += 1) {
+    for (let j = i + 1; j < disks.length; j += 1) {
+      const a = disks[i]
+      const b = disks[j]
+      if (circlesOverlap(layout.bodies[a.id].position, a.radius, layout.bodies[b.id].position, b.radius)) return false
+    }
+  }
+
+  const mass = massSize()
+  if (boxHitsCircle(layout.bodies[5].position, mass[0] / 2, mass[1] / 2, layout.bodies[4].position, r.R4)) return false
+  if (boxHitsCircle(layout.bodies[9].position, mass[0] / 2, mass[1] / 2, layout.bodies[8].position, r.R8)) return false
+  if (boxHitsCircle(layout.bodies[5].position, mass[0] / 2, mass[1] / 2, layout.bodies[3].position, r.R3)) return false
+  if (boxHitsCircle(layout.bodies[9].position, mass[0] / 2, mass[1] / 2, layout.bodies[7].position, r.R7)) return false
+  if (boxHitsCircle(layout.bodies[9].position, mass[0] / 2, mass[1] / 2, layout.bodies[10].position, r.r10)) return false
+
+  const ceiling = layout.ceiling
+  if (layout.bodies[10].position[1] + r.r10 > ceiling.position[1] - ceiling.size[1] / 2 - 0.02) return false
+  if (layout.bodies[8].position[1] + r.R8 > ceiling.position[1] - ceiling.size[1] / 2 - 0.04) return false
+
+  for (const thread of layout.threads) {
+    const len = Math.hypot(
+      thread.to[0] - thread.from[0],
+      thread.to[1] - thread.from[1],
+      thread.to[2] - thread.from[2],
+    )
+    if (len < 0.04) return false
+  }
+  return true
+}
+
+function searchLimit(params: DynamicsParams, direction: 1 | -1): number {
+  let lo = 0
+  let hi = direction * 0.02
+  for (let i = 0; i < 18; i += 1) {
+    const layout = computeDynamicsLayout(params, { s: hi })
+    if (!layoutFits(layout)) break
+    lo = hi
+    hi += direction * 0.02
+  }
+  if (layoutFits(computeDynamicsLayout(params, { s: hi }))) return hi
+  for (let i = 0; i < 28; i += 1) {
+    const mid = 0.5 * (lo + hi)
+    if (layoutFits(computeDynamicsLayout(params, { s: mid }))) lo = mid
+    else hi = mid
+  }
+  return lo
+}
+
+export function travelRange(params: DynamicsParams): TravelRange {
+  const min = searchLimit(params, -1)
+  const max = searchLimit(params, 1)
+  const pad = 0.002
+  return {
+    min: Math.min(0, min + pad),
+    max: Math.max(0, max - pad),
+  }
+}
+
+export function layoutIsSafe(params: DynamicsParams, s: number): boolean {
+  return layoutFits(computeDynamicsLayout(params, { s }))
 }
 
 export function block1Size(radii: VisualRadii): Vec3 {

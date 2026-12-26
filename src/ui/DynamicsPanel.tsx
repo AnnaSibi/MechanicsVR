@@ -51,6 +51,11 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const revealFormula = useDynamics((s) => s.revealFormula)
   const resetEquationProgress = useDynamics((s) => s.resetEquationProgress)
   const resetBuilder = useDynamics((s) => s.resetBuilder)
+  const travel = useDynamics((s) => s.s)
+  const playing = useDynamics((s) => s.playing)
+  const setTravel = useDynamics((s) => s.setTravel)
+  const togglePlay = useDynamics((s) => s.togglePlay)
+  const range = useDynamics((s) => s.range)
   const touch = useSession((s) => s.touch)
   const element = isolatedElement(selected, selectionPinned, spec.focus)
   useEffect(() => {
@@ -61,9 +66,33 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const open = element == null ? null : nextOpenEquation(progress, element)
   const built = element == null ? [] : (EQUATIONS_BY_BODY[element] ?? []).filter((equation) => progress.solved[equation.id])
   const palette = open ? shufflePalette(open.palette, open.body * 17 + open.indexOnBody) : []
+  const canPlay = result.status === 'moving'
 
   return (
     <div className="mt-2 space-y-2 text-sm text-slate-100">
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2">
+        <button
+          type="button"
+          onClick={togglePlay}
+          disabled={!canPlay && !playing}
+          className="min-h-9 rounded-lg bg-cyan-300 px-3 text-xs font-semibold text-slate-950 disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
+        >
+          {playing ? 'Pauza' : 'Start'}
+        </button>
+        <label className="min-w-[12rem] flex-1 text-xs">
+          <span className="text-slate-300">s = {travel.toFixed(3)} m</span>
+          <input
+            type="range"
+            min={range.min}
+            max={range.max}
+            step={0.001}
+            value={travel}
+            onChange={(e) => setTravel(Number(e.target.value))}
+            className="w-full accent-cyan-300"
+            aria-label="Ręczne przesunięcie s"
+          />
+        </label>
+      </div>
       <div className="flex flex-wrap gap-1">
         {Array.from({ length: 10 }, (_, i) => i + 1).map((id) => {
           const complete = isBodyComplete(progress, id)
