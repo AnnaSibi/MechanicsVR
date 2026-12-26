@@ -1,0 +1,454 @@
+# Dokument: 05-dynamika-06-uklad-bryl-sztywnych-teoria
+# Ćwiczenia tej lekcji: 05-dynamika-06-uklad-bryl-sztywnych-cwiczenia.yaml
+# Sala czyta teorię i dokleja kroki z pliku ćwiczeń.
+
+id: 6
+dzial: IV. Dynamika
+title: "Lekcja 6"
+subtitle: "Dynamika układu brył sztywnych"
+color: "#1dd1a1"
+blurb: "Dziesięć brył, 35 niewiadomych i jeden stopień swobody na ruchomym mechanizmie."
+konsultacjeStudenckie: ""
+kroki:
+  - id: 6.1.01
+    section: "6.1 Cały układ w ruchu"
+    title: "Dziesięć brył"
+    mode: goal
+    goalLabel: "przeczytaj krok i naciśnij Dalej"
+    narration:
+      A: "Na stole stoi jeden mechanizm. Klocek, walec, koła i ciężarki są związane nićmi. Naciśnij Dalej."
+      B: "Układ ma dziesięć brył sztywnych. Nici, podpory i równia zostawiają jeden stopień swobody. Jest 35 niewiadomych: 11 naciągów, 8 reakcji podpór, N1, N2, T1, T2, pięć przyspieszeń liniowych i siedem kątowych. Naciśnij Dalej."
+      C: "Więzy holonomiczne redukują ruch do jednego stopnia swobody. Bilans 35 niewiadomych domyka 35 równań Newtona–Eulera i więzów. Naciśnij Dalej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "n = 10"
+      dynamicsLab:
+        mode: overview
+    goal:
+      type: continue
+
+  - id: 6.1.02
+    section: "6.1 Cały układ w ruchu"
+    title: "Nici i bryły"
+    mode: goal
+    goalLabel: "dotknij walec 2"
+    narration:
+      A: "Dotknij walca na równi. To bryła numer 2."
+      B: "Walec 2 toczy się po równi. Nić S1 łączy go z klockiem 1, a nić S2 biegnie do koła 3. Dotknij walec 2."
+      C: "Walec 2 jest bryłą toczącą się z więzem a1 = ε2 r2. Dotknij bryłę 2."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "S1 … S11"
+      dynamicsLab:
+        mode: overview
+    goal:
+      type: touch
+      id: "body-2"
+
+  - id: 6.1.03
+    section: "6.1 Cały układ w ruchu"
+    title: "Jeden ruch"
+    mode: goal
+    goalLabel: "przeczytaj krok i naciśnij Dalej"
+    narration:
+      A: "Gdy ruszy jeden ciężarek, rusza cały mechanizm. Naciśnij Dalej."
+      B: "Przyspieszenia nie są niezależne. Znając a1, więzy wyznaczają pozostałe a oraz wszystkie ε. Naciśnij Dalej."
+      C: "Macierz więzów ma rząd 34 przy 35 niewiadomych kinematyczno-dynamicznych, a ruch opisuje jedna współrzędna. Naciśnij Dalej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "a1, a5, a7, a9, a10, ε2, ε3, ε4, ε6, ε7, ε8, ε10"
+      dynamicsLab:
+        mode: overview
+    goal:
+      type: continue
+
+  - id: 6.2.01
+    section: "6.2 Więzy kinematyczne w 3D"
+    title: "Walec 2 i koło 3"
+    mode: goal
+    goalLabel: "dotknij walec 2"
+    narration:
+      A: "Nić z walca biegnie szybciej niż środek walca. Dotknij walec 2."
+      B: "Walec toczy się bez poślizgu, więc punkt zejścia nici S2 ma prędkość 2 v środka. Stąd 2 ε2 r2 = ε3 R3. Dotknij walec 2."
+      C: "Prędkość punktu nawinięcia nici na toczącym się walcu wynosi v + ω r = 2 ω r. Więź: 2 ε2 r2 = ε3 R3. Dotknij walec 2."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "2 ε2 r2 = ε3 R3"
+      dynamicsLab:
+        mode: constraints
+        focus: 2
+    goal:
+      type: touch
+      id: "body-2"
+
+  - id: 6.2.02
+    section: "6.2 Więzy kinematyczne w 3D"
+    title: "Blok ruchomy 7"
+    mode: goal
+    goalLabel: "dotknij blok 7"
+    narration:
+      A: "Koło 7 wisi i może jechać w górę albo w dół. Dotknij je."
+      B: "Blok 7 przesuwa się i obraca. Przy a7 dodatnim w dół więź nici S6 ma postać a7 = ε7 r7 − ε6 r6. Dotknij blok 7."
+      C: "Dla bloku ruchomego prędkość nici jest sumą prędkości środka i obrotu. a7 = ε7 r7 − ε6 r6. Dotknij blok 7."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "a7 = ε7 r7 − ε6 r6"
+      dynamicsLab:
+        mode: constraints
+        focus: 7
+    goal:
+      type: touch
+      id: "body-7"
+
+  - id: 6.2.03
+    section: "6.2 Więzy kinematyczne w 3D"
+    title: "Jojo 10"
+    mode: goal
+    goalLabel: "dotknij jojo 10"
+    narration:
+      A: "Jojo wisi na dwóch niciach. Jedna jest przy suficie. Dotknij jojo."
+      B: "Jojo 10 odwija się z nici S11 zamocowanej u góry. Prędkość nici S10 jest dwa razy większa od prędkości środka: 2 ε10 r10 = ε8 r8. Dotknij jojo 10."
+      C: "Chwilowy środek obrotu jojo leży na nici nieruchomej, więc v nici swobodnej równa się 2 a10. Stąd 2 ε10 r10 = ε8 r8. Dotknij jojo 10."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "2 ε10 r10 = ε8 r8"
+      dynamicsLab:
+        mode: constraints
+        focus: 10
+    goal:
+      type: touch
+      id: "body-10"
+
+  - id: 6.3.01
+    section: "6.3 Równia i koła stałe"
+    title: "Klocek 1"
+    mode: goal
+    goalLabel: "dotknij klocek 1"
+    narration:
+      A: "Klocek zjeżdża po równi. Dotknij klocek 1."
+      B: "Na klocek 1 działają ciężar, N1, tarcie T1 = μ N1 i naciąg S1. Dodatnie a1 jest w dół równi. Dotknij klocek 1."
+      C: "Równania klocka w osiach równi: m1 g sin α − T1 − S1 = m1 a1, N1 = m1 g cos α, T1 = μ N1. Dotknij klocek 1."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "m1 g sin α − T1 − S1 = m1 a1"
+      dynamicsLab:
+        mode: fbd
+        focus: 1
+    goal:
+      type: touch
+      id: "body-1"
+
+  - id: 6.3.02
+    section: "6.3 Równia i koła stałe"
+    title: "Walec 2"
+    mode: goal
+    goalLabel: "dotknij wektor T2"
+    narration:
+      A: "Walec toczy się i tarcie pilnuje toczenia. Dotknij strzałkę tarcia."
+      B: "Tarcie T2 nie jest równe μ N2. Wynika z więzu toczenia. Opór toczenia daje moment N2 f. Dotknij T2."
+      C: "Dla walca: a1 = ε2 r2 oraz moment N2 f + S2 r2 − T2 r2 = −½ m2 r2² ε2. Dotknij T2."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "N2 f + S2 r2 − T2 r2 = −½ m2 r2² ε2"
+      dynamicsLab:
+        mode: fbd
+        focus: 2
+    goal:
+      type: touch
+      id: "T2"
+
+  - id: 6.3.03
+    section: "6.3 Równia i koła stałe"
+    title: "Koło 3"
+    mode: goal
+    goalLabel: "dotknij koło 3"
+    narration:
+      A: "Koło 3 stoi na osi i ma dwa promienie. Dotknij koło 3."
+      B: "Koło dwustopniowe 3 ma reakcje R3x i R3y. Nić S2 schodzi z równi, nić S3 biegnie do koła 4. Dotknij koło 3."
+      C: "I3 = ½ (m3 r3² + M3 R3²). Moment: S2 R3 + S3 r3 = I3 ε3. Dotknij koło 3."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "2 ε2 r2 = ε3 R3"
+      dynamicsLab:
+        mode: fbd
+        focus: 3
+    goal:
+      type: touch
+      id: "body-3"
+
+  - id: 6.3.04
+    section: "6.3 Równia i koła stałe"
+    title: "Koła 4 i 6"
+    mode: goal
+    goalLabel: "dotknij koło 6"
+    narration:
+      A: "Koła 4 i 6 łączy nić. Dotknij koło 6."
+      B: "Koło 4 oddaje ruch nicią S5 na koło 6. Przy zgodnych rysunkach obrotu więź ma znak: ε4 R4 = −ε6 R6. Moment koła 6: S5 R6 − S6 r6 = I6 ε6. Dotknij koło 6."
+      C: "Znaki momentu i więzu koła 6 wynikają z nawinięcia S5 i S6. ε4 R4 = −ε6 R6 oraz S5 R6 − S6 r6 = I6 ε6. Dotknij koło 6."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "ε4 R4 = −ε6 R6"
+      dynamicsLab:
+        mode: fbd
+        focus: 6
+    goal:
+      type: touch
+      id: "body-6"
+
+  - id: 6.4.01
+    section: "6.4 Blok ruchomy i zwisy"
+    title: "Klocek 5"
+    mode: goal
+    goalLabel: "dotknij klocek 5"
+    narration:
+      A: "Klocek 5 wisi i jedzie pionowo. Dotknij klocek 5."
+      B: "Klocek 5 porusza się pionowo, nie poziomo. Dodatnie a5 jest w górę: S4 − m5 g = m5 a5 oraz a5 = ε4 r4. Dotknij klocek 5."
+      C: "Ruch klocka 5 jest pionowy. S4 − m5 g = m5 a5, a5 = ε4 r4. Dotknij klocek 5."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "S4 − m5 g = m5 a5"
+      dynamicsLab:
+        mode: fbd
+        focus: 5
+    goal:
+      type: touch
+      id: "body-5"
+
+  - id: 6.4.02
+    section: "6.4 Blok ruchomy i zwisy"
+    title: "Blok 7"
+    mode: goal
+    goalLabel: "dotknij blok 7"
+    narration:
+      A: "Na bloku 7 są trzy nici. Dotknij blok 7."
+      B: "Blok 7: S6 w górę, S7 i S8 w dół. Dodatnie a7 jest w dół. Więzy z kołem 8: ε8 R8 = −a7 − ε7 r7 oraz ε8 R8 = a7 − ε7 R7. Dotknij blok 7."
+      C: "Przy a7 w dół prędkości nici S8 i S7 dają ε8 R8 = −a7 − ε7 r7 oraz ε8 R8 = a7 − ε7 R7. Dotknij blok 7."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "ε8 R8 = −a7 − ε7 r7"
+      dynamicsLab:
+        mode: fbd
+        focus: 7
+    goal:
+      type: touch
+      id: "body-7"
+
+  - id: 6.4.03
+    section: "6.4 Blok ruchomy i zwisy"
+    title: "Koło 8 i klocek 9"
+    mode: goal
+    goalLabel: "dotknij klocek 9"
+    narration:
+      A: "Klocek 9 wisi pod kołem 8. Dotknij klocek 9."
+      B: "Klocek 9 jedzie pionowo. Przy dodatnim a9 w górę więź z kołem 8 ma postać a9 = ε8 r8. Dotknij klocek 9."
+      C: "Obrót koła 8 zgodny z ruchem wskazówek unosi lewą nić S9, więc a9 = ε8 r8. Dotknij klocek 9."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "a9 = ε8 r8"
+      dynamicsLab:
+        mode: fbd
+        focus: 9
+    goal:
+      type: touch
+      id: "body-9"
+
+  - id: 6.4.04
+    section: "6.4 Blok ruchomy i zwisy"
+    title: "Jojo i pełny układ"
+    mode: goal
+    goalLabel: "przeczytaj krok i naciśnij Dalej"
+    narration:
+      A: "Jojo zamyka mechanizm. Naciśnij Dalej."
+      B: "Jojo 10: a10 dodatnie w dół, S10 + S11 − m10 g = −m10 a10. Razem z poprzednimi bryłami jest 35 równań i 35 niewiadomych. Naciśnij Dalej."
+      C: "Domknięcie układu: równania jojo i więź 2 ε10 r10 = ε8 r8. Układ jest oznaczony. Naciśnij Dalej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "S10 + S11 − m10 g = −m10 a10"
+      dynamicsLab:
+        mode: fbd
+        focus: 10
+    goal:
+      type: continue
+
+  - id: 6.5.01
+    section: "6.5 Laboratorium parametrów"
+    title: "Suwaki"
+    mode: goal
+    goalLabel: "przesuń suwak i naciśnij Dalej"
+    narration:
+      A: "Suwaki zmieniają kąt, tarcie i masy. Mechanizm liczy się od nowa. Naciśnij Dalej."
+      B: "Suwaki α, μ, f, m1, m5, m9 i m10 przeliczają 35 niewiadomych. Gdy któraś nić ma S ≤ 0, układ zgłasza luz. Gdy |T2| > μ N2, walec nie utrzyma toczenia. Naciśnij Dalej."
+      C: "Parametry wchodzą do macierzy 35×35. Rozwiązanie znika z modelu nici, gdy któryś naciąg przestaje być dodatni. Naciśnij Dalej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "α, μ, f, m1, m5, m9, m10"
+      dynamicsLab:
+        mode: lab
+        sliders: true
+    goal:
+      type: continue

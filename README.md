@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # MechanicsVR
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala prowadzi 35 lekcji w pięciu działach: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Lekcje czyta z plików YAML.
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala prowadzi 36 lekcji w pięciu działach: preliminaria matematyczne, preliminaria fizyczne, statyka, kinematyka i dynamika. Lekcje czyta z plików YAML.
 
 **Autor:** dr inż. Anna Sibilska, adiunkt w Instytucie Mikromechaniki i Fotoniki, Wydział Mechatroniki, Politechnika Warszawska. **Prawa majątkowe:** Politechnika Warszawska. **Konsultacje studenckie:** przy modułach 1–5 Maria Bogusz. Przy pozostałych modułach slot jest pusty.
 

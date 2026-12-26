@@ -7854,6 +7854,591 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
+## Lekcja 6 — Dynamika układu brył sztywnych
+
+Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie:
+
+| ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
+|---|---|---|---|---|---|---|---|
+| `6.1.01` | 6.1 Cały układ w ruchu | Dziesięć brył | goal | `continue` | przeczytaj i idź dalej | tak | tak |
+| `6.1.02` | 6.1 Cały układ w ruchu | Nici i bryły | goal | `touch` | dotknij wskazany obiekt (id: body-2) | tak | tak |
+| `6.1.03` | 6.1 Cały układ w ruchu | Jeden ruch | goal | `continue` | przeczytaj i idź dalej | tak | tak |
+| `6.2.01` | 6.2 Więzy kinematyczne w 3D | Walec 2 i koło 3 | goal | `touch` | dotknij wskazany obiekt (id: body-2) | tak | tak |
+| `6.2.02` | 6.2 Więzy kinematyczne w 3D | Blok ruchomy 7 | goal | `touch` | dotknij wskazany obiekt (id: body-7) | tak | tak |
+| `6.2.03` | 6.2 Więzy kinematyczne w 3D | Jojo 10 | goal | `touch` | dotknij wskazany obiekt (id: body-10) | tak | tak |
+| `6.3.01` | 6.3 Równia i koła stałe | Klocek 1 | goal | `touch` | dotknij wskazany obiekt (id: body-1) | tak | tak |
+| `6.3.02` | 6.3 Równia i koła stałe | Walec 2 | goal | `touch` | dotknij wskazany obiekt (id: T2) | tak | tak |
+| `6.3.03` | 6.3 Równia i koła stałe | Koło 3 | goal | `touch` | dotknij wskazany obiekt (id: body-3) | tak | tak |
+| `6.3.04` | 6.3 Równia i koła stałe | Koła 4 i 6 | goal | `touch` | dotknij wskazany obiekt (id: body-6) | tak | tak |
+| `6.4.01` | 6.4 Blok ruchomy i zwisy | Klocek 5 | goal | `touch` | dotknij wskazany obiekt (id: body-5) | tak | tak |
+| `6.4.02` | 6.4 Blok ruchomy i zwisy | Blok 7 | goal | `touch` | dotknij wskazany obiekt (id: body-7) | tak | tak |
+| `6.4.03` | 6.4 Blok ruchomy i zwisy | Koło 8 i klocek 9 | goal | `touch` | dotknij wskazany obiekt (id: body-9) | tak | tak |
+| `6.4.04` | 6.4 Blok ruchomy i zwisy | Jojo i pełny układ | goal | `continue` | przeczytaj i idź dalej | tak | tak |
+| `6.5.01` | 6.5 Laboratorium parametrów | Suwaki | goal | `continue` | przeczytaj i idź dalej | tak | tak |
+| `6.5.02` | Ćwiczenia | Brakujący wektor | goal | `touch` | dotknij wskazany obiekt (id: T2) | tak | tak |
+| `6.5.03` | Ćwiczenia | Więzy bloku 7 | goal | `quiz` | wybierz odpowiedź: ✓ a7 = ε7 r7 − ε6 r6; ○ a7 = ε7 R7 + ε6 r6; ○ a7 = ε6 r6; ○ a7 = 2 ε7 r7 | tak | tak |
+| `6.5.04` | Ćwiczenia | Najmocniejsza nić | goal | `quiz` | wybierz odpowiedź: ○ S4; ○ S6; ○ S10; ✓ S11 | tak | tak |
+
+### Karty kroków (A / B / C)
+
+### 6.1.01 — Dziesięć brył
+
+| | |
+|---|---|
+| Lp. | 1 / 18 |
+| Sekcja | 6.1 Cały układ w ruchu |
+| Tryb | goal |
+| Cel (silnik) | `continue` |
+| Interakcja | przeczytaj i idź dalej |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | n = 10 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Na stole stoi jeden mechanizm. Klocek, walec, koła i ciężarki są związane nićmi. Naciśnij Dalej.
+
+**B — student (TTS v4.0)**
+
+> Układ ma dziesięć brył sztywnych. Nici, podpory i równia zostawiają jeden stopień swobody. Jest 35 niewiadomych: 11 naciągów, 8 reakcji podpór, N1, N2, T1, T2, pięć przyspieszeń liniowych i siedem kątowych. Naciśnij Dalej.
+
+**C — student+ (tom)**
+
+> Więzy holonomiczne redukują ruch do jednego stopnia swobody. Bilans 35 niewiadomych domyka 35 równań Newtona–Eulera i więzów. Naciśnij Dalej.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.1.02 — Nici i bryły
+
+| | |
+|---|---|
+| Lp. | 2 / 18 |
+| Sekcja | 6.1 Cały układ w ruchu |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-2) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | S1 … S11 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Dotknij walca na równi. To bryła numer 2.
+
+**B — student (TTS v4.0)**
+
+> Walec 2 toczy się po równi. Nić S1 łączy go z klockiem 1, a nić S2 biegnie do koła 3. Dotknij walec 2.
+
+**C — student+ (tom)**
+
+> Walec 2 jest bryłą toczącą się z więzem a1 = ε2 r2. Dotknij bryłę 2.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.1.03 — Jeden ruch
+
+| | |
+|---|---|
+| Lp. | 3 / 18 |
+| Sekcja | 6.1 Cały układ w ruchu |
+| Tryb | goal |
+| Cel (silnik) | `continue` |
+| Interakcja | przeczytaj i idź dalej |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | a1, a5, a7, a9, a10, ε2, ε3, ε4, ε6, ε7, ε8, ε10 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Gdy ruszy jeden ciężarek, rusza cały mechanizm. Naciśnij Dalej.
+
+**B — student (TTS v4.0)**
+
+> Przyspieszenia nie są niezależne. Znając a1, więzy wyznaczają pozostałe a oraz wszystkie ε. Naciśnij Dalej.
+
+**C — student+ (tom)**
+
+> Macierz więzów ma rząd 34 przy 35 niewiadomych kinematyczno-dynamicznych, a ruch opisuje jedna współrzędna. Naciśnij Dalej.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.2.01 — Walec 2 i koło 3
+
+| | |
+|---|---|
+| Lp. | 4 / 18 |
+| Sekcja | 6.2 Więzy kinematyczne w 3D |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-2) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | 2 ε2 r2 = ε3 R3 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Nić z walca biegnie szybciej niż środek walca. Dotknij walec 2.
+
+**B — student (TTS v4.0)**
+
+> Walec toczy się bez poślizgu, więc punkt zejścia nici S2 ma prędkość 2 v środka. Stąd 2 ε2 r2 = ε3 R3. Dotknij walec 2.
+
+**C — student+ (tom)**
+
+> Prędkość punktu nawinięcia nici na toczącym się walcu wynosi v + ω r = 2 ω r. Więź: 2 ε2 r2 = ε3 R3. Dotknij walec 2.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.2.02 — Blok ruchomy 7
+
+| | |
+|---|---|
+| Lp. | 5 / 18 |
+| Sekcja | 6.2 Więzy kinematyczne w 3D |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-7) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | a7 = ε7 r7 − ε6 r6 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Koło 7 wisi i może jechać w górę albo w dół. Dotknij je.
+
+**B — student (TTS v4.0)**
+
+> Blok 7 przesuwa się i obraca. Przy a7 dodatnim w dół więź nici S6 ma postać a7 = ε7 r7 − ε6 r6. Dotknij blok 7.
+
+**C — student+ (tom)**
+
+> Dla bloku ruchomego prędkość nici jest sumą prędkości środka i obrotu. a7 = ε7 r7 − ε6 r6. Dotknij blok 7.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.2.03 — Jojo 10
+
+| | |
+|---|---|
+| Lp. | 6 / 18 |
+| Sekcja | 6.2 Więzy kinematyczne w 3D |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-10) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | 2 ε10 r10 = ε8 r8 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Jojo wisi na dwóch niciach. Jedna jest przy suficie. Dotknij jojo.
+
+**B — student (TTS v4.0)**
+
+> Jojo 10 odwija się z nici S11 zamocowanej u góry. Prędkość nici S10 jest dwa razy większa od prędkości środka: 2 ε10 r10 = ε8 r8. Dotknij jojo 10.
+
+**C — student+ (tom)**
+
+> Chwilowy środek obrotu jojo leży na nici nieruchomej, więc v nici swobodnej równa się 2 a10. Stąd 2 ε10 r10 = ε8 r8. Dotknij jojo 10.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.3.01 — Klocek 1
+
+| | |
+|---|---|
+| Lp. | 7 / 18 |
+| Sekcja | 6.3 Równia i koła stałe |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-1) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | m1 g sin α − T1 − S1 = m1 a1 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Klocek zjeżdża po równi. Dotknij klocek 1.
+
+**B — student (TTS v4.0)**
+
+> Na klocek 1 działają ciężar, N1, tarcie T1 = μ N1 i naciąg S1. Dodatnie a1 jest w dół równi. Dotknij klocek 1.
+
+**C — student+ (tom)**
+
+> Równania klocka w osiach równi: m1 g sin α − T1 − S1 = m1 a1, N1 = m1 g cos α, T1 = μ N1. Dotknij klocek 1.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.3.02 — Walec 2
+
+| | |
+|---|---|
+| Lp. | 8 / 18 |
+| Sekcja | 6.3 Równia i koła stałe |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: T2) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | N2 f + S2 r2 − T2 r2 = −½ m2 r2² ε2 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Walec toczy się i tarcie pilnuje toczenia. Dotknij strzałkę tarcia.
+
+**B — student (TTS v4.0)**
+
+> Tarcie T2 nie jest równe μ N2. Wynika z więzu toczenia. Opór toczenia daje moment N2 f. Dotknij T2.
+
+**C — student+ (tom)**
+
+> Dla walca: a1 = ε2 r2 oraz moment N2 f + S2 r2 − T2 r2 = −½ m2 r2² ε2. Dotknij T2.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.3.03 — Koło 3
+
+| | |
+|---|---|
+| Lp. | 9 / 18 |
+| Sekcja | 6.3 Równia i koła stałe |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-3) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | 2 ε2 r2 = ε3 R3 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Koło 3 stoi na osi i ma dwa promienie. Dotknij koło 3.
+
+**B — student (TTS v4.0)**
+
+> Koło dwustopniowe 3 ma reakcje R3x i R3y. Nić S2 schodzi z równi, nić S3 biegnie do koła 4. Dotknij koło 3.
+
+**C — student+ (tom)**
+
+> I3 = ½ (m3 r3² + M3 R3²). Moment: S2 R3 + S3 r3 = I3 ε3. Dotknij koło 3.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.3.04 — Koła 4 i 6
+
+| | |
+|---|---|
+| Lp. | 10 / 18 |
+| Sekcja | 6.3 Równia i koła stałe |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-6) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | ε4 R4 = −ε6 R6 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Koła 4 i 6 łączy nić. Dotknij koło 6.
+
+**B — student (TTS v4.0)**
+
+> Koło 4 oddaje ruch nicią S5 na koło 6. Przy zgodnych rysunkach obrotu więź ma znak: ε4 R4 = −ε6 R6. Moment koła 6: S5 R6 − S6 r6 = I6 ε6. Dotknij koło 6.
+
+**C — student+ (tom)**
+
+> Znaki momentu i więzu koła 6 wynikają z nawinięcia S5 i S6. ε4 R4 = −ε6 R6 oraz S5 R6 − S6 r6 = I6 ε6. Dotknij koło 6.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.4.01 — Klocek 5
+
+| | |
+|---|---|
+| Lp. | 11 / 18 |
+| Sekcja | 6.4 Blok ruchomy i zwisy |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-5) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | S4 − m5 g = m5 a5 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Klocek 5 wisi i jedzie pionowo. Dotknij klocek 5.
+
+**B — student (TTS v4.0)**
+
+> Klocek 5 porusza się pionowo, nie poziomo. Dodatnie a5 jest w górę: S4 − m5 g = m5 a5 oraz a5 = ε4 r4. Dotknij klocek 5.
+
+**C — student+ (tom)**
+
+> Ruch klocka 5 jest pionowy. S4 − m5 g = m5 a5, a5 = ε4 r4. Dotknij klocek 5.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.4.02 — Blok 7
+
+| | |
+|---|---|
+| Lp. | 12 / 18 |
+| Sekcja | 6.4 Blok ruchomy i zwisy |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-7) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | ε8 R8 = −a7 − ε7 r7 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Na bloku 7 są trzy nici. Dotknij blok 7.
+
+**B — student (TTS v4.0)**
+
+> Blok 7: S6 w górę, S7 i S8 w dół. Dodatnie a7 jest w dół. Więzy z kołem 8: ε8 R8 = −a7 − ε7 r7 oraz ε8 R8 = a7 − ε7 R7. Dotknij blok 7.
+
+**C — student+ (tom)**
+
+> Przy a7 w dół prędkości nici S8 i S7 dają ε8 R8 = −a7 − ε7 r7 oraz ε8 R8 = a7 − ε7 R7. Dotknij blok 7.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.4.03 — Koło 8 i klocek 9
+
+| | |
+|---|---|
+| Lp. | 13 / 18 |
+| Sekcja | 6.4 Blok ruchomy i zwisy |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: body-9) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | a9 = ε8 r8 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Klocek 9 wisi pod kołem 8. Dotknij klocek 9.
+
+**B — student (TTS v4.0)**
+
+> Klocek 9 jedzie pionowo. Przy dodatnim a9 w górę więź z kołem 8 ma postać a9 = ε8 r8. Dotknij klocek 9.
+
+**C — student+ (tom)**
+
+> Obrót koła 8 zgodny z ruchem wskazówek unosi lewą nić S9, więc a9 = ε8 r8. Dotknij klocek 9.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.4.04 — Jojo i pełny układ
+
+| | |
+|---|---|
+| Lp. | 14 / 18 |
+| Sekcja | 6.4 Blok ruchomy i zwisy |
+| Tryb | goal |
+| Cel (silnik) | `continue` |
+| Interakcja | przeczytaj i idź dalej |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | S10 + S11 − m10 g = −m10 a10 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Jojo zamyka mechanizm. Naciśnij Dalej.
+
+**B — student (TTS v4.0)**
+
+> Jojo 10: a10 dodatnie w dół, S10 + S11 − m10 g = −m10 a10. Razem z poprzednimi bryłami jest 35 równań i 35 niewiadomych. Naciśnij Dalej.
+
+**C — student+ (tom)**
+
+> Domknięcie układu: równania jojo i więź 2 ε10 r10 = ε8 r8. Układ jest oznaczony. Naciśnij Dalej.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.5.01 — Suwaki
+
+| | |
+|---|---|
+| Lp. | 15 / 18 |
+| Sekcja | 6.5 Laboratorium parametrów |
+| Tryb | goal |
+| Cel (silnik) | `continue` |
+| Interakcja | przeczytaj i idź dalej |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | α, μ, f, m1, m5, m9, m10 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Suwaki zmieniają kąt, tarcie i masy. Mechanizm liczy się od nowa. Naciśnij Dalej.
+
+**B — student (TTS v4.0)**
+
+> Suwaki α, μ, f, m1, m5, m9 i m10 przeliczają 35 niewiadomych. Gdy któraś nić ma S ≤ 0, układ zgłasza luz. Gdy |T2| > μ N2, walec nie utrzyma toczenia. Naciśnij Dalej.
+
+**C — student+ (tom)**
+
+> Parametry wchodzą do macierzy 35×35. Rozwiązanie znika z modelu nici, gdy któryś naciąg przestaje być dodatni. Naciśnij Dalej.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.5.02 — Brakujący wektor
+
+| | |
+|---|---|
+| Lp. | 16 / 18 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: T2) |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | T2 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Na rysunku walca brakuje jednej strzałki. Dotknij miejsce tarcia.
+
+**B — student (TTS v4.0)**
+
+> Schemat walca 2 jest bez jednego wektora. Brakuje tarcia T2 w punkcie styku z równią. Dotknij T2.
+
+**C — student+ (tom)**
+
+> W schemacie bryły 2 nie narysowano stycznego tarcia statycznego. Uzupełnia je T2. Dotknij T2.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.5.03 — Więzy bloku 7
+
+| | |
+|---|---|
+| Lp. | 17 / 18 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Interakcja | wybierz odpowiedź: ✓ a7 = ε7 r7 − ε6 r6; ○ a7 = ε7 R7 + ε6 r6; ○ a7 = ε6 r6; ○ a7 = 2 ε7 r7 |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | a7 = ε7 r7 − ε6 r6 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Który zapis zgadza się z ruchem bloku 7? Wybierz odpowiedź.
+
+**B — student (TTS v4.0)**
+
+> Który więz opisuje blok 7 przy a7 dodatnim w dół? Wybierz odpowiedź.
+
+**C — student+ (tom)**
+
+> Które równanie więzów bloku ruchomego 7 jest zgodne z nawinięciem nici? Wybierz odpowiedź.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
+### 6.5.04 — Najmocniejsza nić
+
+| | |
+|---|---|
+| Lp. | 18 / 18 |
+| Sekcja | Ćwiczenia |
+| Tryb | goal |
+| Cel (silnik) | `quiz` |
+| Interakcja | wybierz odpowiedź: ○ S4; ○ S6; ○ S10; ✓ S11 |
+| A ≠ B | tak |
+| B ≠ C | tak |
+| Hint | — |
+| Wzór na tablicy | S11 |
+| Po błędzie | — |
+
+**A — młodzież**
+
+> Przy danych z laboratorium jedna nić niesie największy naciąg. Wybierz odpowiedź.
+
+**B — student (TTS v4.0)**
+
+> Dla danych domyślnych laboratorium porównaj naciągi S1 … S11. Która nić jest najbardziej obciążona? Wybierz odpowiedź.
+
+**C — student+ (tom)**
+
+> Maksimum naciągu przy danych domyślnych przypada na nić zamocowania jojo. Wybierz odpowiedź.
+
+_Korekta (A / B / C / interakcja):_
+
+---
+
 ## Lekcja 3 — Warunki równowagi
 
 Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsultacje studenckie:

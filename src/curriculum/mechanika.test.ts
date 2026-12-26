@@ -16,9 +16,9 @@ const listedIds: ModuleId[] = [1, 2, 3, 4, 5, 29, 30, 31, 28, 32, 33, 34, 35, 36
 
 describe('numeracja plików dokumentacji', () => {
   it('każda teoria ma bliźniaczy plik ćwiczeń, a nazwa niesie rozdział i lekcję', () => {
-    expect(teoriaFiles).toHaveLength(35)
+    expect(teoriaFiles).toHaveLength(36)
     const twins = cwiczeniaFiles.filter((file) => !file.endsWith('/00-egzamin-cwiczenia.yaml'))
-    expect(twins).toHaveLength(35)
+    expect(twins).toHaveLength(36)
     expect(cwiczeniaFiles.some((file) => file.endsWith('/00-egzamin-cwiczenia.yaml'))).toBe(true)
     for (const file of teoriaFiles) {
       const base = file.slice(file.lastIndexOf('/') + 1).replace(/-teoria\.yaml$/, '')
@@ -88,7 +88,7 @@ describe('lekcje mechaniki z YAML', () => {
     expect(chapters[1]?.modules.map((mod) => mod.id)).toEqual([28, 32, 33, 34, 35])
     expect(chapters[2]?.modules.map((mod) => mod.id)).toEqual([36, 37, 8, 17, 18, 23, 24, 25, 26, 27])
     expect(chapters[3]?.modules.map((mod) => mod.id)).toEqual([9, 10, 11, 19, 20])
-    expect(chapters[4]?.modules.map((mod) => mod.id)).toEqual([12, 13, 14, 21, 22])
+    expect(chapters[4]?.modules.map((mod) => mod.id)).toEqual([12, 13, 14, 21, 22, 6])
   })
 
   it('podmienia gest według ścieżki i zostawia Start laboratorium', () => {

@@ -1,0 +1,107 @@
+# Dokument: 05-dynamika-06-uklad-bryl-sztywnych-cwiczenia
+# Teoria tej lekcji: 05-dynamika-06-uklad-bryl-sztywnych-teoria.yaml
+
+id: 6
+dokument: 05-dynamika-06-uklad-bryl-sztywnych
+ile: 3
+cwiczenia: []
+kroki:
+  - id: 6.5.02
+    section: "Ćwiczenia"
+    title: "Brakujący wektor"
+    mode: goal
+    goalLabel: "dotknij brakujący wektor tarcia walca 2"
+    narration:
+      A: "Na rysunku walca brakuje jednej strzałki. Dotknij miejsce tarcia."
+      B: "Schemat walca 2 jest bez jednego wektora. Brakuje tarcia T2 w punkcie styku z równią. Dotknij T2."
+      C: "W schemacie bryły 2 nie narysowano stycznego tarcia statycznego. Uzupełnia je T2. Dotknij T2."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "T2"
+      dynamicsLab:
+        mode: fbd
+        focus: 2
+        missingVector: T2
+    goal:
+      type: touch
+      id: "T2"
+
+  - id: 6.5.03
+    section: "Ćwiczenia"
+    title: "Więzy bloku 7"
+    mode: goal
+    goalLabel: "wybierz poprawny więz"
+    narration:
+      A: "Który zapis zgadza się z ruchem bloku 7? Wybierz odpowiedź."
+      B: "Który więz opisuje blok 7 przy a7 dodatnim w dół? Wybierz odpowiedź."
+      C: "Które równanie więzów bloku ruchomego 7 jest zgodne z nawinięciem nici? Wybierz odpowiedź."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "a7 = ε7 r7 − ε6 r6"
+      dynamicsLab:
+        mode: constraints
+        focus: 7
+    goal:
+      type: quiz
+      options:
+        - a7 = ε7 r7 − ε6 r6
+        - a7 = ε7 R7 + ε6 r6
+        - a7 = ε6 r6
+        - a7 = 2 ε7 r7
+      correct: 0
+
+  - id: 6.5.04
+    section: "Ćwiczenia"
+    title: "Najmocniejsza nić"
+    mode: goal
+    goalLabel: "wskaż najbardziej obciążoną nić"
+    narration:
+      A: "Przy danych z laboratorium jedna nić niesie największy naciąg. Wybierz odpowiedź."
+      B: "Dla danych domyślnych laboratorium porównaj naciągi S1 … S11. Która nić jest najbardziej obciążona? Wybierz odpowiedź."
+      C: "Maksimum naciągu przy danych domyślnych przypada na nić zamocowania jojo. Wybierz odpowiedź."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      formula: "S11"
+      dynamicsLab:
+        mode: lab
+    goal:
+      type: quiz
+      options:
+        - S4
+        - S6
+        - S10
+        - S11
+      correct: 3

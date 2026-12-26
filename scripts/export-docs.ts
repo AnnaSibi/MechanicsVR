@@ -547,7 +547,7 @@ function writeEgzamin(): void {
 function writeIndex(stats: { steps: number; splitAb: number; splitBc: number }): void {
   const text = `# Dokumentacja ${APP_NAME}
 
-Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 35 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. ${ATTRIBUTION} Dokumentacja i testy: CC BY-SA 4.0 ([../LICENCJA.md](../LICENCJA.md)).
+Wirtualne laboratorium mechaniki ogólnej (WebXR). Sala ma 36 lekcji: preliminaria matematyczne i fizyczne, statyka, kinematyka i dynamika. ${ATTRIBUTION} Dokumentacja i testy: CC BY-SA 4.0 ([../LICENCJA.md](../LICENCJA.md)).
 
 ${ANNOTATION}
 
