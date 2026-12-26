@@ -44,11 +44,12 @@ export function speakLambda(n: number): string {
 const EXPR3: Record<string, string> = {
   'a · b': 'a kropka b',
   'a + b': 'a plus b',
-  'a · (b ∘ c)': 'a kropka, nawias b kółko c',
-  '(|a| · b) ∘ c': 'nawias moduł a kropka b, kółko c',
-  'a + (b ∘ c)': 'a plus, nawias b kółko c',
-  '(a ∘ b) − (a ∘ c)': 'nawias a kółko b, minus nawias a kółko c',
-  '(a + 2b) ∘ c': 'nawias a plus 2 b, kółko c',
+  '(a · b) a': 'nawias a kropka b, razy a',
+  '(a · b) + c': 'nawias a kropka b, plus c',
+  'a · (b + c)': 'a kropka, nawias b plus c',
+  '|a| b': 'moduł a razy b',
+  'a · b · c': 'a kropka b kropka c',
+  '(a + b) · (a − b)': 'nawias a plus b, kropka nawias a minus b',
   'a + a': 'a plus a',
 }
 

@@ -35,6 +35,8 @@ export function goalCaption(goal: Goal, areaPhase: 0 | 1 = 0): string {
       return 'automatycznie'
     case 'toggle-antisym':
       return 'włącz antysymetrię'
+    case 'toggle-normalize':
+      return 'włącz normalizację tabeli'
     case 'moved-both':
       return 'porusz grotami a i b'
     case 'moved-any':

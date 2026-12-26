@@ -101,7 +101,7 @@ kroki:
     mode: goal
     narration:
       A: Dwie strzałki leżą na planszy. Wskaż tę, która wystaje do góry.
-      B: Wskaż wektor prostopadły do ramki rozpiętej przez a i b.
+      B: Wskaż wektor a × b zgodny z regułą prawej dłoni.
       C: Wskaż kierunek a × b zgodny z regułą prawej dłoni.
     scene:
       dim: 3
@@ -151,7 +151,7 @@ kroki:
             - 0
             - 0
             - 2
-          color: "#5dff8a"
+          color: "#66f0ff"
         - id: dol
           from:
             - 0
@@ -161,7 +161,7 @@ kroki:
             - 0
             - 0
             - -1
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: plaska
           from:
             - 0
@@ -171,7 +171,7 @@ kroki:
             - 1
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       parallelogram: &a1
@@ -183,9 +183,10 @@ kroki:
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor a × b
     hint: Wynik stoi prostopadle do ramki.
     wrongText: a×b jest prostopadły do płaszczyzny a i b.
-    expectedText: oś Z
+    expectedText: a × b
   - id: 4.c.01
     section: Ćwiczenia
     title: Pole
@@ -193,7 +194,7 @@ kroki:
     narration:
       A: Dwie strzałki o długości 2 i 3 tworzą kąt prosty. Jakie pole ma rozpięta
         ramka?
-      B: "|a × b| przy |a| = 2, |b| = 3, θ = 90°."
+      B: "|a × b| przy |a| = 2, |b| = 3, α = 90°."
       C: "|a × b| = |a||b| sin θ = 6. Wskaż pole."
     scene:
       dim: 3
@@ -237,7 +238,7 @@ kroki:
       board:
         id: board
         title: Pole
-        text: "|a × b| przy |a| = 2, |b| = 3, θ = 90°."
+        text: "|a × b| przy |a| = 2, |b| = 3, α = 90°."
       parallelogram: *a1
       hideReadouts: true
     wrongText: Przy kącie prostym sinus wynosi jeden.
@@ -250,13 +251,14 @@ kroki:
         - "0"
         - "1"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.c.02
     section: Ćwiczenia
     title: Równoległe
     mode: goal
     narration:
       A: Dwie strzałki leżą na jednej prostej. Jaki jest ich iloczyn wektorowy?
-      B: a × b przy sin θ = 0.
+      B: a × b przy sin α = 0.
       C: sin 0° = 0, więc a × b = 0. Wskaż wynik.
     scene:
       dim: 3
@@ -300,7 +302,7 @@ kroki:
       board:
         id: board
         title: Równoległe
-        text: a × b przy sin θ = 0.
+        text: a × b przy sin α = 0.
       hideReadouts: true
     wrongText: Ramka z dwóch równoległych strzałek nie ma pola.
     expectedText: wektor zerowy
@@ -312,6 +314,7 @@ kroki:
         - iloczyn skalarny
         - wersor k
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.i.02
     section: Ćwiczenia
     title: Równoległe
@@ -366,7 +369,7 @@ kroki:
             - 0
             - 1
             - 1
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: z2
           from:
             - 0
@@ -376,13 +379,14 @@ kroki:
             - 1
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       hideReadouts: true
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor równoległy do a
     hint: Leży na tej samej prostej co a, tylko wyżej.
     wrongText: sin θ = 0 tylko dla równoległych.
     expectedText: równoległy
@@ -393,7 +397,7 @@ kroki:
     narration:
       A: Ramka leży na płaszczyźnie stołu. W którą stronę sterczy iloczyn wektorowy
         przy prawej dłoni?
-      B: Zwrot a × b dla ramki w płaszczyźnie xy.
+      B: Kierunek a × b dla ramki w płaszczyźnie xy.
       C: "Prawa dłoń: palce od a do b, kciuk daje zwrot. Wskaż oś."
     scene:
       dim: 3
@@ -448,7 +452,7 @@ kroki:
       board:
         id: board
         title: Kierunek
-        text: Zwrot a × b dla ramki w płaszczyźnie xy.
+        text: Kierunek a × b dla ramki w płaszczyźnie xy.
       parallelogram: *a1
       rightHand: true
       hideReadouts: true
@@ -462,13 +466,14 @@ kroki:
         - wzdłuż a
         - wzdłuż b
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.c.04
     section: Ćwiczenia
     title: Antysymetria
     mode: goal
     narration:
       A: Znasz a × b. Czemu równa się b × a?
-      B: Użyj antysymetrii iloczynu wektorowego.
+      B: Czemu równy jest iloczyn b × a?
       C: b × a = −(a × b). Wskaż związek.
     scene:
       dim: 3
@@ -534,7 +539,7 @@ kroki:
       board:
         id: board
         title: Antysymetria
-        text: Użyj antysymetrii iloczynu wektorowego.
+        text: Czemu równy jest iloczyn b × a?
       parallelogram: *a1
       hideReadouts: true
     wrongText: Zamiana kolejności odwraca zwrot.
@@ -547,6 +552,7 @@ kroki:
         - a · b
         - "0"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.i.03
     section: Ćwiczenia
     title: i × j
@@ -576,7 +582,7 @@ kroki:
             - 0
             - 0
           to:
-            - 2
+            - 1
             - 0
             - 0
           color: "#ff8b8b"
@@ -589,7 +595,7 @@ kroki:
             - 0
           to:
             - 0
-            - 2
+            - 1
             - 0
           color: "#5dff8a"
           label: j
@@ -602,7 +608,7 @@ kroki:
           to:
             - 0
             - 0
-            - 2
+            - 1
           color: "#66f0ff"
         - id: minus
           from:
@@ -612,8 +618,8 @@ kroki:
           to:
             - 0
             - 0
-            - -2
-          color: "#d7c4a8"
+            - -1
+          color: "#66f0ff"
         - id: plaska
           from:
             - 0
@@ -623,7 +629,7 @@ kroki:
             - 1
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       parallelogram:
@@ -635,6 +641,7 @@ kroki:
     goal:
       type: touch
       id: k
+    goalLabel: dotknij wersor k
     hint: "Prawa dłoń: od i do j, kciuk wzdłuż Z."
     wrongText: i × j = k.
     expectedText: k
@@ -715,6 +722,7 @@ kroki:
         - (1, 1, 0)
         - (0, 0, 0)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.c.06
     section: Ćwiczenia
     title: Sinus
@@ -778,6 +786,7 @@ kroki:
         - "2"
         - "0"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.i.04
     section: Ćwiczenia
     title: Iloczyn z samym sobą
@@ -819,6 +828,7 @@ kroki:
     goal:
       type: touch
       id: origin
+    goalLabel: dotknij punkt O
     hint: Wektor zerowy siedzi w początku układu.
     wrongText: Ramka o zerowym polu.
     expectedText: "0"
@@ -873,13 +883,14 @@ kroki:
         - "|a|²"
         - k
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.c.08
     section: Ćwiczenia
     title: Liczba przed strzałką
     mode: goal
     narration:
       A: (2a) × b przy a × b = k. Jaki jest wynik?
-      B: Wyciągnij skalar przed iloczyn wektorowy a × b.
+      B: Dla a = i oraz b = j oblicz (2a) × b.
       C: 2(a × b) = 2k. Wskaż wynik.
     scene:
       dim: 3
@@ -946,7 +957,7 @@ kroki:
       board:
         id: board
         title: Liczba przed strzałką
-        text: Wyciągnij skalar przed iloczyn wektorowy.
+        text: Dla a = i oraz b = j oblicz (2a) × b.
       parallelogram: *a1
       hideReadouts: true
     wrongText: Liczbę wolno wyjąć przed krzyżyk.
@@ -959,6 +970,7 @@ kroki:
         - "0"
         - a
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.i.05
     section: Ćwiczenia
     title: Prostopadły do a
@@ -969,7 +981,7 @@ kroki:
       C: Wskaż wektor prostopadły do płaszczyzny a i b.
     scene:
       dim: 3
-      axisRange: 4
+      axisRange: 5
       showX: true
       showY: true
       showZ: true
@@ -1014,8 +1026,8 @@ kroki:
           to:
             - 0
             - 0
-            - 2
-          color: "#5dff8a"
+            - 4
+          color: "#66f0ff"
         - id: dol
           from:
             - 0
@@ -1025,7 +1037,7 @@ kroki:
             - 0
             - 0
             - -1
-          color: "#d7c4a8"
+          color: "#66f0ff"
         - id: plaska
           from:
             - 0
@@ -1035,7 +1047,7 @@ kroki:
             - 1
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       parallelogram: *a1
@@ -1044,6 +1056,7 @@ kroki:
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor a × b
     hint: Wynik stoi prostopadle do ramki.
     wrongText: a×b jest prostopadły do płaszczyzny a i b.
     expectedText: oś Z
@@ -1122,6 +1135,7 @@ kroki:
         - "1"
         - "|a × b|"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.c.10
     section: Ćwiczenia
     title: Kolejność osi
@@ -1184,6 +1198,7 @@ kroki:
         - (1, 0, 0)
         - (0, 1, 0)
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.i.06
     section: Ćwiczenia
     title: Pole 2 na 3
@@ -1240,7 +1255,7 @@ kroki:
             - 0
             - 0
             - 2
-          color: "#5dff8a"
+          color: "#66f0ff"
         - id: plaska
           from:
             - 0
@@ -1250,7 +1265,7 @@ kroki:
             - 1
             - 1
             - 0
-          color: "#d7c4a8"
+          color: "#66f0ff"
       snaps: []
       sumGhost: false
       parallelogram: *a1
@@ -1258,6 +1273,7 @@ kroki:
     goal:
       type: touch
       id: cel
+    goalLabel: dotknij wektor a × b
     hint: Wynik jest wzdłuż osi Z.
     wrongText: Iloczyn dwóch osi na planszy wychodzi wzdłuż trzeciej.
     expectedText: oś Z
@@ -1324,14 +1340,15 @@ kroki:
         - "1"
         - "0"
       correct: 0
+    goalLabel: wybierz jedną odpowiedź
   - id: 4.c.12
     section: Ćwiczenia
-    title: Jednostka pola
+    title: Typ wyniku
     mode: goal
     narration:
       A: Iloczyn wektorowy dwóch przemieszczeń daje pole. Jakiego typu wielkością jest
         sam wynik a × b?
-      B: a × b jest iloczynem wektorowym. Wskaż typ.
+      B: Jakim obiektem jest wynik iloczynu wektorowego a × b?
       C: Wynik ma zwrot i długość równą polu. Wskaż typ.
     scene:
       dim: 3
@@ -1385,17 +1402,18 @@ kroki:
       sumGhost: false
       board:
         id: board
-        title: Jednostka pola
-        text: a × b jest iloczynem wektorowym. Wskaż typ.
+        title: Typ wyniku
+        text: Jakim obiektem jest wynik iloczynu wektorowego a × b?
       parallelogram: *a1
       hideReadouts: true
     wrongText: Pole jest długością tej strzałki, a zwrot daje prawa dłoń.
-    expectedText: iloczyn wektorowy
+    expectedText: wektor (pseudowektor)
     goal:
       type: quiz
       options:
-        - iloczyn wektorowy
-        - liczba bez zwrotu
+        - wektor (pseudowektor)
+        - skalar (liczba)
         - kąt
-        - masa
+        - macierz 3×3
       correct: 0
+    goalLabel: wybierz jedną odpowiedź

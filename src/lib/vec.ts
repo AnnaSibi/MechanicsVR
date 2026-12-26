@@ -62,6 +62,24 @@ export function projectOnDir(v: Vec3, dir: Vec3): Vec3 {
   return scale(dir, dot(v, dir) / d)
 }
 
+/**
+ * Kierunek o długości `len`, obrócony o `deg` od `axis` w płaszczyźnie `axis` i `planeHint`.
+ * Gdy `planeHint` jest współliniowy z `axis`, płaszczyzną zapasową jest XY.
+ */
+export function rotateFromAxis(axis: Vec3, planeHint: Vec3, deg: number, len: number): Vec3 {
+  const axisLen = length(axis)
+  if (axisLen < 1e-9 || len < 1e-12) return [0, 0, 0]
+  const u = scale(axis, 1 / axisLen)
+  let side = sub(planeHint, scale(u, dot(planeHint, u)))
+  if (length(side) < 1e-8) {
+    const xy: Vec3 = [-u[1], u[0], 0]
+    side = length(xy) > 1e-8 ? xy : [1, 0, 0]
+  }
+  const v = scale(side, 1 / length(side))
+  const rad = (deg * Math.PI) / 180
+  return scale(add(scale(u, Math.cos(rad)), scale(v, Math.sin(rad))), len)
+}
+
 export function closestOnLine(point: Vec3, origin: Vec3, dir: Vec3): Vec3 {
   const t = dot(sub(point, origin), dir) / Math.max(lengthSq(dir), 1e-12)
   return addScaled(origin, dir, t)

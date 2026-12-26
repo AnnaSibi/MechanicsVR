@@ -312,14 +312,14 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `3.3` | Ćwiczenie 3.3 — kąt przy stałych długościach | a · b = 3 | goal | `dot-value` | ustaw a · b ≈ 3 (ta·tb, tolerancja 0.4). Scena: suwak kąta α; b: obróć grot (długość zablokowana) | — | — |
 | `3.4a` | Ćwiczenie 3.4 — oszacuj iloczyn | Przedział | goal | `quiz` | wybierz odpowiedź: ○ −24 … −20; ○ −19 … −15; ○ −14 … −10; ○ −9 … −5; ○ −4 … −1; ○ 0; ○ 1 … 5; ○ 6 … 10; ○ 11 … 15; ○ 16 … 20; ✓ 21 … 24. Scena: bez odczytów na żywo | — | — |
 | `3.4b` | Ćwiczenie 3.4 — odsłona | Wartość | explore | `continue` | przeczytaj i idź dalej | — | — |
-| `3.5.0` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | (a + 2b) ∘ c | goal | `quiz` | wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE | — | — |
-| `3.5.1` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | a + (b ∘ c) | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ○ WEKTOR; ✓ NIEWYKONALNE | — | — |
+| `3.5.0` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | a · b · c | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ○ WEKTOR; ✓ NIEWYKONALNE | — | — |
+| `3.5.1` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | a · (b + c) | goal | `quiz` | wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE | — | — |
 | `3.5.2` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | a · b | goal | `quiz` | wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE | — | — |
-| `3.5.3` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | (a ∘ b) − (a ∘ c) | goal | `quiz` | wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE | — | — |
+| `3.5.3` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | \|a\| b | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE | — | — |
 | `3.5.4` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | a + b | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE | — | — |
-| `3.5.5` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | (\|a\| · b) ∘ c | goal | `quiz` | wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE | — | — |
-| `3.5.6` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | a + a | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE | — | — |
-| `3.5.7` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | a · (b ∘ c) | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE | — | — |
+| `3.5.5` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | (a · b) + c | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ○ WEKTOR; ✓ NIEWYKONALNE | — | — |
+| `3.5.6` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | (a + b) · (a − b) | goal | `quiz` | wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE | — | — |
+| `3.5.7` | Ćwiczenie 3.5 — liczba, wektor, niewykonalne | (a · b) a | goal | `quiz` | wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE | — | — |
 
 ### 3.1 — a · b = -6
 
@@ -386,21 +386,21 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 
 Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`sala`).
 
-### 3.5.0 — (a + 2b) ∘ c
-
-- **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
-- **Interakcja:** wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE
-- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie: nawias a plus 2 b, kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-- **Po błędzie:** (a + 2b) ∘ c to LICZBA.
-- **Wzór:** (a + 2b) ∘ c
-
-### 3.5.1 — a + (b ∘ c)
+### 3.5.0 — a · b · c
 
 - **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
 - **Interakcja:** wybierz odpowiedź: ○ LICZBA; ○ WEKTOR; ✓ NIEWYKONALNE
-- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie a plus, nawias b kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-- **Po błędzie:** a + (b ∘ c) to NIEWYKONALNE.
-- **Wzór:** a + (b ∘ c)
+- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie a kropka b kropka c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+- **Po błędzie:** a · b · c to NIEWYKONALNE.
+- **Wzór:** a · b · c
+
+### 3.5.1 — a · (b + c)
+
+- **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
+- **Interakcja:** wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE
+- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie a kropka, nawias b plus c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+- **Po błędzie:** a · (b + c) to LICZBA.
+- **Wzór:** a · (b + c)
 
 ### 3.5.2 — a · b
 
@@ -410,13 +410,13 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 - **Po błędzie:** a · b to LICZBA.
 - **Wzór:** a · b
 
-### 3.5.3 — (a ∘ b) − (a ∘ c)
+### 3.5.3 — |a| b
 
 - **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
-- **Interakcja:** wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE
-- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie: nawias a kółko b, minus nawias a kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-- **Po błędzie:** (a ∘ b) − (a ∘ c) to LICZBA.
-- **Wzór:** (a ∘ b) − (a ∘ c)
+- **Interakcja:** wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE
+- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie: moduł a razy b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+- **Po błędzie:** |a| b to WEKTOR.
+- **Wzór:** |a| b
 
 ### 3.5.4 — a + b
 
@@ -426,29 +426,29 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 - **Po błędzie:** a + b to WEKTOR.
 - **Wzór:** a + b
 
-### 3.5.5 — (|a| · b) ∘ c
+### 3.5.5 — (a · b) + c
+
+- **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
+- **Interakcja:** wybierz odpowiedź: ○ LICZBA; ○ WEKTOR; ✓ NIEWYKONALNE
+- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie: nawias a kropka b, plus c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+- **Po błędzie:** (a · b) + c to NIEWYKONALNE.
+- **Wzór:** (a · b) + c
+
+### 3.5.6 — (a + b) · (a − b)
 
 - **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
 - **Interakcja:** wybierz odpowiedź: ✓ LICZBA; ○ WEKTOR; ○ NIEWYKONALNE
-- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie: nawias moduł a kropka b, kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-- **Po błędzie:** (|a| · b) ∘ c to LICZBA.
-- **Wzór:** (|a| · b) ∘ c
+- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie: nawias a plus b, kropka nawias a minus b. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+- **Po błędzie:** (a + b) · (a − b) to LICZBA.
+- **Wzór:** (a + b) · (a − b)
 
-### 3.5.6 — a + a
-
-- **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
-- **Interakcja:** wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE
-- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie a plus a. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-- **Po błędzie:** a + a to WEKTOR.
-- **Wzór:** a + a
-
-### 3.5.7 — a · (b ∘ c)
+### 3.5.7 — (a · b) a
 
 - **Sekcja:** Ćwiczenie 3.5 — liczba, wektor, niewykonalne
 - **Interakcja:** wybierz odpowiedź: ○ LICZBA; ✓ WEKTOR; ○ NIEWYKONALNE
-- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie a kropka, nawias b kółko c. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
-- **Po błędzie:** a · (b ∘ c) to WEKTOR.
-- **Wzór:** a · (b ∘ c)
+- **Treść (A=B=C w ćwiczeniach):** Sklasyfikuj wyrażenie: nawias a kropka b, razy a. Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.
+- **Po błędzie:** (a · b) a to WEKTOR.
+- **Wzór:** (a · b) a
 
 ### m3-loop-4 — menu pętli
 
@@ -462,10 +462,10 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
-| `4.1` | Ćwiczenie 4.1 — wskaż a × b | Iloczyn wektorowy | goal | `touch` | dotknij wskazany obiekt (id: c3). Scena: równoległobok; reguła prawej dłoni | — | — |
+| `4.1` | Ćwiczenie 4.1 — wskaż a × b | Iloczyn wektorowy | goal | `touch` | dotknij wskazany obiekt (id: c3). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo | — | — |
 | `4.2` | Ćwiczenie 4.2 — odtwórz czynnik | Znajdź b | goal | `touch` | dotknij wskazany obiekt (id: c4). Scena: reguła prawej dłoni | — | — |
 | `4.3a` | Ćwiczenie 4.3 — wyznacznik i Sarrus | Wypełnij macierz | goal | `touch-all` | dotknij wszystkie wskazane obiekty, we wskazanej kolejności (ax, ay, az, bx, by, bz). Scena: schemat Sarrusa (cross-frame); przyciski etykiet (aᵧ = 2, a_z = 1, bᵧ = -1, bₓ = 1, b_z = -1, aₓ = 0) | — | — |
-| `4.3b` | Ćwiczenie 4.3 — wynik Sarrusa | Odczytaj a × b | goal | `quiz` | wybierz odpowiedź: ○ (1, -1, -1); ✓ (-1, 1, -2); ○ (1, -1, 2); ○ (0, 2, 1). Scena: równoległobok; schemat Sarrusa (cross-result) | — | — |
+| `4.3b` | Ćwiczenie 4.3 — wynik Sarrusa | Odczytaj a × b | goal | `quiz` | wybierz odpowiedź: ○ (1, -1, -1); ✓ (-1, 1, -2); ○ (1, -1, 2); ○ (0, 2, 1). Scena: równoległobok; schemat Sarrusa (cross-result); bez odczytów na żywo | — | — |
 | `4.4a` | Ćwiczenie 4.4 — siatka całkowita | Ustaw a | goal | `place` | przenieś punkt do celu (a → (1, 2, 0), tolerancja 0.35). Scena: siatka całkowita; a: przeciągnij grot (kierunek i długość) | — | — |
 | `4.4b` | Ćwiczenie 4.4 — siatka całkowita | Ustaw b | goal | `place` | przenieś punkt do celu (b → (2, 1, 2), tolerancja 0.35). Scena: siatka całkowita; b: przeciągnij grot (kierunek i długość) | — | — |
 | `4.4c` | Ćwiczenie 4.4 — siatka całkowita | Ustaw a × b | goal | `place` | przenieś punkt do celu (r → (4, -2, -3), tolerancja 0.4). Scena: równoległobok; siatka całkowita; a×b: przeciągnij grot (kierunek i długość) | — | — |
@@ -477,7 +477,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 ### 4.1 — Iloczyn wektorowy
 
 - **Sekcja:** Ćwiczenie 4.1 — wskaż a × b
-- **Interakcja:** dotknij wskazany obiekt (id: c3). Scena: równoległobok; reguła prawej dłoni
+- **Interakcja:** dotknij wskazany obiekt (id: c3). Scena: równoległobok; reguła prawej dłoni; bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Przed tobą dwa wektory: zielone a i niebieskie b. Wskaż ich iloczyn wektorowy, wektor prostopadły do obu, o zwrocie zgodnym z regułą prawej dłoni. Wektor przeciwny nie jest poprawny.
 - **Po błędzie:** To nie a×b. Sprawdź zwrot (prawa dłoń) i prostopadłość.
 
@@ -511,7 +511,7 @@ Opcje: **Jeszcze raz** (`retry`), **Następne ćwiczenie** (`next`), **Sala** (`
 ### 4.3b — Odczytaj a × b
 
 - **Sekcja:** Ćwiczenie 4.3 — wynik Sarrusa
-- **Interakcja:** wybierz odpowiedź: ○ (1, -1, -1); ✓ (-1, 1, -2); ○ (1, -1, 2); ○ (0, 2, 1). Scena: równoległobok; schemat Sarrusa (cross-result)
+- **Interakcja:** wybierz odpowiedź: ○ (1, -1, -1); ✓ (-1, 1, -2); ○ (1, -1, 2); ○ (0, 2, 1). Scena: równoległobok; schemat Sarrusa (cross-result); bez odczytów na żywo
 - **Treść (A=B=C w ćwiczeniach):** Macierz jest gotowa. Reguła Sarrusa zbiera iloczyny przy wersorach. Wynikiem jest wektor, nie liczba. Który zapis to a krzyżyk b?
 - **Po błędzie:** a × b = (-1, 1, -2).
 

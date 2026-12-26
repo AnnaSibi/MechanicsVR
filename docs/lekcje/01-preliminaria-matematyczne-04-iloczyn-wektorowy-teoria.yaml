@@ -68,9 +68,10 @@ kroki:
           bivector: true
       snaps: []
       lambdaControl: true
-      formula: intensywność = (|a|, pole biwektora)
+      formula: "|λa| = |λ| |a|"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.0.02
     section: 4.0 Intensywność wektora i biwektora
     title: λ = 2
@@ -127,6 +128,7 @@ kroki:
       type: lambda
       value: 2
       tolerance: 0.12
+    goalLabel: ustaw suwak λ na 2
   - id: 4.0.03
     section: 4.0 Intensywność wektora i biwektora
     title: λ = 1/2
@@ -178,11 +180,12 @@ kroki:
           bivector: true
       snaps: []
       lambdaControl: true
-      formula: 0,5 a = (0,5, 1, 1)
+      formula: "½ a = (½, 1, 1)"
     goal:
       type: lambda
       value: 0.5
       tolerance: 0.1
+    goalLabel: ustaw suwak λ na 0,5
   - id: 4.0.04
     section: 4.0 Intensywność wektora i biwektora
     title: λ = −1
@@ -239,6 +242,7 @@ kroki:
       type: lambda
       value: -1
       tolerance: 0.12
+    goalLabel: ustaw suwak λ na −1
   - id: 4.0.05
     section: 4.0 Intensywność wektora i biwektora
     title: λ = 0
@@ -295,6 +299,7 @@ kroki:
       type: lambda
       value: 0
       tolerance: 0.08
+    goalLabel: ustaw suwak λ na 0
   - id: 4.0.06
     section: 4.0 Intensywność wektora i biwektora
     title: Podsumowanie skalowania
@@ -328,7 +333,7 @@ kroki:
             - 2
             - 2
           color: "#66f0ff"
-          label: a
+          label: λa
           bivector: true
           constraint: scale
           grabAnchor: tip
@@ -336,6 +341,7 @@ kroki:
       lambdaControl: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true
   - id: 4.1.01
     section: 4.1 Antysymetria i a∧b
@@ -391,6 +397,7 @@ kroki:
       formula: a = (1, 2, 0), b = (0, 1, 2)
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.1.02
     section: 4.1 Antysymetria i a∧b
     title: Część antysymetryczna
@@ -446,6 +453,7 @@ kroki:
       antisymToggle: true
     goal:
       type: toggle-antisym
+    goalLabel: włącz przełącznik antysymetrii
   - id: 4.1.03
     section: 4.1 Antysymetria i a∧b
     title: Wynik a⊗b − b⊗a
@@ -500,6 +508,7 @@ kroki:
         highlight: antisym
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.1.04
     section: 4.1 Antysymetria i a∧b
     title: Płaszczyzna rozpięta na a i b
@@ -557,6 +566,7 @@ kroki:
         highlight: off
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.1.05
     section: 4.1 Antysymetria i a∧b
     title: Biwektor a∧b i strzałka a×b
@@ -610,6 +620,7 @@ kroki:
       formula: a∧b  ↔  a×b
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.2.01
     section: "4.2 Biwektor: pole i dualna strzałka"
     title: Pole i długość — pokaz
@@ -663,6 +674,7 @@ kroki:
       demoOrbit: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.2.02
     section: "4.2 Biwektor: pole i dualna strzałka"
     title: Pole i długość — manipulacja
@@ -723,13 +735,14 @@ kroki:
       ids:
         - a
         - b
+    goalLabel: przesuń groty wektorów a i b
   - id: 4.2.03
     section: "4.2 Biwektor: pole i dualna strzałka"
     title: Duże pole i pole bliskie zeru
     mode: goal
     narration:
       A: Im bliżej kąta prostego, tym dłuższa wystająca strzałka. Przy 0° i 180° znika. Ustaw ramkę dużą, potem małą.
-      B: "Długość iloczynu zależy od kąta: |a×b| = |a| |b| sinθ. Jest największa przy kącie prostym, a znika przy 0° i 180°. Ustaw wektory tak, aby ich iloczyn wektorowy był największy, a potem równy 0."
+      B: "Długość iloczynu zależy od kąta: |a×b| = |a| |b| sin α. Jest największa przy kącie prostym, a znika przy 0° i 180°. Ustaw wektory tak, aby ich iloczyn wektorowy był największy, a potem równy 0."
       C: Ustaw b tak, żeby równoległobok był jak największy, a potem, żeby był jak najmniejszy. Zwróć uwagę, jak silnie płaszczyzna-iloczyn zewnętrzny i strzałka-iloczyn wektorowy są ze sobą związane. Gdy kąt rośnie ku prostemu, pole i długość rosną. Gdy a i b są prawie równoległe, biwektor gaśnie.
     hint: Najpierw ustaw b prawie prostopadle do a, potem prawie równolegle.
     scene:
@@ -780,6 +793,7 @@ kroki:
       crossProduct: true
     goal:
       type: area-extrema
+    goalLabel: ustaw największe pole, potem pole bliskie zeru
   - id: 4.2.04
     section: "4.2 Biwektor: pole i dualna strzałka"
     title: Orientacja biwektora
@@ -835,6 +849,7 @@ kroki:
       formula: b×a = −(a×b)
     goal:
       type: swap-cross
+    goalLabel: włącz przełącznik a×b ↔ b×a
   - id: 4.3.01
     section: 4.3 Trzy ściany, trzy det
     title: Trzy składowe płaszczyzny
@@ -888,6 +903,7 @@ kroki:
       faceShadows: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.02
     section: 4.3 Trzy ściany, trzy det
     title: Trzy ściany, trzy wyznaczniki
@@ -898,11 +914,7 @@ kroki:
         Osie idą w kółko, jak karuzela.
         X, potem Y, potem Z, i znowu X.
         Przy każdej kratce zostawiamy znak plus.
-      B: |
-        Składowa x bierze kolumny Y i Z.
-        Składowa y bierze kolumny Z i X.
-        Składowa z bierze kolumny X i Y.
-        Każdy wyznacznik stoi ze znakiem plus.
+      B: Składowa x bierze kolumny Y i Z. Składowa y bierze kolumny Z i X. Składowa z bierze kolumny X i Y. Każdy wyznacznik stoi ze znakiem plus.
       C: |
         Kolejność kolumn jest cyklem x, y, z.
         To trzy parzyste permutacje wskaźników.
@@ -960,13 +972,14 @@ kroki:
         highlight: antisym
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.03
     section: 4.3 Trzy ściany, trzy det
     title: Składowa X z cienia YZ
     mode: explore
     narration:
       A: Na czerwonej ścianie YZ kratka daje 4. To pole cienia i pierwsza liczba wystającej strzałki.
-      B: Ściana YZ. Minor ze składowych Y i Z ma wyznacznik aᵧb_z − a_zbᵧ = 4. Ta liczba jest zorientowanym polem cienia i składową (a×b)ₓ.
+      B: Ściana YZ. Minor ze składowych Y i Z ma wyznacznik aᵧ b_z − a_z bᵧ = 4. Ta liczba jest zorientowanym polem cienia i składową (a×b)ₓ.
       C: Zaczniemy od ściany YZ. Macierz budujemy ze składowych Y i Z obu wektorów. Obliczamy iloczyny wyrazów na przekątnych i je od siebie odejmujemy — tak liczymy wyznacznik. Dla a = (1, 2, 0) i b = (0, 1, 2) wychodzi 4, i tyle wynosi zorientowane pole tego rzutu oraz (a×b)ₓ.
     scene:
       dim: 3
@@ -1018,9 +1031,10 @@ kroki:
         bId: b
         mode: antisym
         highlight: yz
-      formula: (a×b)ₓ = aᵧb_z − a_zbᵧ = 4
+      formula: (a×b)ₓ = aᵧ b_z − a_z bᵧ = 4
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.04
     section: 4.3 Trzy ściany, trzy det
     title: Składowa Y z cienia XZ
@@ -1034,15 +1048,7 @@ kroki:
         Zamiana tych dwóch kolumn odwraca znak kratki.
         Minus znika.
         Zostaje plus, a liczba jest ta sama.
-      B: |
-        Rozwinięcie Laplace'a przy j ma znak (−1) do potęgi 1+2.
-        To jest −1.
-        Minor kolumn X i Z stałby więc z minusem.
-        Zamiana dwóch kolumn zmienia znak wyznacznika.
-        Po zamianie zostaje minor kolumn Z i X.
-        Przed nim stoi plus.
-        (a×b)_y = a_z b_x − a_x b_z.
-        Wynik liczbowy się nie zmienia.
+      B: Rozwinięcie Laplace'a przy j ma znak (−1) do potęgi 1+2, czyli −1. Minor kolumn X i Z stałby więc z minusem. Zamiana dwóch kolumn zmienia znak wyznacznika. Po zamianie zostaje minor kolumn Z i X, a przed nim stoi plus. (a×b)_y = a_z b_x − a_x b_z. Wynik liczbowy się nie zmienia.
       C: |
         Składowa to suma ε_ijk a_j b_k.
         Symbol Leviego-Civity ε_ijk jest równy 1 dla parzystej permutacji, a −1 dla nieparzystej.
@@ -1105,6 +1111,7 @@ kroki:
       formula: "(a×b)_y = +(a_z b_x − a_x b_z) = −2"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.05
     section: 4.3 Trzy ściany, trzy det
     title: Składowa Z z cienia XY
@@ -1166,6 +1173,7 @@ kroki:
       formula: (a×b)_z = aₓbᵧ − aᵧbₓ = 1
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.06
     section: 4.3 Trzy ściany, trzy det
     title: Trzy strzałki składowe
@@ -1253,6 +1261,7 @@ kroki:
       formula: "|det YZ| = 4,  |det XZ| = 2,  |det XY| = 1"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.07
     section: 4.3 Trzy ściany, trzy det
     title: Wskaż źródło składowych
@@ -1261,7 +1270,7 @@ kroki:
       A: Dla a = (1, 2, 0) i b = (0, 1, 2) wskaż strzałki 4, minus 2 i 1. Inne są pułapkami.
       B: Dla a = (1, 2, 0) i b = (0, 1, 2) wskaż kolejno trzy składowe wyniku (4, −2, 1).
       C: Wskaż kolejno trzy obliczone składowe, potem wektor wynikowy. Dla a = (1, 2, 0), b = (0, 1, 2) poprawna wartość to (4, −2, 1). Zacznij od składowej X, potem Y, a na końcu Z.
-    hint: "Kolejność: czerwona 4 î, potem zielona −2 ĵ, na końcu niebieska k̂."
+    hint: "Kolejność: X ← YZ, potem Y ← XZ, na końcu Z ← XY."
     wrongText: Inna kolejność. Najpierw X (YZ), potem Y (XZ), na końcu Z (XY).
     scene:
       dim: 3
@@ -1349,6 +1358,7 @@ kroki:
         - comp-y
         - comp-z
       ordered: true
+    goalLabel: dotknij kolejno strzałki X ← YZ, Y ← XZ i Z ← XY
   - id: 4.3.08
     section: 4.3 Trzy ściany, trzy det
     title: Złożone składowe w a×b
@@ -1404,6 +1414,7 @@ kroki:
       formula: a×b = (4, −2, 1)
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.09
     section: 4.3 Trzy ściany, trzy det
     title: Wyznacznik 3×3
@@ -1469,13 +1480,14 @@ kroki:
       sarrus: cross-frame
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.10
     section: 4.3 Trzy ściany, trzy det
     title: Sarrus — dopisz dwie kolumny
     mode: explore
     narration:
       A: Na tablicy widać rachunek. Dla tej sali wystarczy wynik — to ta sama wystająca strzałka.
-      B: Na tablicy widać rozwinięcie tabeli. W sali v4.0 nie układamy tego rachunku jako osobnego toku — to ten sam wektor (4, −2, 1).
+      B: Reguła Sarrusa dopisuje dwie pierwsze kolumny obok macierzy i zbiera iloczyny wzdłuż przekątnych. Wynik to ten sam wektor (4, −2, 1).
       C: Wyznacznik takiej macierzy możemy policzyć za pomocą tzw. reguły Sarrusa. Zaczynamy od przepisania dwóch pierwszych kolumn obok macierzy.
     scene:
       dim: 3
@@ -1522,6 +1534,7 @@ kroki:
       sarrus: cross-copy
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.11
     section: 4.3 Trzy ściany, trzy det
     title: Trzy iloczyny S₊
@@ -1576,6 +1589,7 @@ kroki:
       formula: S₊ = 4î + 0ĵ + 1k̂
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.12
     section: 4.3 Trzy ściany, trzy det
     title: Trzy iloczyny S₋
@@ -1630,6 +1644,7 @@ kroki:
       formula: S₋ = 0î + 2ĵ + 0k̂
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.3.13
     section: 4.3 Trzy ściany, trzy det
     title: S₊ − S₋ = a×b
@@ -1695,6 +1710,7 @@ kroki:
       formula: 4î − 2ĵ + k̂ = (4, −2, 1)
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.4.01
     section: 4.4 Własności a×b
     title: Pole równoległoboku = |a×b|
@@ -1764,6 +1780,7 @@ kroki:
         P = √5·√5·√21/5 = √21
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.4.02
     section: 4.4 Własności a×b
     title: Prostopadłość
@@ -1830,13 +1847,14 @@ kroki:
         (a×b)·b = 4·0 + (−2)·1 + 1·2 = 0−2+2 = 0
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.4.03
     section: 4.4 Własności a×b
     title: Zwrot — reguła prawej dłoni
     mode: explore
     narration:
       A: "Prawa dłoń: palce od pierwszej strzałki do drugiej, kciuk pokazuje wynik. Złóż strzałki na jedną linię — ramka znika, wystająca strzałka ma długość zero."
-      B: "Zwrot ustalamy regułą prawej dłoni: palce zawijamy od a do b, a kciuk wskazuje a×b. Niezerowe wektory są równoległe wtedy i tylko wtedy, gdy a×b = 0."
+      B: "Zwrot ustalamy regułą prawej dłoni: palce zawijamy od a do b, a kciuk wskazuje a×b. Niezerowe wektory są równoległe wtedy i tylko wtedy, gdy a×b = 0. Zamiana kolejności daje b×a = −(a×b)."
       C: "Pozostała już tylko kwestia zwrotu wektora a×b — wyznaczamy go zgodnie z regułą prawej dłoni. Gdy palce zawijamy od wektora a do b, wyprostowany kciuk wskazuje zwrot a×b. Zobacz teraz, co się stanie, gdy odwrócimy kolejność działania. Teraz palce zawijamy od wektora b do wektora a, a wektor wynikowy odwraca zwrot — zgodnie z regułą antysymetrii: a×b = −(b×a)."
     scene:
       dim: 3
@@ -1875,17 +1893,6 @@ kroki:
             - 2
           color: "#66f0ff"
           label: b
-        - id: cross-fixed
-          from:
-            - 0
-            - 0
-            - 0
-          to:
-            - 4
-            - -2
-            - 1
-          color: "#ffd166"
-          label: a×b
       snaps: []
       parallelogram:
         aId: a
@@ -1899,6 +1906,7 @@ kroki:
         b×a = −(a×b)
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 4.4.04
     section: 4.4 Własności a×b
     title: Podsumowanie
@@ -1966,4 +1974,5 @@ kroki:
         a×b = −(b×a)
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true

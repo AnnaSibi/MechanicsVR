@@ -60,6 +60,7 @@ kroki:
       formula: "aₓ bₓ = 8"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.1.02
     section: 3.1 Iloczyn tensorowy
     title: Sprzężenie dwóch osi
@@ -103,6 +104,7 @@ kroki:
       formula: "aₓ bᵧ = 12"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.1.03
     section: 3.1 Iloczyn tensorowy
     title: Kwadraty na przekątnej
@@ -146,6 +148,7 @@ kroki:
       formula: "aᵧ b_z = 6"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.1.04
     section: 3.1 Iloczyn tensorowy
     title: Prostopadłe, kratka żyje
@@ -186,9 +189,10 @@ kroki:
         aId: ta
         bId: tb
         highlight: off
-      formula: "przekątna −2 + 2 + 0 = 0"
+      formula: "tr(a⊗b) = −2 + 2 + 0 = 0"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.1.05
     section: 3.1 Iloczyn tensorowy
     title: Nowa składowa, nowa kolumna
@@ -237,19 +241,20 @@ kroki:
         aId: ta
         bId: tb
         highlight: axby
-      formula: "po dojściu aₓ bᵧ = 12, aᵧ bᵧ = 4"
+      formula: "aₓ bᵧ = 12, aᵧ bᵧ = 4"
     goal:
       type: product-xx
       value: 12
       row: 0
       col: 1
+    goalLabel: przeciągnij grot b do punktu (2, 4, 0)
   - id: 3.1.06
     section: 3.1 Iloczyn tensorowy
     title: Mały przeciek z osi
     mode: explore
     narration:
       A: "Strzałki są prawie na osi X, z maleńkim zejściem na Y. Dominuje lewe górne 25. Obok jest jedynka, a na przekątnej Y tylko 0,04."
-      B: "a = b = (5, 0,2, 0). Duże składowe na X dają 25. Małe składowe na Y dają sprzężenie 1 i kwadrat 0,04. Przeciek na inną oś widać, ale jest o rząd mniejszy."
+      B: "a = b = (5; 0,2; 0). Duże składowe na X dają 25. Małe składowe na Y dają sprzężenie 1 i kwadrat 0,04. Przeciek na inną oś widać, ale jest o rząd mniejszy."
       C: "a ⊗ b dla wektorów prawie wzdłuż osi X ma dominujący element aₓ bₓ = 25. Składowe 0,2 na Y produkują aₓ bᵧ = 1 i aᵧ bᵧ = 0,04."
     scene:
       dim: 3
@@ -286,6 +291,7 @@ kroki:
       formula: "aₓ bₓ = 25, aₓ bᵧ = 1, aᵧ bᵧ = 0,04"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.1.07
     section: 3.1 Iloczyn tensorowy
     title: Aktywność poza przekątną
@@ -329,6 +335,7 @@ kroki:
       formula: "a_z b_z = 2"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.1.08
     section: 3.1 Iloczyn tensorowy
     title: Reguła wiersza i kolumny
@@ -376,6 +383,7 @@ kroki:
       formula: "(a⊗b)ᵢⱼ = aᵢ bⱼ"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true
   - id: 3.2.01
     section: 3.2 Mapa intensywności
@@ -437,6 +445,7 @@ kroki:
         - rzędu 5
         - rzędu 15
       correct: 1
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.2.01b
     section: 3.2 Mapa intensywności
     title: Norma Frobeniusa, średnie i w poprzek
@@ -497,6 +506,7 @@ kroki:
         - rzędu 5
         - rzędu 15
       correct: 2
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.2.01c
     section: 3.2 Mapa intensywności
     title: Norma Frobeniusa, długie i skośne
@@ -557,6 +567,7 @@ kroki:
         - rzędu 5
         - rzędu 15
       correct: 3
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.2.02
     section: 3.2 Mapa intensywności
     title: Normalizacja macierzy
@@ -611,7 +622,8 @@ kroki:
       formula: Ã = A / ‖A‖F
       normalizeToggle: true
     goal:
-      type: continue
+      type: toggle-normalize
+    goalLabel: włącz normalizację tabeli
   - id: 3.2.03
     section: 3.2 Mapa intensywności
     title: Mapa kolorów
@@ -665,13 +677,14 @@ kroki:
         normalized: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.2.04
     section: 3.2 Mapa intensywności
     title: Równolegle i prostopadle
     mode: goal
     narration:
       A: "Ustaw niebieską wzdłuż złotej. Cała moc siada na skosie. Potem ustaw ją w poprzek i patrz, jak skos gaśnie."
-      B: "Zmień kąt między wektorami. Ustaw je równolegle: cała moc skupia się na przekątnej. Potem prostopadle: przekątna gaśnie, bo wektory nie mają zgodnych składowych w tych samych kierunkach."
+      B: "Zmień kąt między wektorami. Ustaw je równolegle: cała moc skupia się na przekątnej. Potem prostopadle: suma komórek na przekątnej, czyli ślad, spada do zera. Poszczególne komórki przekątnej nie muszą wtedy gasnąć."
       C: "Ustaw wektory równolegle: cała moc a⊗b skupia się na przekątnej. Potem prostopadle: przekątna gaśnie, bo wektory nie mają zgodnych składowych w tych samych kierunkach."
     hint: Obróć grot b. Najpierw wzdłuż a, potem w poprzek. Patrz na skos kratki.
     scene:
@@ -726,6 +739,7 @@ kroki:
       mode: perpendicular
       aId: ta
       bId: tb
+    goalLabel: ustaw b najpierw równolegle, potem prostopadle do a
   - id: 3.2.05
     section: 3.2 Mapa intensywności
     title: Podsumowanie mapy
@@ -780,6 +794,7 @@ kroki:
         highlight: diag
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.3.01
     section: 3.3 Ślad = a·b
     title: Co to jest ślad?
@@ -834,6 +849,7 @@ kroki:
       formula: "a·b = tr(A) = Aₓₓ + Aᵧᵧ + A_zz"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.3.02
     section: 3.3 Ślad = a·b
     title: Wskaż przekątną
@@ -891,6 +907,7 @@ kroki:
         - cell-00
         - cell-11
         - cell-22
+    goalLabel: dotknij trzy komórki na przekątnej tablicy
   - id: 3.3.03
     section: 3.3 Ślad = a·b
     title: Obliczenie śladu
@@ -951,6 +968,7 @@ kroki:
         - "11"
         - "0"
       correct: 2
+    goalLabel: wybierz jedną odpowiedź
   - id: 3.3.04
     section: 3.3 Ślad = a·b
     title: Ślad a pełna macierz
@@ -1005,6 +1023,7 @@ kroki:
       showScalar: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.3.05
     section: 3.3 Ślad = a·b
     title: Wzór współrzędnościowy
@@ -1055,6 +1074,7 @@ kroki:
       showScalar: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true
   - id: 3.4.01
     section: 3.4 Kąt i rzut
@@ -1062,7 +1082,7 @@ kroki:
     mode: goal
     narration:
       A: "Obróć niebieską, aż suma ze skosu spadnie do zera. Strzałki mają wtedy zupełnie różne składowe i stoją w poprzek."
-      B: "Wektory są prostopadłe wtedy i tylko wtedy, gdy a·b wynosi 0. Obróć b, aż ta suma zaniknie. Zobacz, że wektory mają zupełnie różne składowe."
+      B: "Niezerowe wektory są prostopadłe wtedy i tylko wtedy, gdy a·b = 0. Obróć b, aż ta suma zaniknie."
       C: "Wektory a i b są prostopadłe wtedy i tylko wtedy, gdy ślad macierzy a⊗b, czyli a·b, wynosi 0. Obróć b, aż ślad zaniknie. Wektory mają wtedy zupełnie różne składowe."
     scene:
       dim: 3
@@ -1116,13 +1136,14 @@ kroki:
       aId: ta
       bId: tb
       tolerance: 0.18
+    goalLabel: obróć b, aż a·b wyniesie 0
   - id: 3.4.02
     section: 3.4 Kąt i rzut
     title: Nieskończenie wiele prostopadłych
     mode: explore
     narration:
       A: "Wokół złotej jest cały wachlarz kierunków w poprzek. Końce takich strzałek leżą na okręgu."
-      B: "W przestrzeni jest nieskończenie wiele kierunków prostopadłych do danego wektora. Ich końce tworzą okrąg w płaszczyźnie prostopadłej do a."
+      B: "W przestrzeni jest nieskończenie wiele wektorów prostopadłych do a. Wszystkie takie kierunki leżą w jednej płaszczyźnie prostopadłej do a. Końce wektorów prostopadłych o tej samej długości tworzą okrąg w tej płaszczyźnie."
       C: "Istnieje nieskończenie wiele kierunków o śladzie a⊗b równym 0. Ich końce tworzą okrąg w płaszczyźnie prostopadłej do a."
     scene:
       dim: 3
@@ -1166,6 +1187,7 @@ kroki:
       showScalar: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.4.03
     section: 3.4 Kąt i rzut
     title: Wektor normalny płaszczyzny
@@ -1226,6 +1248,7 @@ kroki:
       formula: "n·p = 9−9+0 = 0,   n·q = 9+0−9 = 0"
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.4.04
     section: 3.4 Kąt i rzut
     title: Znak iloczynu a rodzaj kąta
@@ -1281,6 +1304,7 @@ kroki:
       type: angle
       value: 60
       tolerance: 6
+    goalLabel: ustaw suwak kąta na 60°
   - id: 3.4.05
     section: 3.4 Kąt i rzut
     title: Rzut na kierunek
@@ -1348,6 +1372,7 @@ kroki:
       type: angle
       value: 120
       tolerance: 6
+    goalLabel: ustaw suwak kąta na 120°
   - id: 3.4.06
     section: 3.4 Kąt i rzut
     title: Wzór trygonometryczny
@@ -1403,6 +1428,7 @@ kroki:
       showScalar: true
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
   - id: 3.4.07
     section: 3.4 Kąt i rzut
     title: Jedna liczba, wiele zastosowań
@@ -1443,8 +1469,8 @@ kroki:
             - 0
             - 0
           to:
-            - -1
             - 2
+            - 0
             - 0
           color: "#66f0ff"
           label: s
@@ -1457,4 +1483,5 @@ kroki:
       formula: W = F · s
     goal:
       type: continue
+    goalLabel: przeczytaj krok i naciśnij Dalej
     celebrate: true

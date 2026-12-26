@@ -149,12 +149,12 @@ function ex35(rng: Rng) {
   const cards = shuffle(rng, [
     { expr: 'a · b', kind: 'LICZBA' },
     { expr: 'a + b', kind: 'WEKTOR' },
-    { expr: 'a · (b ∘ c)', kind: 'WEKTOR' },
-    { expr: '(|a| · b) ∘ c', kind: 'LICZBA' },
-    { expr: 'a + (b ∘ c)', kind: 'NIEWYKONALNE' },
-    { expr: '(a ∘ b) − (a ∘ c)', kind: 'LICZBA' },
-    { expr: '(a + 2b) ∘ c', kind: 'LICZBA' },
-    { expr: 'a + a', kind: 'WEKTOR' },
+    { expr: '(a · b) a', kind: 'WEKTOR' },
+    { expr: '(a · b) + c', kind: 'NIEWYKONALNE' },
+    { expr: 'a · (b + c)', kind: 'LICZBA' },
+    { expr: '|a| b', kind: 'WEKTOR' },
+    { expr: 'a · b · c', kind: 'NIEWYKONALNE' },
+    { expr: '(a + b) · (a − b)', kind: 'LICZBA' },
   ])
   const kinds = ['LICZBA', 'WEKTOR', 'NIEWYKONALNE']
   return cards.map((c, i) =>
@@ -163,7 +163,7 @@ function ex35(rng: Rng) {
       'Ćwiczenie 3.5 — liczba, wektor, niewykonalne',
       c.expr,
       speakClassify(c.expr, 'Iloczyn skalarny daje liczbę. Suma wektorów i skalar razy wektor dają wektor. Wektor plus skalar jest niewykonalny.'),
-      r2({ formula: c.expr, formulaTitle: 'Wyrażenie' }),
+      r2({ formula: c.expr }),
       { type: 'quiz', options: kinds, correct: kinds.indexOf(c.kind) },
       { wrongText: `${c.expr} to ${c.kind}.` },
     ),

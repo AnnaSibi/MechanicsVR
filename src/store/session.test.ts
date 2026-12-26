@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getModule } from '../curriculum'
+import { dot, length, sub } from '../lib/vec'
 import { FINISH_MS, SUCCEED_MS, useSession } from './session'
 
 vi.mock('../lib/speech', () => ({
@@ -120,6 +121,54 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
     useSession.getState().setPath('B')
     expect(useSession.getState().path).toBe('B')
     expect(useSession.getState().steps.some((s) => s.id === '28.4.01')).toBe(true)
+  })
+
+  it('suwak kąta ustawia b względem a, a rzut nadąża za b', () => {
+    useSession.getState().enterLab(3)
+    vi.runOnlyPendingTimers()
+    const steps = useSession.getState().steps
+    const perp = steps.findIndex((step) => step.id === '3.2.04')
+    useSession.getState().gotoStep(perp)
+    const startAngle = useSession.getState().angleDeg
+    expect(startAngle).toBeGreaterThan(20)
+    expect(startAngle).toBeLessThan(50)
+    useSession.getState().setAngle(0)
+    const parallel = useSession.getState().poses
+    const a0 = sub(parallel.ta!.to, parallel.ta!.from)
+    const b0 = sub(parallel.tb!.to, parallel.tb!.from)
+    expect(Math.abs(dot(a0, b0)) / (length(a0) * length(b0))).toBeGreaterThan(0.999)
+    useSession.getState().setAngle(90)
+    const right = useSession.getState().poses
+    expect(dot(sub(right.ta!.to, right.ta!.from), sub(right.tb!.to, right.tb!.from))).toBeCloseTo(0, 5)
+
+    const plane = steps.findIndex((step) => step.id === '3.4.01')
+    useSession.getState().gotoStep(plane)
+    useSession.getState().setAngle(90)
+    const flat = useSession.getState().poses
+    expect(dot(sub(flat.ta!.to, flat.ta!.from), sub(flat.tb!.to, flat.tb!.from))).toBeCloseTo(0, 5)
+
+    const projStep = steps.findIndex((step) => step.id === '3.4.05')
+    useSession.getState().gotoStep(projStep)
+    expect(useSession.getState().angleDeg).toBeGreaterThan(110)
+    useSession.getState().setAngle(90)
+    const vanished = useSession.getState().poses.proj!
+    expect(length(sub(vanished.to, vanished.from))).toBeLessThan(0.05)
+    useSession.getState().setAngle(120)
+    const back = useSession.getState().poses.proj!
+    expect(back.to[0]).toBeLessThan(0)
+    useSession.getState().updateVectorPose('tb', { from: [0, 0, 0], to: [0, 2.4, 0] })
+    const dragged = useSession.getState().poses.proj!
+    expect(length(sub(dragged.to, dragged.from))).toBeLessThan(0.05)
+  })
+
+  it('normalizacja w 3.2.02 zalicza krok dopiero po włączeniu przełącznika', () => {
+    useSession.getState().enterLab(3)
+    vi.runOnlyPendingTimers()
+    const index = useSession.getState().steps.findIndex((step) => step.id === '3.2.02')
+    useSession.getState().gotoStep(index)
+    expect(useSession.getState().verdict).toBeNull()
+    useSession.getState().setMatrixNormalized(true)
+    expect(useSession.getState().verdict).toBe('ok')
   })
 
   it('pokrętło głośności trzyma się zakresu, a zero wycisza', () => {

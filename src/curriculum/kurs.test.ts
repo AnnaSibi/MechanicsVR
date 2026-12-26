@@ -6,6 +6,7 @@ import { getModule } from './index'
 import { shuffleQuizOptions } from './shuffleQuiz'
 import { parseKursDocument } from './parseKurs'
 import type { ModuleId, VectorSpec } from './types'
+import { formulaNote } from '../ui/lessonCard'
 
 describe('kroki z docs/kurs', () => {
   it('moduł 1 zaczyna się od dotknięcia O', () => {
@@ -224,6 +225,8 @@ kroki:
     expect(os.slice(0, przedNorma).some((s) => s.scene.normalizeToggle)).toBe(false)
     expect(os.find((s) => s.id === '3.2.02')?.scene.normalizeToggle).toBe(true)
     expect(os.find((s) => s.id === '3.2.02')?.scene.matrix?.normalized).not.toBe(true)
+    expect(os.find((s) => s.id === '3.2.02')?.goal).toEqual({ type: 'toggle-normalize' })
+    expect(os.find((s) => s.id === '3.2.02')?.goalLabel).toBe('włącz normalizację tabeli')
     expect(filled(3, '3')[0]?.narration.A).toMatch(/kąt prosty/)
     expect(getModule(3).steps[0]?.id).toBe('3.1.01')
     expect(getModule(3).steps[0]?.section).toMatch(/Iloczyn tensorowy/)
@@ -370,6 +373,22 @@ kroki:
     const obliqueQuiz = mixed.find((step) => step.id === '5.t.01')!
     if (obliqueQuiz.goal.type === 'quiz') expect(obliqueQuiz.goal.options[obliqueQuiz.goal.correct]).toBe('12')
     expect(filled(5, '5', 4).find((step) => step.id === '5.c.04')?.narration.A).toMatch(/czworościanu/)
+  })
+
+  it('moduły 3 i 4 mają cel przy każdym kroku i nie doklejają prozy ze wzoru', () => {
+    for (const id of [3, 4] as const) {
+      const steps = getModule(id).steps
+      expect(steps.length, `moduł ${id}`).toBe(id === 3 ? 45 : 50)
+      for (const step of steps) {
+        expect(step.goalLabel?.trim(), step.id).toBeTruthy()
+        expect(formulaNote(step), step.id).toBeNull()
+      }
+    }
+    expect(getModule(3).steps.find((step) => step.id === '3.1.04')?.scene.formula).toBe('tr(a⊗b) = −2 + 2 + 0 = 0')
+    expect(getModule(3).steps.find((step) => step.id === '3.1.05')?.scene.formula).toBe('aₓ bᵧ = 12, aᵧ bᵧ = 4')
+    expect(getModule(4).steps.find((step) => step.id === '4.0.01')?.scene.formula).toBe('|λa| = |λ| |a|')
+    expect(getModule(4).steps.find((step) => step.id === '4.4.03')?.scene.vectors.map((vector) => vector.id)).toEqual(['a', 'b'])
+    expect(getModule(4).steps.find((step) => step.id === '4.3.03')?.scene.formula).toBe('(a×b)ₓ = aᵧ b_z − a_z bᵧ = 4')
   })
 
   it('moduł 1 chowa iloczyn skalarny i rysuje wektor b przy odejmowaniu', () => {
