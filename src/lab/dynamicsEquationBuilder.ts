@@ -10,7 +10,12 @@ import {
   type DynamicsSolution,
 } from './dynamicsSystem'
 
-export const EQUATION_COUNT = 35
+export const EQUATION_COUNT = 31
+export const NEWTON_EQUATION_COUNT = 21
+export const FRICTION_EQUATION_COUNT = 1
+export const CONSTRAINT_EQUATION_COUNT = 9
+
+export type EquationKind = 'newton' | 'friction' | 'constraint'
 
 export type TermId = string
 
@@ -25,6 +30,8 @@ export type DynamicsEquation = {
   id: string
   body: number
   indexOnBody: number
+  kind: EquationKind
+  pair?: [number, number | 'ceiling']
   prompt: string
   hint: string
   left: EquationSide
@@ -36,6 +43,7 @@ export type TermDef = {
   id: TermId
   label: string
   highlight: string | null
+  group: 'left' | 'right'
 }
 
 export type CheckKind =
@@ -60,106 +68,96 @@ export type BuilderProgress = {
 const t = (id: TermId, sign: 1 | -1 = 1): SignedTerm => ({ id, sign })
 
 export const TERMS: Record<TermId, TermDef> = {
-  '0': { id: '0', label: '0', highlight: null },
-  S1: { id: 'S1', label: 'S1', highlight: 'S1' },
-  S2: { id: 'S2', label: 'S2', highlight: 'S2' },
-  S3: { id: 'S3', label: 'S3', highlight: 'S3' },
-  S4: { id: 'S4', label: 'S4', highlight: 'S4' },
-  S5: { id: 'S5', label: 'S5', highlight: 'S5' },
-  S6: { id: 'S6', label: 'S6', highlight: 'S6' },
-  S7: { id: 'S7', label: 'S7', highlight: 'S7' },
-  S8: { id: 'S8', label: 'S8', highlight: 'S8' },
-  S9: { id: 'S9', label: 'S9', highlight: 'S9' },
-  S10: { id: 'S10', label: 'S10', highlight: 'S10' },
-  S11: { id: 'S11', label: 'S11', highlight: 'S11' },
-  T1: { id: 'T1', label: 'T1', highlight: 'T1' },
-  T2: { id: 'T2', label: 'T2', highlight: 'T2' },
-  N1: { id: 'N1', label: 'N1', highlight: 'N1' },
-  N2: { id: 'N2', label: 'N2', highlight: 'N2' },
-  R3x: { id: 'R3x', label: 'R3x', highlight: 'R3x' },
-  R3y: { id: 'R3y', label: 'R3y', highlight: 'R3y' },
-  R4x: { id: 'R4x', label: 'R4x', highlight: 'R4x' },
-  R4y: { id: 'R4y', label: 'R4y', highlight: 'R4y' },
-  R6x: { id: 'R6x', label: 'R6x', highlight: 'R6x' },
-  R6y: { id: 'R6y', label: 'R6y', highlight: 'R6y' },
-  R8x: { id: 'R8x', label: 'R8x', highlight: 'R8x' },
-  R8y: { id: 'R8y', label: 'R8y', highlight: 'R8y' },
-  a1: { id: 'a1', label: 'a1', highlight: 'a1' },
-  a5: { id: 'a5', label: 'a5', highlight: 'a5' },
-  a7: { id: 'a7', label: 'a7', highlight: 'a7' },
-  a9: { id: 'a9', label: 'a9', highlight: 'a9' },
-  a10: { id: 'a10', label: 'a10', highlight: 'a10' },
-  e2r2: { id: 'e2r2', label: 'ε2 r2', highlight: 'e2' },
-  e3R3: { id: 'e3R3', label: 'ε3 R3', highlight: 'e2' },
-  e3r3: { id: 'e3r3', label: 'ε3 r3', highlight: 'S3' },
-  e4R4: { id: 'e4R4', label: 'ε4 R4', highlight: 'S3' },
-  e4r4: { id: 'e4r4', label: 'ε4 r4', highlight: 'S4' },
-  e6R6: { id: 'e6R6', label: 'ε6 R6', highlight: 'S5' },
-  e6r6: { id: 'e6r6', label: 'ε6 r6', highlight: 'S6' },
-  e7r7: { id: 'e7r7', label: 'ε7 r7', highlight: 'S6' },
-  e7R7: { id: 'e7R7', label: 'ε7 R7', highlight: 'S7' },
-  e8R8: { id: 'e8R8', label: 'ε8 R8', highlight: 'S8' },
-  e8r8: { id: 'e8r8', label: 'ε8 r8', highlight: 'S9' },
-  e10r10: { id: 'e10r10', label: 'ε10 r10', highlight: 'a10' },
-  '2e2r2': { id: '2e2r2', label: '2 ε2 r2', highlight: 'S2' },
-  '2e10r10': { id: '2e10r10', label: '2 ε10 r10', highlight: 'S10' },
-  m1gsin: { id: 'm1gsin', label: 'm1 g sin α', highlight: 'G1' },
-  m1gcos: { id: 'm1gcos', label: 'm1 g cos α', highlight: 'G1' },
-  m1a1: { id: 'm1a1', label: 'm1 a1', highlight: 'a1' },
-  m2gsin: { id: 'm2gsin', label: 'm2 g sin α', highlight: 'G2' },
-  m2gcos: { id: 'm2gcos', label: 'm2 g cos α', highlight: 'G2' },
-  m2a1: { id: 'm2a1', label: 'm2 a1', highlight: 'a1' },
-  muN1: { id: 'muN1', label: 'μ N1', highlight: 'N1' },
-  N2f: { id: 'N2f', label: 'N2 f', highlight: 'N2' },
-  S2r2: { id: 'S2r2', label: 'S2 r2', highlight: 'S2' },
-  T2r2: { id: 'T2r2', label: 'T2 r2', highlight: 'T2' },
-  I2e2: { id: 'I2e2', label: '½ m2 r2² ε2', highlight: 'e2' },
-  S2cos: { id: 'S2cos', label: 'S2 cos α', highlight: 'S2' },
-  S2sin: { id: 'S2sin', label: 'S2 sin α', highlight: 'S2' },
-  m3M3g: { id: 'm3M3g', label: '(m3+M3) g', highlight: 'R3y' },
-  S2R3: { id: 'S2R3', label: 'S2 R3', highlight: 'S2' },
-  S3r3: { id: 'S3r3', label: 'S3 r3', highlight: 'S3' },
-  I3e3: { id: 'I3e3', label: 'I3 ε3', highlight: 'S3' },
-  m4M4g: { id: 'm4M4g', label: '(m4+M4) g', highlight: 'R4y' },
-  S3R4: { id: 'S3R4', label: 'S3 R4', highlight: 'S3' },
-  S4r4: { id: 'S4r4', label: 'S4 r4', highlight: 'S4' },
-  S5R4: { id: 'S5R4', label: 'S5 R4', highlight: 'S5' },
-  I4e4: { id: 'I4e4', label: 'I4 ε4', highlight: 'S4' },
-  m5g: { id: 'm5g', label: 'm5 g', highlight: 'G5' },
-  m5a5: { id: 'm5a5', label: 'm5 a5', highlight: 'a5' },
-  m6M6g: { id: 'm6M6g', label: '(m6+M6) g', highlight: 'R6y' },
-  S5R6: { id: 'S5R6', label: 'S5 R6', highlight: 'S5' },
-  S6r6: { id: 'S6r6', label: 'S6 r6', highlight: 'S6' },
-  I6e6: { id: 'I6e6', label: 'I6 ε6', highlight: 'S6' },
-  m7M7g: { id: 'm7M7g', label: '(m7+M7) g', highlight: 'S6' },
-  m7M7a7: { id: 'm7M7a7', label: '(m7+M7) a7', highlight: 'a7' },
-  S6r7: { id: 'S6r7', label: 'S6 r7', highlight: 'S6' },
-  S8r7: { id: 'S8r7', label: 'S8 r7', highlight: 'S8' },
-  S7R7: { id: 'S7R7', label: 'S7 R7', highlight: 'S7' },
-  I7e7: { id: 'I7e7', label: 'I7 ε7', highlight: 'S7' },
-  m8M8g: { id: 'm8M8g', label: '(m8+M8) g', highlight: 'R8y' },
-  S7R8: { id: 'S7R8', label: 'S7 R8', highlight: 'S7' },
-  S8R8: { id: 'S8R8', label: 'S8 R8', highlight: 'S8' },
-  S9r8: { id: 'S9r8', label: 'S9 r8', highlight: 'S9' },
-  S10r8: { id: 'S10r8', label: 'S10 r8', highlight: 'S10' },
-  I8e8: { id: 'I8e8', label: 'I8 ε8', highlight: 'S9' },
-  m9g: { id: 'm9g', label: 'm9 g', highlight: 'G9' },
-  m9a9: { id: 'm9a9', label: 'm9 a9', highlight: 'a9' },
-  m10g: { id: 'm10g', label: 'm10 g', highlight: 'G10' },
-  m10a10: { id: 'm10a10', label: 'm10 a10', highlight: 'a10' },
-  S11r10: { id: 'S11r10', label: 'S11 r10', highlight: 'S11' },
-  S10r10: { id: 'S10r10', label: 'S10 r10', highlight: 'S10' },
-  I10e10: { id: 'I10e10', label: '½ m10 r10² ε10', highlight: 'S11' },
+  '0': { id: '0', label: '0', highlight: null, group: 'right' },
+  S1: { id: 'S1', label: 'S1', highlight: 'S1', group: 'left' },
+  S2: { id: 'S2', label: 'S2', highlight: 'S2', group: 'left' },
+  S3: { id: 'S3', label: 'S3', highlight: 'S3', group: 'left' },
+  S4: { id: 'S4', label: 'S4', highlight: 'S4', group: 'left' },
+  S5: { id: 'S5', label: 'S5', highlight: 'S5', group: 'left' },
+  S6: { id: 'S6', label: 'S6', highlight: 'S6', group: 'left' },
+  S7: { id: 'S7', label: 'S7', highlight: 'S7', group: 'left' },
+  S8: { id: 'S8', label: 'S8', highlight: 'S8', group: 'left' },
+  S9: { id: 'S9', label: 'S9', highlight: 'S9', group: 'left' },
+  T1: { id: 'T1', label: 'T1', highlight: 'T1', group: 'left' },
+  T2: { id: 'T2', label: 'T2', highlight: 'T2', group: 'left' },
+  N1: { id: 'N1', label: 'N1', highlight: 'N1', group: 'left' },
+  N2: { id: 'N2', label: 'N2', highlight: 'N2', group: 'left' },
+  R3x: { id: 'R3x', label: 'R3x', highlight: 'R3x', group: 'left' },
+  R3y: { id: 'R3y', label: 'R3y', highlight: 'R3y', group: 'left' },
+  R4x: { id: 'R4x', label: 'R4x', highlight: 'R4x', group: 'left' },
+  R4y: { id: 'R4y', label: 'R4y', highlight: 'R4y', group: 'left' },
+  R6x: { id: 'R6x', label: 'R6x', highlight: 'R6x', group: 'left' },
+  R6y: { id: 'R6y', label: 'R6y', highlight: 'R6y', group: 'left' },
+  R7x: { id: 'R7x', label: 'R7x', highlight: 'R7x', group: 'left' },
+  R7y: { id: 'R7y', label: 'R7y', highlight: 'R7y', group: 'left' },
+  a1: { id: 'a1', label: 'a1', highlight: 'a1', group: 'right' },
+  a5: { id: 'a5', label: 'a5', highlight: 'a5', group: 'right' },
+  a8: { id: 'a8', label: 'a8', highlight: 'a8', group: 'right' },
+  a9: { id: 'a9', label: 'a9', highlight: 'a9', group: 'right' },
+  e2r2: { id: 'e2r2', label: 'ε2 r2', highlight: 'e2', group: 'right' },
+  e3R3: { id: 'e3R3', label: 'ε3 R3', highlight: 'e2', group: 'right' },
+  e3r3: { id: 'e3r3', label: 'ε3 r3', highlight: 'S3', group: 'right' },
+  e4R4: { id: 'e4R4', label: 'ε4 R4', highlight: 'S3', group: 'right' },
+  e4r4: { id: 'e4r4', label: 'ε4 r4', highlight: 'S4', group: 'right' },
+  e6R6: { id: 'e6R6', label: 'ε6 R6', highlight: 'S5', group: 'right' },
+  e6r6: { id: 'e6r6', label: 'ε6 r6', highlight: 'S6', group: 'right' },
+  e7R7: { id: 'e7R7', label: 'ε7 R7', highlight: 'S6', group: 'right' },
+  e7r7: { id: 'e7r7', label: 'ε7 r7', highlight: 'S7', group: 'right' },
+  e9r9: { id: 'e9r9', label: 'ε9 r9', highlight: 'a9', group: 'right' },
+  '2e2r2': { id: '2e2r2', label: '2 ε2 r2', highlight: 'S2', group: 'right' },
+  '2e9r9': { id: '2e9r9', label: '2 ε9 r9', highlight: 'S8', group: 'right' },
+  m1gsin: { id: 'm1gsin', label: 'm1 g sin α', highlight: 'G1', group: 'left' },
+  m1gcos: { id: 'm1gcos', label: 'm1 g cos α', highlight: 'G1', group: 'right' },
+  m1a1: { id: 'm1a1', label: 'm1 a1', highlight: 'a1', group: 'right' },
+  m2gsin: { id: 'm2gsin', label: 'm2 g sin α', highlight: 'G2', group: 'left' },
+  m2gcos: { id: 'm2gcos', label: 'm2 g cos α', highlight: 'G2', group: 'right' },
+  m2a1: { id: 'm2a1', label: 'm2 a1', highlight: 'a1', group: 'right' },
+  muN1: { id: 'muN1', label: 'μ N1', highlight: 'N1', group: 'right' },
+  N2f: { id: 'N2f', label: 'f N2', highlight: 'N2', group: 'left' },
+  S2r2: { id: 'S2r2', label: 'S2 r2', highlight: 'S2', group: 'left' },
+  T2r2: { id: 'T2r2', label: 'T2 r2', highlight: 'T2', group: 'left' },
+  I2e2: { id: 'I2e2', label: '½ m2 r2² ε2', highlight: 'e2', group: 'right' },
+  S2cos: { id: 'S2cos', label: 'S2 cos α', highlight: 'S2', group: 'left' },
+  S2sin: { id: 'S2sin', label: 'S2 sin α', highlight: 'S2', group: 'left' },
+  m3M3g: { id: 'm3M3g', label: '(m3+M3) g', highlight: 'G3', group: 'left' },
+  S2R3: { id: 'S2R3', label: 'S2 R3', highlight: 'S2', group: 'left' },
+  S3r3: { id: 'S3r3', label: 'S3 r3', highlight: 'S3', group: 'left' },
+  I3e3: { id: 'I3e3', label: 'I3 ε3', highlight: 'e3', group: 'right' },
+  m4M4g: { id: 'm4M4g', label: '(m4+M4) g', highlight: 'G4', group: 'left' },
+  S3R4: { id: 'S3R4', label: 'S3 R4', highlight: 'S3', group: 'left' },
+  S4r4: { id: 'S4r4', label: 'S4 r4', highlight: 'S4', group: 'left' },
+  S5R4: { id: 'S5R4', label: 'S5 R4', highlight: 'S5', group: 'left' },
+  I4e4: { id: 'I4e4', label: 'I4 ε4', highlight: 'e4', group: 'right' },
+  m5g: { id: 'm5g', label: 'm5 g', highlight: 'G5', group: 'left' },
+  m5a5: { id: 'm5a5', label: 'm5 a5', highlight: 'a5', group: 'right' },
+  m6M6g: { id: 'm6M6g', label: '(m6+M6) g', highlight: 'G6', group: 'left' },
+  S5R6: { id: 'S5R6', label: 'S5 R6', highlight: 'S5', group: 'left' },
+  S6r6: { id: 'S6r6', label: 'S6 r6', highlight: 'S6', group: 'left' },
+  I6e6: { id: 'I6e6', label: 'I6 ε6', highlight: 'e6', group: 'right' },
+  m7M7g: { id: 'm7M7g', label: '(m7+M7) g', highlight: 'G7', group: 'left' },
+  S6R7: { id: 'S6R7', label: 'S6 R7', highlight: 'S6', group: 'left' },
+  S7r7: { id: 'S7r7', label: 'S7 r7', highlight: 'S7', group: 'left' },
+  S8r7: { id: 'S8r7', label: 'S8 r7', highlight: 'S8', group: 'left' },
+  I7e7: { id: 'I7e7', label: 'I7 ε7', highlight: 'e7', group: 'right' },
+  m8g: { id: 'm8g', label: 'm8 g', highlight: 'G8', group: 'left' },
+  m8a8: { id: 'm8a8', label: 'm8 a8', highlight: 'a8', group: 'right' },
+  m9g: { id: 'm9g', label: 'm9 g', highlight: 'G9', group: 'left' },
+  m9a9: { id: 'm9a9', label: 'm9 a9', highlight: 'a9', group: 'right' },
+  S9r9: { id: 'S9r9', label: 'S9 r9', highlight: 'S9', group: 'left' },
+  S8r9: { id: 'S8r9', label: 'S8 r9', highlight: 'S8', group: 'left' },
+  I9e9: { id: 'I9e9', label: '½ m9 r9² ε9', highlight: 'e9', group: 'right' },
 }
 
 function eq(
   body: number,
   indexOnBody: number,
+  kind: EquationKind,
   prompt: string,
   hint: string,
   left: EquationSide,
   right: EquationSide,
   distractors: TermId[],
+  pair?: [number, number | 'ceiling'],
 ): DynamicsEquation {
   const used = [...left, ...right].map((item) => item.id).filter((id) => id !== '0')
   const palette = unique([...used, ...distractors, '0'])
@@ -167,6 +165,8 @@ function eq(
     id: `${body}.${indexOnBody}`,
     body,
     indexOnBody,
+    kind,
+    pair,
     prompt,
     hint,
     left,
@@ -187,50 +187,45 @@ function unique(ids: TermId[]): TermId[] {
 }
 
 export const DYNAMICS_EQUATIONS: DynamicsEquation[] = [
-  eq(1, 1, 'Zbierz siły klocka 1 wzdłuż równi. Dodatnie a1 jest w dół deski.', 'Patrz na G1, T1, S1 i zieloną strzałkę a1. Ciężar wzdłuż równi zależy od sin α.', [t('m1gsin'), t('T1', -1), t('S1', -1)], [t('m1a1')], ['m1gcos', 'N1', 'T2', 'S2', 'm2a1']),
-  eq(1, 2, 'Zbierz siły klocka 1 prostopadle do równi. Klocek nie odrywa się od deski.', 'N1 równoważy składową ciężaru prostopadłą do równi, czyli m1 g cos α.', [t('N1')], [t('m1gcos')], ['m1gsin', 'T1', 'S1', 'N2', 'm1a1']),
-  eq(1, 3, 'Jak tarcie klocka 1 wiąże się z dociskiem do równi?', 'Na klocku tarcie jest kinetyczne: T1 zależy od μ i N1.', [t('T1')], [t('muN1')], ['T2', 'N2', 'S1', 'm1gsin', 'N1']),
+  eq(1, 1, 'newton', 'Zbierz siły klocka 1 wzdłuż równi. Dodatnie a1 jest w dół deski.', 'Patrz na G1, T1, S1 i zieloną strzałkę a1. Ciężar wzdłuż równi zależy od sin α.', [t('m1gsin'), t('T1', -1), t('S1', -1)], [t('m1a1')], ['m1gcos', 'N1', 'T2', 'S2', 'm2a1']),
+  eq(1, 2, 'newton', 'Zbierz siły klocka 1 prostopadle do równi. Klocek nie odrywa się od deski.', 'N1 równoważy składową ciężaru prostopadłą do równi, czyli m1 g cos α.', [t('N1')], [t('m1gcos')], ['m1gsin', 'T1', 'S1', 'N2', 'm1a1']),
+  eq(1, 3, 'friction', 'Jak tarcie ślizgowe klocka 1 wiąże się z dociskiem do równi?', 'Klocek ślizga się po równi, więc T1 = μ N1. Siła T1 jest przeciwna do poślizgu klocka.', [t('T1')], [t('muN1')], ['T2', 'N2', 'S1', 'm1gsin', 'N1']),
 
-  eq(2, 1, 'Zbierz siły walca 2 wzdłuż równi. Obie nici i tarcie są na schemacie.', 'S1 ciągnie walec w górę równi, S2 i T2 w dół. Składowa ciężaru to m2 g sin α.', [t('S1'), t('S2', -1), t('m2gsin'), t('T2', -1)], [t('m2a1')], ['S3', 'T1', 'N2', 'm1a1', 'm2gcos']),
-  eq(2, 2, 'Zbierz siły walca 2 prostopadle do równi.', 'N2 równoważy m2 g cos α. Walec zostaje na desce.', [t('N2')], [t('m2gcos')], ['N1', 'T2', 'm2gsin', 'S1', 'm2a1']),
-  eq(2, 3, 'Zbierz momenty walca 2 względem środka. Uwzględnij opór toczenia.', 'N2 f, S2 r2 i T2 r2 kręcą walcem. Prawa strona to moment bezwładności razy ε2, ze znakiem z rysunku.', [t('N2f'), t('S2r2'), t('T2r2', -1)], [t('I2e2', -1)], ['S1', 'T1', 'N2', 'e2r2', 'm2a1']),
-  eq(2, 4, 'Jaki więź toczenia łączy a1 z obrotem walca 2?', 'Bez poślizgu przyspieszenie środka i ε2 r2 opisują ten sam ruch.', [t('a1')], [t('e2r2')], ['2e2r2', 'e3R3', 'a5', 'S2', 'T2']),
+  eq(2, 1, 'newton', 'Zbierz siły walca 2 wzdłuż równi. Obie nici i tarcie są na schemacie.', 'S1 ciągnie walec w górę równi, S2 i T2 w dół. Składowa ciężaru to m2 g sin α.', [t('S1'), t('S2', -1), t('m2gsin'), t('T2', -1)], [t('m2a1')], ['S3', 'T1', 'N2', 'm1a1', 'm2gcos']),
+  eq(2, 2, 'newton', 'Zbierz siły walca 2 prostopadle do równi.', 'N2 równoważy m2 g cos α. Walec zostaje na desce.', [t('N2')], [t('m2gcos')], ['N1', 'T2', 'm2gsin', 'S1', 'm2a1']),
+  eq(2, 3, 'newton', 'Zbierz momenty walca 2 względem środka. Uwzględnij opór toczenia z ramieniem f.', 'N2 jest przesunięte o f w stronę toczenia i daje moment −f N2 przeciwny do ε2. S2 r2 i T2 r2 też kręcą walcem. T2 to tarcie przyczepności z więzu, nie μs N2.', [t('N2f', -1), t('S2r2', -1), t('T2r2')], [t('I2e2')], ['S1', 'T1', 'N2', 'e2r2', 'm2a1']),
+  eq(2, 4, 'constraint', 'Jaki więź toczenia łączy a1 z obrotem walca 2?', 'Bez poślizgu przyspieszenie środka i ε2 r2 opisują ten sam ruch. T2 wynika z tego więzu. Warunek |T2| ≤ μs N2 sprawdza przyczepność, a opór toczenia to osobny moment f N2.', [t('a1')], [t('e2r2')], ['2e2r2', 'e3R3', 'a5', 'S2', 'T2'], [1, 2]),
 
-  eq(3, 1, 'Zbierz siły koła 3 w poziomie. Nić S2 schodzi z równi pod kątem α.', 'W poziomie zostaje składowa S2 cos α oraz reakcja R3x.', [t('S2cos'), t('R3x')], [t('0')], ['S2sin', 'S3', 'R3y', 'S2', 'R4x']),
-  eq(3, 2, 'Zbierz siły koła 3 w pionie. Uwzględnij ciężar obu stopni.', 'S2 sin α, S3, R3y i ciężar (m3+M3) g muszą się złożyć do zera.', [t('S2sin', -1), t('S3', -1), t('R3y'), t('m3M3g', -1)], [t('0')], ['S2cos', 'R3x', 'S4', 'm4M4g', 'N2']),
-  eq(3, 3, 'Zbierz momenty koła 3. Obie nici mają różne ramiona.', 'S2 działa na ramieniu R3, S3 na ramieniu r3. Po drugiej stronie jest I3 ε3.', [t('S2R3'), t('S3r3')], [t('I3e3')], ['S2', 'S3', 'I4e4', 'e3R3', 'R3y']),
-  eq(3, 4, 'Porównaj prędkość nici S2 z obrotem koła 3.', 'Punkt zejścia nici z toczącego się walca 2 biegnie szybciej niż środek walca.', [t('2e2r2')], [t('e3R3')], ['e2r2', 'e3r3', 'e4R4', 'a1', 'S2']),
+  eq(3, 1, 'newton', 'Zbierz siły koła 3 w poziomie. Nić S2 schodzi z równi pod kątem α.', 'W poziomie zostaje składowa S2 cos α oraz reakcja R3x.', [t('S2cos'), t('R3x')], [t('0')], ['S2sin', 'S3', 'R3y', 'S2', 'R4x']),
+  eq(3, 2, 'newton', 'Zbierz siły koła 3 w pionie. Uwzględnij ciężar obu stopni.', 'S2 sin α, S3, R3y i ciężar (m3+M3) g muszą się złożyć do zera.', [t('S2sin', -1), t('S3', -1), t('R3y'), t('m3M3g', -1)], [t('0')], ['S2cos', 'R3x', 'S4', 'm4M4g', 'N2']),
+  eq(3, 3, 'newton', 'Zbierz momenty koła 3. Obie nici mają różne ramiona.', 'S2 działa na ramieniu R3, S3 na ramieniu r3. Po drugiej stronie jest I3 ε3.', [t('S2R3'), t('S3r3')], [t('I3e3')], ['S2', 'S3', 'I4e4', 'e3R3', 'R3y']),
+  eq(3, 4, 'constraint', 'Porównaj prędkość nici S2 z obrotem koła 3.', 'Punkt zejścia nici z toczącego się walca 2 biegnie szybciej niż środek walca.', [t('2e2r2')], [t('e3R3')], ['e2r2', 'e3r3', 'e4R4', 'a1', 'S2'], [2, 3]),
 
-  eq(4, 1, 'Czy oś koła 4 przenosi siłę poziomą?', 'Na schemacie koła 4 nie ma poziomej nici. Zostaje reakcja R4x.', [t('R4x')], [t('0')], ['R4y', 'R3x', 'S3', 'S5', 'S4']),
-  eq(4, 2, 'Zbierz siły koła 4 w pionie.', 'S3, S4, S5, R4y i ciężar (m4+M4) g. Sprawdź zwroty nici na rysunku.', [t('S3'), t('S4', -1), t('S5'), t('R4y'), t('m4M4g', -1)], [t('0')], ['S2', 'S6', 'R3y', 'm3M3g', 'R4x']),
-  eq(4, 3, 'Zbierz momenty koła 4 względem osi.', 'S3 i S5 mają ramię R4, S4 ma ramię r4. Znak prawej strony wynika z dodatniego ε4.', [t('S3R4'), t('S4r4'), t('S5R4', -1)], [t('I4e4', -1)], ['S3', 'S4', 'I3e3', 'I6e6', 'R4y']),
-  eq(4, 4, 'Jak nić S3 wiąże obroty kół 3 i 4?', 'Ta sama nić schodzi z małego stopnia 3 i wchodzi na duży stopień 4.', [t('e3r3')], [t('e4R4')], ['e3R3', 'e4r4', 'e6R6', '2e2r2', 'S3']),
+  eq(4, 1, 'newton', 'Czy oś koła 4 przenosi siłę poziomą?', 'Na schemacie koła 4 nie ma poziomej nici. Zostaje reakcja R4x.', [t('R4x')], [t('0')], ['R4y', 'R3x', 'S3', 'S5', 'S4']),
+  eq(4, 2, 'newton', 'Zbierz siły koła 4 w pionie.', 'S3, S4, S5, R4y i ciężar (m4+M4) g. Sprawdź zwroty nici na rysunku.', [t('S3'), t('S4', -1), t('S5'), t('R4y'), t('m4M4g', -1)], [t('0')], ['S2', 'S6', 'R3y', 'm3M3g', 'R4x']),
+  eq(4, 3, 'newton', 'Zbierz momenty koła 4 względem osi.', 'S3 i S5 mają ramię R4, S4 ma ramię r4. Znak prawej strony wynika z dodatniego ε4.', [t('S3R4'), t('S4r4'), t('S5R4', -1)], [t('I4e4', -1)], ['S3', 'S4', 'I3e3', 'I6e6', 'R4y']),
+  eq(4, 4, 'constraint', 'Jak nić S3 wiąże obroty kół 3 i 4?', 'Ta sama nić schodzi z małego stopnia 3 i wchodzi na duży stopień 4.', [t('e3r3')], [t('e4R4')], ['e3R3', 'e4r4', 'e6R6', '2e2r2', 'S3'], [3, 4]),
 
-  eq(5, 1, 'Zbierz siły klocka 5. Dodatnie a5 jest w górę.', 'W górę ciągnie S4, w dół działa m5 g.', [t('S4'), t('m5g', -1)], [t('m5a5')], ['S3', 'S5', 'm9g', 'a9', 'm5g']),
-  eq(5, 2, 'Jak ruch klocka 5 wiąże się z obrotem koła 4?', 'Nić S4 nawija się na mały stopień r4.', [t('a5')], [t('e4r4')], ['e4R4', 'a9', 'e8r8', 'S4', 'a1']),
+  eq(5, 1, 'newton', 'Zbierz siły klocka 5. Dodatnie a5 jest w górę.', 'W górę ciągnie S4, w dół działa m5 g.', [t('S4'), t('m5g', -1)], [t('m5a5')], ['S3', 'S5', 'm8g', 'a8', 'm5g']),
+  eq(5, 2, 'constraint', 'Jak ruch klocka 5 wiąże się z obrotem koła 4?', 'Nić S4 nawija się na mały stopień r4.', [t('a5')], [t('e4r4')], ['e4R4', 'a8', 'e7r7', 'S4', 'a1'], [4, 5]),
 
-  eq(6, 1, 'Czy oś koła 6 przenosi siłę poziomą?', 'Nici S5 i S6 są pionowe. Zostaje R6x.', [t('R6x')], [t('0')], ['R6y', 'R4x', 'S5', 'S6', 'R8x']),
-  eq(6, 2, 'Zbierz siły koła 6 w pionie.', 'Obie nici ciągną w dół. R6y i ciężar (m6+M6) g zamykają bilans.', [t('S5', -1), t('S6', -1), t('R6y'), t('m6M6g', -1)], [t('0')], ['S4', 'S7', 'R4y', 'm4M4g', 'R6x']),
-  eq(6, 3, 'Zbierz momenty koła 6. Zwróć uwagę na nawinięcie S5 i S6.', 'S5 ma ramię R6, S6 ma ramię r6. Dodatnie ε6 jest zgodne z ruchem wskazówek.', [t('S5R6'), t('S6r6', -1)], [t('I6e6')], ['S5', 'S6', 'I4e4', 'I7e7', 'R6y']),
-  eq(6, 4, 'Jak nić S5 wiąże obroty kół 4 i 6?', 'Przy zgodnych rysunkach obrotu znaki ε4 i ε6 są przeciwne.', [t('e4R4')], [t('e6R6', -1)], ['e4r4', 'e6r6', 'e3r3', 'S5', 'e8R8']),
+  eq(6, 1, 'newton', 'Czy oś koła 6 przenosi siłę poziomą?', 'Nici S5 i S6 są pionowe. Zostaje R6x.', [t('R6x')], [t('0')], ['R6y', 'R4x', 'S5', 'S6', 'R7x']),
+  eq(6, 2, 'newton', 'Zbierz siły koła 6 w pionie.', 'Obie nici ciągną w dół. R6y i ciężar (m6+M6) g zamykają bilans.', [t('S5', -1), t('S6', -1), t('R6y'), t('m6M6g', -1)], [t('0')], ['S4', 'S7', 'R4y', 'm4M4g', 'R6x']),
+  eq(6, 3, 'newton', 'Zbierz momenty koła 6. Zwróć uwagę na nawinięcie S5 i S6.', 'S5 ma ramię R6, S6 ma ramię r6. Dodatnie ε6 jest zgodne z ruchem wskazówek.', [t('S5R6'), t('S6r6', -1)], [t('I6e6')], ['S5', 'S6', 'I4e4', 'I7e7', 'R6y']),
+  eq(6, 4, 'constraint', 'Jak nić S5 wiąże obroty kół 4 i 6?', 'Przy zgodnych rysunkach obrotu znaki ε4 i ε6 są przeciwne.', [t('e4R4')], [t('e6R6', -1)], ['e4r4', 'e6r6', 'e3r3', 'S5', 'e7R7'], [4, 6]),
 
-  eq(7, 1, 'Zbierz siły bloku 7. Dodatnie a7 jest w dół.', 'S6 ciągnie w górę, S7 i S8 w dół. Ciężar bloku to (m7+M7) g.', [t('S6'), t('S7', -1), t('S8', -1), t('m7M7g', -1)], [t('m7M7a7', -1)], ['S5', 'S9', 'm8M8g', 'a5', 'R6y']),
-  eq(7, 2, 'Zbierz momenty bloku 7. Blok ma dwa promienie.', 'S6 i S8 mają ramię r7, S7 ma ramię R7.', [t('S6r7'), t('S8r7'), t('S7R7', -1)], [t('I7e7')], ['S6', 'S7', 'I6e6', 'I8e8', 'e7r7']),
-  eq(7, 3, 'Jak zjazd bloku 7 wiąże się z obrotem kół 6 i 7?', 'Nić S6 zbiega z małego stopnia koła 6 i owija blok 7.', [t('a7')], [t('e7r7'), t('e6r6', -1)], ['e7R7', 'e6R6', 'a9', 'S6', 'e8R8']),
+  eq(7, 1, 'newton', 'Czy oś koła 7 przenosi siłę poziomą?', 'Nici S6, S7 i S8 są pionowe. Zostaje R7x.', [t('R7x')], [t('0')], ['R7y', 'R6x', 'S6', 'S7', 'S8']),
+  eq(7, 2, 'newton', 'Zbierz siły koła 7 w pionie.', 'S6 przychodzi z góry, S7 i S8 odchodzą w dół. R7y i ciężar (m7+M7) g zamykają bilans.', [t('S6'), t('S7', -1), t('S8', -1), t('R7y'), t('m7M7g', -1)], [t('0')], ['S5', 'S9', 'R6y', 'm6M6g', 'R7x']),
+  eq(7, 3, 'newton', 'Zbierz momenty koła 7. Duży i mały stopień mają różne ramiona.', 'S6 na prawym brzegu R7 i S7 na lewym brzegu r7 dają moment przeciwny do dodatniego ε7, a S8 na prawym brzegu r7 moment zgodny z ε7.', [t('S6R7', -1), t('S7r7', -1), t('S8r7')], [t('I7e7')], ['S6', 'S7', 'I6e6', 'I9e9', 'R7y']),
+  eq(7, 4, 'constraint', 'Jak nić S6 wiąże obroty kół 6 i 7?', 'S6 schodzi z lewego brzegu r6 i wchodzi na prawy brzeg R7.', [t('e6r6')], [t('e7R7', -1)], ['e6R6', 'e7r7', 'e4R4', 'S6', '2e9r9'], [6, 7]),
 
-  eq(8, 1, 'Czy oś koła 8 przenosi siłę poziomą?', 'Wszystkie nici koła 8 są pionowe. Zostaje R8x.', [t('R8x')], [t('0')], ['R8y', 'R6x', 'S7', 'S9', 'S10']),
-  eq(8, 2, 'Zbierz siły koła 8 w pionie.', 'S7 i S8 przychodzą z bloku 7, S9 i S10 odchodzą w dół.', [t('S7'), t('S8'), t('S9', -1), t('S10', -1), t('R8y'), t('m8M8g', -1)], [t('0')], ['S6', 'S11', 'R6y', 'm6M6g', 'R8x']),
-  eq(8, 3, 'Zbierz momenty koła 8. Duży i mały stopień mają różne ramiona.', 'S7 i S8 działają na R8, S9 i S10 na r8. Znak prawej strony wynika z dodatniego ε8.', [t('S7R8'), t('S8R8', -1), t('S9r8'), t('S10r8', -1)], [t('I8e8', -1)], ['S7', 'S8', 'I7e7', 'I10e10', 'R8y']),
-  eq(8, 4, 'Jak nić S8 wiąże koło 8 z ruchem bloku 7?', 'Przy a7 w dół nić S8 schodzi z dużego stopnia R8 i z małego stopnia r7.', [t('e8R8')], [t('a7', -1), t('e7r7', -1)], ['e7R7', 'e8r8', 'a9', 'S8', 'e6r6']),
-  eq(8, 5, 'Jak nić S7 wiąże koło 8 z ruchem bloku 7?', 'Druga nić bloku 7 schodzi z dużego stopnia R7.', [t('e8R8')], [t('a7'), t('e7R7', -1)], ['e7r7', 'e8r8', 'a5', 'S7', '2e10r10']),
+  eq(8, 1, 'newton', 'Zbierz siły klocka 8. Dodatnie a8 jest w górę.', 'W górę ciągnie S7, w dół działa m8 g.', [t('S7'), t('m8g', -1)], [t('m8a8')], ['S6', 'S8', 'm5g', 'a5', 'm9g']),
+  eq(8, 2, 'constraint', 'Jak ruch klocka 8 wiąże się z obrotem koła 7?', 'Nić S7 nawija się na lewy brzeg małego stopnia r7.', [t('a8')], [t('e7r7')], ['e7R7', 'a5', 'e4r4', 'S7', 'a9'], [7, 8]),
 
-  eq(9, 1, 'Zbierz siły klocka 9. Dodatnie a9 jest w górę.', 'W górę ciągnie S9, w dół działa m9 g.', [t('S9'), t('m9g', -1)], [t('m9a9')], ['S8', 'S10', 'm5g', 'a5', 'm10g']),
-  eq(9, 2, 'Jak ruch klocka 9 wiąże się z obrotem koła 8?', 'Nić S9 nawija się na mały stopień r8.', [t('a9')], [t('e8r8')], ['e8R8', 'a5', 'e4r4', 'S9', 'a10']),
-
-  eq(10, 1, 'Zbierz siły jojo 10. Dodatnie a10 jest w dół.', 'S10 i S11 ciągną w górę, ciężar m10 g w dół.', [t('S10'), t('S11'), t('m10g', -1)], [t('m10a10', -1)], ['S9', 'm9g', 'a9', 'S8', 'm10a10']),
-  eq(10, 2, 'Zbierz momenty jojo 10 względem środka.', 'S11 i S10 mają to samo ramię r10, ale przeciwne zwroty momentu.', [t('S11r10'), t('S10r10', -1)], [t('I10e10')], ['S10', 'S11', 'I8e8', 'e10r10', 'm10g']),
-  eq(10, 3, 'Jak zjazd jojo 10 wiąże się z jego obrotem?', 'Środek jojo i odwijanie nici S11 opisują ten sam ruch.', [t('a10')], [t('e10r10')], ['2e10r10', 'e8r8', 'a9', 'S11', 'a7']),
-  eq(10, 4, 'Porównaj prędkość nici S10 z obrotem koła 8.', 'Jojo wisi na nici nieruchomej S11, więc swobodna nić S10 biegnie szybciej niż środek.', [t('2e10r10')], [t('e8r8')], ['e10r10', 'e8R8', '2e2r2', 'a10', 'S10']),
+  eq(9, 1, 'newton', 'Zbierz siły jojo 9. Dodatnie a9 jest w dół.', 'S8 i S9 ciągną w górę, ciężar m9 g w dół.', [t('S8'), t('S9'), t('m9g', -1)], [t('m9a9', -1)], ['S7', 'm8g', 'a8', 'S6', 'm9a9']),
+  eq(9, 2, 'newton', 'Zbierz momenty jojo 9 względem środka.', 'S9 i S8 mają to samo ramię r9, ale przeciwne zwroty momentu.', [t('S9r9'), t('S8r9', -1)], [t('I9e9')], ['S8', 'S9', 'I7e7', 'e9r9', 'm9g']),
+  eq(9, 3, 'constraint', 'Jak zjazd jojo 9 wiąże się z jego obrotem?', 'Środek jojo i odwijanie nici S9 opisują ten sam ruch.', [t('a9')], [t('e9r9')], ['2e9r9', 'e7r7', 'a8', 'S9', 'a1'], [9, 'ceiling']),
+  eq(9, 4, 'constraint', 'Porównaj prędkość nici S8 z obrotem koła 7.', 'Jojo wisi na nici nieruchomej S9, więc swobodna nić S8 biegnie szybciej niż środek.', [t('2e9r9')], [t('e7r7')], ['e9r9', 'e7R7', '2e2r2', 'a9', 'S8'], [7, 9]),
 ]
 
 export const EQUATIONS_BY_BODY: Record<number, DynamicsEquation[]> = DYNAMICS_EQUATIONS.reduce(
@@ -241,25 +236,32 @@ export const EQUATIONS_BY_BODY: Record<number, DynamicsEquation[]> = DYNAMICS_EQ
   {} as Record<number, DynamicsEquation[]>,
 )
 
+export function equationsOfKind(kind: EquationKind): DynamicsEquation[] {
+  return DYNAMICS_EQUATIONS.filter((equation) => equation.kind === kind)
+}
+
 export function emptyProgress(): BuilderProgress {
   return { solved: {} }
 }
 
-export function solvedCount(progress: BuilderProgress): number {
-  return DYNAMICS_EQUATIONS.filter((equation) => progress.solved[equation.id]).length
+export function solvedCount(progress: BuilderProgress, kind?: EquationKind): number {
+  const list = kind ? equationsOfKind(kind) : DYNAMICS_EQUATIONS
+  return list.filter((equation) => progress.solved[equation.id]).length
 }
 
-export function bodySolvedCount(progress: BuilderProgress, body: number): number {
-  return (EQUATIONS_BY_BODY[body] ?? []).filter((equation) => progress.solved[equation.id]).length
+export function bodySolvedCount(progress: BuilderProgress, body: number, kind?: EquationKind): number {
+  return (EQUATIONS_BY_BODY[body] ?? [])
+    .filter((equation) => (kind ? equation.kind === kind : true))
+    .filter((equation) => progress.solved[equation.id]).length
 }
 
-export function isBodyComplete(progress: BuilderProgress, body: number): boolean {
-  const list = EQUATIONS_BY_BODY[body] ?? []
+export function isBodyComplete(progress: BuilderProgress, body: number, kind?: EquationKind): boolean {
+  const list = (EQUATIONS_BY_BODY[body] ?? []).filter((equation) => (kind ? equation.kind === kind : true))
   return list.length > 0 && list.every((equation) => progress.solved[equation.id])
 }
 
-export function nextOpenEquation(progress: BuilderProgress, body: number): DynamicsEquation | null {
-  return (EQUATIONS_BY_BODY[body] ?? []).find((equation) => !progress.solved[equation.id]) ?? null
+export function nextOpenEquation(progress: BuilderProgress, body: number, kind?: EquationKind): DynamicsEquation | null {
+  return (EQUATIONS_BY_BODY[body] ?? []).find((equation) => (kind ? equation.kind === kind : true) && !progress.solved[equation.id]) ?? null
 }
 
 export function formatSide(side: EquationSide): string {
@@ -284,6 +286,20 @@ export function canonicalFormula(equation: DynamicsEquation): string {
 
 export function termHighlight(id: TermId): string | null {
   return TERMS[id]?.highlight ?? null
+}
+
+export function paletteGroups(equation: DynamicsEquation): { left: TermId[]; right: TermId[] } {
+  const leftIds = new Set(equation.left.map((item) => item.id))
+  const rightIds = new Set(equation.right.map((item) => item.id))
+  const left: TermId[] = []
+  const right: TermId[] = []
+  for (const id of equation.palette) {
+    if (rightIds.has(id) && !leftIds.has(id)) right.push(id)
+    else if (leftIds.has(id) && !rightIds.has(id)) left.push(id)
+    else if ((TERMS[id]?.group ?? 'left') === 'right') right.push(id)
+    else left.push(id)
+  }
+  return { left, right }
 }
 
 function addCoeff(map: Map<TermId, number>, id: TermId, value: number) {
@@ -440,8 +456,7 @@ export function termValue(id: TermId, params: DynamicsParams, q: DynamicsSolutio
   const I4 = pulleyInertia(params.m4, params.r4, params.M4, params.R4)
   const I6 = pulleyInertia(params.m6, params.r6, params.M6, params.R6)
   const I7 = pulleyInertia(params.m7, params.r7, params.M7, params.R7)
-  const I8 = pulleyInertia(params.m8, params.r8, params.M8, params.R8)
-  const I10 = 0.5 * params.m10 * params.r10 * params.r10
+  const I9 = 0.5 * params.m9 * params.r9 * params.r9
   switch (id) {
     case '0':
       return 0
@@ -463,10 +478,6 @@ export function termValue(id: TermId, params: DynamicsParams, q: DynamicsSolutio
       return q.S8
     case 'S9':
       return q.S9
-    case 'S10':
-      return q.S10
-    case 'S11':
-      return q.S11
     case 'T1':
       return q.T1
     case 'T2':
@@ -487,20 +498,18 @@ export function termValue(id: TermId, params: DynamicsParams, q: DynamicsSolutio
       return q.R6x
     case 'R6y':
       return q.R6y
-    case 'R8x':
-      return q.R8x
-    case 'R8y':
-      return q.R8y
+    case 'R7x':
+      return q.R7x
+    case 'R7y':
+      return q.R7y
     case 'a1':
       return q.a1
     case 'a5':
       return q.a5
-    case 'a7':
-      return q.a7
+    case 'a8':
+      return q.a8
     case 'a9':
       return q.a9
-    case 'a10':
-      return q.a10
     case 'e2r2':
       return q.e2 * params.r2
     case 'e3R3':
@@ -515,20 +524,16 @@ export function termValue(id: TermId, params: DynamicsParams, q: DynamicsSolutio
       return q.e6 * params.R6
     case 'e6r6':
       return q.e6 * params.r6
-    case 'e7r7':
-      return q.e7 * params.r7
     case 'e7R7':
       return q.e7 * params.R7
-    case 'e8R8':
-      return q.e8 * params.R8
-    case 'e8r8':
-      return q.e8 * params.r8
-    case 'e10r10':
-      return q.e10 * params.r10
+    case 'e7r7':
+      return q.e7 * params.r7
+    case 'e9r9':
+      return q.e9 * params.r9
     case '2e2r2':
       return 2 * q.e2 * params.r2
-    case '2e10r10':
-      return 2 * q.e10 * params.r10
+    case '2e9r9':
+      return 2 * q.e9 * params.r9
     case 'm1gsin':
       return params.m1 * G * s
     case 'm1gcos':
@@ -544,7 +549,7 @@ export function termValue(id: TermId, params: DynamicsParams, q: DynamicsSolutio
     case 'muN1':
       return params.mu * q.N1
     case 'N2f':
-      return q.N2 * params.f
+      return params.f * q.N2
     case 'S2r2':
       return q.S2 * params.r2
     case 'T2r2':
@@ -587,42 +592,28 @@ export function termValue(id: TermId, params: DynamicsParams, q: DynamicsSolutio
       return I6 * q.e6
     case 'm7M7g':
       return (params.m7 + params.M7) * G
-    case 'm7M7a7':
-      return (params.m7 + params.M7) * q.a7
-    case 'S6r7':
-      return q.S6 * params.r7
+    case 'S6R7':
+      return q.S6 * params.R7
+    case 'S7r7':
+      return q.S7 * params.r7
     case 'S8r7':
       return q.S8 * params.r7
-    case 'S7R7':
-      return q.S7 * params.R7
     case 'I7e7':
       return I7 * q.e7
-    case 'm8M8g':
-      return (params.m8 + params.M8) * G
-    case 'S7R8':
-      return q.S7 * params.R8
-    case 'S8R8':
-      return q.S8 * params.R8
-    case 'S9r8':
-      return q.S9 * params.r8
-    case 'S10r8':
-      return q.S10 * params.r8
-    case 'I8e8':
-      return I8 * q.e8
+    case 'm8g':
+      return params.m8 * G
+    case 'm8a8':
+      return params.m8 * q.a8
     case 'm9g':
       return params.m9 * G
     case 'm9a9':
       return params.m9 * q.a9
-    case 'm10g':
-      return params.m10 * G
-    case 'm10a10':
-      return params.m10 * q.a10
-    case 'S11r10':
-      return q.S11 * params.r10
-    case 'S10r10':
-      return q.S10 * params.r10
-    case 'I10e10':
-      return I10 * q.e10
+    case 'S9r9':
+      return q.S9 * params.r9
+    case 'S8r9':
+      return q.S8 * params.r9
+    case 'I9e9':
+      return I9 * q.e9
     default:
       throw new Error(`Nieznany składnik równania: ${id}`)
   }

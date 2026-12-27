@@ -7,18 +7,18 @@ dzial: IV. Dynamika
 title: "Lekcja 6"
 subtitle: "Dynamika układu brył sztywnych"
 color: "#1dd1a1"
-blurb: "Dziesięć brył, 35 niewiadomych i jeden stopień swobody na ruchomym mechanizmie."
+blurb: "Dziewięć brył, 31 niewiadomych i jeden stopień swobody na ruchomym mechanizmie."
 konsultacjeStudenckie: ""
 kroki:
   - id: 6.1.01
-    section: "6.1 Cały układ w ruchu"
-    title: "Dziesięć brył"
+    section: "6.1 Lokalizacja sił"
+    title: "Dziewięć brył"
     mode: goal
     goalLabel: "przeczytaj krok i naciśnij Dalej"
     narration:
       A: "Na stole stoi jeden mechanizm. Klocek, walec, koła i ciężarki są związane nićmi. Naciśnij Dalej."
-      B: "Układ ma dziesięć brył sztywnych. Nici, podpory i równia zostawiają jeden stopień swobody. Jest 35 niewiadomych: 11 naciągów, 8 reakcji podpór, N1, N2, T1, T2, pięć przyspieszeń liniowych i siedem kątowych. Naciśnij Dalej."
-      C: "Więzy holonomiczne redukują ruch do jednego stopnia swobody. Bilans 35 niewiadomych domyka 35 równań Newtona–Eulera i więzów. Naciśnij Dalej."
+      B: "Układ ma dziewięć brył i dziewięć nici S1–S9. Najpierw lokalizujemy siły, potem przyspieszenia, a dopiero później układamy równania. Naciśnij Dalej."
+      C: "Więzy zostawiają jeden stopień swobody. Bilans domyka 31 niewiadomych. Najpierw rysujemy siły na osobnej planszy FBD. Naciśnij Dalej."
     scene:
       dim: 3
       axisRange: 4
@@ -32,21 +32,21 @@ kroki:
       points: []
       vectors: []
       snaps: []
-      formula: "n = 10"
       dynamicsLab:
         mode: overview
+        stage: 1
     goal:
       type: continue
 
   - id: 6.1.02
-    section: "6.1 Cały układ w ruchu"
-    title: "Nici i bryły"
+    section: "6.1 Lokalizacja sił"
+    title: "Nici i kategorie sił"
     mode: goal
-    goalLabel: "dotknij walec 2"
+    goalLabel: "policz naciągi nici"
     narration:
-      A: "Dotknij walca na równi. To bryła numer 2."
-      B: "Walec 2 toczy się po równi. Nić S1 łączy go z klockiem 1, a nić S2 biegnie do koła 3. Dotknij walec 2."
-      C: "Walec 2 toczy się po równi. Porównaj ruch środka z obrotem i ułóż więź z kafelków. Dotknij bryłę 2."
+      A: "Policz nici, które łączą bryły. Wybierz odpowiedź."
+      B: "Ile naciągów nici działa w całym układzie? Policz S1–S9 i wybierz odpowiedź."
+      C: "Każda nić daje jeden naciąg wspólny dla dwóch brył albo dla jojo i sufitu. Wybierz odpowiedź."
     scene:
       dim: 3
       axisRange: 4
@@ -60,137 +60,23 @@ kroki:
       points: []
       vectors: []
       snaps: []
-      formula: "S1 … S11"
       dynamicsLab:
         mode: overview
+        stage: 1
     goal:
-      type: touch
-      id: "body-2"
+      type: quiz
+      options: ["7", "8", "9", "11"]
+      correct: 2
 
   - id: 6.1.03
-    section: "6.1 Cały układ w ruchu"
-    title: "Jeden ruch"
+    section: "6.1 Lokalizacja sił"
+    title: "Diagram klocka 1"
     mode: goal
-    goalLabel: "przeczytaj krok i naciśnij Dalej"
+    goalLabel: "zatwierdź FBD klocka 1"
     narration:
-      A: "Gdy ruszy jeden ciężarek, rusza cały mechanizm. Naciśnij Dalej."
-      B: "Przyspieszenia nie są niezależne. Znając a1, więzy wyznaczają pozostałe a oraz wszystkie ε. Naciśnij Dalej."
-      C: "Macierz więzów ma rząd 34 przy 35 niewiadomych kinematyczno-dynamicznych, a ruch opisuje jedna współrzędna. Naciśnij Dalej."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      formula: "a1, a5, a7, a9, a10, ε2, ε3, ε4, ε6, ε7, ε8, ε10"
-      dynamicsLab:
-        mode: overview
-    goal:
-      type: continue
-
-  - id: 6.2.01
-    section: "6.2 Więzy kinematyczne w 3D"
-    title: "Walec 2 i koło 3"
-    mode: goal
-    goalLabel: "dotknij walec 2"
-    narration:
-      A: "Nić z walca biegnie szybciej niż środek walca. Dotknij walec 2."
-      B: "Walec toczy się bez poślizgu. Porównaj prędkość środka z prędkością punktu, z którego schodzi nić S2. Ułóż więź z kafelków. Dotknij walec 2."
-      C: "Punkt nawinięcia nici na toczącym się walcu nie ma tej samej prędkości co środek. Ułóż więź nici S2 z kafelków. Dotknij walec 2."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: constraints
-        focus: 2
-    goal:
-      type: touch
-      id: "body-2"
-
-  - id: 6.2.02
-    section: "6.2 Więzy kinematyczne w 3D"
-    title: "Blok ruchomy 7"
-    mode: goal
-    goalLabel: "dotknij blok 7"
-    narration:
-      A: "Koło 7 wisi i może jechać w górę albo w dół. Dotknij je."
-      B: "Blok 7 przesuwa się i obraca. Dodatnie a7 jest w dół. Porównaj nić S6 z ruchem środka i obu kół. Ułóż więź z kafelków. Dotknij blok 7."
-      C: "Dla bloku ruchomego prędkość nici składa się z ruchu środka i obrotu. Ułóż ten więź z kafelków. Dotknij blok 7."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: constraints
-        focus: 7
-    goal:
-      type: touch
-      id: "body-7"
-
-  - id: 6.2.03
-    section: "6.2 Więzy kinematyczne w 3D"
-    title: "Jojo 10"
-    mode: goal
-    goalLabel: "dotknij jojo 10"
-    narration:
-      A: "Jojo wisi na dwóch niciach. Jedna jest przy suficie. Dotknij jojo."
-      B: "Jojo 10 odwija się z nici S11 zamocowanej u góry. Porównaj prędkość nici S10 z ruchem środka. Ułóż więź z kafelków. Dotknij jojo 10."
-      C: "Chwilowy środek obrotu jojo leży na nici nieruchomej. Porównaj nić swobodną z ruchem środka i ułóż więź z kafelków. Dotknij jojo 10."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: constraints
-        focus: 10
-    goal:
-      type: touch
-      id: "body-10"
-
-  - id: 6.3.01
-    section: "6.3 Równia i koła stałe"
-    title: "Klocek 1"
-    mode: goal
-    goalLabel: "dotknij klocek 1"
-    narration:
-      A: "Klocek zjeżdża po równi. Dotknij klocek 1."
-      B: "Na klocek 1 działają ciężar, N1, tarcie T1 i naciąg S1. Dodatnie a1 jest w dół równi. Ułóż równania klocka z kafelków. Dotknij klocek 1."
-      C: "Rozłóż siły klocka w osiach równi: wzdłuż zjazdu i prostopadle do deski. Tarcie klocka zwiąż z dociskiem. Ułóż równania z kafelków. Dotknij klocek 1."
+      A: "Dotknij klocek 1 i zatwierdź jego diagram sił na planszy obok."
+      B: "Na klocek 1 działają ciężar G1, N1, tarcie ślizgowe T1 i naciąg S1. Obejrzyj FBD z kropkami i grotami, potem zatwierdź diagram."
+      C: "FBD klocka 1 stoi na osobnej planszy. Ciężar idzie pionowo w dół i nie wchodzi w linię równi. Zatwierdź diagram."
     scene:
       dim: 3
       axisRange: 4
@@ -206,20 +92,169 @@ kroki:
       snaps: []
       dynamicsLab:
         mode: fbd
+        stage: 1
+        focus: 1
+    goal:
+      type: touch
+      id: "fbd-1"
+
+  - id: 6.1.04
+    section: "6.1 Lokalizacja sił"
+    title: "Diagram walca 2"
+    mode: goal
+    goalLabel: "zatwierdź FBD walca 2"
+    narration:
+      A: "Na walcu jest też przesunięty nacisk. Zatwierdź diagram walca 2."
+      B: "Walec 2 ma G2, N2, tarcie przyczepności T2 oraz nici S1 i S2. N2 jest przesunięte o ramię f. Zatwierdź FBD walca 2."
+      C: "Opór toczenia widać jako przesunięcie linii działania N2 o odcinek f. Zatwierdź diagram bryły 2."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: fbd
+        stage: 1
+        focus: 2
+    goal:
+      type: touch
+      id: "fbd-2"
+
+  - id: 6.1.05
+    section: "6.1 Lokalizacja sił"
+    title: "Diagramy brył 3–9"
+    mode: goal
+    goalLabel: "zatwierdź FBD brył 3–9"
+    narration:
+      A: "Obejrzyj pozostałe bryły i zatwierdź każdy diagram."
+      B: "Dla kół 3, 4, 6 i 7 są nici, ciężar i reakcje osi. Klocki 5 i 8 oraz jojo 9 mają ciężar i naciągi. Zatwierdź FBD brył 3, 4, 5, 6, 7, 8 i 9."
+      C: "Każda bryła ma własny komplet sił na planszy FBD. Poprawny diagram dostaje zielone oznaczenie. Zatwierdź bryły 3–9."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: fbd
+        stage: 1
+    goal:
+      type: touch-all
+      ids: ["fbd-3", "fbd-4", "fbd-5", "fbd-6", "fbd-7", "fbd-8", "fbd-9"]
+
+  - id: 6.2.01
+    section: "6.2 Lokalizacja przyspieszeń"
+    title: "Przyspieszenia brył"
+    mode: goal
+    goalLabel: "zatwierdź przyspieszenia brył 1–9"
+    narration:
+      A: "Każda bryła ma swój ruch. Zatwierdź strzałki przyspieszeń."
+      B: "Liniowe przyspieszenia to a1, a5, a8 i a9. Kątowe to ε2, ε3, ε4, ε6, ε7 i ε9. Koła stałe nie mają przyspieszenia środka. Zatwierdź przyspieszenia brył 1–9."
+      C: "Dodatnie a1 jest w dół równi, a5 i a8 w górę, a9 w dół. Dodatnie ε jest zgodne z opisem każdej bryły. Zatwierdź przyspieszenia 1–9."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: accel
+        stage: 2
+    goal:
+      type: touch-all
+      ids: ["accel-1", "accel-2", "accel-3", "accel-4", "accel-5", "accel-6", "accel-7", "accel-8", "accel-9"]
+
+  - id: 6.3.01
+    section: "6.3 Zliczenie równań sił"
+    title: "Ile równań dynamiki"
+    mode: goal
+    goalLabel: "policz równania sił i momentów"
+    narration:
+      A: "Policz równania sił i momentów wszystkich brył. Wybierz odpowiedź."
+      B: "Bryły dają kolejno 2, 3, 3, 3, 1, 3, 3, 1 i 2 równania sił i momentów. Ile to razem? Wybierz odpowiedź."
+      C: "Do bilansu dynamiki wchodzą rzuty sił i równania momentów. Tarcie klocka i więzy policzymy później. Wybierz odpowiedź."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: overview
+        stage: 3
+    goal:
+      type: quiz
+      options: ["18", "21", "27", "31"]
+      correct: 1
+
+  - id: 6.4.01
+    section: "6.4 Równania brył"
+    title: "Klocek 1"
+    mode: goal
+    goalLabel: "dotknij klocek 1"
+    narration:
+      A: "Ułóż równania sił klocka 1. Dotknij klocek 1."
+      B: "Z kafelków lewej i prawej strony ułóż dwa równania sił klocka 1. Tarcie ślizgowe zostaw na następny etap. Dotknij klocek 1."
+      C: "Rozdziel rzut wzdłuż równi i rzut prostopadły. Kafelki L i P są w osobnych grupach. Dotknij klocek 1."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: fbd
+        stage: 4
         focus: 1
     goal:
       type: touch
       id: "body-1"
 
-  - id: 6.3.02
-    section: "6.3 Równia i koła stałe"
+  - id: 6.4.02
+    section: "6.4 Równania brył"
     title: "Walec 2"
     mode: goal
-    goalLabel: "dotknij wektor T2"
+    goalLabel: "dotknij walec 2"
     narration:
-      A: "Walec toczy się i tarcie pilnuje toczenia. Dotknij strzałkę tarcia."
-      B: "Tarcie T2 nie jest równe μ N2. Wynika z więzu toczenia. Opór toczenia daje moment od N2 i ramienia f. Ułóż równania walca z kafelków. Dotknij T2."
-      C: "Walec ma równania sił, moment względem środka i więź toczenia. Ułóż je z kafelków, patrząc na wektory. Dotknij T2."
+      A: "Walec ma siły i moment. Dotknij walec 2."
+      B: "Ułóż trzy równania walca 2: dwa rzuty sił i moment z oporem toczenia. Więź toczenia zostaw na etap więzów. Dotknij walec 2."
+      C: "W momencie walca jest człon oporu toczenia z ramieniem f. Ułóż równania z kafelków. Dotknij walec 2."
     scene:
       dim: 3
       axisRange: 4
@@ -235,20 +270,21 @@ kroki:
       snaps: []
       dynamicsLab:
         mode: fbd
+        stage: 4
         focus: 2
     goal:
       type: touch
-      id: "T2"
+      id: "body-2"
 
-  - id: 6.3.03
-    section: "6.3 Równia i koła stałe"
-    title: "Koło 3"
+  - id: 6.4.03
+    section: "6.4 Równania brył"
+    title: "Koła i zwisy"
     mode: goal
-    goalLabel: "dotknij koło 3"
+    goalLabel: "dotknij koło 7"
     narration:
-      A: "Koło 3 stoi na osi i ma dwa promienie. Dotknij koło 3."
-      B: "Koło dwustopniowe 3 ma reakcje R3x i R3y. Nić S2 schodzi z równi, nić S3 biegnie do koła 4. Dotknij koło 3."
-      C: "Koło 3 ma moment bezwładności obu stopni. Ułóż równania sił, momentu i więzi nici z kafelków. Dotknij koło 3."
+      A: "Koła i ciężarki mają swoje równania sił. Dotknij koło 7."
+      B: "Ułóż równania sił i momentów kół 3, 4, 6 i 7 oraz klocków 5 i 8 i jojo 9. Więzy nici zostaw na później. Dotknij koło 7."
+      C: "Koło 7 jest stałe: S6 działa na prawym brzegu dużego stopnia, S7 i S8 na małym. Ułóż równania z kafelków. Dotknij koło 7."
     scene:
       dim: 3
       axisRange: 4
@@ -264,107 +300,21 @@ kroki:
       snaps: []
       dynamicsLab:
         mode: fbd
-        focus: 3
-    goal:
-      type: touch
-      id: "body-3"
-
-  - id: 6.3.04
-    section: "6.3 Równia i koła stałe"
-    title: "Koła 4 i 6"
-    mode: goal
-    goalLabel: "dotknij koło 6"
-    narration:
-      A: "Koła 4 i 6 łączy nić. Dotknij koło 6."
-      B: "Koło 4 oddaje ruch nicią S5 na koło 6. Porównaj nawinięcie obu nici i dodatnie obroty. Ułóż równania kół 4 i 6 z kafelków. Dotknij koło 6."
-      C: "Znaki momentu i więzu koła 6 wynikają z nawinięcia S5 i S6. Ułóż te równania z kafelków. Dotknij koło 6."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: fbd
-        focus: 6
-    goal:
-      type: touch
-      id: "body-6"
-
-  - id: 6.4.01
-    section: "6.4 Blok ruchomy i zwisy"
-    title: "Klocek 5"
-    mode: goal
-    goalLabel: "dotknij klocek 5"
-    narration:
-      A: "Klocek 5 wisi i jedzie pionowo. Dotknij klocek 5."
-      B: "Klocek 5 porusza się pionowo, nie poziomo. Dodatnie a5 jest w górę. Ułóż równanie sił i więź z kołem 4. Dotknij klocek 5."
-      C: "Ruch klocka 5 jest pionowy. Ułóż równanie sił i więź nici S4 z kafelków. Dotknij klocek 5."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: fbd
-        focus: 5
-    goal:
-      type: touch
-      id: "body-5"
-
-  - id: 6.4.02
-    section: "6.4 Blok ruchomy i zwisy"
-    title: "Blok 7"
-    mode: goal
-    goalLabel: "dotknij blok 7"
-    narration:
-      A: "Na bloku 7 są trzy nici. Dotknij blok 7."
-      B: "Blok 7: S6 w górę, S7 i S8 w dół. Dodatnie a7 jest w dół. Porównaj obie nici z kołem 8 i ułóż równania z kafelków. Dotknij blok 7."
-      C: "Przy a7 w dół każda nić bloku 7 wiąże jego przesuw i obrót z kołem 8. Ułóż te więzy z kafelków. Dotknij blok 7."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: fbd
+        stage: 4
         focus: 7
     goal:
       type: touch
       id: "body-7"
 
-  - id: 6.4.03
-    section: "6.4 Blok ruchomy i zwisy"
-    title: "Koło 8 i klocek 9"
+  - id: 6.5.01
+    section: "6.5 Równania tarcia"
+    title: "Tarcie klocka i walca"
     mode: goal
-    goalLabel: "dotknij klocek 9"
+    goalLabel: "dotknij klocek 1"
     narration:
-      A: "Klocek 9 wisi pod kołem 8. Dotknij klocek 9."
-      B: "Klocek 9 jedzie pionowo. Dodatnie a9 jest w górę. Porównaj nić S9 z obrotem koła 8 i ułóż równania z kafelków. Dotknij klocek 9."
-      C: "Obrót koła 8 zgodny z ruchem wskazówek unosi lewą nić S9. Ułóż równanie klocka i więź z kafelków. Dotknij klocek 9."
+      A: "Klocek ślizga się, a walec się toczy. Dotknij klocek 1."
+      B: "Na klocku 1 tarcie jest ślizgowe i T1 zależy od μ oraz N1. Na walcu 2 tarcie T2 jest przyczepnością z więzu toczenia, a opór toczenia to osobny moment z ramieniem f. Ułóż równanie tarcia klocka. Dotknij klocek 1."
+      C: "Rozróżnij T1 od T2. T1 wynika z prawa tarcia ślizgowego. T2 wynika z warunku toczenia, a |T2| nie może przekroczyć μs N2. Moment f N2 jest oporem toczenia. Dotknij klocek 1."
     scene:
       dim: 3
       axisRange: 4
@@ -380,20 +330,52 @@ kroki:
       snaps: []
       dynamicsLab:
         mode: fbd
-        focus: 9
+        stage: 5
+        focus: 1
     goal:
       type: touch
-      id: "body-9"
+      id: "body-1"
 
-  - id: 6.4.04
-    section: "6.4 Blok ruchomy i zwisy"
-    title: "Jojo i pełny układ"
+  - id: 6.6.01
+    section: "6.6 Zliczenie równań więzów"
+    title: "Pary brył"
+    mode: goal
+    goalLabel: "policz równania więzów"
+    narration:
+      A: "Każdy więź łączy dwie części mechanizmu. Policz więzy i wybierz odpowiedź."
+      B: "Podświetlamy pary: 1 z 2, 2 z 3, 3 z 4, 4 z 5, 4 z 6, 6 z 7, 7 z 8, 7 z 9 oraz jojo 9 z sufitem. Ile jest równań więzów? Wybierz odpowiedź."
+      C: "Każda nić i warunek toczenia dają jeden więź kinematyczny. Wybierz odpowiedź."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: constraints
+        stage: 6
+        pair: [1, 2]
+    goal:
+      type: quiz
+      options: ["6", "8", "9", "11"]
+      correct: 2
+
+  - id: 6.6.02
+    section: "6.6 Zliczenie równań więzów"
+    title: "Nić S3"
     mode: goal
     goalLabel: "przeczytaj krok i naciśnij Dalej"
     narration:
-      A: "Jojo zamyka mechanizm. Naciśnij Dalej."
-      B: "Jojo 10: a10 dodatnie w dół. Ułóż równania sił, momentu i więzy jojo z kafelków. Razem z poprzednimi bryłami domkniesz 35 równań. Naciśnij Dalej."
-      C: "Domknięcie układu: równania jojo i więź nici swobodnej. Ułóż je z kafelków. Naciśnij Dalej."
+      A: "Koła 3 i 4 łączy jedna nić. Naciśnij Dalej."
+      B: "Para 3 i 4 pokazuje nić S3. Kropka na S3 jedzie zgodnie z ruchem nici w obie strony. Naciśnij Dalej."
+      C: "Więź nici S3 wiąże obroty małego stopnia 3 i dużego stopnia 4. Naciśnij Dalej."
     scene:
       dim: 3
       axisRange: 4
@@ -408,20 +390,21 @@ kroki:
       vectors: []
       snaps: []
       dynamicsLab:
-        mode: fbd
-        focus: 10
+        mode: constraints
+        stage: 6
+        pair: [3, 4]
     goal:
       type: continue
 
-  - id: 6.5.01
-    section: "6.5 Laboratorium parametrów"
-    title: "Suwaki"
+  - id: 6.6.03
+    section: "6.6 Zliczenie równań więzów"
+    title: "Nić S6"
     mode: goal
-    goalLabel: "przesuń suwak i naciśnij Dalej"
+    goalLabel: "przeczytaj krok i naciśnij Dalej"
     narration:
-      A: "Suwaki zmieniają kąt, tarcie i masy. Mechanizm liczy się od nowa. Naciśnij Dalej."
-      B: "Suwaki α, μ, f, m1, m5, m9 i m10 przeliczają 35 niewiadomych. Gdy któraś nić ma S ≤ 0, układ zgłasza luz. Gdy |T2| > μ N2, walec nie utrzyma toczenia. Naciśnij Dalej."
-      C: "Parametry wchodzą do macierzy 35×35. Rozwiązanie znika z modelu nici, gdy któryś naciąg przestaje być dodatni. Naciśnij Dalej."
+      A: "Koła 6 i 7 łączy pionowa nić. Naciśnij Dalej."
+      B: "Para 6 i 7: nić S6 biegnie z lewego brzegu małego koła 6 do prawego brzegu dużego koła 7. Naciśnij Dalej."
+      C: "Styczność S6 wymaga zgodności położeń obu krawędzi. Naciśnij Dalej."
     scene:
       dim: 3
       axisRange: 4
@@ -435,9 +418,99 @@ kroki:
       points: []
       vectors: []
       snaps: []
-      formula: "α, μ, f, m1, m5, m9, m10"
       dynamicsLab:
-        mode: lab
+        mode: constraints
+        stage: 6
+        pair: [6, 7]
+    goal:
+      type: continue
+
+  - id: 6.6.04
+    section: "6.6 Zliczenie równań więzów"
+    title: "Jojo i sufit"
+    mode: goal
+    goalLabel: "przeczytaj krok i naciśnij Dalej"
+    narration:
+      A: "Jojo wisi na nici przy suficie. Naciśnij Dalej."
+      B: "Para jojo 9 i sufit: nić S9 stoi, a jojo odwija się z niej. Naciśnij Dalej."
+      C: "Nieruchoma nić S9 daje chwilowy środek obrotu na prawym brzegu jojo. Naciśnij Dalej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: constraints
+        stage: 6
+        pair: [9, 9]
+        ceiling: true
+    goal:
+      type: continue
+
+  - id: 6.7.01
+    section: "6.7 Równania więzów"
+    title: "Układanie więzów"
+    mode: goal
+    goalLabel: "dotknij walec 2"
+    narration:
+      A: "Ułóż więzy z kafelków. Dotknij walec 2."
+      B: "Ułóż dziewięć równań więzów. Przy każdym równaniu scena podświetla parę brył. Zacznij od toczenia walca 2. Dotknij walec 2."
+      C: "Więzy mają lewą i prawą stronę tak jak równania sił. Dotknij walec 2."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: constraints
+        stage: 7
+        focus: 2
+        pair: [1, 2]
+    goal:
+      type: touch
+      id: "body-2"
+
+  - id: 6.8.01
+    section: "6.8 Podsumowanie"
+    title: "Bilans równań"
+    mode: goal
+    goalLabel: "przesuń suwak i naciśnij Dalej"
+    narration:
+      A: "Policzone równania zamykają ruch mechanizmu. Naciśnij Dalej."
+      B: "Jest 21 równań sił i momentów, 1 równanie tarcia klocka i 9 równań więzów. Razem 31 równań na 31 niewiadomych. Suwaki pokazują rozwiązanie i bilans mocy. Naciśnij Dalej."
+      C: "Macierz 31×31 daje naciągi, reakcje i przyspieszenia. Bilans mocy porównuje pracę sił zewnętrznych z przyrostem energii kinetycznej. Naciśnij Dalej."
+    scene:
+      dim: 3
+      axisRange: 4
+      showX: false
+      showY: false
+      showZ: false
+      ticksX: false
+      ticksY: false
+      ticksZ: false
+      origin: false
+      points: []
+      vectors: []
+      snaps: []
+      dynamicsLab:
+        mode: summary
+        stage: 8
         sliders: true
     goal:
       type: continue

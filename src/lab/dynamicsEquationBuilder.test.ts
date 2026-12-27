@@ -3,18 +3,23 @@
 
 import { describe, expect, it } from 'vitest'
 import {
+  CONSTRAINT_EQUATION_COUNT,
   DYNAMICS_EQUATIONS,
   EQUATION_COUNT,
   EQUATIONS_BY_BODY,
+  FRICTION_EQUATION_COUNT,
+  NEWTON_EQUATION_COUNT,
   bodySolvedCount,
   canonicalFormula,
   checkEquation,
   emptyProgress,
   equationResidual,
   equationsEquivalent,
+  equationsOfKind,
   isBodyComplete,
   markSolved,
   nextOpenEquation,
+  paletteGroups,
   resetEquation,
   solvedCount,
   type EquationSide,
@@ -29,11 +34,14 @@ function reverse(side: EquationSide): EquationSide {
   return [...side].reverse()
 }
 
-describe('kreator 35 równań dynamiki', () => {
-  it('ma 35 równań zgodnych z układem dynamicsSystem', () => {
+describe('kreator 31 równań dynamiki', () => {
+  it('ma 21 równań sił, 1 tarcia i 9 więzów zgodnych z układem', () => {
     expect(DYNAMICS_EQUATIONS).toHaveLength(EQUATION_COUNT)
+    expect(equationsOfKind('newton')).toHaveLength(NEWTON_EQUATION_COUNT)
+    expect(equationsOfKind('friction')).toHaveLength(FRICTION_EQUATION_COUNT)
+    expect(equationsOfKind('constraint')).toHaveLength(CONSTRAINT_EQUATION_COUNT)
     expect(new Set(DYNAMICS_EQUATIONS.map((equation) => equation.id)).size).toBe(EQUATION_COUNT)
-    const counts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((body) => EQUATIONS_BY_BODY[body]?.length ?? 0)
+    const counts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((body) => EQUATIONS_BY_BODY[body]?.length ?? 0)
     expect(counts.reduce((sum, n) => sum + n, 0)).toBe(EQUATION_COUNT)
     expect(counts).toEqual(Object.values(ELEMENT_EQUATIONS).map((lines) => lines.length))
 
@@ -42,6 +50,8 @@ describe('kreator 35 równań dynamiki', () => {
       expect(Math.abs(equationResidual(equation, solved.params, solved.solution)), equation.id).toBeLessThan(1e-8)
       expect(equation.palette.length, equation.id).toBeGreaterThan(equation.left.length)
       expect(canonicalFormula(equation).includes('='), equation.id).toBe(true)
+      const groups = paletteGroups(equation)
+      expect(groups.left.length + groups.right.length, equation.id).toBe(equation.palette.length)
     }
   })
 
@@ -83,7 +93,7 @@ describe('kreator 35 równań dynamiki', () => {
     expect(empty.kind).toBe('empty')
   })
 
-  it('prowadzi postęp od 0 do 35 i oznacza ukończone bryły', () => {
+  it('prowadzi postęp od 0 do 31 i oznacza ukończone bryły', () => {
     let progress = emptyProgress()
     expect(solvedCount(progress)).toBe(0)
     expect(isBodyComplete(progress, 1)).toBe(false)
@@ -94,15 +104,15 @@ describe('kreator 35 równań dynamiki', () => {
       expect(solvedCount(progress)).toBeGreaterThan(0)
       expect(solvedCount(progress)).toBeLessThanOrEqual(EQUATION_COUNT)
     }
-    expect(solvedCount(progress)).toBe(35)
-    for (let body = 1; body <= 10; body += 1) {
+    expect(solvedCount(progress)).toBe(31)
+    for (let body = 1; body <= 9; body += 1) {
       expect(isBodyComplete(progress, body), String(body)).toBe(true)
       expect(bodySolvedCount(progress, body)).toBe(EQUATIONS_BY_BODY[body].length)
       expect(nextOpenEquation(progress, body)).toBeNull()
     }
 
     progress = resetEquation(progress, '1.1')
-    expect(solvedCount(progress)).toBe(34)
+    expect(solvedCount(progress)).toBe(30)
     expect(isBodyComplete(progress, 1)).toBe(false)
     expect(nextOpenEquation(progress, 1)?.id).toBe('1.1')
   })

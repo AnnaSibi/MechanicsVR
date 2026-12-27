@@ -4,8 +4,12 @@
 import { useEffect } from 'react'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
+import { BODY_ACCELERATIONS, BODY_FORCES, CONSTRAINT_PAIRS, FORCE_CATEGORIES } from '../lab/dynamicsCatalog'
 import {
+  CONSTRAINT_EQUATION_COUNT,
   EQUATIONS_BY_BODY,
+  FRICTION_EQUATION_COUNT,
+  NEWTON_EQUATION_COUNT,
   TERMS,
   bodySolvedCount,
   canonicalFormula,
@@ -13,22 +17,42 @@ import {
   formatSide,
   isBodyComplete,
   nextOpenEquation,
+  paletteGroups,
   shufflePalette,
   solvedCount,
   termHighlight,
 } from '../lab/dynamicsEquationBuilder'
-import { isolatedElement, useDynamics } from '../lab/dynamicsStore'
-import { type DynamicsParams, type UnknownName } from '../lab/dynamicsSystem'
+import { equationKindForStage, isolatedElement, useDynamics } from '../lab/dynamicsStore'
+import {
+  CONSTRAINT_EQUATION_TOTAL,
+  FORCE_EQUATION_COUNTS,
+  FORCE_EQUATION_TOTAL,
+  UNKNOWN_TOTAL,
+  type DynamicsParams,
+  type UnknownName,
+} from '../lab/dynamicsSystem'
 
 const SLIDERS: { key: keyof DynamicsParams; label: string; min: number; max: number; step: number; deg?: boolean }[] = [
   { key: 'alpha', label: 'α', min: 15, max: 55, step: 1, deg: true },
   { key: 'mu', label: 'μ', min: 0.05, max: 0.9, step: 0.01 },
+  { key: 'mus', label: 'μs', min: 0.05, max: 0.9, step: 0.01 },
   { key: 'f', label: 'f', min: 0, max: 0.02, step: 0.001 },
   { key: 'm1', label: 'm1', min: 0.4, max: 4, step: 0.1 },
   { key: 'm5', label: 'm5', min: 0.4, max: 6, step: 0.1 },
-  { key: 'm9', label: 'm9', min: 0.2, max: 4, step: 0.1 },
-  { key: 'm10', label: 'm10', min: 1, max: 16, step: 0.2 },
+  { key: 'm8', label: 'm8', min: 0.2, max: 4, step: 0.1 },
+  { key: 'm9', label: 'm9', min: 1, max: 16, step: 0.2 },
 ]
+
+const STAGE_TITLE: Record<number, string> = {
+  1: 'Etap 1 · Lokalizacja sił',
+  2: 'Etap 2 · Lokalizacja przyspieszeń',
+  3: 'Etap 3 · Zliczenie równań sił',
+  4: 'Etap 4 · Równania sił i momentów',
+  5: 'Etap 5 · Równania tarcia',
+  6: 'Etap 6 · Zliczenie równań więzów',
+  7: 'Etap 7 · Równania więzów',
+  8: 'Etap 8 · Bilans równań i rozwiązanie',
+}
 
 export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab']> }) {
   const params = useDynamics((s) => s.params)
@@ -38,10 +62,11 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const highlight = useDynamics((s) => s.highlight)
   const progress = useDynamics((s) => s.progress)
   const draft = useDynamics((s) => s.draft)
+  const fbdOk = useDynamics((s) => s.fbdOk)
+  const accelOk = useDynamics((s) => s.accelOk)
   const setParam = useDynamics((s) => s.setParam)
   const setSelected = useDynamics((s) => s.setSelected)
   const setHighlight = useDynamics((s) => s.setHighlight)
-  const setDraftSide = useDynamics((s) => s.setDraftSide)
   const setDraftSign = useDynamics((s) => s.setDraftSign)
   const addDraftTerm = useDynamics((s) => s.addDraftTerm)
   const removeDraftTerm = useDynamics((s) => s.removeDraftTerm)
@@ -51,6 +76,9 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const revealFormula = useDynamics((s) => s.revealFormula)
   const resetEquationProgress = useDynamics((s) => s.resetEquationProgress)
   const resetBuilder = useDynamics((s) => s.resetBuilder)
+  const approveFbd = useDynamics((s) => s.approveFbd)
+  const approveAccel = useDynamics((s) => s.approveAccel)
+  const syncDraft = useDynamics((s) => s.syncDraft)
   const travel = useDynamics((s) => s.s)
   const playing = useDynamics((s) => s.playing)
   const setTravel = useDynamics((s) => s.setTravel)
@@ -58,18 +86,30 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const range = useDynamics((s) => s.range)
   const touch = useSession((s) => s.touch)
   const element = isolatedElement(selected, selectionPinned, spec.focus)
+  const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : spec.mode === 'lab' ? 8 : 4)
+  const kind = equationKindForStage(stage)
   useEffect(() => {
     if (element != null && selected !== element) setSelected(element)
   }, [element, selected, setSelected])
+  useEffect(() => {
+    syncDraft(kind)
+  }, [kind, element, progress, syncDraft])
   const q = result.solution
-  const done = solvedCount(progress)
-  const open = element == null ? null : nextOpenEquation(progress, element)
-  const built = element == null ? [] : (EQUATIONS_BY_BODY[element] ?? []).filter((equation) => progress.solved[equation.id])
-  const palette = open ? shufflePalette(open.palette, open.body * 17 + open.indexOnBody) : []
+  const done = solvedCount(progress, kind)
+  const total = kind === 'newton' ? NEWTON_EQUATION_COUNT : kind === 'friction' ? FRICTION_EQUATION_COUNT : kind === 'constraint' ? CONSTRAINT_EQUATION_COUNT : 31
+  const open = element == null ? null : nextOpenEquation(progress, element, kind)
+  const built = element == null ? [] : (EQUATIONS_BY_BODY[element] ?? []).filter((equation) => (kind ? equation.kind === kind : true) && progress.solved[equation.id])
+  const groups = open ? paletteGroups(open) : { left: [], right: [] }
+  const leftPalette = open ? shufflePalette(groups.left, open.body * 17 + open.indexOnBody) : []
+  const rightPalette = open ? shufflePalette(groups.right, open.body * 31 + open.indexOnBody + 3) : []
   const canPlay = result.status === 'moving'
+  const showBuilder = stage === 4 || stage === 5 || stage === 7
 
   return (
     <div className="mt-2 space-y-2 text-sm text-slate-100">
+      <p className="rounded-lg border border-cyan-200/30 bg-cyan-300/10 px-2 py-1 text-xs font-semibold text-cyan-50">
+        {STAGE_TITLE[stage]}
+      </p>
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/10 bg-white/5 p-2">
         <button
           type="button"
@@ -80,7 +120,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
           {playing ? 'Pauza' : 'Start'}
         </button>
         <label className="min-w-[12rem] flex-1 text-xs">
-          <span className="text-slate-300">s = {travel.toFixed(3)} m</span>
+          <span className="text-slate-300">s = {travel.toFixed(3)} m · zakres {range.min.toFixed(2)} … {range.max.toFixed(2)}</span>
           <input
             type="range"
             min={range.min}
@@ -94,8 +134,8 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
         </label>
       </div>
       <div className="flex flex-wrap gap-1">
-        {Array.from({ length: 10 }, (_, i) => i + 1).map((id) => {
-          const complete = isBodyComplete(progress, id)
+        {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => {
+          const complete = stage <= 1 ? Boolean(fbdOk[id]) : stage === 2 ? Boolean(accelOk[id]) : isBodyComplete(progress, id, kind)
           return (
             <button
               key={id}
@@ -113,158 +153,205 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
             >
               {id}
               {complete && (
-                <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400" aria-label={`bryła ${id} ukończona`} />
+                <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400" aria-label={`bryła ${id} oznaczona`} />
               )}
             </button>
           )
         })}
       </div>
-      <p className="text-xs text-slate-300">
-        Ułożone równania: {done} / 35
-        {element != null ? ` · bryła ${element}: ${bodySolvedCount(progress, element)} / ${(EQUATIONS_BY_BODY[element] ?? []).length}` : ''}
-      </p>
+
+      {stage === 1 && (
+        <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
+          <p>Nici S1–S9: {FORCE_CATEGORIES.threads}. Reakcje osi: {FORCE_CATEGORIES.axleReactions}. Siły normalne: {FORCE_CATEGORIES.normals}. Tarcia: T1 i T2.</p>
+          {element == null ? (
+            <p>Wybierz bryłę 1–9. Diagram sił pojawi się na osobnej planszy FBD po lewej stronie mechanizmu.</p>
+          ) : (
+            <>
+              <p>Siły bryły {element}: {(BODY_FORCES[element] ?? []).join(', ')}.</p>
+              <button
+                type="button"
+                className="min-h-9 rounded-lg bg-emerald-300 px-3 text-xs font-semibold text-slate-950"
+                onClick={() => {
+                  approveFbd(element)
+                  touch(`fbd-${element}`)
+                }}
+              >
+                {fbdOk[element] ? '✓ Poprawny FBD' : 'Zatwierdź diagram sił'}
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {stage === 2 && (
+        <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
+          <p>Przyspieszenia liniowe: a1, a5, a8, a9. Kątowe: ε2, ε3, ε4, ε6, ε7, ε9.</p>
+          {element == null ? (
+            <p>Wybierz bryłę 1–9 i sprawdź strzałki przyspieszeń na planszy FBD.</p>
+          ) : (
+            <>
+              <p>Bryła {element}: {(BODY_ACCELERATIONS[element] ?? []).join(', ')}.</p>
+              <button
+                type="button"
+                className="min-h-9 rounded-lg bg-emerald-300 px-3 text-xs font-semibold text-slate-950"
+                onClick={() => {
+                  approveAccel(element)
+                  touch(`accel-${element}`)
+                }}
+              >
+                {accelOk[element] ? '✓ Poprawne przyspieszenia' : 'Zatwierdź przyspieszenia'}
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {stage === 3 && (
+        <div className="space-y-1 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
+          <p>Równania sił i momentów kolejnych brył:</p>
+          <p className="font-mono">{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((id) => `${id}: ${FORCE_EQUATION_COUNTS[id]}`).join(' · ')}</p>
+          <p>Razem {FORCE_EQUATION_TOTAL} równań dynamiki. Tarcie i więzy liczymy osobno.</p>
+        </div>
+      )}
+
+      {stage === 5 && (
+        <div className="space-y-1 rounded-lg border border-amber-200/30 bg-amber-300/10 p-2 text-xs text-amber-50">
+          <p>Klocek 1 ślizga się: T1 = μ N1, a T1 jest przeciwne do poślizgu.</p>
+          <p>Walec 2 toczy się bez poślizgu. T2 jest tarciem przyczepności i wynika z więzu a1 = ε2 r2. Toczenie utrzyma się, gdy |T2| ≤ μs N2.</p>
+          <p>Opór toczenia to osobne zjawisko: odkształcenie przesuwa N2 o ramię f w stronę ruchu i daje moment Mf = f N2 przeciwny do ε2. W bilansie mocy ten moment zabiera moc f N2 ω2.</p>
+        </div>
+      )}
+
+      {stage === 6 && (
+        <div className="space-y-1 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
+          <p>Więzy łączą po dwie bryły. Na scenie podświetlamy właśnie tę parę.</p>
+          {CONSTRAINT_PAIRS.map((pair) => (
+            <p key={pair.label}>{pair.label}</p>
+          ))}
+          <p>Razem {CONSTRAINT_EQUATION_TOTAL} równań więzów.</p>
+        </div>
+      )}
+
+      {showBuilder && (
+        <>
+          <p className="text-xs text-slate-300">
+            Ułożone równania: {done} / {total}
+            {element != null ? ` · bryła ${element}: ${bodySolvedCount(progress, element, kind)}` : ''}
+          </p>
+          {element == null && (
+            <p className="rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-300">
+              Wybierz bryłę 1–9. Kafelki lewej strony dodają składnik do L, kafelki prawej strony do P.
+            </p>
+          )}
+          {built.length > 0 && (
+            <div className="space-y-1 rounded-lg border border-emerald-200/30 bg-emerald-300/5 p-2">
+              <p className="text-[11px] uppercase tracking-wide text-emerald-200">Ułożone równania tej bryły</p>
+              {built.map((equation) => {
+                const saved = progress.solved[equation.id]
+                return (
+                  <div key={equation.id} className="flex items-start justify-between gap-2 font-mono text-[12px] leading-relaxed">
+                    <span>{formatEquation(saved.left, saved.right)}</span>
+                    <button type="button" className="shrink-0 text-[11px] text-slate-400 underline" onClick={() => resetEquationProgress(equation.id)}>
+                      ćwicz od nowa
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+          {open && (
+            <div className="space-y-2 rounded-lg border border-cyan-200/30 bg-cyan-300/5 p-2">
+              <p className="text-xs leading-relaxed text-cyan-50">{open.prompt}</p>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-md border border-white/15 p-1">
+                  <p className="mb-1 text-[11px] uppercase tracking-wide text-slate-300">Lewa strona</p>
+                  <p className="mb-1 font-mono text-xs">{formatSide(draft.left)}</p>
+                  {draft.left.map((item, index) => (
+                    <button key={`L-${item.id}-${index}`} type="button" className="mb-1 mr-1 rounded-md border border-white/20 bg-white/10 px-2 py-1 font-mono text-xs" onClick={() => removeDraftTerm('left', index)}>
+                      {item.sign < 0 ? '−' : '+'}{TERMS[item.id]?.label ?? item.id}
+                    </button>
+                  ))}
+                </div>
+                <div className="rounded-md border border-sky-200/30 p-1">
+                  <p className="mb-1 text-[11px] uppercase tracking-wide text-sky-100">Prawa strona</p>
+                  <p className="mb-1 font-mono text-xs">{formatSide(draft.right)}</p>
+                  {draft.right.map((item, index) => (
+                    <button key={`R-${item.id}-${index}`} type="button" className="mb-1 mr-1 rounded-md border border-sky-200/30 bg-sky-300/10 px-2 py-1 font-mono text-xs" onClick={() => removeDraftTerm('right', index)}>
+                      {item.sign < 0 ? '−' : '+'}{TERMS[item.id]?.label ?? item.id}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex gap-1">
+                <button type="button" onClick={() => setDraftSign(1)} className={`min-h-10 min-w-12 rounded-lg border px-3 text-lg font-semibold ${draft.sign > 0 ? 'border-emerald-300 bg-emerald-300 text-slate-950' : 'border-white/20'}`}>+</button>
+                <button type="button" onClick={() => setDraftSign(-1)} className={`min-h-10 min-w-12 rounded-lg border px-3 text-lg font-semibold ${draft.sign < 0 ? 'border-rose-300 bg-rose-300 text-slate-950' : 'border-white/20'}`}>−</button>
+                <button type="button" onClick={clearDraft} className="ml-auto rounded-lg border border-white/15 px-2 text-xs text-slate-300">Wyczyść</button>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <p className="mb-1 text-[11px] uppercase tracking-wide text-slate-300">Kafelki do lewej strony</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {leftPalette.map((id) => (
+                      <button
+                        key={`pl-${id}`}
+                        type="button"
+                        onClick={() => addDraftTerm(id, 'left')}
+                        onPointerEnter={() => setHighlight(termHighlight(id))}
+                        className={`min-h-10 rounded-lg border px-2.5 py-1.5 font-mono text-sm ${highlight && termHighlight(id) === highlight ? 'border-amber-300 bg-amber-300/25 text-white' : 'border-white/20 bg-white/10 text-slate-50'}`}
+                      >
+                        {TERMS[id]?.label ?? id}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="mb-1 text-[11px] uppercase tracking-wide text-sky-100">Kafelki do prawej strony</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {rightPalette.map((id) => (
+                      <button
+                        key={`pr-${id}`}
+                        type="button"
+                        onClick={() => addDraftTerm(id, 'right')}
+                        onPointerEnter={() => setHighlight(termHighlight(id))}
+                        className={`min-h-10 rounded-lg border px-2.5 py-1.5 font-mono text-sm ${highlight && termHighlight(id) === highlight ? 'border-amber-300 bg-amber-300/25 text-white' : 'border-sky-200/30 bg-sky-300/10 text-slate-50'}`}
+                      >
+                        {TERMS[id]?.label ?? id}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => checkDraft(kind)} className="min-h-10 rounded-lg bg-cyan-300 px-3 text-sm font-semibold text-slate-950">Sprawdź</button>
+                <button type="button" onClick={showHint} className="text-xs text-slate-400 underline">Podpowiedź</button>
+                {draft.failed && <button type="button" onClick={revealFormula} className="text-xs text-slate-500 underline">Pokaż wzór</button>}
+              </div>
+              {draft.hint && <p className="text-xs leading-relaxed text-amber-100">{open.hint}</p>}
+              {draft.reveal && <p className="font-mono text-xs text-slate-200">{canonicalFormula(open)}</p>}
+              {draft.feedback && <p className={`text-xs leading-relaxed ${draft.feedback.ok ? 'text-emerald-200' : 'text-rose-200'}`}>{draft.feedback.message}</p>}
+            </div>
+          )}
+          {element != null && !open && <p className="text-xs text-emerald-200">Równania tej części dla bryły {element} są ułożone.</p>}
+          <button type="button" onClick={resetBuilder} className="text-[11px] text-slate-500 underline">Wyzeruj postęp równań</button>
+        </>
+      )}
+
+      {stage === 8 && (
+        <div className="space-y-1 rounded-lg border border-emerald-200/30 bg-emerald-300/10 p-2 text-xs text-emerald-50">
+          <p>{FORCE_EQUATION_TOTAL} równań sił i momentów + {FRICTION_EQUATION_COUNT} równanie tarcia + {CONSTRAINT_EQUATION_TOTAL} równań więzów = {UNKNOWN_TOTAL} równań.</p>
+          <p>Niewiadome: 9 naciągów, 8 reakcji osi, N1, N2, T1, T2, a1, a5, a8, a9 oraz ε2, ε3, ε4, ε6, ε7, ε9. Razem {UNKNOWN_TOTAL}.</p>
+          <p className="font-mono text-[11px] leading-snug text-cyan-100">
+            {(['a1', 'a5', 'a8', 'a9', 'S1', 'S6', 'S9'] as UnknownName[]).map((name) => `${name}=${q[name].toFixed(2)}`).join('  ')}
+          </p>
+          <p>Bilans mocy |ΣP − dEk/dt| = {Math.abs(result.powerGap).toExponential(2)}.</p>
+        </div>
+      )}
+
       <p className="text-xs text-slate-300">
         Stan: {result.status === 'moving' ? 'ruch' : result.status === 'slack' ? 'luz nici' : result.status === 'slip' ? 'poślizg walca' : 'zatrzymanie'}
         {result.slackThreads.length ? ` · luz: ${result.slackThreads.map((k) => `S${k}`).join(', ')}` : ''}
       </p>
-      {element == null && (
-        <p className="rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-300">
-          Wybierz bryłę 1–10. Potem ułóż jej równania z kafelków, patrząc na wektory w scenie 3D.
-        </p>
-      )}
-      {built.length > 0 && (
-        <div className="space-y-1 rounded-lg border border-emerald-200/30 bg-emerald-300/5 p-2">
-          <p className="text-[11px] uppercase tracking-wide text-emerald-200">Ułożone równania tej bryły</p>
-          {built.map((equation) => {
-            const saved = progress.solved[equation.id]
-            return (
-              <div key={equation.id} className="flex items-start justify-between gap-2 font-mono text-[12px] leading-relaxed">
-                <span>{formatEquation(saved.left, saved.right)}</span>
-                <button
-                  type="button"
-                  className="shrink-0 text-[11px] text-slate-400 underline"
-                  onClick={() => resetEquationProgress(equation.id)}
-                >
-                  ćwicz od nowa
-                </button>
-              </div>
-            )
-          })}
-        </div>
-      )}
-      {open && (
-        <div className="space-y-2 rounded-lg border border-cyan-200/30 bg-cyan-300/5 p-2">
-          <p className="text-xs leading-relaxed text-cyan-50">{open.prompt}</p>
-          <div className="flex gap-1">
-            <button
-              type="button"
-              onClick={() => setDraftSide('left')}
-              className={`flex-1 rounded-md border px-2 py-1 text-xs ${draft.side === 'left' ? 'border-amber-300 bg-amber-300/20' : 'border-white/15'}`}
-            >
-              Lewa: {formatSide(draft.left)}
-            </button>
-            <span className="self-center font-mono">=</span>
-            <button
-              type="button"
-              onClick={() => setDraftSide('right')}
-              className={`flex-1 rounded-md border px-2 py-1 text-xs ${draft.side === 'right' ? 'border-amber-300 bg-amber-300/20' : 'border-white/15'}`}
-            >
-              Prawa: {formatSide(draft.right)}
-            </button>
-          </div>
-          <div className="flex flex-wrap gap-1">
-            {draft.left.map((item, index) => (
-              <button
-                key={`L-${item.id}-${index}`}
-                type="button"
-                className="rounded-md border border-white/20 bg-white/10 px-2 py-1 font-mono text-xs"
-                onClick={() => removeDraftTerm('left', index)}
-                onPointerEnter={() => setHighlight(termHighlight(item.id))}
-              >
-                {item.sign < 0 ? '−' : '+'}
-                {TERMS[item.id]?.label ?? item.id}
-              </button>
-            ))}
-            {draft.right.map((item, index) => (
-              <button
-                key={`R-${item.id}-${index}`}
-                type="button"
-                className="rounded-md border border-sky-200/30 bg-sky-300/10 px-2 py-1 font-mono text-xs"
-                onClick={() => removeDraftTerm('right', index)}
-                onPointerEnter={() => setHighlight(termHighlight(item.id))}
-              >
-                {item.sign < 0 ? '−' : '+'}
-                {TERMS[item.id]?.label ?? item.id}
-              </button>
-            ))}
-          </div>
-          <div className="flex gap-1">
-            <button
-              type="button"
-              onClick={() => setDraftSign(1)}
-              className={`min-h-10 min-w-12 rounded-lg border px-3 text-lg font-semibold ${draft.sign > 0 ? 'border-emerald-300 bg-emerald-300 text-slate-950' : 'border-white/20'}`}
-            >
-              +
-            </button>
-            <button
-              type="button"
-              onClick={() => setDraftSign(-1)}
-              className={`min-h-10 min-w-12 rounded-lg border px-3 text-lg font-semibold ${draft.sign < 0 ? 'border-rose-300 bg-rose-300 text-slate-950' : 'border-white/20'}`}
-            >
-              −
-            </button>
-            <button type="button" onClick={clearDraft} className="ml-auto rounded-lg border border-white/15 px-2 text-xs text-slate-300">
-              Wyczyść
-            </button>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {palette.map((id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => addDraftTerm(id)}
-                onPointerEnter={() => setHighlight(termHighlight(id))}
-                onFocus={() => setHighlight(termHighlight(id))}
-                className={`min-h-10 rounded-lg border px-2.5 py-1.5 font-mono text-sm ${
-                  highlight && termHighlight(id) === highlight
-                    ? 'border-amber-300 bg-amber-300/25 text-white'
-                    : 'border-white/20 bg-white/10 text-slate-50 hover:border-cyan-200/60'
-                }`}
-              >
-                {TERMS[id]?.label ?? id}
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => checkDraft()}
-              className="min-h-10 rounded-lg bg-cyan-300 px-3 text-sm font-semibold text-slate-950"
-            >
-              Sprawdź
-            </button>
-            <button type="button" onClick={showHint} className="text-xs text-slate-400 underline">
-              Podpowiedź
-            </button>
-            {draft.failed && (
-              <button type="button" onClick={revealFormula} className="text-xs text-slate-500 underline">
-                Pokaż wzór
-              </button>
-            )}
-          </div>
-          {draft.hint && <p className="text-xs leading-relaxed text-amber-100">{open.hint}</p>}
-          {draft.reveal && <p className="font-mono text-xs text-slate-200">{canonicalFormula(open)}</p>}
-          {draft.feedback && (
-            <p className={`text-xs leading-relaxed ${draft.feedback.ok ? 'text-emerald-200' : 'text-rose-200'}`}>{draft.feedback.message}</p>
-          )}
-        </div>
-      )}
-      {element != null && !open && (
-        <p className="text-xs text-emerald-200">Wszystkie równania bryły {element} są ułożone.</p>
-      )}
-      <button type="button" onClick={resetBuilder} className="text-[11px] text-slate-500 underline">
-        Wyzeruj postęp równań
-      </button>
+
       {spec.sliders && (
         <div className="space-y-1">
           {SLIDERS.map((slider) => {
@@ -272,9 +359,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
             const shown = slider.deg ? (raw * 180) / Math.PI : raw
             return (
               <label key={slider.key} className="block text-xs">
-                <span className="text-slate-300">
-                  {slider.label} = {shown.toFixed(slider.deg ? 0 : 3)}
-                </span>
+                <span className="text-slate-300">{slider.label} = {shown.toFixed(slider.deg ? 0 : 3)}</span>
                 <input
                   type="range"
                   min={slider.min}
@@ -290,11 +375,6 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
               </label>
             )
           })}
-          <p className="font-mono text-[11px] leading-snug text-cyan-100">
-            {(['a1', 'a5', 'a7', 'a9', 'a10', 'S1', 'S6', 'S11'] as UnknownName[])
-              .map((name) => `${name}=${q[name].toFixed(2)}`)
-              .join('  ')}
-          </p>
         </div>
       )}
     </div>

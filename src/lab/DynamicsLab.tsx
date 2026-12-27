@@ -6,14 +6,16 @@ import { useEffect, useMemo, useRef } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
+import { BODY_ACCELERATIONS, BODY_FORCES } from './dynamicsCatalog'
 import { markerOnThread, threadMarkerMotion } from './dynamicsKinematics'
 import {
   block1Size,
   computeDynamicsLayout,
+  fbdBoardOrigin,
   layoutBounds,
   massSize,
+  pairRelated,
   relatedTo,
-  segmentDirection,
   type DynamicsLayout,
   type Vec3,
 } from './dynamicsLayout'
@@ -22,7 +24,7 @@ import { isolatedElement, useDynamics } from './dynamicsStore'
 import { useXrImmersed } from './xr'
 import { WorldLabel } from './WorldLabel'
 
-const BODY_COLOR = ['#f6c453', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fdba74', '#67e8f9', '#f9a8d4', '#fde68a', '#a5b4fc']
+const BODY_COLOR = ['#f6c453', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fdba74', '#67e8f9', '#f9a8d4', '#a5b4fc']
 
 function tone(color: string, dimmed: boolean, selected: boolean) {
   return {
@@ -35,15 +37,7 @@ function tone(color: string, dimmed: boolean, selected: boolean) {
   }
 }
 
-function RotationMarks({
-  radius,
-  dimmed,
-  faceZ,
-}: {
-  radius: number
-  dimmed: boolean
-  faceZ: number
-}) {
+function RotationMarks({ radius, dimmed, faceZ }: { radius: number; dimmed: boolean; faceZ: number }) {
   const spoke = dimmed ? '#1e293b' : '#0f172a'
   const mark = dimmed ? '#64748b' : '#f97316'
   return (
@@ -63,14 +57,7 @@ function RotationMarks({
 }
 
 function Pulley({
-  radius,
-  inner,
-  color,
-  angle,
-  dimmed,
-  selected,
-  zInner,
-  onPick,
+  radius, inner, color, angle, dimmed, selected, zInner, onPick,
 }: {
   radius: number
   inner: number
@@ -109,15 +96,7 @@ function Pulley({
 }
 
 function Thread({
-  from,
-  to,
-  restFrom,
-  restTo,
-  motion,
-  dimmed,
-  lit,
-  label,
-  showMarker = true,
+  from, to, restFrom, restTo, motion, dimmed, lit, label, showMarker = true,
 }: {
   from: Vec3
   to: Vec3
@@ -161,34 +140,30 @@ function Thread({
           <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={dimmed ? 0 : 0.45} transparent opacity={dimmed ? 0.25 : 1} />
         </mesh>
       )}
-      <WorldLabel position={[mid.x + (showMarker ? 0 : 0.08), mid.y + 0.1, mid.z + 0.06]} fontSize={showMarker ? 0.09 : 0.08} color={dimmed ? '#64748b' : '#fde68a'}>
+      <WorldLabel position={[mid.x + (label === 'S3' ? -0.28 : 0.12), mid.y + (label === 'S3' ? 0.2 : 0.12), mid.z + 0.1]} fontSize={0.09} color={dimmed ? '#64748b' : '#fde68a'}>
         {label}
       </WorldLabel>
     </group>
   )
 }
 
-function ForceArrow({
-  from,
-  dir,
-  color,
-  label,
-  active,
-  onPick,
-}: {
-  from: Vec3
-  dir: Vec3
-  color: string
-  label: string
-  active: boolean
-  onPick: () => void
-}) {
-  const end: Vec3 = [from[0] + dir[0], from[1] + dir[1], from[2] + dir[2]]
+function ArrowCone({ from, dir, color, active }: { from: Vec3; dir: Vec3; color: string; active: boolean }) {
+  const len = Math.hypot(dir[0], dir[1], dir[2]) || 1
+  const shaft = Math.max(0.08, len - 0.09)
+  const quat = useMemo(() => {
+    const direction = new Vector3(dir[0], dir[1], dir[2]).normalize()
+    return new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), direction)
+  }, [dir])
+  const mid: Vec3 = [from[0] + dir[0] * (shaft / (2 * len)), from[1] + dir[1] * (shaft / (2 * len)), from[2] + dir[2] * (shaft / (2 * len))]
+  const tip: Vec3 = [from[0] + dir[0] * ((shaft + 0.045) / len), from[1] + dir[1] * ((shaft + 0.045) / len), from[2] + dir[2] * ((shaft + 0.045) / len)]
   return (
-    <group onClick={(e) => { e.stopPropagation(); onPick() }}>
-      <Thread from={from} to={end} dimmed={!active} lit={active} label={label} showMarker={false} />
-      <mesh position={end}>
-        <sphereGeometry args={[0.04, 8, 8]} />
+    <group>
+      <mesh position={mid} quaternion={quat}>
+        <cylinderGeometry args={[0.012, 0.012, shaft, 8]} />
+        <meshStandardMaterial color={color} emissive={active ? color : '#000'} emissiveIntensity={active ? 0.45 : 0} />
+      </mesh>
+      <mesh position={tip} quaternion={quat}>
+        <coneGeometry args={[0.038, 0.09, 12]} />
         <meshStandardMaterial color={color} emissive={active ? color : '#000'} emissiveIntensity={active ? 0.7 : 0} />
       </mesh>
     </group>
@@ -200,6 +175,8 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const selected = useDynamics((s) => s.selected)
   const selectionPinned = useDynamics((s) => s.selectionPinned)
   const highlight = useDynamics((s) => s.highlight)
+  const fbdOk = useDynamics((s) => s.fbdOk)
+  const accelOk = useDynamics((s) => s.accelOk)
   const setSelected = useDynamics((s) => s.setSelected)
   const resetSelection = useDynamics((s) => s.resetSelection)
   const setHighlight = useDynamics((s) => s.setHighlight)
@@ -208,8 +185,15 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const immersed = useXrImmersed()
   const touch = useSession((s) => s.touch)
   const isolate = isolatedElement(selected, selectionPinned, spec.focus)
-  const dimBody = (id: number) => isolate != null && isolate !== id
+  const pair = spec.pair ? ([spec.pair[0], spec.ceiling ? 'ceiling' : spec.pair[1]] as [number, number | 'ceiling']) : null
+  const dimBody = (id: number) => {
+    if (pair) return !pairRelated(pair, [id])
+    return isolate != null && isolate !== id
+  }
   const restLayout = useMemo(() => computeDynamicsLayout(params), [params])
+  const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : 4)
+  const showFbd = isolate != null && (stage <= 2 || spec.mode === 'fbd' || spec.mode === 'accel' || Boolean(spec.missingVector))
+  const showAccel = stage === 2 || spec.mode === 'accel'
 
   useEffect(() => {
     resetSelection()
@@ -217,16 +201,13 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
       setSelected(spec.focus)
       touch(`body-${spec.focus}`)
     }
-  }, [spec.mode, spec.focus, resetSelection, setSelected, touch])
+  }, [spec.mode, spec.focus, spec.stage, resetSelection, setSelected, touch])
 
   useFrame((_, dt) => {
     tickMotion(dt)
   })
 
-  const layout = useMemo(
-    () => computeDynamicsLayout(params, { s: travel }),
-    [params, travel],
-  )
+  const layout = useMemo(() => computeDynamicsLayout(params, { s: travel }), [params, travel])
   const bounds = layoutBounds(layout)
   const pick = (id: number) => {
     const next = isolate === id ? null : id
@@ -249,44 +230,23 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
       </mesh>
       <WorldLabel position={[incline.origin[0] - 0.18, incline.origin[1] + 0.16, 0.22]} fontSize={0.12}>α</WorldLabel>
 
-      <mesh
-        position={layout.bodies[1].position}
-        rotation={[0, 0, -incline.alpha]}
-        onClick={(e) => { e.stopPropagation(); pick(1) }}
-      >
+      <mesh position={layout.bodies[1].position} rotation={[0, 0, -incline.alpha]} onClick={(e) => { e.stopPropagation(); pick(1) }}>
         <boxGeometry args={block1Size(layout.radii)} />
-        <meshStandardMaterial {...tone(BODY_COLOR[0], dimBody(1), isolate === 1)} />
+        <meshStandardMaterial {...tone(BODY_COLOR[0], dimBody(1), isolate === 1 || pair?.[0] === 1 || pair?.[1] === 1)} />
       </mesh>
       <WorldLabel position={[layout.bodies[1].position[0], layout.bodies[1].position[1] + 0.28, 0.2]} fontSize={0.1}>1</WorldLabel>
 
       <group position={layout.bodies[2].position}>
-        <Pulley
-          radius={layout.radii.r2}
-          inner={layout.radii.r2 * 0.28}
-          color={BODY_COLOR[1]}
-          angle={layout.bodies[2].rotationZ}
-          dimmed={dimBody(2)}
-          selected={isolate === 2}
-          zInner={0.02}
-          onPick={() => pick(2)}
-        />
+        <Pulley radius={layout.radii.r2} inner={layout.radii.r2 * 0.28} color={BODY_COLOR[1]} angle={layout.bodies[2].rotationZ} dimmed={dimBody(2)} selected={isolate === 2 || pair?.[0] === 2 || pair?.[1] === 2} zInner={0.02} onPick={() => pick(2)} />
         <WorldLabel position={[0, layout.radii.r2 + 0.12, 0]} fontSize={0.1}>2</WorldLabel>
       </group>
 
-      {([3, 4, 6, 7, 8] as const).map((id) => {
+      {([3, 4, 6, 7] as const).map((id) => {
         const body = layout.bodies[id]
+        const lit = isolate === id || pair?.[0] === id || pair?.[1] === id
         return (
           <group key={id} position={body.position}>
-            <Pulley
-              radius={body.radius ?? 0.2}
-              inner={body.inner ?? 0.1}
-              color={BODY_COLOR[id - 1]}
-              angle={body.rotationZ}
-              dimmed={dimBody(id)}
-              selected={isolate === id}
-              zInner={layout.zSmall - layout.zLarge}
-              onPick={() => pick(id)}
-            />
+            <Pulley radius={body.radius ?? 0.2} inner={body.inner ?? 0.1} color={BODY_COLOR[id - 1]} angle={body.rotationZ} dimmed={dimBody(id)} selected={lit} zInner={layout.zSmall - layout.zLarge} onPick={() => pick(id)} />
             <WorldLabel position={[0, (body.radius ?? 0.2) + 0.12, 0]} fontSize={0.1}>{String(id)}</WorldLabel>
           </group>
         )
@@ -301,39 +261,41 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
       <mesh position={layout.bodies[5].position} onClick={(e) => { e.stopPropagation(); pick(5) }}>
         <boxGeometry args={massSize()} />
-        <meshStandardMaterial {...tone(BODY_COLOR[4], dimBody(5), isolate === 5)} />
+        <meshStandardMaterial {...tone(BODY_COLOR[4], dimBody(5), isolate === 5 || pair?.[1] === 5)} />
       </mesh>
       <WorldLabel position={[layout.bodies[5].position[0], layout.bodies[5].position[1] - 0.24, 0.18]} fontSize={0.1}>5</WorldLabel>
 
-      <mesh position={layout.bodies[9].position} onClick={(e) => { e.stopPropagation(); pick(9) }}>
+      <mesh position={layout.bodies[8].position} onClick={(e) => { e.stopPropagation(); pick(8) }}>
         <boxGeometry args={massSize()} />
-        <meshStandardMaterial {...tone(BODY_COLOR[8], dimBody(9), isolate === 9)} />
+        <meshStandardMaterial {...tone(BODY_COLOR[7], dimBody(8), isolate === 8 || pair?.[1] === 8)} />
       </mesh>
-      <WorldLabel position={[layout.bodies[9].position[0], layout.bodies[9].position[1] - 0.24, 0.18]} fontSize={0.1}>9</WorldLabel>
+      <WorldLabel position={[layout.bodies[8].position[0], layout.bodies[8].position[1] - 0.24, 0.18]} fontSize={0.1}>8</WorldLabel>
 
-      <group position={layout.bodies[10].position} onClick={(e) => { e.stopPropagation(); pick(10) }}>
-        {isolate === 10 && (
+      <group position={layout.bodies[9].position} onClick={(e) => { e.stopPropagation(); pick(9) }}>
+        {(isolate === 9 || pair?.[0] === 9 || pair?.[1] === 9) && (
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[layout.radii.r10 + 0.03, 0.016, 10, 28]} />
+            <torusGeometry args={[layout.radii.r9 + 0.03, 0.016, 10, 28]} />
             <meshStandardMaterial color="#fde68a" emissive="#fde68a" emissiveIntensity={0.9} />
           </mesh>
         )}
-        <group rotation={[0, 0, layout.bodies[10].rotationZ]}>
+        <group rotation={[0, 0, layout.bodies[9].rotationZ]}>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[layout.radii.r10, layout.radii.r10, 0.09, 28]} />
-            <meshStandardMaterial {...tone(BODY_COLOR[9], dimBody(10), isolate === 10)} />
+            <cylinderGeometry args={[layout.radii.r9, layout.radii.r9, 0.09, 28]} />
+            <meshStandardMaterial {...tone(BODY_COLOR[8], dimBody(9), isolate === 9)} />
           </mesh>
-          <RotationMarks radius={layout.radii.r10} dimmed={dimBody(10)} faceZ={0.052} />
+          <RotationMarks radius={layout.radii.r9} dimmed={dimBody(9)} faceZ={0.052} />
         </group>
-        <WorldLabel position={[0, layout.radii.r10 + 0.12, 0]} fontSize={0.1}>10</WorldLabel>
+        <WorldLabel position={[0, layout.radii.r9 + 0.12, 0]} fontSize={0.1}>9</WorldLabel>
       </group>
       <mesh position={layout.ceiling.position}>
         <boxGeometry args={layout.ceiling.size} />
-        <meshStandardMaterial color="#94a3b8" />
+        <meshStandardMaterial color={spec.ceiling ? '#fde68a' : '#94a3b8'} emissive={spec.ceiling ? '#f59e0b' : '#000'} emissiveIntensity={spec.ceiling ? 0.4 : 0} />
       </mesh>
 
       {layout.threads.map((thread) => {
-        const related = relatedTo(isolate, thread.bodies)
+        const related = pair
+          ? thread.bodies.some((id) => pairRelated(pair, [id])) || (spec.ceiling && thread.id === 9)
+          : relatedTo(isolate, thread.bodies)
         const rest = restLayout.threads.find((item) => item.id === thread.id)
         return (
           <Thread
@@ -344,18 +306,20 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
             restTo={rest?.to}
             motion={threadMarkerMotion(thread.id, layout.pose, layout.incline.down)}
             dimmed={!related}
-            lit={(isolate != null && related) || highlight === `S${thread.id}`}
+            lit={(isolate != null && related) || (pair != null && related) || highlight === `S${thread.id}`}
             label={`S${thread.id}`}
           />
         )
       })}
 
-      {(isolate != null || spec.mode === 'fbd') && isolate != null && (
-        <FbdVectors
+      {showFbd && isolate != null && (
+        <FbdBoard
           element={isolate}
           layout={layout}
           highlight={highlight}
           missing={spec.missingVector}
+          showAccel={showAccel}
+          approved={showAccel ? Boolean(accelOk[isolate]) : Boolean(fbdOk[isolate])}
           onPick={(id) => {
             setHighlight(id)
             touch(id)
@@ -364,75 +328,108 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
       )}
       {spec.mode === 'constraints' && (
         <WorldLabel position={[0.1, bounds.maxY + 0.18, 0]} fontSize={0.1} color="#67e8f9">
-          Ułóż więź z kafelków
+          {pair ? `Para ${pair[0]}–${pair[1] === 'ceiling' ? 'sufit' : pair[1]}` : 'Więzy kinematyczne'}
         </WorldLabel>
       )}
-      {immersed && <DynamicsXrBuilder focus={spec.focus} />}
+      {immersed && <DynamicsXrBuilder focus={spec.focus} stage={spec.stage} />}
       <mesh position={[0, bounds.minY - 0.12, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[3.4, 32]} />
+        <circleGeometry args={[3.8, 32]} />
         <meshStandardMaterial color="#0b1220" transparent opacity={0.35} />
       </mesh>
     </group>
   )
 }
 
-function FbdVectors({
-  element,
-  layout,
-  highlight,
-  missing,
-  onPick,
+function FbdBoard({
+  element, layout, highlight, missing, showAccel, approved, onPick,
 }: {
   element: number
   layout: DynamicsLayout
   highlight: string | null
   missing?: string
+  showAccel: boolean
+  approved: boolean
   onPick: (id: string) => void
 }) {
-  const vectors = fbdVectors(element, layout)
+  const origin = fbdBoardOrigin(layout)
+  const vectors = fbdVectors(element, layout, showAccel)
+  const dots = fbdDots(element, layout)
+  const radius = element === 2 ? 0.28 : element === 9 ? 0.24 : [3, 4, 6, 7].includes(element) ? 0.32 : 0
   return (
-    <group>
+    <group position={origin}>
+      <mesh position={[0, 0, -0.04]}>
+        <boxGeometry args={[2.15, 2.05, 0.03]} />
+        <meshStandardMaterial color={approved ? '#052e1a' : '#0b1220'} transparent opacity={0.82} />
+      </mesh>
+      {approved && (
+        <mesh position={[0, 0, -0.02]}>
+          <boxGeometry args={[2.22, 2.12, 0.01]} />
+          <meshStandardMaterial color="#34d399" transparent opacity={0.35} />
+        </mesh>
+      )}
+      <WorldLabel position={[0, 0.9, 0.16]} fontSize={0.11} color="#e0f2fe">{`FBD Bryła ${element}`}</WorldLabel>
+      {approved && (
+        <WorldLabel position={[0, 0.74, 0.16]} fontSize={0.09} color="#bbf7d0">
+          {showAccel ? 'Poprawne przyspieszenia' : 'Poprawny FBD'}
+        </WorldLabel>
+      )}
+      {(element === 1 || element === 2) && <InclineGuide alpha={layout.incline.alpha} />}
+      {radius > 0 && (
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[radius, 0.006, 8, 40]} />
+          <meshStandardMaterial color="#94a3b8" transparent opacity={0.55} />
+        </mesh>
+      )}
+      {dots.map((dot) => (
+        <mesh key={dot.id} position={dot.at}>
+          <sphereGeometry args={[dot.id === 'C' ? 0.028 : 0.018, 10, 10]} />
+          <meshStandardMaterial color={dot.id === 'C' ? '#f8fafc' : '#fde68a'} />
+        </mesh>
+      ))}
       {vectors.map((item) => (
         item.id === missing ? (
-          <mesh
-            key={item.id}
-            position={item.from}
-            onClick={(e) => {
-              e.stopPropagation()
-              onPick(item.id)
-            }}
-          >
-            <sphereGeometry args={[0.07, 12, 12]} />
+          <mesh key={item.id} position={item.from} onClick={(e) => { e.stopPropagation(); onPick(item.id) }}>
+            <sphereGeometry args={[0.05, 12, 12]} />
             <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={0.35} />
           </mesh>
         ) : (
-          <ForceArrow
-            key={item.id}
-            from={item.from}
-            dir={item.dir}
-            color={item.color}
-            label={item.id}
-            active={!highlight || highlight === item.id}
-            onPick={() => onPick(item.id)}
-          />
+          <group key={item.id} onClick={(e) => { e.stopPropagation(); onPick(item.id) }}>
+            <ArrowCone from={item.from} dir={item.dir} color={item.color} active={!highlight || highlight === item.id} />
+            <WorldLabel position={[item.from[0] + item.dir[0] * 1.18 + (item.id.startsWith('G') ? -0.12 : 0.04), item.from[1] + item.dir[1] * 1.18, 0.08]} fontSize={0.065} color={item.color}>
+              {item.id}
+            </WorldLabel>
+          </group>
         )
       ))}
+      {element === 2 && !showAccel && (
+        <WorldLabel position={[-0.28, -0.18, 0.08]} fontSize={0.06} color="#67e8f9">f</WorldLabel>
+      )}
     </group>
   )
 }
 
-function tension(layout: DynamicsLayout, threadId: number, at: 'from' | 'to', length = 0.38): { from: Vec3; dir: Vec3 } {
-  const thread = layout.threads.find((item) => item.id === threadId)
-  if (!thread) return { from: [0, 0, 0], dir: [0, length, 0] }
-  const start = at === 'from' ? thread.from : thread.to
-  const other = at === 'from' ? thread.to : thread.from
-  const unit = segmentDirection(start, other)
-  return { from: start, dir: [unit[0] * length, unit[1] * length, unit[2] * length] }
+function InclineGuide({ alpha }: { alpha: number }) {
+  return (
+    <mesh position={[0, -0.62, 0]} rotation={[0, 0, -alpha]}>
+      <boxGeometry args={[1.05, 0.008, 0.008]} />
+      <meshStandardMaterial color="#64748b" transparent opacity={0.8} />
+    </mesh>
+  )
 }
 
-function fbdVectors(element: number, layout: DynamicsLayout): { id: string; from: Vec3; dir: Vec3; color: string }[] {
-  const body = layout.bodies[element]
-  const c = body.position
+function fbdDots(element: number, layout: DynamicsLayout): { id: string; at: Vec3 }[] {
+  const dots: { id: string; at: Vec3 }[] = [{ id: 'C', at: [0, 0, 0.03] }]
+  if (element === 1 || element === 2) {
+    const n = layout.incline.normal
+    dots.push({ id: 'contact', at: [-0.22 * n[0], -0.22 * n[1], 0.03] })
+  }
+  if ([3, 4, 6, 7, 9].includes(element)) {
+    dots.push({ id: 'L', at: [-0.28, 0, 0.03] }, { id: 'R', at: [0.28, 0, 0.03] })
+  }
+  return dots
+}
+
+function fbdVectors(element: number, layout: DynamicsLayout, showAccel: boolean) {
   const n = layout.incline.normal
   const down = layout.incline.down
   const up = layout.incline.up
@@ -441,68 +438,82 @@ function fbdVectors(element: number, layout: DynamicsLayout): { id: string; from
   const cyan = '#67e8f9'
   const white = '#f8fafc'
   const green = '#4ade80'
-  const table: Record<number, { id: string; from: Vec3; dir: Vec3; color: string }[]> = {
+  const forces: Record<number, { id: string; from: Vec3; dir: Vec3; color: string }[]> = {
     1: [
-      { id: 'S1', ...tension(layout, 1, 'from'), color: yellow },
-      { id: 'T1', from: c, dir: [up[0] * 0.36, up[1] * 0.36, 0], color: rose },
-      { id: 'N1', from: c, dir: [n[0] * 0.4, n[1] * 0.4, 0], color: cyan },
-      { id: 'G1', from: c, dir: [0, -0.42, 0], color: white },
-      { id: 'a1', from: c, dir: [down[0] * 0.4, down[1] * 0.4, 0], color: green },
+      { id: 'S1', from: [0.16, 0.1, 0.03], dir: [up[0] * 0.34, up[1] * 0.34, 0], color: yellow },
+      { id: 'T1', from: [0, 0, 0.03], dir: [up[0] * 0.32, up[1] * 0.32, 0], color: rose },
+      { id: 'N1', from: [0, 0, 0.03], dir: [n[0] * 0.34, n[1] * 0.34, 0], color: cyan },
+      { id: 'G1', from: [0, 0, 0.03], dir: [0, -0.32, 0], color: white },
     ],
     2: [
-      { id: 'S1', ...tension(layout, 1, 'to'), color: yellow },
-      { id: 'S2', ...tension(layout, 2, 'from'), color: yellow },
-      { id: 'T2', from: c, dir: [up[0] * 0.34, up[1] * 0.34, 0], color: rose },
-      { id: 'N2', from: c, dir: [n[0] * 0.38, n[1] * 0.38, 0], color: cyan },
-      { id: 'G2', from: c, dir: [0, -0.4, 0], color: white },
-      { id: 'e2', from: c, dir: [0.28, 0.28, 0], color: green },
+      { id: 'S1', from: [0, 0, 0.03], dir: [down[0] * 0.32, down[1] * 0.32, 0], color: yellow },
+      { id: 'S2', from: [0.1 * n[0], 0.1 * n[1], 0.03], dir: [up[0] * 0.34, up[1] * 0.34, 0], color: yellow },
+      { id: 'T2', from: [-0.2 * n[0], -0.2 * n[1], 0.03], dir: [up[0] * 0.28, up[1] * 0.28, 0], color: rose },
+      { id: 'N2', from: [-0.2 * n[0] + 0.08 * down[0], -0.2 * n[1] + 0.08 * down[1], 0.03], dir: [n[0] * 0.34, n[1] * 0.34, 0], color: cyan },
+      { id: 'G2', from: [0, 0, 0.03], dir: [0, -0.3, 0], color: white },
     ],
     3: [
-      { id: 'S2', ...tension(layout, 2, 'to'), color: yellow },
-      { id: 'S3', ...tension(layout, 3, 'from'), color: yellow },
-      { id: 'R3x', from: c, dir: [0.4, 0, 0], color: cyan },
-      { id: 'R3y', from: c, dir: [0, 0.42, 0], color: cyan },
+      { id: 'S2', from: [0.18, 0.16, 0.03], dir: [0.22, 0.22, 0], color: yellow },
+      { id: 'S3', from: [0.22, 0, 0.03], dir: [0, -0.34, 0], color: yellow },
+      { id: 'R3x', from: [0, 0, 0.03], dir: [0.32, 0, 0], color: cyan },
+      { id: 'R3y', from: [0, 0, 0.03], dir: [0, 0.34, 0], color: cyan },
+      { id: 'G3', from: [0, 0, 0.03], dir: [0, -0.36, 0], color: white },
     ],
     4: [
-      { id: 'S3', ...tension(layout, 3, 'to'), color: yellow },
-      { id: 'S5', ...tension(layout, 5, 'from'), color: yellow },
-      { id: 'S4', ...tension(layout, 4, 'from'), color: yellow },
-      { id: 'R4y', from: c, dir: [0, 0.42, 0], color: cyan },
+      { id: 'S3', from: [0.28, 0, 0.03], dir: [0, 0.32, 0], color: yellow },
+      { id: 'S4', from: [-0.16, 0, 0.03], dir: [0, -0.32, 0], color: yellow },
+      { id: 'S5', from: [-0.28, 0, 0.03], dir: [0, 0.32, 0], color: yellow },
+      { id: 'R4x', from: [0, 0, 0.03], dir: [0.3, 0, 0], color: cyan },
+      { id: 'R4y', from: [0, 0, 0.03], dir: [0, 0.34, 0], color: cyan },
+      { id: 'G4', from: [0, 0, 0.03], dir: [0, -0.36, 0], color: white },
     ],
     5: [
-      { id: 'S4', ...tension(layout, 4, 'to'), color: yellow },
-      { id: 'G5', from: c, dir: [0, -0.42, 0], color: white },
-      { id: 'a5', from: c, dir: [0, 0.36, 0], color: green },
+      { id: 'S4', from: [0, 0.12, 0.03], dir: [0, 0.34, 0], color: yellow },
+      { id: 'G5', from: [0, 0, 0.03], dir: [0, -0.38, 0], color: white },
     ],
     6: [
-      { id: 'S5', ...tension(layout, 5, 'to'), color: yellow },
-      { id: 'S6', ...tension(layout, 6, 'from'), color: yellow },
-      { id: 'R6y', from: c, dir: [0, 0.42, 0], color: cyan },
+      { id: 'S5', from: [0.28, 0, 0.03], dir: [0, -0.32, 0], color: yellow },
+      { id: 'S6', from: [-0.22, 0, 0.03], dir: [0, -0.32, 0], color: yellow },
+      { id: 'R6x', from: [0, 0, 0.03], dir: [0.3, 0, 0], color: cyan },
+      { id: 'R6y', from: [0, 0, 0.03], dir: [0, 0.34, 0], color: cyan },
+      { id: 'G6', from: [0, 0, 0.03], dir: [0, -0.36, 0], color: white },
     ],
     7: [
-      { id: 'S6', ...tension(layout, 6, 'to'), color: yellow },
-      { id: 'S7', ...tension(layout, 7, 'from'), color: yellow },
-      { id: 'S8', ...tension(layout, 8, 'from'), color: yellow },
-      { id: 'a7', from: c, dir: [0, -0.36, 0], color: green },
+      { id: 'S6', from: [0.28, 0, 0.03], dir: [0, 0.32, 0], color: yellow },
+      { id: 'S7', from: [-0.16, 0, 0.03], dir: [0, -0.32, 0], color: yellow },
+      { id: 'S8', from: [0.16, 0, 0.03], dir: [0, -0.32, 0], color: yellow },
+      { id: 'R7x', from: [0, 0, 0.03], dir: [0.3, 0, 0], color: cyan },
+      { id: 'R7y', from: [0, 0, 0.03], dir: [0, 0.34, 0], color: cyan },
+      { id: 'G7', from: [0, 0, 0.03], dir: [0, -0.36, 0], color: white },
     ],
     8: [
-      { id: 'S7', ...tension(layout, 7, 'to'), color: yellow },
-      { id: 'S8', ...tension(layout, 8, 'to'), color: yellow },
-      { id: 'S9', ...tension(layout, 9, 'from'), color: yellow },
-      { id: 'S10', ...tension(layout, 10, 'from'), color: yellow },
-      { id: 'R8y', from: c, dir: [0, 0.42, 0], color: cyan },
+      { id: 'S7', from: [0, 0.12, 0.03], dir: [0, 0.34, 0], color: yellow },
+      { id: 'G8', from: [0, 0, 0.03], dir: [0, -0.38, 0], color: white },
     ],
     9: [
-      { id: 'S9', ...tension(layout, 9, 'to'), color: yellow },
-      { id: 'G9', from: c, dir: [0, -0.42, 0], color: white },
-      { id: 'a9', from: c, dir: [0, 0.36, 0], color: green },
-    ],
-    10: [
-      { id: 'S10', ...tension(layout, 10, 'to'), color: yellow },
-      { id: 'S11', ...tension(layout, 11, 'from'), color: yellow },
-      { id: 'G10', from: c, dir: [0, -0.42, 0], color: white },
-      { id: 'a10', from: c, dir: [0, -0.34, 0], color: green },
+      { id: 'S8', from: [-0.2, 0, 0.03], dir: [0, 0.32, 0], color: yellow },
+      { id: 'S9', from: [0.2, 0, 0.03], dir: [0, 0.32, 0], color: yellow },
+      { id: 'G9', from: [0, 0, 0.03], dir: [0, -0.36, 0], color: white },
     ],
   }
-  return table[element] ?? []
+  const acc: Record<number, { id: string; from: Vec3; dir: Vec3; color: string }[]> = {
+    1: [{ id: 'a1', from: [0, 0, 0.04], dir: [down[0] * 0.36, down[1] * 0.36, 0], color: green }],
+    2: [
+      { id: 'a1', from: [0, 0, 0.04], dir: [down[0] * 0.34, down[1] * 0.34, 0], color: green },
+      { id: 'e2', from: [0.18, 0.18, 0.04], dir: [0.16, -0.16, 0], color: green },
+    ],
+    3: [{ id: 'e3', from: [0.16, 0.16, 0.04], dir: [0.14, -0.14, 0], color: green }],
+    4: [{ id: 'e4', from: [0.16, 0.16, 0.04], dir: [0.14, -0.14, 0], color: green }],
+    5: [{ id: 'a5', from: [0, 0, 0.04], dir: [0, 0.32, 0], color: green }],
+    6: [{ id: 'e6', from: [0.16, 0.16, 0.04], dir: [-0.14, 0.14, 0], color: green }],
+    7: [{ id: 'e7', from: [0.16, 0.16, 0.04], dir: [0.14, -0.14, 0], color: green }],
+    8: [{ id: 'a8', from: [0, 0, 0.04], dir: [0, 0.32, 0], color: green }],
+    9: [
+      { id: 'a9', from: [0, 0, 0.04], dir: [0, -0.3, 0], color: green },
+      { id: 'e9', from: [0.14, 0.14, 0.04], dir: [-0.12, 0.12, 0], color: green },
+    ],
+  }
+  void BODY_FORCES
+  void BODY_ACCELERATIONS
+  return showAccel ? [...(acc[element] ?? [])] : [...(forces[element] ?? [])]
 }
