@@ -386,9 +386,12 @@ export function relatedTo(isolate: number | null, bodies: number[]): boolean {
   return bodies.includes(isolate)
 }
 
-export function pairRelated(pair: readonly [number, number | 'ceiling'] | null, bodies: number[]): boolean {
+export function pairRelated(
+  pair: readonly [number, number | 'ceiling' | 'ground'] | null,
+  bodies: number[],
+): boolean {
   if (pair == null) return true
-  return bodies.includes(pair[0]) || (pair[1] !== 'ceiling' && bodies.includes(pair[1]))
+  return bodies.includes(pair[0]) || (typeof pair[1] === 'number' && bodies.includes(pair[1]))
 }
 
 export function layoutBounds(layout: DynamicsLayout): { minX: number; maxX: number; minY: number; maxY: number } {

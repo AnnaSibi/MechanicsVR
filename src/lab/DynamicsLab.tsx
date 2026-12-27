@@ -3,13 +3,22 @@
 
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
+import {
+  CanvasTexture,
+  DoubleSide,
+  Group,
+  Quaternion,
+  RepeatWrapping,
+  SRGBColorSpace,
+  Vector3,
+} from 'three'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
 import { BODY_ACCELERATIONS, BODY_FORCES } from './dynamicsCatalog'
+import { constraintById, type ConstraintAnchor } from './dynamicsConstraints'
 import { disk2NormalApplication, disk2NormalDirection } from './dynamicsFbd'
 import { fbdBoardVisible, identifiedOnBody } from './dynamicsForces'
-import { markerOnThread, threadMarkerMotion } from './dynamicsKinematics'
+import { THREAD_STRIPE_PERIOD, threadPatternShift } from './dynamicsKinematics'
 import {
   block1Size,
   computeDynamicsLayout,
@@ -23,12 +32,28 @@ import {
 } from './dynamicsLayout'
 import { DynamicsXrBuilder } from './DynamicsXrBuilder'
 import { equationById } from './dynamicsEquationBuilder'
-import { isolatedElement, useDynamics } from './dynamicsStore'
+import { constraintHighlightPair, isolatedElement, useDynamics } from './dynamicsStore'
 import { useXrImmersed } from './xr'
 import { PHONE_EYE, PHONE_TARGET } from './phoneWindowMath'
 import { WorldLabel } from './WorldLabel'
 
 const BODY_COLOR = ['#f6c453', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fdba74', '#67e8f9', '#f9a8d4', '#a5b4fc']
+
+function constraintByIdFromPair(pair: [number, number | 'ceiling' | 'ground']): number | undefined {
+  if (pair[1] === 'ground' || (pair[0] === 1 && pair[1] === 2) || (pair[0] === 2 && pair[1] === 1)) return 1
+  if (pair[1] === 'ceiling' || (pair[0] === 9 && pair[1] === 9)) return 9
+  const key = [pair[0], pair[1]].sort().join('-')
+  const threads: Record<string, number> = {
+    '2-3': 2,
+    '3-4': 3,
+    '4-5': 4,
+    '4-6': 5,
+    '6-7': 6,
+    '7-8': 7,
+    '7-9': 8,
+  }
+  return threads[key]
+}
 
 function tone(color: string, dimmed: boolean, selected: boolean) {
   return {
@@ -80,12 +105,6 @@ function Pulley({
   const hub = tone('#e2e8f0', dimmed, selected)
   return (
     <group ref={group} rotation={[0, 0, angle]} onClick={(e) => { e.stopPropagation(); onPick() }}>
-      {selected && (
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[radius + 0.035, 0.018, 10, 36]} />
-          <meshStandardMaterial color="#fde68a" emissive="#fde68a" emissiveIntensity={0.9} />
-        </mesh>
-      )}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[radius, radius, 0.055, 32]} />
         <meshStandardMaterial {...outer} />
@@ -99,20 +118,36 @@ function Pulley({
   )
 }
 
+function makeStripeTexture() {
+  const canvas = document.createElement('canvas')
+  canvas.width = 8
+  canvas.height = 64
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    ctx.fillStyle = '#f8fafc'
+    ctx.fillRect(0, 0, 8, 32)
+    ctx.fillStyle = '#f97316'
+    ctx.fillRect(0, 32, 8, 32)
+  }
+  const texture = new CanvasTexture(canvas)
+  texture.wrapS = RepeatWrapping
+  texture.wrapT = RepeatWrapping
+  texture.colorSpace = SRGBColorSpace
+  texture.needsUpdate = true
+  return texture
+}
+
 function Thread({
-  from, to, restFrom, restTo, motion, dimmed, lit, label, showMarker = true,
+  from, to, shift, dimmed, lit, label,
 }: {
   from: Vec3
   to: Vec3
-  restFrom?: Vec3
-  restTo?: Vec3
-  motion?: Vec3
+  shift: number
   dimmed: boolean
   lit: boolean
   label: string
-  showMarker?: boolean
 }) {
-  const marker = useRef<Group | null>(null)
+  const texture = useMemo(() => makeStripeTexture(), [])
   const a = useMemo(() => new Vector3(...from), [from])
   const b = useMemo(() => new Vector3(...to), [to])
   const mid = useMemo(() => a.clone().add(b).multiplyScalar(0.5), [a, b])
@@ -121,29 +156,26 @@ function Thread({
     const direction = b.clone().sub(a).normalize()
     return new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), direction)
   }, [a, b])
-  const markerAt = markerOnThread(restFrom ?? from, restTo ?? to, from, to, motion ?? [0, 0, 0])
+  useLayoutEffect(() => () => texture.dispose(), [texture])
   useFrame(() => {
-    if (!marker.current) return
-    marker.current.position.set(markerAt[0], markerAt[1], markerAt[2])
+    texture.repeat.set(1, Math.max(0.35, len / THREAD_STRIPE_PERIOD))
+    texture.offset.y = -shift / THREAD_STRIPE_PERIOD
+    texture.needsUpdate = true
   })
+  const radius = lit ? 0.018 : 0.013
   return (
     <group>
       <mesh position={mid.toArray()} quaternion={quat}>
-        <cylinderGeometry args={[lit ? 0.016 : 0.011, lit ? 0.016 : 0.011, len, 6]} />
+        <cylinderGeometry args={[radius, radius, Math.max(len, 0.02), 10]} />
         <meshStandardMaterial
-          color={dimmed ? '#334155' : lit ? '#fde68a' : '#f8fafc'}
-          emissive={lit ? '#f59e0b' : '#000000'}
-          emissiveIntensity={lit ? 0.45 : 0}
+          map={texture}
+          color={dimmed ? '#64748b' : '#ffffff'}
+          emissive={lit ? '#fb923c' : '#000000'}
+          emissiveIntensity={lit ? 0.28 : 0}
           transparent
-          opacity={dimmed ? 0.22 : 1}
+          opacity={dimmed ? 0.28 : 1}
         />
       </mesh>
-      {showMarker && (
-        <mesh ref={marker} position={markerAt}>
-          <sphereGeometry args={[0.032, 10, 10]} />
-          <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={dimmed ? 0 : 0.45} transparent opacity={dimmed ? 0.25 : 1} />
-        </mesh>
-      )}
       <WorldLabel position={[mid.x + (label === 'S3' ? -0.28 : 0.12), mid.y + (label === 'S3' ? 0.2 : 0.12), mid.z + 0.1]} fontSize={0.09} color={dimmed ? '#64748b' : '#fde68a'}>
         {label}
       </WorldLabel>
@@ -187,28 +219,41 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const setHighlight = useDynamics((s) => s.setHighlight)
   const travel = useDynamics((s) => s.s)
   const tickMotion = useDynamics((s) => s.tickMotion)
+  const constraintPicks = useDynamics((s) => s.constraintPicks)
+  const lastDiscoveredId = useDynamics((s) => s.lastDiscoveredId)
+  const discoveredConstraints = useDynamics((s) => s.discoveredConstraints)
+  const pickConstraintAnchor = useDynamics((s) => s.pickConstraintAnchor)
   const immersed = useXrImmersed()
   const touch = useSession((s) => s.touch)
   const isolate = isolatedElement(selected, selectionPinned, spec.focus)
   const activeEquationId = useDynamics((s) => s.activeEquationId)
   const activeEquation = equationById(activeEquationId)
   const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : 4)
+  const discoveryPair = stage === 6 ? constraintHighlightPair(constraintPicks, lastDiscoveredId, discoveredConstraints) : null
+  const discovered = constraintById(lastDiscoveredId)
   const equationPair =
     stage === 7
       ? isolate != null && activeEquation?.pair
         ? activeEquation.pair
         : null
-      : spec.pair
-        ? ([spec.pair[0], spec.ceiling ? 'ceiling' : spec.pair[1]] as [number, number | 'ceiling'])
-        : null
+      : stage === 6
+        ? discoveryPair
+        : spec.pair
+          ? ([spec.pair[0], spec.ceiling ? 'ceiling' : spec.pair[1]] as [number, number | 'ceiling'])
+          : null
   const pair = equationPair
-  const activeThread = stage === 7 && isolate != null ? activeEquation?.thread : undefined
+  const sceneIsolate = stage === 6 ? null : isolate
+  const activeThread =
+    stage === 7 && isolate != null
+      ? activeEquation?.thread
+      : stage === 6
+        ? discovered?.thread ?? (discoveryPair ? constraintByIdFromPair(discoveryPair) : undefined)
+        : undefined
   const dimBody = (id: number) => {
     if (pair) return !pairRelated(pair, [id])
-    return isolate != null && isolate !== id
+    return sceneIsolate != null && sceneIsolate !== id
   }
-  const restLayout = useMemo(() => computeDynamicsLayout(params), [params])
-  const showFbd = fbdBoardVisible({ stage, mode: spec.mode, missingVector: spec.missingVector, isolate })
+  const showFbd = fbdBoardVisible({ stage, mode: spec.mode, missingVector: spec.missingVector, isolate: sceneIsolate })
   const showAccel = stage === 2 || spec.mode === 'accel'
   const showIdentifyMarks = spec.task === 'identify'
 
@@ -232,9 +277,18 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const layout = useMemo(() => computeDynamicsLayout(params, { s: travel }), [params, travel])
   const bounds = layoutBounds(layout)
   const pick = (id: number) => {
+    if (stage === 6) {
+      pickConstraintAnchor(id)
+      touch(`body-${id}`)
+      return
+    }
     const next = isolate === id ? null : id
     setSelected(next)
     if (next != null) touch(`body-${next}`)
+  }
+  const pickAnchor = (anchor: ConstraintAnchor) => {
+    if (stage !== 6) return
+    pickConstraintAnchor(anchor)
   }
 
   const incline = layout.incline
@@ -247,26 +301,38 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   return (
     <group>
       <DynamicsCamera showFbd={showFbd} />
-      <mesh position={boardCenter} rotation={[0, 0, -incline.alpha]}>
+      <mesh
+        position={boardCenter}
+        rotation={[0, 0, -incline.alpha]}
+        onClick={(e) => {
+          e.stopPropagation()
+          pickAnchor('ground')
+        }}
+      >
         <boxGeometry args={[incline.length, incline.thickness, 0.62]} />
-        <meshStandardMaterial color="#334155" side={DoubleSide} />
+        <meshStandardMaterial
+          color={constraintPicks.includes('ground') || pair?.[1] === 'ground' ? '#fde68a' : '#334155'}
+          emissive={constraintPicks.includes('ground') || pair?.[1] === 'ground' ? '#f59e0b' : '#000000'}
+          emissiveIntensity={constraintPicks.includes('ground') || pair?.[1] === 'ground' ? 0.35 : 0}
+          side={DoubleSide}
+        />
       </mesh>
       <WorldLabel position={[incline.origin[0] - 0.18, incline.origin[1] + 0.16, 0.22]} fontSize={0.12}>α</WorldLabel>
 
       <mesh position={layout.bodies[1].position} rotation={[0, 0, -incline.alpha]} onClick={(e) => { e.stopPropagation(); pick(1) }}>
         <boxGeometry args={block1Size(layout.radii)} />
-        <meshStandardMaterial {...tone(BODY_COLOR[0], dimBody(1), isolate === 1 || pair?.[0] === 1 || pair?.[1] === 1)} />
+        <meshStandardMaterial {...tone(BODY_COLOR[0], dimBody(1), sceneIsolate === 1 || pair?.[0] === 1 || pair?.[1] === 1 || constraintPicks.includes(1))} />
       </mesh>
       <WorldLabel position={[layout.bodies[1].position[0], layout.bodies[1].position[1] + 0.28, 0.2]} fontSize={0.1}>1</WorldLabel>
 
       <group position={layout.bodies[2].position}>
-        <Pulley radius={layout.radii.r2} inner={layout.radii.r2 * 0.28} color={BODY_COLOR[1]} angle={layout.bodies[2].rotationZ} dimmed={dimBody(2)} selected={isolate === 2 || pair?.[0] === 2 || pair?.[1] === 2} zInner={0.02} onPick={() => pick(2)} />
+        <Pulley radius={layout.radii.r2} inner={layout.radii.r2 * 0.28} color={BODY_COLOR[1]} angle={layout.bodies[2].rotationZ} dimmed={dimBody(2)} selected={sceneIsolate === 2 || pair?.[0] === 2 || pair?.[1] === 2 || constraintPicks.includes(2)} zInner={0.02} onPick={() => pick(2)} />
         <WorldLabel position={[0, layout.radii.r2 + 0.12, 0]} fontSize={0.1}>2</WorldLabel>
       </group>
 
       {([3, 4, 6, 7] as const).map((id) => {
         const body = layout.bodies[id]
-        const lit = isolate === id || pair?.[0] === id || pair?.[1] === id
+        const lit = sceneIsolate === id || pair?.[0] === id || pair?.[1] === id || constraintPicks.includes(id)
         return (
           <group key={id} position={body.position}>
             <Pulley radius={body.radius ?? 0.2} inner={body.inner ?? 0.1} color={BODY_COLOR[id - 1]} angle={body.rotationZ} dimmed={dimBody(id)} selected={lit} zInner={layout.zSmall - layout.zLarge} onPick={() => pick(id)} />
@@ -284,51 +350,52 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
       <mesh position={layout.bodies[5].position} onClick={(e) => { e.stopPropagation(); pick(5) }}>
         <boxGeometry args={massSize()} />
-        <meshStandardMaterial {...tone(BODY_COLOR[4], dimBody(5), isolate === 5 || pair?.[1] === 5)} />
+        <meshStandardMaterial {...tone(BODY_COLOR[4], dimBody(5), sceneIsolate === 5 || pair?.[1] === 5 || constraintPicks.includes(5))} />
       </mesh>
       <WorldLabel position={[layout.bodies[5].position[0], layout.bodies[5].position[1] - 0.24, 0.18]} fontSize={0.1}>5</WorldLabel>
 
       <mesh position={layout.bodies[8].position} onClick={(e) => { e.stopPropagation(); pick(8) }}>
         <boxGeometry args={massSize()} />
-        <meshStandardMaterial {...tone(BODY_COLOR[7], dimBody(8), isolate === 8 || pair?.[1] === 8)} />
+        <meshStandardMaterial {...tone(BODY_COLOR[7], dimBody(8), sceneIsolate === 8 || pair?.[1] === 8 || constraintPicks.includes(8))} />
       </mesh>
       <WorldLabel position={[layout.bodies[8].position[0], layout.bodies[8].position[1] - 0.24, 0.18]} fontSize={0.1}>8</WorldLabel>
 
       <group position={layout.bodies[9].position} onClick={(e) => { e.stopPropagation(); pick(9) }}>
-        {(isolate === 9 || pair?.[0] === 9 || pair?.[1] === 9) && (
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[layout.radii.r9 + 0.03, 0.016, 10, 28]} />
-            <meshStandardMaterial color="#fde68a" emissive="#fde68a" emissiveIntensity={0.9} />
-          </mesh>
-        )}
         <group rotation={[0, 0, layout.bodies[9].rotationZ]}>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[layout.radii.r9, layout.radii.r9, 0.09, 28]} />
-            <meshStandardMaterial {...tone(BODY_COLOR[8], dimBody(9), isolate === 9)} />
+            <meshStandardMaterial {...tone(BODY_COLOR[8], dimBody(9), sceneIsolate === 9 || pair?.[0] === 9 || pair?.[1] === 9 || constraintPicks.includes(9))} />
           </mesh>
           <RotationMarks radius={layout.radii.r9} dimmed={dimBody(9)} faceZ={0.052} />
         </group>
         <WorldLabel position={[0, layout.radii.r9 + 0.12, 0]} fontSize={0.1}>9</WorldLabel>
       </group>
-      <mesh position={layout.ceiling.position}>
+      <mesh
+        position={layout.ceiling.position}
+        onClick={(e) => {
+          e.stopPropagation()
+          pickAnchor('ceiling')
+        }}
+      >
         <boxGeometry args={layout.ceiling.size} />
-        <meshStandardMaterial color={spec.ceiling ? '#fde68a' : '#94a3b8'} emissive={spec.ceiling ? '#f59e0b' : '#000'} emissiveIntensity={spec.ceiling ? 0.4 : 0} />
+        <meshStandardMaterial
+          color={spec.ceiling || constraintPicks.includes('ceiling') || pair?.[1] === 'ceiling' ? '#fde68a' : '#94a3b8'}
+          emissive={spec.ceiling || constraintPicks.includes('ceiling') || pair?.[1] === 'ceiling' ? '#f59e0b' : '#000'}
+          emissiveIntensity={spec.ceiling || constraintPicks.includes('ceiling') || pair?.[1] === 'ceiling' ? 0.4 : 0}
+        />
       </mesh>
 
       {layout.threads.map((thread) => {
         const related = pair
-          ? thread.bodies.some((id) => pairRelated(pair, [id])) || (spec.ceiling && thread.id === 9) || thread.id === activeThread
-          : relatedTo(isolate, thread.bodies)
-        const rest = restLayout.threads.find((item) => item.id === thread.id)
-        const litThread = activeThread != null ? thread.id === activeThread : (isolate != null && related) || (pair != null && related)
+          ? thread.bodies.some((id) => pairRelated(pair, [id])) || ((spec.ceiling || pair?.[1] === 'ceiling') && thread.id === 9) || thread.id === activeThread
+          : relatedTo(sceneIsolate, thread.bodies)
+        const litThread = activeThread != null ? thread.id === activeThread : (sceneIsolate != null && related) || (pair != null && related)
         return (
           <Thread
             key={thread.id}
             from={thread.from}
             to={thread.to}
-            restFrom={rest?.from}
-            restTo={rest?.to}
-            motion={threadMarkerMotion(thread.id, layout.pose, layout.incline.down)}
+            shift={threadPatternShift(thread.id, layout.pose, layout.incline.down, thread.from, thread.to)}
             dimmed={!related}
             lit={litThread || highlight === `S${thread.id}`}
             label={`S${thread.id}`}
@@ -336,20 +403,20 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
         )
       })}
 
-      {showAccel && isolate != null && (
-        <AccelMarks body={isolate} layout={layout} />
+      {showAccel && sceneIsolate != null && (
+        <AccelMarks body={sceneIsolate} layout={layout} />
       )}
-      {showIdentifyMarks && isolate != null && (
-        <IdentifyMarks body={isolate} layout={layout} forces={identifiedOnBody(identifiedForces, isolate)} />
+      {showIdentifyMarks && sceneIsolate != null && (
+        <IdentifyMarks body={sceneIsolate} layout={layout} forces={identifiedOnBody(identifiedForces, sceneIsolate)} />
       )}
-      {showFbd && isolate != null && (
+      {showFbd && sceneIsolate != null && (
         <FbdBoard
-          element={isolate}
+          element={sceneIsolate}
           layout={layout}
           highlight={highlight}
           missing={spec.missingVector}
           showAccel={stage === 4 || stage === 5}
-          approved={Boolean(fbdOk[isolate])}
+          approved={Boolean(fbdOk[sceneIsolate])}
           onPick={(id) => {
             setHighlight(id)
             touch(id)
@@ -358,7 +425,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
       )}
       {spec.mode === 'constraints' && (
         <WorldLabel position={[0.1, bounds.maxY + 0.18, 0]} fontSize={0.1} color="#67e8f9">
-          {pair ? `Para ${pair[0]}–${pair[1] === 'ceiling' ? 'sufit' : pair[1]}` : 'Więzy kinematyczne'}
+          {pair ? `Para ${pair[0]}–${pair[1] === 'ceiling' ? 'sufit' : pair[1] === 'ground' ? 'podłoże' : pair[1]}` : 'Więzy kinematyczne'}
         </WorldLabel>
       )}
       {immersed && <DynamicsXrBuilder spec={spec} />}

@@ -7869,7 +7869,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `6.4.02` | 6.4 Równania brył | Równania walca 2 | goal | `touch-all` | dotknij wszystkie wskazane obiekty (eq-2.1, eq-2.2, eq-2.3) | tak | tak |
 | `6.4.03` | 6.4 Równania brył | Pozostałe równania brył | goal | `touch` | dotknij wskazany obiekt (id: newton-equations-done) | tak | tak |
 | `6.5.01` | 6.5 Równania tarcia | Tarcie klocka i walca | goal | `touch` | dotknij wskazany obiekt (id: friction-equation-done) | tak | tak |
-| `6.6.01` | 6.6 Zliczenie równań więzów | Pary brył | goal | `quiz` | wybierz odpowiedź: ○ 6; ○ 8; ✓ 9; ○ 11 | tak | tak |
+| `6.6.01` | 6.6 Zliczenie równań więzów | Pary brył | goal | `touch` | dotknij wskazany obiekt (id: constraints-discovered) | tak | tak |
 | `6.6.02` | 6.6 Zliczenie równań więzów | Nić S3 | goal | `continue` | przeczytaj i idź dalej | tak | tak |
 | `6.6.03` | 6.6 Zliczenie równań więzów | Nić S6 | goal | `continue` | przeczytaj i idź dalej | tak | tak |
 | `6.6.04` | 6.6 Zliczenie równań więzów | Jojo i sufit | goal | `continue` | przeczytaj i idź dalej | tak | tak |
@@ -8167,8 +8167,8 @@ _Korekta (A / B / C / interakcja):_
 | Lp. | 10 / 18 |
 | Sekcja | 6.6 Zliczenie równań więzów |
 | Tryb | goal |
-| Cel (silnik) | `quiz` |
-| Interakcja | wybierz odpowiedź: ○ 6; ○ 8; ✓ 9; ○ 11 |
+| Cel (silnik) | `touch` |
+| Interakcja | dotknij wskazany obiekt (id: constraints-discovered) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -8177,15 +8177,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Każdy więź łączy dwie części mechanizmu. Policz więzy i wybierz odpowiedź.
+> Każdy więź łączy dwie części mechanizmu. Wskaż pary i typ więzu. Potem policz równania.
 
 **B — student (TTS v4.0)**
 
-> Podświetlamy pary: 1 z 2, 2 z 3, 3 z 4, 4 z 5, 4 z 6, 6 z 7, 7 z 8, 7 z 9 oraz jojo 9 z sufitem. Ile jest równań więzów? Wybierz odpowiedź.
+> Kliknij bryły na scenie albo w panelu, wskaż typ więzu i naciśnij Zatwierdź więz. Przycisk Porusz tę parę pokazuje ruch dwukolorowej nici. Po odkryciu wszystkich sprzężeń wpisz liczbę równań więzów.
 
 **C — student+ (tom)**
 
-> Każda nić i warunek toczenia dają jeden więź kinematyczny. Wybierz odpowiedź.
+> Więź kinematyczny wiąże prędkości sprzężonych części. Odkryj każde sprzężenie, potem podaj liczbę równań bez zgadywania z listy.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8212,7 +8212,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Para 3 i 4 pokazuje nić S3. Kropka na S3 jedzie zgodnie z ruchem nici w obie strony. Naciśnij Dalej.
+> Para 3 i 4 pokazuje nić S3. Dwukolorowy wzór na S3 jedzie zgodnie z ruchem nici w obie strony. Naciśnij Dalej.
 
 **C — student+ (tom)**
 
@@ -8305,7 +8305,7 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Iteruj równania więzów: Więz 1 / 9, potem następne. Przy każdym równaniu scena podświetla parę brył i nić. Zacznij od toczenia walca 2.
+> Iteruj równania więzów: Więz 1 / 9, potem następne. Przy każdym równaniu scena podświetla parę brył i dwukolorową nić. Przycisk Porusz tę parę pokazuje obrót kół i przesuw nici. Zacznij od toczenia walca 2.
 
 **C — student+ (tom)**
 

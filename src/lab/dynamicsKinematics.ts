@@ -157,3 +157,26 @@ export function markerUnclamped(
   const restSpan = sub(restTo, restFrom)
   return add(add(restFrom, scale(restSpan, restU)), motion)
 }
+
+/** Okres dwukolorowego paska nici w metrach: krem + pomarańcz. */
+export const THREAD_STRIPE_PERIOD = 0.08
+
+/**
+ * Przesunięcie wzoru dwukolorowej nici w metrach wzdłuż odcinka `from → to`.
+ * Znak jest zgodny z fizycznym ruchem nici (`s > 0` i `s < 0`); S9 stoi.
+ */
+export function threadPatternShift(
+  threadId: number,
+  pose: OneDofPose,
+  down: Vec3,
+  from: Vec3,
+  to: Vec3,
+): number {
+  if (threadId === 9) return 0
+  const travel = pose.threads[threadId] ?? 0
+  const motion = threadMarkerMotion(threadId, pose, down)
+  const span = sub(to, from)
+  const along = dot(motion, span)
+  if (Math.abs(along) < 1e-12) return 0
+  return (along < 0 ? -1 : 1) * Math.abs(travel)
+}

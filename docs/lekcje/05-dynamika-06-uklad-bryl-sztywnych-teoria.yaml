@@ -277,11 +277,11 @@ kroki:
     section: "6.6 Zliczenie równań więzów"
     title: "Pary brył"
     mode: goal
-    goalLabel: "policz równania więzów"
+    goalLabel: "odkryj więzy kinematyczne"
     narration:
-      A: "Każdy więź łączy dwie części mechanizmu. Policz więzy i wybierz odpowiedź."
-      B: "Podświetlamy pary: 1 z 2, 2 z 3, 3 z 4, 4 z 5, 4 z 6, 6 z 7, 7 z 8, 7 z 9 oraz jojo 9 z sufitem. Ile jest równań więzów? Wybierz odpowiedź."
-      C: "Każda nić i warunek toczenia dają jeden więź kinematyczny. Wybierz odpowiedź."
+      A: "Każdy więź łączy dwie części mechanizmu. Wskaż pary i typ więzu. Potem policz równania."
+      B: "Kliknij bryły na scenie albo w panelu, wskaż typ więzu i naciśnij Zatwierdź więz. Przycisk Porusz tę parę pokazuje ruch dwukolorowej nici. Po odkryciu wszystkich sprzężeń wpisz liczbę równań więzów."
+      C: "Więź kinematyczny wiąże prędkości sprzężonych części. Odkryj każde sprzężenie, potem podaj liczbę równań bez zgadywania z listy."
     scene:
       dim: 3
       axisRange: 4
@@ -298,11 +298,9 @@ kroki:
       dynamicsLab:
         mode: constraints
         stage: 6
-        pair: [1, 2]
     goal:
-      type: quiz
-      options: ["6", "8", "9", "11"]
-      correct: 2
+      type: touch
+      id: "constraints-discovered"
 
   - id: 6.6.02
     section: "6.6 Zliczenie równań więzów"
@@ -311,7 +309,7 @@ kroki:
     goalLabel: "przeczytaj krok i naciśnij Dalej"
     narration:
       A: "Koła 3 i 4 łączy jedna nić. Naciśnij Dalej."
-      B: "Para 3 i 4 pokazuje nić S3. Kropka na S3 jedzie zgodnie z ruchem nici w obie strony. Naciśnij Dalej."
+      B: "Para 3 i 4 pokazuje nić S3. Dwukolorowy wzór na S3 jedzie zgodnie z ruchem nici w obie strony. Naciśnij Dalej."
       C: "Więź nici S3 wiąże obroty małego stopnia 3 i dużego stopnia 4. Naciśnij Dalej."
     scene:
       dim: 3
@@ -399,7 +397,7 @@ kroki:
     goalLabel: "ułóż dziewięć równań więzów"
     narration:
       A: "Ułóż więzy z kafelków. Panel prowadzi po więzach 1 / 9 … 9 / 9."
-      B: "Iteruj równania więzów: Więz 1 / 9, potem następne. Przy każdym równaniu scena podświetla parę brył i nić. Zacznij od toczenia walca 2."
+      B: "Iteruj równania więzów: Więz 1 / 9, potem następne. Przy każdym równaniu scena podświetla parę brył i dwukolorową nić. Przycisk Porusz tę parę pokazuje obrót kół i przesuw nici. Zacznij od toczenia walca 2."
       C: "Więzy mają lewą i prawą stronę tak jak równania sił. Wybór więzu podświetla powiązaną parę oraz nić łączącą."
     scene:
       dim: 3
