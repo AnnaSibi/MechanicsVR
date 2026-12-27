@@ -21,6 +21,7 @@ describe('interaktywne odkrywanie więzów lekcji 6', () => {
     expect(findConstraintForPicks([2, 'ground'])?.kind).toBe('roll')
     expect(findConstraintForPicks([9, 'ceiling'])?.kind).toBe('yoyo')
     expect(findConstraintForPicks([3, 4])?.thread).toBe(3)
+    expect(findConstraintForPicks([1, 8])).toBeNull()
   })
 
   it('odrzuca niesprzężoną parę i zły typ bez podawania gotowej odpowiedzi', () => {

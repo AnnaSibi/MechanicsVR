@@ -13,6 +13,7 @@ import {
   anchorLabel,
   constraintsReady,
   discoveredCount,
+  findConstraintForPicks,
 } from '../lab/dynamicsConstraints'
 import {
   FORCE_COUNT_FIELDS,
@@ -177,7 +178,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const discoveredN = discoveredCount(discoveredConstraints)
   const discoveryDone = allConstraintsDiscovered(discoveredConstraints)
   const canPreviewPair =
-    (stage === 6 && constraintPicks.length === 2) || (stage === 7 && Boolean(open?.pair))
+    (stage === 6 && Boolean(findConstraintForPicks(constraintPicks))) || (stage === 7 && Boolean(open?.pair))
 
   return (
     <div className="mt-2 space-y-2 text-sm text-slate-100">
