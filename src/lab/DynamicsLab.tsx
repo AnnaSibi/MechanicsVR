@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
@@ -23,6 +23,7 @@ import {
 import { DynamicsXrBuilder } from './DynamicsXrBuilder'
 import { isolatedElement, useDynamics } from './dynamicsStore'
 import { useXrImmersed } from './xr'
+import { PHONE_EYE, PHONE_TARGET } from './phoneWindowMath'
 import { WorldLabel } from './WorldLabel'
 
 const BODY_COLOR = ['#f6c453', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fdba74', '#67e8f9', '#f9a8d4', '#a5b4fc']
@@ -226,6 +227,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
   return (
     <group>
+      <DynamicsCamera showFbd={showFbd} />
       <mesh position={boardCenter} rotation={[0, 0, -incline.alpha]}>
         <boxGeometry args={[incline.length, incline.thickness, 0.62]} />
         <meshStandardMaterial color="#334155" side={DoubleSide} />
@@ -348,6 +350,29 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   )
 }
 
+function DynamicsCamera({ showFbd }: { showFbd: boolean }) {
+  const camera = useThree((s) => s.camera)
+  const controls = useThree((s) => s.controls)
+  const immersed = useXrImmersed()
+  useLayoutEffect(() => {
+    if (immersed) return
+    const eye: [number, number, number] = showFbd ? [5.15, 3.55, 7.45] : [5.5, 3.7, 7.6]
+    const target: [number, number, number] = showFbd ? [-0.22, 0.5, 0.04] : [0.1, 0.38, 0]
+    camera.position.set(eye[0], eye[1], eye[2])
+    camera.lookAt(target[0], target[1], target[2])
+    const orbit = controls as { target?: { set: (x: number, y: number, z: number) => void }; update?: () => void } | null
+    orbit?.target?.set(target[0], target[1], target[2])
+    orbit?.update?.()
+    return () => {
+      camera.position.set(PHONE_EYE[3][0], PHONE_EYE[3][1], PHONE_EYE[3][2])
+      camera.lookAt(PHONE_TARGET[0], PHONE_TARGET[1], PHONE_TARGET[2])
+      orbit?.target?.set(0, 0.3, 0)
+      orbit?.update?.()
+    }
+  }, [camera, controls, immersed, showFbd])
+  return null
+}
+
 function FbdBoard({
   element, layout, highlight, missing, showAccel, approved, onPick,
 }: {
@@ -364,7 +389,9 @@ function FbdBoard({
   const dots = fbdDots(element, layout)
   const radius = element === 2 ? 0.28 : element === 9 ? 0.24 : [3, 4, 6, 7].includes(element) ? 0.32 : 0
   return (
-    <group position={origin} scale={1.55}>
+    <group position={origin}>
+      <WorldLabel position={[0, 1.72, 0.2]} fontSize={0.16} color="#e0f2fe">{`FBD Bryła ${element}`}</WorldLabel>
+      <group scale={1.55}>
       <mesh position={[0, 0, -0.04]}>
         <boxGeometry args={[2.15, 2.05, 0.03]} />
         <meshStandardMaterial color={approved ? '#052e1a' : '#0b1220'} transparent opacity={0.82} />
@@ -375,7 +402,6 @@ function FbdBoard({
           <meshStandardMaterial color="#34d399" transparent opacity={0.35} />
         </mesh>
       )}
-      <WorldLabel position={[0, 0.9, 0.16]} fontSize={0.13} color="#e0f2fe">{`FBD Bryła ${element}`}</WorldLabel>
       {approved && (
         <WorldLabel position={[0, 0.74, 0.16]} fontSize={0.1} color="#bbf7d0">
           {showAccel ? 'Poprawne przyspieszenia' : 'Poprawny FBD'}
@@ -403,7 +429,7 @@ function FbdBoard({
         ) : (
           <group key={item.id} onClick={(e) => { e.stopPropagation(); onPick(item.id) }}>
             <ArrowCone from={item.from} dir={item.dir} color={item.color} active={!highlight || highlight === item.id} />
-            <WorldLabel position={[item.from[0] + item.dir[0] * 1.18 + (item.id.startsWith('G') ? -0.12 : 0.04), item.from[1] + item.dir[1] * 1.18, 0.08]} fontSize={0.08} color={item.color}>
+            <WorldLabel position={[item.from[0] + item.dir[0] * 1.18 + (item.id.startsWith('G') ? -0.12 : 0.04), item.from[1] + item.dir[1] * 1.18, 0.08]} fontSize={0.1} color={item.color}>
               {item.id}
             </WorldLabel>
           </group>
@@ -412,6 +438,7 @@ function FbdBoard({
       {element === 2 && !showAccel && (
         <WorldLabel position={[-0.28, -0.18, 0.08]} fontSize={0.06} color="#67e8f9">f</WorldLabel>
       )}
+      </group>
     </group>
   )
 }
