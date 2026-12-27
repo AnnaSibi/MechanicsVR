@@ -7,6 +7,7 @@ import {
   computeDynamicsLayout,
   inclineBasis,
   pointLineDistance,
+  travelRange,
   visualRadii,
   type DynamicsLayout,
   type Vec3,
@@ -38,21 +39,21 @@ function expectTangent(layout: DynamicsLayout, threadId: number, bodyId: number,
   expect(Math.abs(pointLineDistance(center, item.from, item.to) - radius), `S${threadId} vs ${bodyId}`).toBeLessThan(1e-6)
 }
 
-describe('geometria układu 10 brył', () => {
-  it('skaluje wizualne tarcze bloku 7 tak, aby S7 i S8 mogły być pionowe i styczne', () => {
+describe('geometria układu 9 brył', () => {
+  it('nie wymaga już korekty ruchomego bloku', () => {
     const radii = visualRadii(DEFAULT_DYNAMICS_PARAMS)
-    expect(Math.abs(radii.R7 + radii.r7 - 2 * radii.R8)).toBeLessThan(1e-12)
-    expect(radii.r7).toBeGreaterThan(0.08)
-    expect(radii.r7).toBeLessThan(radii.R7)
+    expect(radii.R7).toBe(DEFAULT_DYNAMICS_PARAMS.R7)
+    expect(radii.r7).toBe(DEFAULT_DYNAMICS_PARAMS.r7)
+    expect(radii.r9).toBeGreaterThan(0.08)
   })
 
   for (const deg of ANGLES) {
-    it(`dla α=${deg}° nici S3…S11 są pionowe, a S1 i S2 równoległe do równi`, () => {
+    it(`dla α=${deg}° nici S3…S9 są pionowe, a S1 i S2 równoległe do równi`, () => {
       const params = withAlpha(deg)
       const layout = computeDynamicsLayout(params)
       const { up } = inclineBasis(params.alpha)
 
-      for (let id = 3; id <= 11; id += 1) {
+      for (let id = 3; id <= 9; id += 1) {
         const item = thread(layout, id)
         expect(Math.abs(item.to[0] - item.from[0]), `S${id} Δx`).toBeLessThan(1e-6)
       }
@@ -76,15 +77,11 @@ describe('geometria układu 10 brył', () => {
       expectTangent(layout, 5, 4, r.R4)
       expectTangent(layout, 5, 6, r.R6)
       expectTangent(layout, 6, 6, r.r6)
-      expectTangent(layout, 6, 7, r.r7)
-      expectTangent(layout, 7, 7, r.R7)
-      expectTangent(layout, 7, 8, r.R8)
+      expectTangent(layout, 6, 7, r.R7)
+      expectTangent(layout, 7, 7, r.r7)
       expectTangent(layout, 8, 7, r.r7)
-      expectTangent(layout, 8, 8, r.R8)
-      expectTangent(layout, 9, 8, r.r8)
-      expectTangent(layout, 10, 8, r.r8)
-      expectTangent(layout, 10, 10, r.r10)
-      expectTangent(layout, 11, 10, r.r10)
+      expectTangent(layout, 8, 9, r.r9)
+      expectTangent(layout, 9, 9, r.r9)
     })
   }
 
@@ -103,7 +100,7 @@ describe('geometria układu 10 brył', () => {
 
     expect(Math.abs(pointLineDistance(moved.bodies[3].position, thread(moved, 2).from, thread(moved, 2).to) - r.R3)).toBeLessThan(1e-6)
     expect(Math.abs(cross2(dir(thread(moved, 2).from, thread(moved, 2).to), moved.incline.up))).toBeLessThan(1e-6)
-    for (let id = 3; id <= 11; id += 1) {
+    for (let id = 3; id <= 9; id += 1) {
       const item = thread(moved, id)
       expect(Math.abs(item.to[0] - item.from[0]), `ruch S${id}`).toBeLessThan(1e-6)
     }
@@ -118,11 +115,15 @@ describe('geometria układu 10 brył', () => {
     expect(x(3) + r.r3).toBeCloseTo(x(4) + r.R4, 12)
     expect(x(5)).toBeCloseTo(x(4) - r.r4, 12)
     expect(x(4) - r.R4).toBeCloseTo(x(6) + r.R6, 12)
-    expect(x(6) - r.r6).toBeCloseTo(x(7) + r.r7, 12)
-    expect(x(7) - r.R7).toBeCloseTo(x(8) - r.R8, 12)
-    expect(x(7) + r.r7).toBeCloseTo(x(8) + r.R8, 12)
-    expect(x(9)).toBeCloseTo(x(8) - r.r8, 12)
-    expect(x(8) + r.r8).toBeCloseTo(x(10) - r.r10, 12)
-    expect(layout.ceiling.position[0]).toBeCloseTo(x(10) + r.r10, 12)
+    expect(x(6) - r.r6).toBeCloseTo(x(7) + r.R7, 12)
+    expect(x(8)).toBeCloseTo(x(7) - r.r7, 12)
+    expect(x(7) + r.r7).toBeCloseTo(x(9) - r.r9, 12)
+    expect(layout.ceiling.position[0]).toBeCloseTo(x(9) + r.r9, 12)
+  })
+
+  it('daje wyraźny zakres s w obie strony', () => {
+    const range = travelRange(DEFAULT_DYNAMICS_PARAMS)
+    expect(range.min).toBeLessThanOrEqual(-0.25)
+    expect(range.max).toBeGreaterThanOrEqual(0.25)
   })
 })

@@ -4,9 +4,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   inclineContact,
+  markerOnThread,
   oneDofKinematics,
   rigidVelocity,
   sidePoint,
+  threadMarkerMotion,
   topContact,
   type Vec3,
 } from './dynamicsKinematics'
@@ -36,7 +38,7 @@ function slip(a: Vec3, b: Vec3): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 }
 
-describe('kinematyka 1-DoF układu 10 brył', () => {
+describe('kinematyka 1-DoF układu 9 brył', () => {
   it('wiąże klocek 1 i walec 2 z jedną współrzędną s', () => {
     const radii = visualRadii(DEFAULT_DYNAMICS_PARAMS)
     const pose = oneDofKinematics(0.08, radii)
@@ -44,7 +46,7 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
     expect(pose.s2).toBeCloseTo(0.08, 12)
     expect(pose.phi2).toBeCloseTo(-0.08 / radii.r2, 12)
     expect(pose.threads[2]).toBeCloseTo(0.16, 12)
-    expect(pose.threads[11]).toBe(0)
+    expect(pose.threads[9]).toBe(0)
   })
 
   it('daje zerowy poślizg walca 2: styk z równią stoi, górny punkt S2 jedzie o 2s', () => {
@@ -90,7 +92,7 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
 
       const disk = (id: number, omega: number, radius: number, side: 1 | -1) => {
         const center = layout.bodies[id].position
-        const translating = id === 7 ? ([0, -pose.s7, 0] as Vec3) : id === 10 ? ([0, -pose.s10, 0] as Vec3) : zero
+        const translating = id === 9 ? ([0, -pose.s9, 0] as Vec3) : zero
         return rigidVelocity(translating, omega, sidePoint(center, radius, side), center)
       }
 
@@ -99,10 +101,8 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
       const s5: Vec3 = [0, pose.threads[5], 0]
       const s6: Vec3 = [0, -pose.threads[6], 0]
       const s7: Vec3 = [0, pose.threads[7], 0]
-      const s8: Vec3 = [0, pose.threads[8], 0]
-      const s9: Vec3 = [0, pose.threads[9], 0]
-      const s10: Vec3 = [0, -pose.threads[10], 0]
-      const s11: Vec3 = [0, 0, 0]
+      const s8: Vec3 = [0, -pose.threads[8], 0]
+      const s9: Vec3 = [0, 0, 0]
 
       contacts.push({ id: 'S3–koło 3', slip: slip(disk(3, pose.phi3, r.r3, 1), s3) })
       contacts.push({ id: 'S3–koło 4', slip: slip(disk(4, pose.phi4, r.R4, 1), s3) })
@@ -111,17 +111,13 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
       contacts.push({ id: 'S5–koło 4', slip: slip(disk(4, pose.phi4, r.R4, -1), s5) })
       contacts.push({ id: 'S5–koło 6', slip: slip(disk(6, pose.phi6, r.R6, 1), s5) })
       contacts.push({ id: 'S6–koło 6', slip: slip(disk(6, pose.phi6, r.r6, -1), s6) })
-      contacts.push({ id: 'S6–blok 7', slip: slip(disk(7, pose.phi7, r.r7, 1), s6) })
-      contacts.push({ id: 'S7–blok 7', slip: slip(disk(7, pose.phi7, r.R7, -1), s7) })
-      contacts.push({ id: 'S7–koło 8', slip: slip(disk(8, pose.phi8, r.R8, -1), s7) })
-      contacts.push({ id: 'S8–blok 7', slip: slip(disk(7, pose.phi7, r.r7, 1), s8) })
-      contacts.push({ id: 'S8–koło 8', slip: slip(disk(8, pose.phi8, r.R8, 1), s8) })
-      contacts.push({ id: 'S9–koło 8', slip: slip(disk(8, pose.phi8, r.r8, -1), s9) })
-      contacts.push({ id: 'S9–klocek 9', slip: slip([0, pose.s9, 0], s9) })
-      contacts.push({ id: 'S10–koło 8', slip: slip(disk(8, pose.phi8, r.r8, 1), s10) })
-      contacts.push({ id: 'S10–jojo 10', slip: slip(disk(10, pose.phi10, r.r10, -1), s10) })
-      contacts.push({ id: 'S11–jojo 10', slip: slip(disk(10, pose.phi10, r.r10, 1), s11) })
-      contacts.push({ id: 'S11–sufit', slip: speed(s11) })
+      contacts.push({ id: 'S6–koło 7', slip: slip(disk(7, pose.phi7, r.R7, 1), s6) })
+      contacts.push({ id: 'S7–koło 7', slip: slip(disk(7, pose.phi7, r.r7, -1), s7) })
+      contacts.push({ id: 'S7–klocek 8', slip: slip([0, pose.s8, 0], s7) })
+      contacts.push({ id: 'S8–koło 7', slip: slip(disk(7, pose.phi7, r.r7, 1), s8) })
+      contacts.push({ id: 'S8–jojo 9', slip: slip(disk(9, pose.phi9, r.r9, -1), s8) })
+      contacts.push({ id: 'S9–jojo 9', slip: slip(disk(9, pose.phi9, r.r9, 1), s9) })
+      contacts.push({ id: 'S9–sufit', slip: speed(s9) })
 
       const v1: Vec3 = [down[0], down[1], 0]
       contacts.push({ id: 'S1–klocek 1', slip: slip(v1, v2) })
@@ -135,16 +131,15 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
   it('w całym zakresie [s_min, s_max] nie ma kolizji, a nici zostają styczne', () => {
     const params = DEFAULT_DYNAMICS_PARAMS
     const range = travelRange(params)
-    expect(range.max).toBeGreaterThan(0.04)
-    expect(range.min).toBeLessThan(-0.04)
-    expect(range.max - range.min).toBeGreaterThan(0.1)
+    expect(range.max).toBeGreaterThanOrEqual(0.25)
+    expect(range.min).toBeLessThanOrEqual(-0.25)
 
     const samples = 41
     for (let i = 0; i < samples; i += 1) {
       const s = range.min + ((range.max - range.min) * i) / (samples - 1)
       expect(layoutIsSafe(params, s), `s=${s}`).toBe(true)
       const layout = computeDynamicsLayout(params, { s })
-      for (let id = 3; id <= 11; id += 1) {
+      for (let id = 3; id <= 9; id += 1) {
         const item = thread(layout, id)
         expect(Math.abs(item.to[0] - item.from[0]), `S${id} pion`).toBeLessThan(1e-6)
       }
@@ -158,7 +153,33 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
     expect(layoutIsSafe(params, range.max + 0.02)).toBe(false)
   })
 
-  it('jojo 10 obraca się bez poślizgu po nieruchomej S11, a klocek 1 jedzie dokładnie o s', () => {
+  it('dla każdej nici S1–S8 znacznik przesuwa się z nicią i odwraca kierunek dla s < 0', () => {
+    const params = DEFAULT_DYNAMICS_PARAMS
+    const rest = computeDynamicsLayout(params)
+    const ds = 0.08
+    for (const sign of [1, -1] as const) {
+      const moved = computeDynamicsLayout(params, { s: sign * ds })
+      for (let id = 1; id <= 8; id += 1) {
+        const restThread = thread(rest, id)
+        const movedThread = thread(moved, id)
+        const motion = threadMarkerMotion(id, moved.pose, moved.incline.down)
+        const before = markerOnThread(restThread.from, restThread.to, restThread.from, restThread.to, [0, 0, 0])
+        const after = markerOnThread(restThread.from, restThread.to, movedThread.from, movedThread.to, motion)
+        const delta: Vec3 = [after[0] - before[0], after[1] - before[1], after[2] - before[2]]
+        const expected = Math.hypot(motion[0], motion[1], motion[2])
+        expect(expected, `S${id} ruch nici`).toBeGreaterThan(1e-4)
+        expect(speed(delta), `S${id} przesuw znacznika`).toBeGreaterThan(expected * 0.45)
+        if (id >= 3) expect(speed(delta), `S${id} przesuw znacznika`).toBeCloseTo(expected, 3)
+        const reverse = computeDynamicsLayout(params, { s: -sign * ds })
+        const reverseMotion = threadMarkerMotion(id, reverse.pose, reverse.incline.down)
+        expect(motion[0] * reverseMotion[0] + motion[1] * reverseMotion[1], `S${id} zwrot`).toBeLessThan(0)
+      }
+    }
+    const still = threadMarkerMotion(9, oneDofKinematics(0.08, visualRadii(params)), rest.incline.down)
+    expect(speed(still)).toBe(0)
+  })
+
+  it('jojo 9 obraca się bez poślizgu po nieruchomej S9, a klocek 1 jedzie dokładnie o s', () => {
     const params = DEFAULT_DYNAMICS_PARAMS
     const rest = computeDynamicsLayout(params)
     const moved = computeDynamicsLayout(params, { s: 0.06 })
@@ -170,9 +191,9 @@ describe('kinematyka 1-DoF układu 10 brył', () => {
     ]
     expect(ds1[0]).toBeCloseTo(0.06 * down[0], 8)
     expect(ds1[1]).toBeCloseTo(0.06 * down[1], 8)
-    expect(moved.bodies[10].rotationZ).toBeCloseTo(moved.pose.phi10, 12)
-    expect(Math.abs(moved.pose.phi10)).toBeGreaterThan(0.01)
-    expect(moved.bodies[10].position[1]).toBeLessThan(rest.bodies[10].position[1])
-    expect(moved.pose.threads[11]).toBe(0)
+    expect(moved.bodies[9].rotationZ).toBeCloseTo(moved.pose.phi9, 12)
+    expect(Math.abs(moved.pose.phi9)).toBeGreaterThan(0.01)
+    expect(moved.bodies[9].position[1]).toBeLessThan(rest.bodies[9].position[1])
+    expect(moved.pose.threads[9]).toBe(0)
   })
 })

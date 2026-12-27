@@ -232,10 +232,13 @@ export type SceneSpec = {
   motionLab?: { kind: 'frenet'; playId?: string; resetId?: string }
   plane?: { u: Vec3; w: Vec3; color?: string }
   chips?: { id: string; label: string }[]
-  /** Laboratorium układu 10 brył w lekcji dynamiki. */
+  /** Laboratorium układu 9 brył w lekcji dynamiki. */
   dynamicsLab?: {
-    mode: 'overview' | 'constraints' | 'fbd' | 'lab'
+    mode: 'overview' | 'constraints' | 'fbd' | 'accel' | 'lab' | 'summary'
+    stage?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
     focus?: number
+    pair?: [number, number]
+    ceiling?: boolean
     sliders?: boolean
     missingVector?: string
   }

@@ -15,7 +15,7 @@ import {
   solvedCount,
   termHighlight,
 } from './dynamicsEquationBuilder'
-import { isolatedElement, useDynamics } from './dynamicsStore'
+import { equationKindForStage, isolatedElement, useDynamics } from './dynamicsStore'
 import { FONT } from './font'
 
 function Tile({
@@ -69,7 +69,7 @@ function Tile({
   )
 }
 
-export function DynamicsXrBuilder({ focus }: { focus?: number }) {
+export function DynamicsXrBuilder({ focus, stage }: { focus?: number; stage?: number }) {
   const selected = useDynamics((s) => s.selected)
   const selectionPinned = useDynamics((s) => s.selectionPinned)
   const progress = useDynamics((s) => s.progress)
@@ -86,9 +86,10 @@ export function DynamicsXrBuilder({ focus }: { focus?: number }) {
   const resetBuilder = useDynamics((s) => s.resetBuilder)
   const touch = useSession((s) => s.touch)
   const element = isolatedElement(selected, selectionPinned, focus)
-  const open = element == null ? null : nextOpenEquation(progress, element)
+  const kind = equationKindForStage(stage)
+  const open = element == null ? null : nextOpenEquation(progress, element, kind)
   const palette = open ? shufflePalette(open.palette, open.body * 17 + open.indexOnBody) : []
-  const done = solvedCount(progress)
+  const done = solvedCount(progress, kind)
 
   return (
     <group position={[-1.62, 1.18, -1.28]} rotation={[0, 0.42, 0]}>
@@ -97,9 +98,9 @@ export function DynamicsXrBuilder({ focus }: { focus?: number }) {
         <meshBasicMaterial color="#0b1220" toneMapped={false} />
       </mesh>
       <Text position={[0, 0.7, 0.01]} font={FONT} fontSize={0.038} color="#67e8f9" anchorX="center" anchorY="middle">
-        {`Ułożone równania: ${done} / 35`}
+        {`Ułożone równania: ${done} / 31`}
       </Text>
-      {Array.from({ length: 10 }, (_, i) => i + 1).map((id) => (
+      {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => (
         <Tile
           key={id}
           position={[-0.5 + ((id - 1) % 5) * 0.25, 0.58 - Math.floor((id - 1) / 5) * 0.1, 0]}

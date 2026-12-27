@@ -12,6 +12,7 @@ import {
   type BuilderProgress,
   type CheckResult,
   type DynamicsEquation,
+  type EquationKind,
   type EquationSide,
   type SignedTerm,
   type TermId,
@@ -49,6 +50,8 @@ type DynamicsUi = {
   playing: boolean
   playDir: 1 | -1
   range: TravelRange
+  fbdOk: Record<number, boolean>
+  accelOk: Record<number, boolean>
   setParam: (key: keyof DynamicsParams, value: number) => void
   setTravel: (s: number) => void
   togglePlay: () => void
@@ -59,14 +62,17 @@ type DynamicsUi = {
   setCutMode: (on: boolean) => void
   setDraftSide: (side: 'left' | 'right') => void
   setDraftSign: (sign: 1 | -1) => void
-  addDraftTerm: (id: TermId) => void
+  addDraftTerm: (id: TermId, side?: 'left' | 'right') => void
   removeDraftTerm: (side: 'left' | 'right', index: number) => void
   clearDraft: () => void
-  checkDraft: () => CheckResult | null
+  checkDraft: (kind?: EquationKind) => CheckResult | null
   showHint: () => void
   revealFormula: () => void
   resetEquationProgress: (equationId: string) => void
   resetBuilder: () => void
+  approveFbd: (body: number) => void
+  approveAccel: (body: number) => void
+  syncDraft: (kind?: EquationKind) => void
   reset: () => void
 }
 
@@ -92,9 +98,16 @@ function blankDraft(equation: DynamicsEquation | null): Draft {
   }
 }
 
-function draftFor(progress: BuilderProgress, body: number | null): Draft {
+function draftFor(progress: BuilderProgress, body: number | null, kind?: EquationKind): Draft {
   if (body == null) return blankDraft(null)
-  return blankDraft(nextOpenEquation(progress, body))
+  return blankDraft(nextOpenEquation(progress, body, kind))
+}
+
+export function equationKindForStage(stage?: number): EquationKind | undefined {
+  if (stage === 4) return 'newton'
+  if (stage === 5) return 'friction'
+  if (stage === 7) return 'constraint'
+  return undefined
 }
 
 export const useDynamics = create<DynamicsUi>((set, get) => ({
@@ -110,6 +123,8 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   playing: false,
   playDir: 1,
   range: travelRange(DEFAULT_DYNAMICS_PARAMS),
+  fbdOk: {},
+  accelOk: {},
   setParam: (key, value) => {
     const params = { ...get().params, [key]: value }
     const result = solve(params)
@@ -174,13 +189,15 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   setCutMode: (cutMode) => set({ cutMode, selected: cutMode ? get().selected : null }),
   setDraftSide: (side) => set({ draft: { ...get().draft, side } }),
   setDraftSign: (sign) => set({ draft: { ...get().draft, sign } }),
-  addDraftTerm: (id) => {
+  addDraftTerm: (id, side) => {
     const draft = get().draft
     if (!draft.equationId) return
+    const target = side ?? draft.side
     const term: SignedTerm = { id, sign: id === '0' ? 1 : draft.sign }
     const next = {
       ...draft,
-      [draft.side]: [...draft[draft.side], term],
+      side: target,
+      [target]: [...draft[target], term],
       feedback: null,
     }
     set({ draft: next, highlight: termHighlight(id) })
@@ -194,17 +211,17 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     const current = get().selected != null ? nextOpenEquation(get().progress, get().selected!) : null
     set({ draft: blankDraft(current), highlight: null })
   },
-  checkDraft: () => {
+  checkDraft: (kind) => {
     const { draft, progress, selected } = get()
     if (!draft.equationId || selected == null) return null
-    const equation = nextOpenEquation(progress, selected)
+    const equation = nextOpenEquation(progress, selected, kind)
     if (!equation || equation.id !== draft.equationId) return null
     const result = checkEquation(equation, draft.left, draft.right)
     if (result.ok) {
       const nextProgress = markSolved(progress, equation, draft.left, draft.right)
       set({
         progress: nextProgress,
-        draft: { ...draftFor(nextProgress, selected), feedback: result },
+        draft: { ...draftFor(nextProgress, selected, kind), feedback: result },
       })
     } else {
       set({ draft: { ...draft, failed: true, feedback: result } })
@@ -221,6 +238,13 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     set({ progress, draft: draftFor(progress, get().selected) })
   },
   resetBuilder: () => set({ progress: emptyProgress(), draft: draftFor(emptyProgress(), get().selected), highlight: null }),
+  approveFbd: (body) => set({ fbdOk: { ...get().fbdOk, [body]: true } }),
+  approveAccel: (body) => set({ accelOk: { ...get().accelOk, [body]: true } }),
+  syncDraft: (kind) => {
+    const { progress, selected, draft } = get()
+    const open = selected == null ? null : nextOpenEquation(progress, selected, kind)
+    if ((open?.id ?? null) !== draft.equationId) set({ draft: blankDraft(open) })
+  },
   reset: () =>
     set({
       params: { ...DEFAULT_DYNAMICS_PARAMS },
@@ -235,6 +259,8 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       playing: false,
       playDir: 1,
       range: travelRange(DEFAULT_DYNAMICS_PARAMS),
+      fbdOk: {},
+      accelOk: {},
     }),
 }))
 

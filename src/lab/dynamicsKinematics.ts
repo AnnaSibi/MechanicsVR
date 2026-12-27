@@ -11,16 +11,14 @@ export type OneDofPose = {
   s1: number
   s2: number
   s5: number
-  s7: number
+  s8: number
   s9: number
-  s10: number
   phi2: number
   phi3: number
   phi4: number
   phi6: number
   phi7: number
-  phi8: number
-  phi10: number
+  phi9: number
   threads: Record<number, number>
 }
 
@@ -49,15 +47,12 @@ export function rigidVelocity(centerVel: Vec3, omegaZ: number, point: Vec3, cent
 
 /**
  * Kinematyka układu o jednym stopniu swobody.
- * `s` to przesunięcie klocka 1 w dół równi. Promienie bierzemy z `layout.radii`,
- * żeby wizualne tarcze 7/8/10 spełniały te same więzy bez poślizgu.
+ * `s` to przesunięcie klocka 1 w dół równi.
  *
  * Znaki `phi*` są zgodne z Three.js (`rotation.z` dodatnie przeciwnie do wskazówek).
  */
 export function oneDofKinematics(s: number, radii: VisualRadii): OneDofPose {
-  const {
-    r2, r3, R3, r4, R4, r6, R6, r7, R7, r8, R8, r10,
-  } = radii
+  const { r2, r3, R3, r4, R4, r6, R6, r7, R7, r9 } = radii
 
   const s1 = s
   const s2 = s
@@ -70,28 +65,24 @@ export function oneDofKinematics(s: number, radii: VisualRadii): OneDofPose {
   const sS5 = -phi4 * R4
   const phi6 = sS5 / R6
   const sS6 = phi6 * r6
-  const s7 = (sS6 * (R7 - r7)) / (R7 + r7)
-  const phi7 = (2 * s7) / (r7 - R7)
-  const phi8 = (s7 * (R7 + r7)) / ((r7 - R7) * R8)
-  const s9 = -phi8 * r8
-  const s10 = (-phi8 * r8) / 2
-  const phi10 = s10 / r10
+  const phi7 = -sS6 / R7
+  const s8 = -phi7 * r7
+  const s9 = (-phi7 * r7) / 2
+  const phi9 = s9 / r9
 
   return {
     s,
     s1,
     s2,
     s5,
-    s7,
+    s8,
     s9,
-    s10,
     phi2,
     phi3,
     phi4,
     phi6,
     phi7,
-    phi8,
-    phi10,
+    phi9,
     threads: {
       1: s1,
       2: sS2,
@@ -99,11 +90,9 @@ export function oneDofKinematics(s: number, radii: VisualRadii): OneDofPose {
       4: s5,
       5: sS5,
       6: sS6,
-      7: -s7 - phi7 * R7,
-      8: -s7 + phi7 * r7,
-      9: s9,
-      10: 2 * s10,
-      11: 0,
+      7: s8,
+      8: 2 * s9,
+      9: 0,
     },
   }
 }
@@ -121,16 +110,21 @@ export function sidePoint(center: Vec3, radius: number, side: 1 | -1): Vec3 {
   return [center[0] + side * radius, center[1], center[2]]
 }
 
+/**
+ * Przemieszczenie znacznika nici. Znak pochodzi z fizycznego przesuwu nici,
+ * więc dla `s < 0` kropka jedzie w przeciwną stronę. S9 przy suficie stoi.
+ */
 export function threadMarkerMotion(threadId: number, pose: OneDofPose, down: Vec3): Vec3 {
-  if (threadId === 11) return [0, 0, 0]
+  if (threadId === 9) return [0, 0, 0]
   if (threadId === 1 || threadId === 2) {
     const travel = pose.threads[threadId] ?? 0
     return [travel * down[0], travel * down[1], 0]
   }
+  const travel = pose.threads[threadId] ?? 0
   const signedUp =
-    threadId === 3 || threadId === 6 || threadId === 10
-      ? -Math.abs(pose.threads[threadId] ?? 0)
-      : (pose.threads[threadId] ?? 0)
+    threadId === 3 || threadId === 6 || threadId === 8
+      ? -travel
+      : travel
   return [0, signedUp, 0]
 }
 
@@ -140,7 +134,7 @@ export function markerOnThread(
   from: Vec3,
   to: Vec3,
   motion: Vec3,
-  restU = 0.42,
+  restU = 0.5,
 ): Vec3 {
   const restSpan = sub(restTo, restFrom)
   const restPoint = add(restFrom, scale(restSpan, restU))
@@ -148,6 +142,18 @@ export function markerOnThread(
   const span = sub(to, from)
   const len2 = dot(span, span)
   if (len2 < 1e-12) return from
-  const u = Math.min(1, Math.max(0, dot(sub(target, from), span) / len2))
+  const raw = dot(sub(target, from), span) / len2
+  const pad = 0.06
+  const u = Math.min(1 - pad, Math.max(pad, raw))
   return add(from, scale(span, u))
+}
+
+export function markerUnclamped(
+  restFrom: Vec3,
+  restTo: Vec3,
+  motion: Vec3,
+  restU = 0.5,
+): Vec3 {
+  const restSpan = sub(restTo, restFrom)
+  return add(add(restFrom, scale(restSpan, restU)), motion)
 }
