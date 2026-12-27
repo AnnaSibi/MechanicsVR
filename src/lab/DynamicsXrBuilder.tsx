@@ -24,6 +24,11 @@ import {
   solvedCount,
   termHighlight,
 } from './dynamicsEquationBuilder'
+import {
+  CONSTRAINT_DISCOVERY_COUNT,
+  CONSTRAINT_KIND_OPTIONS,
+  discoveredCount,
+} from './dynamicsConstraints'
 import { equationKindForStage, isolatedElement, useDynamics } from './dynamicsStore'
 import { FONT } from './font'
 
@@ -103,6 +108,14 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
   const revealFormula = useDynamics((s) => s.revealFormula)
   const clearDraft = useDynamics((s) => s.clearDraft)
   const resetBuilder = useDynamics((s) => s.resetBuilder)
+  const constraintPicks = useDynamics((s) => s.constraintPicks)
+  const constraintKind = useDynamics((s) => s.constraintKind)
+  const discoveredConstraints = useDynamics((s) => s.discoveredConstraints)
+  const pickConstraintAnchor = useDynamics((s) => s.pickConstraintAnchor)
+  const setConstraintKind = useDynamics((s) => s.setConstraintKind)
+  const confirmConstraint = useDynamics((s) => s.confirmConstraint)
+  const startPairPreview = useDynamics((s) => s.startPairPreview)
+  const previewing = useDynamics((s) => s.previewing)
   const touch = useSession((s) => s.touch)
   const focus = spec.focus
   const stage = spec.stage
@@ -117,6 +130,8 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
   const identifyDone = allForcesIdentified(identifiedForces)
   const early = (stage ?? 0) <= 3
   const equationStage = stage === 4 || stage === 5 || stage === 7
+  const discoveryStage = stage === 6
+  const discoveredN = discoveredCount(discoveredConstraints)
 
   return (
     <group position={[-1.62, 1.18, -1.28]} rotation={[0, 0.42, 0]}>
@@ -125,23 +140,65 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
         <meshBasicMaterial color="#0b1220" toneMapped={false} />
       </mesh>
       <Text position={[0, 0.7, 0.01]} font={FONT} fontSize={0.038} color="#67e8f9" anchorX="center" anchorY="middle">
-        {early
-          ? spec.task === 'identify'
-            ? `Wskazane siły: ${identifyCount} / ${SYSTEM_FORCE_COUNT}`
-            : spec.task === 'count'
-              ? 'Policz siły i reakcje'
-              : 'Układ dziewięciu brył'
-          : `Ułożone równania: ${done} / 31`}
+        {discoveryStage
+          ? `Odkryte więzy: ${discoveredN} / ${CONSTRAINT_DISCOVERY_COUNT}`
+          : early
+            ? spec.task === 'identify'
+              ? `Wskazane siły: ${identifyCount} / ${SYSTEM_FORCE_COUNT}`
+              : spec.task === 'count'
+                ? 'Policz siły i reakcje'
+                : 'Układ dziewięciu brył'
+            : `Ułożone równania: ${done} / 31`}
       </Text>
-      <Tile
-        position={[-0.44, 0.58, 0]}
-        w={0.3}
-        h={0.08}
-        label="Wszystkie"
-        active={showingAll}
-        onClick={() => showAll()}
-      />
-      {equationStage ? (
+      {!discoveryStage && (
+        <Tile
+          position={[-0.44, 0.58, 0]}
+          w={0.3}
+          h={0.08}
+          label="Wszystkie"
+          active={showingAll}
+          onClick={() => showAll()}
+        />
+      )}
+      {discoveryStage ? (
+        <>
+          {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => (
+            <Tile
+              key={id}
+              position={id <= 5 ? [-0.44 + (id - 1) * 0.2, 0.58, 0] : [-0.44 + (id - 6) * 0.22, 0.48, 0]}
+              w={0.18}
+              h={0.08}
+              label={String(id)}
+              active={constraintPicks.includes(id)}
+              onClick={() => {
+                pickConstraintAnchor(id)
+                touch(`body-${id}`)
+              }}
+            />
+          ))}
+          <Tile position={[-0.28, 0.36, 0]} w={0.32} h={0.07} label="podłoże" active={constraintPicks.includes('ground')} onClick={() => pickConstraintAnchor('ground')} />
+          <Tile position={[0.12, 0.36, 0]} w={0.28} h={0.07} label="sufit" active={constraintPicks.includes('ceiling')} onClick={() => pickConstraintAnchor('ceiling')} />
+          {CONSTRAINT_KIND_OPTIONS.map((option, index) => (
+            <Tile
+              key={option.id}
+              position={[0, 0.24 - index * 0.1, 0]}
+              w={1.05}
+              h={0.08}
+              label={option.label}
+              active={constraintKind === option.id}
+              onClick={() => setConstraintKind(option.id)}
+            />
+          ))}
+          <Tile position={[-0.26, -0.12, 0]} w={0.48} h={0.08} label="Zatwierdź więz" onClick={() => confirmConstraint()} />
+          <Tile
+            position={[0.28, -0.12, 0]}
+            w={0.48}
+            h={0.08}
+            label={previewing ? 'Stop' : 'Porusz parę'}
+            onClick={() => startPairPreview()}
+          />
+        </>
+      ) : equationStage ? (
         <>
           <Tile position={[-0.08, 0.58, 0]} w={0.28} h={0.08} label="← równ." onClick={() => kind && stepEquation(kind, -1)} />
           <Tile position={[0.24, 0.58, 0]} w={0.28} h={0.08} label="równ. →" onClick={() => kind && stepEquation(kind, 1)} />
@@ -248,7 +305,16 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           )}
         </>
       )}
-      {!early && open && (
+      {stage === 7 && (
+        <Tile
+          position={[0, -0.62, 0]}
+          w={0.7}
+          h={0.07}
+          label={previewing ? 'Zatrzymaj podgląd' : 'Porusz tę parę'}
+          onClick={() => startPairPreview()}
+        />
+      )}
+      {!early && !discoveryStage && open && (
         <>
           <Text position={[0, 0.34, 0.01]} font={FONT} fontSize={0.028} color="#e2e8f0" maxWidth={1.08} anchorX="center" anchorY="middle">
             {open.prompt}
@@ -278,27 +344,27 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           {draft.failed && <Tile position={[0.22, -0.66, 0]} w={0.4} h={0.07} label="Pokaż wzór" onClick={revealFormula} />}
         </>
       )}
-      {!early && draft.hint && open && (
+      {!early && !discoveryStage && draft.hint && open && (
         <Text position={[0, -0.56, 0.01]} font={FONT} fontSize={0.024} color="#fde68a" maxWidth={1.08} anchorX="center">
           {open.hint}
         </Text>
       )}
-      {!early && draft.reveal && open && (
+      {!early && !discoveryStage && draft.reveal && open && (
         <Text position={[0, -0.48, 0.01]} font={FONT} fontSize={0.024} color="#e2e8f0" maxWidth={1.08} anchorX="center">
           {canonicalFormula(open)}
         </Text>
       )}
-      {!early && draft.feedback && (
+      {!early && !discoveryStage && draft.feedback && (
         <Text position={[0, 0.42, 0.01]} font={FONT} fontSize={0.024} color={draft.feedback.ok ? '#86efac' : '#fda4af'} maxWidth={1.08} anchorX="center">
           {draft.feedback.message}
         </Text>
       )}
-      {!early && open && progress.solved[open.id] && (
+      {!early && !discoveryStage && open && progress.solved[open.id] && (
         <Text position={[0, 0.2, 0.01]} font={FONT} fontSize={0.03} color="#86efac" maxWidth={1.08} anchorX="center">
           {`${equationCursorLabel(open)} jest ułożone.`}
         </Text>
       )}
-      {!early && <Tile position={[0, -0.72, 0]} w={0.7} h={0.06} label="Wyzeruj postęp" onClick={resetBuilder} />}
+      {!early && !discoveryStage && <Tile position={[0, -0.72, 0]} w={0.7} h={0.06} label="Wyzeruj postęp" onClick={resetBuilder} />}
     </group>
   )
 }

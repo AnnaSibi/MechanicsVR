@@ -4,7 +4,16 @@
 import { useEffect } from 'react'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
-import { BODY_ACCELERATIONS, CONSTRAINT_PAIRS } from '../lab/dynamicsCatalog'
+import { BODY_ACCELERATIONS } from '../lab/dynamicsCatalog'
+import {
+  CONSTRAINT_DISCOVERY_COUNT,
+  CONSTRAINT_KIND_OPTIONS,
+  DISCOVERABLE_CONSTRAINTS,
+  allConstraintsDiscovered,
+  anchorLabel,
+  constraintsReady,
+  discoveredCount,
+} from '../lab/dynamicsConstraints'
 import {
   FORCE_COUNT_FIELDS,
   SYSTEM_FORCE_COUNT,
@@ -106,6 +115,20 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const setTravel = useDynamics((s) => s.setTravel)
   const togglePlay = useDynamics((s) => s.togglePlay)
   const range = useDynamics((s) => s.range)
+  const constraintPicks = useDynamics((s) => s.constraintPicks)
+  const constraintKind = useDynamics((s) => s.constraintKind)
+  const discoveredConstraints = useDynamics((s) => s.discoveredConstraints)
+  const constraintHint = useDynamics((s) => s.constraintHint)
+  const constraintCountGuess = useDynamics((s) => s.constraintCountGuess)
+  const constraintCountCheck = useDynamics((s) => s.constraintCountCheck)
+  const constraintCountOk = useDynamics((s) => s.constraintCountOk)
+  const previewing = useDynamics((s) => s.previewing)
+  const pickConstraintAnchor = useDynamics((s) => s.pickConstraintAnchor)
+  const setConstraintKind = useDynamics((s) => s.setConstraintKind)
+  const confirmConstraint = useDynamics((s) => s.confirmConstraint)
+  const setConstraintCountGuess = useDynamics((s) => s.setConstraintCountGuess)
+  const submitConstraintCount = useDynamics((s) => s.submitConstraintCount)
+  const startPairPreview = useDynamics((s) => s.startPairPreview)
   const touch = useSession((s) => s.touch)
   const element = isolatedElement(selected, selectionPinned, spec.focus)
   const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : spec.mode === 'lab' ? 8 : 4)
@@ -135,6 +158,9 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
     if (solvedCount(progress, 'friction') === FRICTION_EQUATION_COUNT) touch('friction-equation-done')
     if (solvedCount(progress, 'constraint') === CONSTRAINT_EQUATION_COUNT) touch('constraint-equations-done')
   }, [progress, touch])
+  useEffect(() => {
+    if (stage === 6 && constraintsReady(discoveredConstraints, constraintCountOk)) touch('constraints-discovered')
+  }, [stage, discoveredConstraints, constraintCountOk, touch])
   const q = result.solution
   const done = solvedCount(progress, kind)
   const total = kind === 'newton' ? NEWTON_EQUATION_COUNT : kind === 'friction' ? FRICTION_EQUATION_COUNT : kind === 'constraint' ? CONSTRAINT_EQUATION_COUNT : 31
@@ -148,6 +174,10 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const showingAll = element == null
   const atFirst = !open || open.indexInKind <= 1
   const atLast = !open || open.indexInKind >= total
+  const discoveredN = discoveredCount(discoveredConstraints)
+  const discoveryDone = allConstraintsDiscovered(discoveredConstraints)
+  const canPreviewPair =
+    (stage === 6 && constraintPicks.length === 2) || (stage === 7 && Boolean(open?.pair))
 
   return (
     <div className="mt-2 space-y-2 text-sm text-slate-100">
@@ -212,6 +242,16 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
             </button>
           </div>
           {open && <p className="text-xs font-semibold text-cyan-50">{equationCursorLabel(open)}</p>}
+          {stage === 7 && (
+            <button
+              type="button"
+              disabled={!canPreviewPair}
+              className="min-h-9 rounded-lg border border-amber-200/40 bg-amber-300/15 px-3 text-xs font-semibold text-amber-50 disabled:opacity-40"
+              onClick={() => startPairPreview()}
+            >
+              {previewing ? 'Zatrzymaj podgląd' : 'Porusz tę parę'}
+            </button>
+          )}
           <div className="flex flex-wrap gap-1">
             {kindEquations.map((equation) => {
               const solved = Boolean(progress.solved[equation.id])
@@ -237,6 +277,42 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
               )
             })}
           </div>
+        </div>
+      ) : stage === 6 ? (
+        <div className="flex flex-wrap gap-1">
+          {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={constraintPicks.includes(id)}
+              onClick={() => {
+                pickConstraintAnchor(id)
+                touch(`body-${id}`)
+              }}
+              className={`min-w-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
+                constraintPicks.includes(id)
+                  ? 'border-amber-300 bg-amber-300 text-slate-950 shadow-[0_0_14px_rgba(252,211,77,0.85)]'
+                  : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
+              }`}
+            >
+              {id}
+            </button>
+          ))}
+          {(['ground', 'ceiling'] as const).map((anchor) => (
+            <button
+              key={anchor}
+              type="button"
+              aria-pressed={constraintPicks.includes(anchor)}
+              onClick={() => pickConstraintAnchor(anchor)}
+              className={`rounded-md border px-2 py-1 text-xs font-semibold transition ${
+                constraintPicks.includes(anchor)
+                  ? 'border-amber-300 bg-amber-300 text-slate-950'
+                  : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
+              }`}
+            >
+              {anchorLabel(anchor)}
+            </button>
+          ))}
         </div>
       ) : (
         <div className="flex flex-wrap gap-1">
@@ -420,12 +496,94 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
       )}
 
       {stage === 6 && (
-        <div className="space-y-1 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
-          <p>Więzy łączą po dwie bryły. Na scenie podświetlamy właśnie tę parę.</p>
-          {CONSTRAINT_PAIRS.map((pair) => (
-            <p key={pair.label}>{pair.label}</p>
-          ))}
-          <p>Razem {CONSTRAINT_EQUATION_TOTAL} równań więzów.</p>
+        <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
+          <p>Odkryte więzy: {discoveredN} / {CONSTRAINT_DISCOVERY_COUNT}</p>
+          <p>Kliknij bryły na scenie albo w panelu. Dla toczenia walca 2 możesz wskazać walec i podłoże, dla joja 9 — jojo i sufit. Potem wybierz typ więzu i zatwierdź.</p>
+          <p>
+            Wybrane:{' '}
+            {constraintPicks.length
+              ? constraintPicks.map((item) => anchorLabel(item)).join(' · ')
+              : 'nic'}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {CONSTRAINT_KIND_OPTIONS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={constraintKind === option.id}
+                onClick={() => setConstraintKind(option.id)}
+                className={`min-h-9 rounded-lg border px-2.5 py-1 text-xs ${
+                  constraintKind === option.id
+                    ? 'border-cyan-300 bg-cyan-300 text-slate-950'
+                    : 'border-white/20 bg-white/10 text-slate-50'
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="min-h-9 rounded-lg bg-cyan-300 px-3 text-xs font-semibold text-slate-950"
+              onClick={() => {
+                const result = confirmConstraint()
+                if (result.ok && result.constraint) touch(result.constraint.id)
+              }}
+            >
+              Zatwierdź więz
+            </button>
+            <button
+              type="button"
+              disabled={!canPreviewPair}
+              className="min-h-9 rounded-lg border border-amber-200/40 bg-amber-300/15 px-3 text-xs font-semibold text-amber-50 disabled:opacity-40"
+              onClick={() => startPairPreview()}
+            >
+              {previewing ? 'Zatrzymaj podgląd' : 'Porusz tę parę'}
+            </button>
+          </div>
+          {constraintHint && (
+            <p className={constraintHint.startsWith('Więz odkryty') ? 'text-emerald-200' : 'text-amber-100'}>{constraintHint}</p>
+          )}
+          <div className="space-y-0.5">
+            {DISCOVERABLE_CONSTRAINTS.map((item, index) => (
+              <p key={item.id} className={discoveredConstraints[item.id] ? 'text-emerald-200' : 'text-slate-400'}>
+                {discoveredConstraints[item.id] ? '✓' : '○'} Więz {index + 1}
+                {discoveredConstraints[item.id] ? ` · ${item.label}` : ''}
+              </p>
+            ))}
+          </div>
+          {discoveryDone && (
+            <div className="space-y-1">
+              <p>Wszystkie sprzężenia są odkryte. Ile jest równań więzów?</p>
+              <input
+                type="number"
+                min={0}
+                max={20}
+                inputMode="numeric"
+                value={constraintCountGuess ?? ''}
+                onChange={(e) => {
+                  const raw = e.target.value
+                  setConstraintCountGuess(raw === '' ? null : Number(raw))
+                }}
+                className="w-full rounded-md border border-white/15 bg-slate-950/60 px-2 py-1 text-sm text-white"
+                aria-label="Liczba równań więzów"
+              />
+              <button
+                type="button"
+                className="min-h-9 rounded-lg bg-cyan-300 px-3 text-xs font-semibold text-slate-950"
+                onClick={() => {
+                  const result = submitConstraintCount()
+                  if (result.ok) touch('constraints-discovered')
+                }}
+              >
+                Sprawdź
+              </button>
+              {constraintCountCheck && (
+                <p className={constraintCountCheck.ok ? 'text-emerald-200' : 'text-rose-200'}>{constraintCountCheck.message}</p>
+              )}
+            </div>
+          )}
         </div>
       )}
 

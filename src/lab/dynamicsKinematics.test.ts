@@ -9,6 +9,7 @@ import {
   rigidVelocity,
   sidePoint,
   threadMarkerMotion,
+  threadPatternShift,
   topContact,
   type Vec3,
 } from './dynamicsKinematics'
@@ -177,6 +178,30 @@ describe('kinematyka 1-DoF układu 9 brył', () => {
     }
     const still = threadMarkerMotion(9, oneDofKinematics(0.08, visualRadii(params)), rest.incline.down)
     expect(speed(still)).toBe(0)
+  })
+
+  it('przesunięcie wzoru dwukolorowej nici zgadza się ze znakiem ruchu i jest antysymetryczne', () => {
+    const params = DEFAULT_DYNAMICS_PARAMS
+    const rest = computeDynamicsLayout(params)
+    const ds = 0.08
+    for (const sign of [1, -1] as const) {
+      const moved = computeDynamicsLayout(params, { s: sign * ds })
+      const reverse = computeDynamicsLayout(params, { s: -sign * ds })
+      for (let id = 1; id <= 8; id += 1) {
+        const restThread = thread(rest, id)
+        const shift = threadPatternShift(id, moved.pose, moved.incline.down, restThread.from, restThread.to)
+        const reverseShift = threadPatternShift(id, reverse.pose, reverse.incline.down, restThread.from, restThread.to)
+        const travel = Math.abs(moved.pose.threads[id] ?? 0)
+        expect(Math.abs(shift), `S${id} wzór`).toBeGreaterThan(1e-4)
+        expect(Math.abs(shift), `S${id} metry`).toBeCloseTo(travel, 6)
+        expect(shift * reverseShift, `S${id} antysymetria`).toBeLessThan(0)
+        expect(shift + reverseShift, `S${id} suma`).toBeCloseTo(0, 9)
+      }
+    }
+    const still = threadPatternShift(9, oneDofKinematics(0.08, visualRadii(params)), rest.incline.down, thread(rest, 9).from, thread(rest, 9).to)
+    expect(still).toBe(0)
+    const stillNeg = threadPatternShift(9, oneDofKinematics(-0.08, visualRadii(params)), rest.incline.down, thread(rest, 9).from, thread(rest, 9).to)
+    expect(stillNeg).toBe(0)
   })
 
   it('jojo 9 obraca się bez poślizgu po nieruchomej S9, a klocek 1 jedzie dokładnie o s', () => {

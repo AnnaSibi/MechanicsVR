@@ -95,6 +95,19 @@ describe('moduł 6, ścieżka B', () => {
     expect(constraints?.goal).toEqual({ type: 'touch', id: 'constraint-equations-done' })
     expect(`${first?.narration.B}`).toMatch(/1 \/ 21/)
     expect(`${constraints?.narration.B}`).toMatch(/1 \/ 9/)
+    expect(`${constraints?.narration.B}`).toMatch(/Porusz tę parę/)
     expect(`${cylinder?.narration.B}`).toMatch(/f N2/)
+  })
+
+  it('na etapie 6 wymaga odkrycia więzów bez listy par i bez kulek na niciach', () => {
+    const count = steps.find((step) => step.id === '6.6.01')
+    const s3 = steps.find((step) => step.id === '6.6.02')
+    expect(count?.goal).toEqual({ type: 'touch', id: 'constraints-discovered' })
+    expect(count?.scene.dynamicsLab?.pair).toBeUndefined()
+    const blob = `${count?.narration.A}\n${count?.narration.B}\n${count?.narration.C}`
+    expect(blob).toMatch(/Zatwierdź więz/)
+    expect(blob).not.toMatch(/1 z 2, 2 z 3/)
+    expect(`${s3?.narration.B}`).toMatch(/Dwukolorowy wzór/)
+    expect(`${s3?.narration.B}`).not.toMatch(/Kropka/)
   })
 })

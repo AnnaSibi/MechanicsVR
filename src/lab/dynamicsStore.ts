@@ -38,6 +38,16 @@ import {
   type DynamicsParams,
   type DynamicsResult,
 } from './dynamicsSystem'
+import {
+  DISCOVERABLE_CONSTRAINTS,
+  checkConstraintCount,
+  checkConstraintGuess,
+  pairFromPicks,
+  type ConstraintAnchor,
+  type ConstraintCheck,
+  type ConstraintCountCheck,
+  type ConstraintKind,
+} from './dynamicsConstraints'
 
 type Draft = {
   equationId: string | null
@@ -72,6 +82,17 @@ type DynamicsUi = {
   forceCountsOk: boolean
   identifiedForces: Record<string, boolean>
   identifyHint: string | null
+  constraintPicks: ConstraintAnchor[]
+  constraintKind: ConstraintKind | null
+  discoveredConstraints: Record<string, boolean>
+  constraintHint: string | null
+  lastDiscoveredId: string | null
+  constraintCountGuess: number | null
+  constraintCountCheck: ConstraintCountCheck | null
+  constraintCountOk: boolean
+  previewing: boolean
+  previewT: number
+  previewBase: number
   setParam: (key: keyof DynamicsParams, value: number) => void
   setTravel: (s: number) => void
   togglePlay: () => void
@@ -100,6 +121,12 @@ type DynamicsUi = {
   setActiveEquation: (id: string | null) => void
   stepEquation: (kind: EquationKind, dir: -1 | 1) => void
   beginEquationStage: (kind: EquationKind) => void
+  pickConstraintAnchor: (anchor: ConstraintAnchor) => void
+  setConstraintKind: (kind: ConstraintKind | null) => void
+  confirmConstraint: () => ConstraintCheck
+  setConstraintCountGuess: (value: number | null) => void
+  submitConstraintCount: () => ConstraintCountCheck
+  startPairPreview: () => void
   reset: () => void
 }
 
@@ -173,6 +200,17 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   forceCountsOk: false,
   identifiedForces: {},
   identifyHint: null,
+  constraintPicks: [],
+  constraintKind: null,
+  discoveredConstraints: {},
+  constraintHint: null,
+  lastDiscoveredId: null,
+  constraintCountGuess: null,
+  constraintCountCheck: null,
+  constraintCountOk: false,
+  previewing: false,
+  previewT: 0,
+  previewBase: 0,
   setParam: (key, value) => {
     const params = { ...get().params, [key]: value }
     const result = solve(params)
@@ -183,7 +221,7 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   },
   setTravel: (value) => {
     const s = clampToRange(get().range, value)
-    set({ s, playing: false })
+    set({ s, playing: false, previewing: false, previewT: 0 })
   },
   togglePlay: () => {
     const { playing, result, s, range } = get()
@@ -199,6 +237,19 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     set({ playing: true, playDir })
   },
   tickMotion: (dt) => {
+    const preview = get()
+    if (preview.previewing) {
+      const duration = 2.4
+      const amp = Math.min(0.09, Math.max(0.04, (preview.range.max - preview.range.min) * 0.16))
+      const t = preview.previewT + dt
+      if (t >= duration) {
+        set({ previewing: false, previewT: 0, s: preview.previewBase, playing: false })
+        return
+      }
+      const wave = Math.sin((t / duration) * Math.PI * 2)
+      set({ previewT: t, s: clampToRange(preview.range, preview.previewBase + amp * wave), playing: false })
+      return
+    }
     const { playing, result, s, playDir, range } = get()
     if (!playing) return
     if (result.status !== 'moving') {
@@ -376,6 +427,54 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     }
     set(applyEquation(firstUnsolvedOfKind(progress, kind)))
   },
+  pickConstraintAnchor: (anchor) => {
+    const picks = get().constraintPicks
+    if (picks.includes(anchor)) {
+      set({
+        constraintPicks: picks.filter((item) => item !== anchor),
+        constraintHint: null,
+      })
+      return
+    }
+    const next = picks.length >= 2 ? [anchor] : [...picks, anchor]
+    set({ constraintPicks: next, constraintHint: null })
+  },
+  setConstraintKind: (constraintKind) => set({ constraintKind, constraintHint: null }),
+  confirmConstraint: () => {
+    const { constraintPicks, constraintKind, discoveredConstraints } = get()
+    const result = checkConstraintGuess(constraintPicks, constraintKind, discoveredConstraints)
+    if (!result.ok || !result.constraint) {
+      set({ constraintHint: result.message })
+      return result
+    }
+    const discoveredConstraintsNext = { ...discoveredConstraints, [result.constraint.id]: true }
+    set({
+      discoveredConstraints: discoveredConstraintsNext,
+      lastDiscoveredId: result.constraint.id,
+      constraintHint: result.message,
+      constraintPicks: [result.constraint.a, result.constraint.b],
+      constraintKind: result.constraint.kind,
+    })
+    return result
+  },
+  setConstraintCountGuess: (constraintCountGuess) =>
+    set({ constraintCountGuess, constraintCountCheck: null }),
+  submitConstraintCount: () => {
+    const result = checkConstraintCount(get().constraintCountGuess)
+    set({
+      constraintCountCheck: result,
+      constraintCountOk: result.ok || get().constraintCountOk,
+    })
+    return result
+  },
+  startPairPreview: () => {
+    const { s, previewing } = get()
+    if (previewing) {
+      set({ previewing: false, previewT: 0, s: get().previewBase, playing: false })
+      return
+    }
+    set({ previewing: true, previewT: 0, previewBase: s, playing: false })
+  },
   reset: () =>
     set({
       params: { ...DEFAULT_DYNAMICS_PARAMS },
@@ -398,8 +497,33 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       forceCountsOk: false,
       identifiedForces: {},
       identifyHint: null,
+      constraintPicks: [],
+      constraintKind: null,
+      discoveredConstraints: {},
+      constraintHint: null,
+      lastDiscoveredId: null,
+      constraintCountGuess: null,
+      constraintCountCheck: null,
+      constraintCountOk: false,
+      previewing: false,
+      previewT: 0,
+      previewBase: 0,
     }),
 }))
+
+export function constraintHighlightPair(
+  picks: ConstraintAnchor[],
+  lastDiscoveredId: string | null,
+  discovered: Record<string, boolean>,
+): [number, number | 'ceiling' | 'ground'] | null {
+  const fromPicks = pairFromPicks(picks)
+  if (fromPicks) return fromPicks
+  if (lastDiscoveredId && discovered[lastDiscoveredId]) {
+    const found = DISCOVERABLE_CONSTRAINTS.find((item) => item.id === lastDiscoveredId)
+    return found?.pair ?? null
+  }
+  return null
+}
 
 export function isolatedElement(
   selected: number | null,
