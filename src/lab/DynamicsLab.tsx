@@ -7,6 +7,7 @@ import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
 import { BODY_ACCELERATIONS, BODY_FORCES } from './dynamicsCatalog'
+import { fbdBoardVisible, identifiedOnBody } from './dynamicsForces'
 import { markerOnThread, threadMarkerMotion } from './dynamicsKinematics'
 import {
   block1Size,
@@ -176,7 +177,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const selectionPinned = useDynamics((s) => s.selectionPinned)
   const highlight = useDynamics((s) => s.highlight)
   const fbdOk = useDynamics((s) => s.fbdOk)
-  const accelOk = useDynamics((s) => s.accelOk)
+  const identifiedForces = useDynamics((s) => s.identifiedForces)
   const setSelected = useDynamics((s) => s.setSelected)
   const resetSelection = useDynamics((s) => s.resetSelection)
   const setHighlight = useDynamics((s) => s.setHighlight)
@@ -192,8 +193,9 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   }
   const restLayout = useMemo(() => computeDynamicsLayout(params), [params])
   const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : 4)
-  const showFbd = isolate != null && (stage <= 2 || spec.mode === 'fbd' || spec.mode === 'accel' || Boolean(spec.missingVector))
+  const showFbd = fbdBoardVisible({ stage, mode: spec.mode, missingVector: spec.missingVector, isolate })
   const showAccel = stage === 2 || spec.mode === 'accel'
+  const showIdentifyMarks = spec.task === 'identify'
 
   useEffect(() => {
     resetSelection()
@@ -201,7 +203,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
       setSelected(spec.focus)
       touch(`body-${spec.focus}`)
     }
-  }, [spec.mode, spec.focus, spec.stage, resetSelection, setSelected, touch])
+  }, [spec.mode, spec.focus, spec.stage, spec.task, resetSelection, setSelected, touch])
 
   useFrame((_, dt) => {
     tickMotion(dt)
@@ -312,14 +314,20 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
         )
       })}
 
+      {showAccel && isolate != null && (
+        <AccelMarks body={isolate} layout={layout} />
+      )}
+      {showIdentifyMarks && isolate != null && (
+        <IdentifyMarks body={isolate} layout={layout} forces={identifiedOnBody(identifiedForces, isolate)} />
+      )}
       {showFbd && isolate != null && (
         <FbdBoard
           element={isolate}
           layout={layout}
           highlight={highlight}
           missing={spec.missingVector}
-          showAccel={showAccel}
-          approved={showAccel ? Boolean(accelOk[isolate]) : Boolean(fbdOk[isolate])}
+          showAccel={false}
+          approved={Boolean(fbdOk[isolate])}
           onPick={(id) => {
             setHighlight(id)
             touch(id)
@@ -331,7 +339,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
           {pair ? `Para ${pair[0]}–${pair[1] === 'ceiling' ? 'sufit' : pair[1]}` : 'Więzy kinematyczne'}
         </WorldLabel>
       )}
-      {immersed && <DynamicsXrBuilder focus={spec.focus} stage={spec.stage} />}
+      {immersed && <DynamicsXrBuilder spec={spec} />}
       <mesh position={[0, bounds.minY - 0.12, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[3.8, 32]} />
         <meshStandardMaterial color="#0b1220" transparent opacity={0.35} />
@@ -405,6 +413,51 @@ function FbdBoard({
         <WorldLabel position={[-0.28, -0.18, 0.08]} fontSize={0.06} color="#67e8f9">f</WorldLabel>
       )}
     </group>
+  )
+}
+
+function AccelMarks({ body, layout }: { body: number; layout: DynamicsLayout }) {
+  const origin = layout.bodies[body].position
+  const down = layout.incline.down
+  const marks: { id: string; dir: Vec3 }[] =
+    body === 1
+      ? [{ id: 'a1', dir: [down[0] * 0.42, down[1] * 0.42, 0] }]
+      : body === 2
+        ? [
+            { id: 'a1', dir: [down[0] * 0.4, down[1] * 0.4, 0] },
+            { id: 'ε2', dir: [0.22, -0.18, 0] },
+          ]
+        : body === 5
+          ? [{ id: 'a5', dir: [0, 0.38, 0] }]
+          : body === 8
+            ? [{ id: 'a8', dir: [0, 0.38, 0] }]
+            : body === 9
+              ? [
+                  { id: 'a9', dir: [0, -0.36, 0] },
+                  { id: 'ε9', dir: [-0.2, 0.16, 0] },
+                ]
+              : [{ id: `ε${body}`, dir: [0.22, -0.18, 0] }]
+  return (
+    <group position={origin}>
+      {marks.map((mark) => (
+        <group key={mark.id}>
+          <ArrowCone from={[0, 0, 0.08]} dir={mark.dir} color="#4ade80" active />
+          <WorldLabel position={[mark.dir[0] * 1.15, mark.dir[1] * 1.15, 0.16]} fontSize={0.07} color="#86efac">
+            {mark.id}
+          </WorldLabel>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+function IdentifyMarks({ body, layout, forces }: { body: number; layout: DynamicsLayout; forces: string[] }) {
+  if (!forces.length) return null
+  const origin = layout.bodies[body].position
+  return (
+    <WorldLabel position={[origin[0], origin[1] + 0.42, 0.22]} fontSize={0.07} color="#fde68a">
+      {forces.join(' ')}
+    </WorldLabel>
   )
 }
 

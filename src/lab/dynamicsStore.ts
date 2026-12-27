@@ -19,6 +19,16 @@ import {
 } from './dynamicsEquationBuilder'
 import { travelRange, type TravelRange } from './dynamicsLayout'
 import {
+  EMPTY_FORCE_COUNTS,
+  allForcesIdentified,
+  checkForceCounts,
+  forceInstanceId,
+  isForceOnBody,
+  type ForceCountCheck,
+  type ForceCountGuess,
+  type ForceCountKey,
+} from './dynamicsForces'
+import {
   DEFAULT_DYNAMICS_PARAMS,
   solveDynamics,
   type DynamicsParams,
@@ -52,12 +62,18 @@ type DynamicsUi = {
   range: TravelRange
   fbdOk: Record<number, boolean>
   accelOk: Record<number, boolean>
+  forceCounts: ForceCountGuess
+  forceCountCheck: ForceCountCheck | null
+  forceCountsOk: boolean
+  identifiedForces: Record<string, boolean>
+  identifyHint: string | null
   setParam: (key: keyof DynamicsParams, value: number) => void
   setTravel: (s: number) => void
   togglePlay: () => void
   tickMotion: (dt: number) => void
   setSelected: (id: number | null) => void
   resetSelection: () => void
+  showAll: () => void
   setHighlight: (id: string | null) => void
   setCutMode: (on: boolean) => void
   setDraftSide: (side: 'left' | 'right') => void
@@ -72,6 +88,9 @@ type DynamicsUi = {
   resetBuilder: () => void
   approveFbd: (body: number) => void
   approveAccel: (body: number) => void
+  setForceCount: (key: ForceCountKey, value: number | null) => void
+  submitForceCounts: () => ForceCountCheck
+  identifyForce: (body: number, force: string) => 'ok' | 'wrong' | 'repeat'
   syncDraft: (kind?: EquationKind) => void
   reset: () => void
 }
@@ -125,6 +144,11 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   range: travelRange(DEFAULT_DYNAMICS_PARAMS),
   fbdOk: {},
   accelOk: {},
+  forceCounts: { ...EMPTY_FORCE_COUNTS },
+  forceCountCheck: null,
+  forceCountsOk: false,
+  identifiedForces: {},
+  identifyHint: null,
   setParam: (key, value) => {
     const params = { ...get().params, [key]: value }
     const result = solve(params)
@@ -185,6 +209,15 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       highlight: null,
       draft: blankDraft(null),
     }),
+  showAll: () =>
+    set({
+      selected: null,
+      selectionPinned: true,
+      cutMode: false,
+      highlight: null,
+      identifyHint: null,
+      draft: blankDraft(null),
+    }),
   setHighlight: (highlight) => set({ highlight }),
   setCutMode: (cutMode) => set({ cutMode, selected: cutMode ? get().selected : null }),
   setDraftSide: (side) => set({ draft: { ...get().draft, side } }),
@@ -240,6 +273,35 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   resetBuilder: () => set({ progress: emptyProgress(), draft: draftFor(emptyProgress(), get().selected), highlight: null }),
   approveFbd: (body) => set({ fbdOk: { ...get().fbdOk, [body]: true } }),
   approveAccel: (body) => set({ accelOk: { ...get().accelOk, [body]: true } }),
+  setForceCount: (key, value) =>
+    set({
+      forceCounts: { ...get().forceCounts, [key]: value },
+      forceCountCheck: null,
+    }),
+  submitForceCounts: () => {
+    const result = checkForceCounts(get().forceCounts)
+    set({ forceCountCheck: result, forceCountsOk: result.ok || get().forceCountsOk })
+    return result
+  },
+  identifyForce: (body, force) => {
+    if (!isForceOnBody(body, force)) {
+      set({ identifyHint: 'Ta siła nie działa na wybraną bryłę. Wskaż inną siłę z listy.' })
+      return 'wrong'
+    }
+    const id = forceInstanceId(body, force)
+    if (get().identifiedForces[id]) {
+      set({ identifyHint: 'Ta siła jest już wskazana. Wybierz kolejną.' })
+      return 'repeat'
+    }
+    const identifiedForces = { ...get().identifiedForces, [id]: true }
+    set({
+      identifiedForces,
+      identifyHint: allForcesIdentified(identifiedForces)
+        ? 'Wskazano wszystkie siły układu. Krok lokalizacji sił jest zaliczony.'
+        : `Wskazano siłę na bryle ${body}. Wskaż kolejną siłę.`,
+    })
+    return 'ok'
+  },
   syncDraft: (kind) => {
     const { progress, selected, draft } = get()
     const open = selected == null ? null : nextOpenEquation(progress, selected, kind)
@@ -261,6 +323,11 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       range: travelRange(DEFAULT_DYNAMICS_PARAMS),
       fbdOk: {},
       accelOk: {},
+      forceCounts: { ...EMPTY_FORCE_COUNTS },
+      forceCountCheck: null,
+      forceCountsOk: false,
+      identifiedForces: {},
+      identifyHint: null,
     }),
 }))
 

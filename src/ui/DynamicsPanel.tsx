@@ -4,7 +4,16 @@
 import { useEffect } from 'react'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
-import { BODY_ACCELERATIONS, BODY_FORCES, CONSTRAINT_PAIRS, FORCE_CATEGORIES } from '../lab/dynamicsCatalog'
+import { BODY_ACCELERATIONS, CONSTRAINT_PAIRS } from '../lab/dynamicsCatalog'
+import {
+  FORCE_COUNT_FIELDS,
+  SYSTEM_FORCE_COUNT,
+  allForcesIdentified,
+  bodyForcesComplete,
+  identifiedForceCount,
+  identifiedOnBody,
+  paletteForBody,
+} from '../lab/dynamicsForces'
 import {
   CONSTRAINT_EQUATION_COUNT,
   EQUATIONS_BY_BODY,
@@ -62,10 +71,18 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const highlight = useDynamics((s) => s.highlight)
   const progress = useDynamics((s) => s.progress)
   const draft = useDynamics((s) => s.draft)
-  const fbdOk = useDynamics((s) => s.fbdOk)
   const accelOk = useDynamics((s) => s.accelOk)
+  const forceCounts = useDynamics((s) => s.forceCounts)
+  const forceCountCheck = useDynamics((s) => s.forceCountCheck)
+  const forceCountsOk = useDynamics((s) => s.forceCountsOk)
+  const identifiedForces = useDynamics((s) => s.identifiedForces)
+  const identifyHint = useDynamics((s) => s.identifyHint)
   const setParam = useDynamics((s) => s.setParam)
   const setSelected = useDynamics((s) => s.setSelected)
+  const showAll = useDynamics((s) => s.showAll)
+  const setForceCount = useDynamics((s) => s.setForceCount)
+  const submitForceCounts = useDynamics((s) => s.submitForceCounts)
+  const identifyForce = useDynamics((s) => s.identifyForce)
   const setHighlight = useDynamics((s) => s.setHighlight)
   const setDraftSign = useDynamics((s) => s.setDraftSign)
   const addDraftTerm = useDynamics((s) => s.addDraftTerm)
@@ -76,7 +93,6 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const revealFormula = useDynamics((s) => s.revealFormula)
   const resetEquationProgress = useDynamics((s) => s.resetEquationProgress)
   const resetBuilder = useDynamics((s) => s.resetBuilder)
-  const approveFbd = useDynamics((s) => s.approveFbd)
   const approveAccel = useDynamics((s) => s.approveAccel)
   const syncDraft = useDynamics((s) => s.syncDraft)
   const travel = useDynamics((s) => s.s)
@@ -88,12 +104,18 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const element = isolatedElement(selected, selectionPinned, spec.focus)
   const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : spec.mode === 'lab' ? 8 : 4)
   const kind = equationKindForStage(stage)
+  const identifyDone = allForcesIdentified(identifiedForces)
+  const identifyCount = identifiedForceCount(identifiedForces)
   useEffect(() => {
     if (element != null && selected !== element) setSelected(element)
   }, [element, selected, setSelected])
   useEffect(() => {
     syncDraft(kind)
   }, [kind, element, progress, syncDraft])
+  useEffect(() => {
+    if (spec.task === 'count' && forceCountsOk) touch('force-counts-ok')
+    if (spec.task === 'identify' && identifyDone) touch('forces-identified')
+  }, [spec.task, forceCountsOk, identifyDone, touch])
   const q = result.solution
   const done = solvedCount(progress, kind)
   const total = kind === 'newton' ? NEWTON_EQUATION_COUNT : kind === 'friction' ? FRICTION_EQUATION_COUNT : kind === 'constraint' ? CONSTRAINT_EQUATION_COUNT : 31
@@ -104,6 +126,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const rightPalette = open ? shufflePalette(groups.right, open.body * 31 + open.indexOnBody + 3) : []
   const canPlay = result.status === 'moving'
   const showBuilder = stage === 4 || stage === 5 || stage === 7
+  const showingAll = element == null
 
   return (
     <div className="mt-2 space-y-2 text-sm text-slate-100">
@@ -134,8 +157,27 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
         </label>
       </div>
       <div className="flex flex-wrap gap-1">
+        <button
+          type="button"
+          title="Pokaż wszystkie elementy układu"
+          aria-pressed={showingAll}
+          aria-label="Wszystkie — pokaż wszystkie elementy układu"
+          onClick={() => showAll()}
+          className={`min-h-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
+            showingAll
+              ? 'border-cyan-300 bg-cyan-300 text-slate-950 shadow-[0_0_14px_rgba(103,232,249,0.7)]'
+              : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
+          }`}
+        >
+          Wszystkie
+        </button>
         {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => {
-          const complete = stage <= 1 ? Boolean(fbdOk[id]) : stage === 2 ? Boolean(accelOk[id]) : isBodyComplete(progress, id, kind)
+          const complete =
+            spec.task === 'identify'
+              ? bodyForcesComplete(identifiedForces, id)
+              : stage === 2
+                ? Boolean(accelOk[id])
+                : isBodyComplete(progress, id, kind)
           return (
             <button
               key={id}
@@ -160,34 +202,103 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
         })}
       </div>
 
-      {stage === 1 && (
+      {stage === 1 && spec.task === 'count' && (
         <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
-          <p>Nici S1–S9: {FORCE_CATEGORIES.threads}. Reakcje osi: {FORCE_CATEGORIES.axleReactions}. Siły normalne: {FORCE_CATEGORIES.normals}. Tarcia: T1 i T2.</p>
+          <p>Policz kategorie sił w całym układzie. Wpisz liczby i naciśnij Sprawdź. Plansza FBD pojawi się dopiero przy układaniu równań.</p>
+          {FORCE_COUNT_FIELDS.map((field) => (
+            <label key={field.key} className="block">
+              <span className="text-slate-300">{field.label}</span>
+              <input
+                type="number"
+                min={0}
+                max={20}
+                inputMode="numeric"
+                value={forceCounts[field.key] ?? ''}
+                onChange={(e) => {
+                  const raw = e.target.value
+                  setForceCount(field.key, raw === '' ? null : Number(raw))
+                }}
+                className="mt-1 w-full rounded-md border border-white/15 bg-slate-950/60 px-2 py-1 text-sm text-white"
+                aria-label={field.label}
+              />
+            </label>
+          ))}
+          <button
+            type="button"
+            className="min-h-9 rounded-lg bg-cyan-300 px-3 text-xs font-semibold text-slate-950"
+            onClick={() => {
+              const result = submitForceCounts()
+              if (result.ok) touch('force-counts-ok')
+            }}
+          >
+            Sprawdź
+          </button>
+          {forceCountCheck && (
+            <p className={forceCountCheck.ok ? 'text-emerald-200' : 'text-rose-200'}>{forceCountCheck.message}</p>
+          )}
+          {forceCountsOk && <p className="text-emerald-200">✓ Liczby sił i reakcji są poprawne.</p>}
+        </div>
+      )}
+
+      {stage === 1 && spec.task === 'identify' && (
+        <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
+          <p>Wskazane siły: {identifyCount} / {SYSTEM_FORCE_COUNT}</p>
+          {identifyDone ? (
+            <p className="text-emerald-200">✓ Zaliczono: wskazano wszystkie siły układu.</p>
+          ) : (
+            <p>Wybierz bryłę 1–9 i wskaż po kolei siły, które na nią działają. Błędna pozycja z listy nie zalicza wskazania.</p>
+          )}
           {element == null ? (
-            <p>Wybierz bryłę 1–9. Diagram sił pojawi się na osobnej planszy FBD po lewej stronie mechanizmu.</p>
+            <p>Najpierw wybierz bryłę. Przycisk Wszystkie przywraca widok całego układu.</p>
           ) : (
             <>
-              <p>Siły bryły {element}: {(BODY_FORCES[element] ?? []).join(', ')}.</p>
-              <button
-                type="button"
-                className="min-h-9 rounded-lg bg-emerald-300 px-3 text-xs font-semibold text-slate-950"
-                onClick={() => {
-                  approveFbd(element)
-                  touch(`fbd-${element}`)
-                }}
-              >
-                {fbdOk[element] ? '✓ Poprawny FBD' : 'Zatwierdź diagram sił'}
-              </button>
+              <p>Bryła {element}: wskaż siły działające na tę bryłę.</p>
+              {identifiedOnBody(identifiedForces, element).length > 0 && (
+                <p className="text-emerald-200">Już wskazane: {identifiedOnBody(identifiedForces, element).join(', ')}</p>
+              )}
+              <div className="flex flex-wrap gap-1.5">
+                {paletteForBody(element).map((force) => {
+                  const done = identifiedOnBody(identifiedForces, element).includes(force)
+                  return (
+                    <button
+                      key={`${element}-${force}`}
+                      type="button"
+                      disabled={done}
+                      onClick={() => {
+                        const outcome = identifyForce(element, force)
+                        if (outcome === 'ok') {
+                          touch(`f-${element}-${force}`)
+                          if (allForcesIdentified(useDynamics.getState().identifiedForces)) touch('forces-identified')
+                        }
+                      }}
+                      className={`min-h-9 rounded-lg border px-2.5 py-1 font-mono text-sm ${
+                        done
+                          ? 'border-emerald-300 bg-emerald-300/20 text-emerald-50'
+                          : 'border-white/20 bg-white/10 text-slate-50'
+                      }`}
+                    >
+                      {force}
+                    </button>
+                  )
+                })}
+              </div>
             </>
           )}
+          {identifyHint && <p className={identifyDone ? 'text-emerald-200' : 'text-amber-100'}>{identifyHint}</p>}
+        </div>
+      )}
+
+      {stage === 1 && spec.task == null && spec.mode !== 'fbd' && (
+        <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
+          <p>Obejrzyj dziewięć brył i nici. Przycisk Wszystkie pokazuje cały układ. Kliknięcie 1–9 podświetla jedną bryłę.</p>
         </div>
       )}
 
       {stage === 2 && (
         <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
-          <p>Przyspieszenia liniowe: a1, a5, a8, a9. Kątowe: ε2, ε3, ε4, ε6, ε7, ε9.</p>
+          <p>Wybierz bryłę 1–9 i sprawdź strzałki przyspieszeń na mechanizmie. Plansza FBD pojawi się przy równaniach.</p>
           {element == null ? (
-            <p>Wybierz bryłę 1–9 i sprawdź strzałki przyspieszeń na planszy FBD.</p>
+            <p>Przycisk Wszystkie przywraca widok całego układu.</p>
           ) : (
             <>
               <p>Bryła {element}: {(BODY_ACCELERATIONS[element] ?? []).join(', ')}.</p>

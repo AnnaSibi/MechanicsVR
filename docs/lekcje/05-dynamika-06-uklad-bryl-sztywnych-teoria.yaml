@@ -17,8 +17,8 @@ kroki:
     goalLabel: "przeczytaj krok i naciśnij Dalej"
     narration:
       A: "Na stole stoi jeden mechanizm. Klocek, walec, koła i ciężarki są związane nićmi. Naciśnij Dalej."
-      B: "Układ ma dziewięć brył i dziewięć nici S1–S9. Najpierw lokalizujemy siły, potem przyspieszenia, a dopiero później układamy równania. Naciśnij Dalej."
-      C: "Więzy zostawiają jeden stopień swobody. Bilans domyka 31 niewiadomych. Najpierw rysujemy siły na osobnej planszy FBD. Naciśnij Dalej."
+      B: "Układ ma dziewięć brył powiązanych nićmi. Najpierw lokalizujemy siły, potem przyspieszenia, a dopiero później układamy równania. Przycisk Wszystkie pokazuje cały układ. Naciśnij Dalej."
+      C: "Więzy zostawiają jeden stopień swobody. Najpierw liczysz i wskazujesz siły na mechanizmie. Osobna plansza FBD pojawi się przy układaniu równań. Naciśnij Dalej."
     scene:
       dim: 3
       axisRange: 4
@@ -40,13 +40,13 @@ kroki:
 
   - id: 6.1.02
     section: "6.1 Lokalizacja sił"
-    title: "Nici i kategorie sił"
+    title: "Liczba sił i reakcji"
     mode: goal
-    goalLabel: "policz naciągi nici"
+    goalLabel: "wpisz liczby sił i naciśnij Sprawdź"
     narration:
-      A: "Policz nici, które łączą bryły. Wybierz odpowiedź."
-      B: "Ile naciągów nici działa w całym układzie? Policz S1–S9 i wybierz odpowiedź."
-      C: "Każda nić daje jeden naciąg wspólny dla dwóch brył albo dla jojo i sufitu. Wybierz odpowiedź."
+      A: "Policz naciągi, reakcje osi, siły normalne i tarcia. Wpisz cztery liczby i naciśnij Sprawdź."
+      B: "W panelu podaj liczbę naciągów nici S, liczbę składowych reakcji osi, liczbę sił normalnych N oraz liczbę sił tarcia T. Sprawdź odpowiedź. Gotowych liczb jeszcze nie podajemy."
+      C: "Każda nić, każda oś i każdy styk z równią wnoszą właściwe niewiadome. Policz kategorie samodzielnie i naciśnij Sprawdź."
     scene:
       dim: 3
       axisRange: 4
@@ -63,20 +63,20 @@ kroki:
       dynamicsLab:
         mode: overview
         stage: 1
+        task: count
     goal:
-      type: quiz
-      options: ["7", "8", "9", "11"]
-      correct: 2
+      type: touch
+      id: "force-counts-ok"
 
   - id: 6.1.03
     section: "6.1 Lokalizacja sił"
-    title: "Diagram klocka 1"
+    title: "Wskaż siły układu"
     mode: goal
-    goalLabel: "zatwierdź FBD klocka 1"
+    goalLabel: "wskaż wszystkie siły układu"
     narration:
-      A: "Dotknij klocek 1 i zatwierdź jego diagram sił na planszy obok."
-      B: "Na klocek 1 działają ciężar G1, N1, tarcie ślizgowe T1 i naciąg S1. Obejrzyj FBD z kropkami i grotami, potem zatwierdź diagram."
-      C: "FBD klocka 1 stoi na osobnej planszy. Ciężar idzie pionowo w dół i nie wchodzi w linię równi. Zatwierdź diagram."
+      A: "Wybieraj kolejne bryły i wskazuj siły, które na nie działają."
+      B: "Kliknij bryłę 1–9 i wskaż po kolei siły z listy. Każda poprawna siła zwiększa licznik. Krok zaliczysz po wskazaniu wszystkich sił układu."
+      C: "Na każdej bryle wskaż ciężar oraz siły więzów i styków, które na nią działają. Plansza FBD pojawi się dopiero przy równaniach."
     scene:
       dim: 3
       axisRange: 4
@@ -91,71 +91,12 @@ kroki:
       vectors: []
       snaps: []
       dynamicsLab:
-        mode: fbd
+        mode: overview
         stage: 1
-        focus: 1
+        task: identify
     goal:
       type: touch
-      id: "fbd-1"
-
-  - id: 6.1.04
-    section: "6.1 Lokalizacja sił"
-    title: "Diagram walca 2"
-    mode: goal
-    goalLabel: "zatwierdź FBD walca 2"
-    narration:
-      A: "Na walcu jest też przesunięty nacisk. Zatwierdź diagram walca 2."
-      B: "Walec 2 ma G2, N2, tarcie przyczepności T2 oraz nici S1 i S2. N2 jest przesunięte o ramię f. Zatwierdź FBD walca 2."
-      C: "Opór toczenia widać jako przesunięcie linii działania N2 o odcinek f. Zatwierdź diagram bryły 2."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: fbd
-        stage: 1
-        focus: 2
-    goal:
-      type: touch
-      id: "fbd-2"
-
-  - id: 6.1.05
-    section: "6.1 Lokalizacja sił"
-    title: "Diagramy brył 3–9"
-    mode: goal
-    goalLabel: "zatwierdź FBD brył 3–9"
-    narration:
-      A: "Obejrzyj pozostałe bryły i zatwierdź każdy diagram."
-      B: "Dla kół 3, 4, 6 i 7 są nici, ciężar i reakcje osi. Klocki 5 i 8 oraz jojo 9 mają ciężar i naciągi. Zatwierdź FBD brył 3, 4, 5, 6, 7, 8 i 9."
-      C: "Każda bryła ma własny komplet sił na planszy FBD. Poprawny diagram dostaje zielone oznaczenie. Zatwierdź bryły 3–9."
-    scene:
-      dim: 3
-      axisRange: 4
-      showX: false
-      showY: false
-      showZ: false
-      ticksX: false
-      ticksY: false
-      ticksZ: false
-      origin: false
-      points: []
-      vectors: []
-      snaps: []
-      dynamicsLab:
-        mode: fbd
-        stage: 1
-    goal:
-      type: touch-all
-      ids: ["fbd-3", "fbd-4", "fbd-5", "fbd-6", "fbd-7", "fbd-8", "fbd-9"]
+      id: "forces-identified"
 
   - id: 6.2.01
     section: "6.2 Lokalizacja przyspieszeń"
@@ -163,9 +104,9 @@ kroki:
     mode: goal
     goalLabel: "zatwierdź przyspieszenia brył 1–9"
     narration:
-      A: "Każda bryła ma swój ruch. Zatwierdź strzałki przyspieszeń."
-      B: "Liniowe przyspieszenia to a1, a5, a8 i a9. Kątowe to ε2, ε3, ε4, ε6, ε7 i ε9. Koła stałe nie mają przyspieszenia środka. Zatwierdź przyspieszenia brył 1–9."
-      C: "Dodatnie a1 jest w dół równi, a5 i a8 w górę, a9 w dół. Dodatnie ε jest zgodne z opisem każdej bryły. Zatwierdź przyspieszenia 1–9."
+      A: "Każda bryła ma swój ruch. Wybierz bryłę i zatwierdź strzałki przyspieszeń na mechanizmie."
+      B: "Wybierz bryłę 1–9. Strzałki przyspieszeń pojawią się przy tej bryle na układzie. Plansza FBD jeszcze się nie pokazuje. Zatwierdź przyspieszenia brył 1–9."
+      C: "Koła stałe nie mają przyspieszenia środka. Dodatnie zwroty są zgodne z opisem każdej bryły. Zatwierdź przyspieszenia 1–9."
     scene:
       dim: 3
       axisRange: 4

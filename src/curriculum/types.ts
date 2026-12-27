@@ -236,6 +236,8 @@ export type SceneSpec = {
   dynamicsLab?: {
     mode: 'overview' | 'constraints' | 'fbd' | 'accel' | 'lab' | 'summary'
     stage?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+    /** Etap 1: liczenie kategorii sił albo wskazywanie sił na bryłach. */
+    task?: 'count' | 'identify'
     focus?: number
     pair?: [number, number]
     ceiling?: boolean
