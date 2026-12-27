@@ -412,5 +412,5 @@ export function layoutBounds(layout: DynamicsLayout): { minX: number; maxX: numb
 /** Plansza FBD stoi po lewej stronie mechanizmu, w osobnej strefie przestrzeni. */
 export function fbdBoardOrigin(layout: DynamicsLayout): Vec3 {
   const bounds = layoutBounds(layout)
-  return [bounds.minX - 1.55, 0.62, 0.35]
+  return [bounds.minX - 1.12, 0.78, 0.55]
 }

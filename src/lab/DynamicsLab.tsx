@@ -364,7 +364,7 @@ function FbdBoard({
   const dots = fbdDots(element, layout)
   const radius = element === 2 ? 0.28 : element === 9 ? 0.24 : [3, 4, 6, 7].includes(element) ? 0.32 : 0
   return (
-    <group position={origin}>
+    <group position={origin} scale={1.55}>
       <mesh position={[0, 0, -0.04]}>
         <boxGeometry args={[2.15, 2.05, 0.03]} />
         <meshStandardMaterial color={approved ? '#052e1a' : '#0b1220'} transparent opacity={0.82} />
@@ -375,9 +375,9 @@ function FbdBoard({
           <meshStandardMaterial color="#34d399" transparent opacity={0.35} />
         </mesh>
       )}
-      <WorldLabel position={[0, 0.9, 0.16]} fontSize={0.11} color="#e0f2fe">{`FBD Bryła ${element}`}</WorldLabel>
+      <WorldLabel position={[0, 0.9, 0.16]} fontSize={0.13} color="#e0f2fe">{`FBD Bryła ${element}`}</WorldLabel>
       {approved && (
-        <WorldLabel position={[0, 0.74, 0.16]} fontSize={0.09} color="#bbf7d0">
+        <WorldLabel position={[0, 0.74, 0.16]} fontSize={0.1} color="#bbf7d0">
           {showAccel ? 'Poprawne przyspieszenia' : 'Poprawny FBD'}
         </WorldLabel>
       )}
@@ -403,7 +403,7 @@ function FbdBoard({
         ) : (
           <group key={item.id} onClick={(e) => { e.stopPropagation(); onPick(item.id) }}>
             <ArrowCone from={item.from} dir={item.dir} color={item.color} active={!highlight || highlight === item.id} />
-            <WorldLabel position={[item.from[0] + item.dir[0] * 1.18 + (item.id.startsWith('G') ? -0.12 : 0.04), item.from[1] + item.dir[1] * 1.18, 0.08]} fontSize={0.065} color={item.color}>
+            <WorldLabel position={[item.from[0] + item.dir[0] * 1.18 + (item.id.startsWith('G') ? -0.12 : 0.04), item.from[1] + item.dir[1] * 1.18, 0.08]} fontSize={0.08} color={item.color}>
               {item.id}
             </WorldLabel>
           </group>

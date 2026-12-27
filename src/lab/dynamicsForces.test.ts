@@ -23,6 +23,7 @@ describe('lokalizacja sił lekcji 6', () => {
     expect(wrong.matches.threads).toBe(false)
     expect(wrong.matches.axleReactions).toBe(true)
     expect(wrong.message).toMatch(/popraw tę liczbę/)
+    expect(wrong.message).toMatch(/zgadza się/)
     expect(wrong.message).not.toMatch(/\b9\b/)
     expect(wrong.message).not.toMatch(/\b8\b/)
     const empty = checkForceCounts(EMPTY_FORCE_COUNTS)

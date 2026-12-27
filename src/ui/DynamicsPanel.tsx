@@ -204,25 +204,27 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
 
       {stage === 1 && spec.task === 'count' && (
         <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
-          <p>Policz kategorie sił w całym układzie. Wpisz liczby i naciśnij Sprawdź. Plansza FBD pojawi się dopiero przy układaniu równań.</p>
-          {FORCE_COUNT_FIELDS.map((field) => (
-            <label key={field.key} className="block">
-              <span className="text-slate-300">{field.label}</span>
-              <input
-                type="number"
-                min={0}
-                max={20}
-                inputMode="numeric"
-                value={forceCounts[field.key] ?? ''}
-                onChange={(e) => {
-                  const raw = e.target.value
-                  setForceCount(field.key, raw === '' ? null : Number(raw))
-                }}
-                className="mt-1 w-full rounded-md border border-white/15 bg-slate-950/60 px-2 py-1 text-sm text-white"
-                aria-label={field.label}
-              />
-            </label>
-          ))}
+          <p>Policz kategorie sił w całym układzie. Wpisz liczby i naciśnij Sprawdź.</p>
+          <div className="grid grid-cols-2 gap-2">
+            {FORCE_COUNT_FIELDS.map((field) => (
+              <label key={field.key} className="block">
+                <span className="text-slate-300">{field.label}</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={20}
+                  inputMode="numeric"
+                  value={forceCounts[field.key] ?? ''}
+                  onChange={(e) => {
+                    const raw = e.target.value
+                    setForceCount(field.key, raw === '' ? null : Number(raw))
+                  }}
+                  className="mt-1 w-full rounded-md border border-white/15 bg-slate-950/60 px-2 py-1 text-sm text-white"
+                  aria-label={field.label}
+                />
+              </label>
+            ))}
+          </div>
           <button
             type="button"
             className="min-h-9 rounded-lg bg-cyan-300 px-3 text-xs font-semibold text-slate-950"

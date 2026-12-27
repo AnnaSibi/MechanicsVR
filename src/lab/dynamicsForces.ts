@@ -113,8 +113,14 @@ export function checkForceCounts(guess: ForceCountGuess): ForceCountCheck {
       message: 'Uzupełnij wszystkie cztery liczby, potem naciśnij Sprawdź.',
     }
   }
+  const shortLabel: Record<ForceCountKey, string> = {
+    threads: 'Nici S',
+    axleReactions: 'Reakcje osi',
+    normals: 'Siły normalne N',
+    friction: 'Tarcia T',
+  }
   const lines = FORCE_COUNT_FIELDS.map((field) =>
-    matches[field.key] ? `${field.label}: zgadza się.` : `${field.label}: popraw tę liczbę.`,
+    matches[field.key] ? `${shortLabel[field.key]}: zgadza się.` : `${shortLabel[field.key]}: popraw tę liczbę.`,
   )
   const ok = FORCE_COUNT_FIELDS.every((field) => matches[field.key])
   return {
