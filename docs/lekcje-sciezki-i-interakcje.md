@@ -7861,10 +7861,8 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | ID | Sekcja | Tytuł | Tryb | Cel | Interakcja | A≠B | B≠C |
 |---|---|---|---|---|---|---|---|
 | `6.1.01` | 6.1 Lokalizacja sił | Dziewięć brył | goal | `continue` | przeczytaj i idź dalej | tak | tak |
-| `6.1.02` | 6.1 Lokalizacja sił | Nici i kategorie sił | goal | `quiz` | wybierz odpowiedź: ○ 7; ○ 8; ✓ 9; ○ 11 | tak | tak |
-| `6.1.03` | 6.1 Lokalizacja sił | Diagram klocka 1 | goal | `touch` | dotknij wskazany obiekt (id: fbd-1) | tak | tak |
-| `6.1.04` | 6.1 Lokalizacja sił | Diagram walca 2 | goal | `touch` | dotknij wskazany obiekt (id: fbd-2) | tak | tak |
-| `6.1.05` | 6.1 Lokalizacja sił | Diagramy brył 3–9 | goal | `touch-all` | dotknij wszystkie wskazane obiekty (fbd-3, fbd-4, fbd-5, fbd-6, fbd-7, fbd-8, fbd-9) | tak | tak |
+| `6.1.02` | 6.1 Lokalizacja sił | Liczba sił i reakcji | goal | `touch` | dotknij wskazany obiekt (id: force-counts-ok) | tak | tak |
+| `6.1.03` | 6.1 Lokalizacja sił | Wskaż siły układu | goal | `touch` | dotknij wskazany obiekt (id: forces-identified) | tak | tak |
 | `6.2.01` | 6.2 Lokalizacja przyspieszeń | Przyspieszenia brył | goal | `touch-all` | dotknij wszystkie wskazane obiekty (accel-1, accel-2, accel-3, accel-4, accel-5, accel-6, accel-7, accel-8, accel-9) | tak | tak |
 | `6.3.01` | 6.3 Zliczenie równań sił | Ile równań dynamiki | goal | `quiz` | wybierz odpowiedź: ○ 18; ✓ 21; ○ 27; ○ 31 | tak | tak |
 | `6.4.01` | 6.4 Równania brył | Klocek 1 | goal | `touch` | dotknij wskazany obiekt (id: body-1) | tak | tak |
@@ -7887,7 +7885,7 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 
 | | |
 |---|---|
-| Lp. | 1 / 20 |
+| Lp. | 1 / 18 |
 | Sekcja | 6.1 Lokalizacja sił |
 | Tryb | goal |
 | Cel (silnik) | `continue` |
@@ -7904,56 +7902,25 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 
 **B — student (TTS v4.0)**
 
-> Układ ma dziewięć brył i dziewięć nici S1–S9. Najpierw lokalizujemy siły, potem przyspieszenia, a dopiero później układamy równania. Naciśnij Dalej.
+> Układ ma dziewięć brył powiązanych nićmi. Najpierw lokalizujemy siły, potem przyspieszenia, a dopiero później układamy równania. Przycisk Wszystkie pokazuje cały układ. Naciśnij Dalej.
 
 **C — student+ (tom)**
 
-> Więzy zostawiają jeden stopień swobody. Bilans domyka 31 niewiadomych. Najpierw rysujemy siły na osobnej planszy FBD. Naciśnij Dalej.
+> Więzy zostawiają jeden stopień swobody. Najpierw liczysz i wskazujesz siły na mechanizmie. Osobna plansza FBD pojawi się przy układaniu równań. Naciśnij Dalej.
 
 _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 6.1.02 — Nici i kategorie sił
+### 6.1.02 — Liczba sił i reakcji
 
 | | |
 |---|---|
-| Lp. | 2 / 20 |
-| Sekcja | 6.1 Lokalizacja sił |
-| Tryb | goal |
-| Cel (silnik) | `quiz` |
-| Interakcja | wybierz odpowiedź: ○ 7; ○ 8; ✓ 9; ○ 11 |
-| A ≠ B | tak |
-| B ≠ C | tak |
-| Hint | — |
-| Wzór na tablicy | — |
-| Po błędzie | — |
-
-**A — młodzież**
-
-> Policz nici, które łączą bryły. Wybierz odpowiedź.
-
-**B — student (TTS v4.0)**
-
-> Ile naciągów nici działa w całym układzie? Policz S1–S9 i wybierz odpowiedź.
-
-**C — student+ (tom)**
-
-> Każda nić daje jeden naciąg wspólny dla dwóch brył albo dla jojo i sufitu. Wybierz odpowiedź.
-
-_Korekta (A / B / C / interakcja):_
-
----
-
-### 6.1.03 — Diagram klocka 1
-
-| | |
-|---|---|
-| Lp. | 3 / 20 |
+| Lp. | 2 / 18 |
 | Sekcja | 6.1 Lokalizacja sił |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: fbd-1) |
+| Interakcja | dotknij wskazany obiekt (id: force-counts-ok) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -7962,29 +7929,29 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Dotknij klocek 1 i zatwierdź jego diagram sił na planszy obok.
+> Policz naciągi, reakcje osi, siły normalne i tarcia. Wpisz cztery liczby i naciśnij Sprawdź.
 
 **B — student (TTS v4.0)**
 
-> Na klocek 1 działają ciężar G1, N1, tarcie ślizgowe T1 i naciąg S1. Obejrzyj FBD z kropkami i grotami, potem zatwierdź diagram.
+> W panelu podaj liczbę naciągów nici S, liczbę składowych reakcji osi, liczbę sił normalnych N oraz liczbę sił tarcia T. Sprawdź odpowiedź. Gotowych liczb jeszcze nie podajemy.
 
 **C — student+ (tom)**
 
-> FBD klocka 1 stoi na osobnej planszy. Ciężar idzie pionowo w dół i nie wchodzi w linię równi. Zatwierdź diagram.
+> Każda nić, każda oś i każdy styk z równią wnoszą właściwe niewiadome. Policz kategorie samodzielnie i naciśnij Sprawdź.
 
 _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 6.1.04 — Diagram walca 2
+### 6.1.03 — Wskaż siły układu
 
 | | |
 |---|---|
-| Lp. | 4 / 20 |
+| Lp. | 3 / 18 |
 | Sekcja | 6.1 Lokalizacja sił |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: fbd-2) |
+| Interakcja | dotknij wskazany obiekt (id: forces-identified) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -7993,46 +7960,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Na walcu jest też przesunięty nacisk. Zatwierdź diagram walca 2.
+> Wybieraj kolejne bryły i wskazuj siły, które na nie działają.
 
 **B — student (TTS v4.0)**
 
-> Walec 2 ma G2, N2, tarcie przyczepności T2 oraz nici S1 i S2. N2 jest przesunięte o ramię f. Zatwierdź FBD walca 2.
+> Kliknij bryłę 1–9 i wskaż po kolei siły z listy. Każda poprawna siła zwiększa licznik. Krok zaliczysz po wskazaniu wszystkich sił układu.
 
 **C — student+ (tom)**
 
-> Opór toczenia widać jako przesunięcie linii działania N2 o odcinek f. Zatwierdź diagram bryły 2.
-
-_Korekta (A / B / C / interakcja):_
-
----
-
-### 6.1.05 — Diagramy brył 3–9
-
-| | |
-|---|---|
-| Lp. | 5 / 20 |
-| Sekcja | 6.1 Lokalizacja sił |
-| Tryb | goal |
-| Cel (silnik) | `touch-all` |
-| Interakcja | dotknij wszystkie wskazane obiekty (fbd-3, fbd-4, fbd-5, fbd-6, fbd-7, fbd-8, fbd-9) |
-| A ≠ B | tak |
-| B ≠ C | tak |
-| Hint | — |
-| Wzór na tablicy | — |
-| Po błędzie | — |
-
-**A — młodzież**
-
-> Obejrzyj pozostałe bryły i zatwierdź każdy diagram.
-
-**B — student (TTS v4.0)**
-
-> Dla kół 3, 4, 6 i 7 są nici, ciężar i reakcje osi. Klocki 5 i 8 oraz jojo 9 mają ciężar i naciągi. Zatwierdź FBD brył 3, 4, 5, 6, 7, 8 i 9.
-
-**C — student+ (tom)**
-
-> Każda bryła ma własny komplet sił na planszy FBD. Poprawny diagram dostaje zielone oznaczenie. Zatwierdź bryły 3–9.
+> Na każdej bryle wskaż ciężar oraz siły więzów i styków, które na nią działają. Plansza FBD pojawi się dopiero przy równaniach.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8042,7 +7978,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 6 / 20 |
+| Lp. | 4 / 18 |
 | Sekcja | 6.2 Lokalizacja przyspieszeń |
 | Tryb | goal |
 | Cel (silnik) | `touch-all` |
@@ -8055,15 +7991,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Każda bryła ma swój ruch. Zatwierdź strzałki przyspieszeń.
+> Każda bryła ma swój ruch. Wybierz bryłę i zatwierdź strzałki przyspieszeń na mechanizmie.
 
 **B — student (TTS v4.0)**
 
-> Liniowe przyspieszenia to a1, a5, a8 i a9. Kątowe to ε2, ε3, ε4, ε6, ε7 i ε9. Koła stałe nie mają przyspieszenia środka. Zatwierdź przyspieszenia brył 1–9.
+> Wybierz bryłę 1–9. Strzałki przyspieszeń pojawią się przy tej bryle na układzie. Plansza FBD jeszcze się nie pokazuje. Zatwierdź przyspieszenia brył 1–9.
 
 **C — student+ (tom)**
 
-> Dodatnie a1 jest w dół równi, a5 i a8 w górę, a9 w dół. Dodatnie ε jest zgodne z opisem każdej bryły. Zatwierdź przyspieszenia 1–9.
+> Koła stałe nie mają przyspieszenia środka. Dodatnie zwroty są zgodne z opisem każdej bryły. Zatwierdź przyspieszenia 1–9.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8073,7 +8009,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 7 / 20 |
+| Lp. | 5 / 18 |
 | Sekcja | 6.3 Zliczenie równań sił |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
@@ -8104,7 +8040,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 8 / 20 |
+| Lp. | 6 / 18 |
 | Sekcja | 6.4 Równania brył |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
@@ -8135,7 +8071,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 9 / 20 |
+| Lp. | 7 / 18 |
 | Sekcja | 6.4 Równania brył |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
@@ -8166,7 +8102,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 10 / 20 |
+| Lp. | 8 / 18 |
 | Sekcja | 6.4 Równania brył |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
@@ -8197,7 +8133,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 11 / 20 |
+| Lp. | 9 / 18 |
 | Sekcja | 6.5 Równania tarcia |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
@@ -8228,7 +8164,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 12 / 20 |
+| Lp. | 10 / 18 |
 | Sekcja | 6.6 Zliczenie równań więzów |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
@@ -8259,7 +8195,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 13 / 20 |
+| Lp. | 11 / 18 |
 | Sekcja | 6.6 Zliczenie równań więzów |
 | Tryb | goal |
 | Cel (silnik) | `continue` |
@@ -8290,7 +8226,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 14 / 20 |
+| Lp. | 12 / 18 |
 | Sekcja | 6.6 Zliczenie równań więzów |
 | Tryb | goal |
 | Cel (silnik) | `continue` |
@@ -8321,7 +8257,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 15 / 20 |
+| Lp. | 13 / 18 |
 | Sekcja | 6.6 Zliczenie równań więzów |
 | Tryb | goal |
 | Cel (silnik) | `continue` |
@@ -8352,7 +8288,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 16 / 20 |
+| Lp. | 14 / 18 |
 | Sekcja | 6.7 Równania więzów |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
@@ -8383,7 +8319,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 17 / 20 |
+| Lp. | 15 / 18 |
 | Sekcja | 6.8 Podsumowanie |
 | Tryb | goal |
 | Cel (silnik) | `continue` |
@@ -8414,7 +8350,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 18 / 20 |
+| Lp. | 16 / 18 |
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
@@ -8445,7 +8381,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 19 / 20 |
+| Lp. | 17 / 18 |
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |
@@ -8476,7 +8412,7 @@ _Korekta (A / B / C / interakcja):_
 
 | | |
 |---|---|
-| Lp. | 20 / 20 |
+| Lp. | 18 / 18 |
 | Sekcja | Ćwiczenia |
 | Tryb | goal |
 | Cel (silnik) | `quiz` |

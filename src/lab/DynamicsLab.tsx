@@ -1,12 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Politechnika Warszawska
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
 import { BODY_ACCELERATIONS, BODY_FORCES } from './dynamicsCatalog'
+import { fbdBoardVisible, identifiedOnBody } from './dynamicsForces'
 import { markerOnThread, threadMarkerMotion } from './dynamicsKinematics'
 import {
   block1Size,
@@ -22,6 +23,7 @@ import {
 import { DynamicsXrBuilder } from './DynamicsXrBuilder'
 import { isolatedElement, useDynamics } from './dynamicsStore'
 import { useXrImmersed } from './xr'
+import { PHONE_EYE, PHONE_TARGET } from './phoneWindowMath'
 import { WorldLabel } from './WorldLabel'
 
 const BODY_COLOR = ['#f6c453', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fdba74', '#67e8f9', '#f9a8d4', '#a5b4fc']
@@ -176,7 +178,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const selectionPinned = useDynamics((s) => s.selectionPinned)
   const highlight = useDynamics((s) => s.highlight)
   const fbdOk = useDynamics((s) => s.fbdOk)
-  const accelOk = useDynamics((s) => s.accelOk)
+  const identifiedForces = useDynamics((s) => s.identifiedForces)
   const setSelected = useDynamics((s) => s.setSelected)
   const resetSelection = useDynamics((s) => s.resetSelection)
   const setHighlight = useDynamics((s) => s.setHighlight)
@@ -192,8 +194,9 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   }
   const restLayout = useMemo(() => computeDynamicsLayout(params), [params])
   const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : 4)
-  const showFbd = isolate != null && (stage <= 2 || spec.mode === 'fbd' || spec.mode === 'accel' || Boolean(spec.missingVector))
+  const showFbd = fbdBoardVisible({ stage, mode: spec.mode, missingVector: spec.missingVector, isolate })
   const showAccel = stage === 2 || spec.mode === 'accel'
+  const showIdentifyMarks = spec.task === 'identify'
 
   useEffect(() => {
     resetSelection()
@@ -201,7 +204,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
       setSelected(spec.focus)
       touch(`body-${spec.focus}`)
     }
-  }, [spec.mode, spec.focus, spec.stage, resetSelection, setSelected, touch])
+  }, [spec.mode, spec.focus, spec.stage, spec.task, resetSelection, setSelected, touch])
 
   useFrame((_, dt) => {
     tickMotion(dt)
@@ -224,6 +227,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
   return (
     <group>
+      <DynamicsCamera showFbd={showFbd} />
       <mesh position={boardCenter} rotation={[0, 0, -incline.alpha]}>
         <boxGeometry args={[incline.length, incline.thickness, 0.62]} />
         <meshStandardMaterial color="#334155" side={DoubleSide} />
@@ -312,14 +316,20 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
         )
       })}
 
+      {showAccel && isolate != null && (
+        <AccelMarks body={isolate} layout={layout} />
+      )}
+      {showIdentifyMarks && isolate != null && (
+        <IdentifyMarks body={isolate} layout={layout} forces={identifiedOnBody(identifiedForces, isolate)} />
+      )}
       {showFbd && isolate != null && (
         <FbdBoard
           element={isolate}
           layout={layout}
           highlight={highlight}
           missing={spec.missingVector}
-          showAccel={showAccel}
-          approved={showAccel ? Boolean(accelOk[isolate]) : Boolean(fbdOk[isolate])}
+          showAccel={false}
+          approved={Boolean(fbdOk[isolate])}
           onPick={(id) => {
             setHighlight(id)
             touch(id)
@@ -331,13 +341,36 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
           {pair ? `Para ${pair[0]}–${pair[1] === 'ceiling' ? 'sufit' : pair[1]}` : 'Więzy kinematyczne'}
         </WorldLabel>
       )}
-      {immersed && <DynamicsXrBuilder focus={spec.focus} stage={spec.stage} />}
+      {immersed && <DynamicsXrBuilder spec={spec} />}
       <mesh position={[0, bounds.minY - 0.12, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[3.8, 32]} />
         <meshStandardMaterial color="#0b1220" transparent opacity={0.35} />
       </mesh>
     </group>
   )
+}
+
+function DynamicsCamera({ showFbd }: { showFbd: boolean }) {
+  const camera = useThree((s) => s.camera)
+  const controls = useThree((s) => s.controls)
+  const immersed = useXrImmersed()
+  useLayoutEffect(() => {
+    if (immersed) return
+    const eye: [number, number, number] = showFbd ? [5.15, 3.55, 7.45] : [5.5, 3.7, 7.6]
+    const target: [number, number, number] = showFbd ? [-0.22, 0.5, 0.04] : [0.1, 0.38, 0]
+    camera.position.set(eye[0], eye[1], eye[2])
+    camera.lookAt(target[0], target[1], target[2])
+    const orbit = controls as { target?: { set: (x: number, y: number, z: number) => void }; update?: () => void } | null
+    orbit?.target?.set(target[0], target[1], target[2])
+    orbit?.update?.()
+    return () => {
+      camera.position.set(PHONE_EYE[3][0], PHONE_EYE[3][1], PHONE_EYE[3][2])
+      camera.lookAt(PHONE_TARGET[0], PHONE_TARGET[1], PHONE_TARGET[2])
+      orbit?.target?.set(0, 0.3, 0)
+      orbit?.update?.()
+    }
+  }, [camera, controls, immersed, showFbd])
+  return null
 }
 
 function FbdBoard({
@@ -357,6 +390,8 @@ function FbdBoard({
   const radius = element === 2 ? 0.28 : element === 9 ? 0.24 : [3, 4, 6, 7].includes(element) ? 0.32 : 0
   return (
     <group position={origin}>
+      <WorldLabel position={[0, 1.72, 0.2]} fontSize={0.16} color="#e0f2fe">{`FBD Bryła ${element}`}</WorldLabel>
+      <group scale={1.55}>
       <mesh position={[0, 0, -0.04]}>
         <boxGeometry args={[2.15, 2.05, 0.03]} />
         <meshStandardMaterial color={approved ? '#052e1a' : '#0b1220'} transparent opacity={0.82} />
@@ -367,9 +402,8 @@ function FbdBoard({
           <meshStandardMaterial color="#34d399" transparent opacity={0.35} />
         </mesh>
       )}
-      <WorldLabel position={[0, 0.9, 0.16]} fontSize={0.11} color="#e0f2fe">{`FBD Bryła ${element}`}</WorldLabel>
       {approved && (
-        <WorldLabel position={[0, 0.74, 0.16]} fontSize={0.09} color="#bbf7d0">
+        <WorldLabel position={[0, 0.74, 0.16]} fontSize={0.1} color="#bbf7d0">
           {showAccel ? 'Poprawne przyspieszenia' : 'Poprawny FBD'}
         </WorldLabel>
       )}
@@ -395,7 +429,7 @@ function FbdBoard({
         ) : (
           <group key={item.id} onClick={(e) => { e.stopPropagation(); onPick(item.id) }}>
             <ArrowCone from={item.from} dir={item.dir} color={item.color} active={!highlight || highlight === item.id} />
-            <WorldLabel position={[item.from[0] + item.dir[0] * 1.18 + (item.id.startsWith('G') ? -0.12 : 0.04), item.from[1] + item.dir[1] * 1.18, 0.08]} fontSize={0.065} color={item.color}>
+            <WorldLabel position={[item.from[0] + item.dir[0] * 1.18 + (item.id.startsWith('G') ? -0.12 : 0.04), item.from[1] + item.dir[1] * 1.18, 0.08]} fontSize={0.1} color={item.color}>
               {item.id}
             </WorldLabel>
           </group>
@@ -404,7 +438,53 @@ function FbdBoard({
       {element === 2 && !showAccel && (
         <WorldLabel position={[-0.28, -0.18, 0.08]} fontSize={0.06} color="#67e8f9">f</WorldLabel>
       )}
+      </group>
     </group>
+  )
+}
+
+function AccelMarks({ body, layout }: { body: number; layout: DynamicsLayout }) {
+  const origin = layout.bodies[body].position
+  const down = layout.incline.down
+  const marks: { id: string; dir: Vec3 }[] =
+    body === 1
+      ? [{ id: 'a1', dir: [down[0] * 0.42, down[1] * 0.42, 0] }]
+      : body === 2
+        ? [
+            { id: 'a1', dir: [down[0] * 0.4, down[1] * 0.4, 0] },
+            { id: 'ε2', dir: [0.22, -0.18, 0] },
+          ]
+        : body === 5
+          ? [{ id: 'a5', dir: [0, 0.38, 0] }]
+          : body === 8
+            ? [{ id: 'a8', dir: [0, 0.38, 0] }]
+            : body === 9
+              ? [
+                  { id: 'a9', dir: [0, -0.36, 0] },
+                  { id: 'ε9', dir: [-0.2, 0.16, 0] },
+                ]
+              : [{ id: `ε${body}`, dir: [0.22, -0.18, 0] }]
+  return (
+    <group position={origin}>
+      {marks.map((mark) => (
+        <group key={mark.id}>
+          <ArrowCone from={[0, 0, 0.08]} dir={mark.dir} color="#4ade80" active />
+          <WorldLabel position={[mark.dir[0] * 1.15, mark.dir[1] * 1.15, 0.16]} fontSize={0.07} color="#86efac">
+            {mark.id}
+          </WorldLabel>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+function IdentifyMarks({ body, layout, forces }: { body: number; layout: DynamicsLayout; forces: string[] }) {
+  if (!forces.length) return null
+  const origin = layout.bodies[body].position
+  return (
+    <WorldLabel position={[origin[0], origin[1] + 0.42, 0.22]} fontSize={0.07} color="#fde68a">
+      {forces.join(' ')}
+    </WorldLabel>
   )
 }
 

@@ -54,4 +54,31 @@ describe('moduł 6, ścieżka B', () => {
       expect(blob, step.id).not.toMatch(/m1 g sin|2 ε2 r2|S4 − m5 g|S8 \+ S9/)
     }
   })
+
+  it('przy liczeniu sił nie spoileruje gotowych liczb, a lokalizacja wymaga wskazania sił', () => {
+    const count = steps.find((step) => step.id === '6.1.02')
+    const identify = steps.find((step) => step.id === '6.1.03')
+    const welcome = steps.find((step) => step.id === '6.1.01')
+    expect(count?.scene.dynamicsLab?.task).toBe('count')
+    expect(count?.goal).toEqual({ type: 'touch', id: 'force-counts-ok' })
+    expect(identify?.scene.dynamicsLab?.task).toBe('identify')
+    expect(identify?.goal).toEqual({ type: 'touch', id: 'forces-identified' })
+    const early = [welcome, count, identify]
+    for (const step of early) {
+      const blob = `${step?.narration.A}\n${step?.narration.B}\n${step?.narration.C}\n${step?.goalLabel ?? ''}`
+      expect(blob, step?.id).not.toMatch(/Nici S1–S9:\s*9|Reakcje osi:\s*8|Siły normalne:\s*2|Tarcia: T1 i T2/)
+      expect(blob, step?.id).not.toMatch(/G1, N1, tarcie|G2, N2|planszy FBD po lewej|Diagram sił pojawi się/)
+    }
+    expect(`${welcome?.narration.B}`).not.toMatch(/kliknięciu bryły.*FBD|FBD pojawi się na osobnej planszy/)
+  })
+
+  it('pokazuje FBD dopiero na etapach równań', () => {
+    const intro = steps.filter((step) => /^6\.[123]\./.test(step.id))
+    for (const step of intro) {
+      expect(step.scene.dynamicsLab?.mode, step.id).not.toBe('fbd')
+      expect((step.scene.dynamicsLab?.stage ?? 0) < 4, step.id).toBe(true)
+    }
+    const equations = steps.filter((step) => /^6\.[457]\./.test(step.id) || step.id === '6.8.01')
+    expect(equations.some((step) => (step.scene.dynamicsLab?.stage ?? 0) >= 4)).toBe(true)
+  })
 })

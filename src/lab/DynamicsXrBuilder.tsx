@@ -3,7 +3,15 @@
 
 import { Text } from '@react-three/drei'
 import { useState } from 'react'
+import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
+import {
+  FORCE_COUNT_FIELDS,
+  SYSTEM_FORCE_COUNT,
+  allForcesIdentified,
+  identifiedForceCount,
+  paletteForBody,
+} from './dynamicsForces'
 import {
   EQUATIONS_BY_BODY,
   TERMS,
@@ -32,7 +40,7 @@ function Tile({
   h: number
   label: string
   active?: boolean
-  onClick: () => void
+  onClick?: () => void
   onHover?: () => void
 }) {
   const [hov, setHov] = useState(false)
@@ -41,7 +49,7 @@ function Tile({
       <mesh
         onClick={(e) => {
           e.stopPropagation()
-          onClick()
+          onClick?.()
         }}
         onPointerDown={(e) => e.stopPropagation()}
         pointerEventsType={{ deny: 'grab' }}
@@ -69,12 +77,20 @@ function Tile({
   )
 }
 
-export function DynamicsXrBuilder({ focus, stage }: { focus?: number; stage?: number }) {
+export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab']> }) {
   const selected = useDynamics((s) => s.selected)
   const selectionPinned = useDynamics((s) => s.selectionPinned)
   const progress = useDynamics((s) => s.progress)
   const draft = useDynamics((s) => s.draft)
+  const forceCounts = useDynamics((s) => s.forceCounts)
+  const forceCountCheck = useDynamics((s) => s.forceCountCheck)
+  const identifiedForces = useDynamics((s) => s.identifiedForces)
+  const identifyHint = useDynamics((s) => s.identifyHint)
   const setSelected = useDynamics((s) => s.setSelected)
+  const showAll = useDynamics((s) => s.showAll)
+  const setForceCount = useDynamics((s) => s.setForceCount)
+  const submitForceCounts = useDynamics((s) => s.submitForceCounts)
+  const identifyForce = useDynamics((s) => s.identifyForce)
   const setHighlight = useDynamics((s) => s.setHighlight)
   const setDraftSide = useDynamics((s) => s.setDraftSide)
   const setDraftSign = useDynamics((s) => s.setDraftSign)
@@ -85,11 +101,17 @@ export function DynamicsXrBuilder({ focus, stage }: { focus?: number; stage?: nu
   const clearDraft = useDynamics((s) => s.clearDraft)
   const resetBuilder = useDynamics((s) => s.resetBuilder)
   const touch = useSession((s) => s.touch)
+  const focus = spec.focus
+  const stage = spec.stage
   const element = isolatedElement(selected, selectionPinned, focus)
   const kind = equationKindForStage(stage)
   const open = element == null ? null : nextOpenEquation(progress, element, kind)
   const palette = open ? shufflePalette(open.palette, open.body * 17 + open.indexOnBody) : []
   const done = solvedCount(progress, kind)
+  const showingAll = element == null
+  const identifyCount = identifiedForceCount(identifiedForces)
+  const identifyDone = allForcesIdentified(identifiedForces)
+  const early = (stage ?? 0) <= 3
 
   return (
     <group position={[-1.62, 1.18, -1.28]} rotation={[0, 0.42, 0]}>
@@ -98,13 +120,27 @@ export function DynamicsXrBuilder({ focus, stage }: { focus?: number; stage?: nu
         <meshBasicMaterial color="#0b1220" toneMapped={false} />
       </mesh>
       <Text position={[0, 0.7, 0.01]} font={FONT} fontSize={0.038} color="#67e8f9" anchorX="center" anchorY="middle">
-        {`Ułożone równania: ${done} / 31`}
+        {early
+          ? spec.task === 'identify'
+            ? `Wskazane siły: ${identifyCount} / ${SYSTEM_FORCE_COUNT}`
+            : spec.task === 'count'
+              ? 'Policz siły i reakcje'
+              : 'Układ dziewięciu brył'
+          : `Ułożone równania: ${done} / 31`}
       </Text>
+      <Tile
+        position={[-0.44, 0.58, 0]}
+        w={0.3}
+        h={0.08}
+        label="Wszystkie"
+        active={showingAll}
+        onClick={() => showAll()}
+      />
       {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => (
         <Tile
           key={id}
-          position={[-0.5 + ((id - 1) % 5) * 0.25, 0.58 - Math.floor((id - 1) / 5) * 0.1, 0]}
-          w={0.22}
+          position={id <= 4 ? [-0.16 + (id - 1) * 0.2, 0.58, 0] : [-0.44 + (id - 5) * 0.22, 0.48, 0]}
+          w={0.18}
           h={0.08}
           label={isBodyComplete(progress, id) ? `${id} ✓` : String(id)}
           active={element === id}
@@ -114,7 +150,88 @@ export function DynamicsXrBuilder({ focus, stage }: { focus?: number; stage?: nu
           }}
         />
       ))}
-      {open && (
+      {spec.task === 'count' && (
+        <>
+          {FORCE_COUNT_FIELDS.map((field, index) => {
+            const value = forceCounts[field.key]
+            return (
+              <group key={field.key}>
+                <Text position={[0, 0.32 - index * 0.16, 0.01]} font={FONT} fontSize={0.024} color="#e2e8f0" maxWidth={1.08} anchorX="center">
+                  {field.label}
+                </Text>
+                <Tile
+                  position={[-0.28, 0.24 - index * 0.16, 0]}
+                  w={0.16}
+                  h={0.07}
+                  label="−"
+                  onClick={() => setForceCount(field.key, Math.max(0, (value ?? 0) - 1))}
+                />
+                <Tile position={[0, 0.24 - index * 0.16, 0]} w={0.2} h={0.07} label={value == null ? '—' : String(value)} />
+                <Tile
+                  position={[0.28, 0.24 - index * 0.16, 0]}
+                  w={0.16}
+                  h={0.07}
+                  label="+"
+                  onClick={() => setForceCount(field.key, (value ?? 0) + 1)}
+                />
+              </group>
+            )
+          })}
+          <Tile
+            position={[0, -0.42, 0]}
+            w={0.4}
+            h={0.08}
+            label="Sprawdź"
+            onClick={() => {
+              const result = submitForceCounts()
+              if (result.ok) touch('force-counts-ok')
+            }}
+          />
+          {forceCountCheck && (
+            <Text position={[0, -0.56, 0.01]} font={FONT} fontSize={0.022} color={forceCountCheck.ok ? '#86efac' : '#fda4af'} maxWidth={1.08} anchorX="center">
+              {forceCountCheck.message}
+            </Text>
+          )}
+        </>
+      )}
+      {spec.task === 'identify' && (
+        <>
+          <Text position={[0, 0.3, 0.01]} font={FONT} fontSize={0.024} color="#e2e8f0" maxWidth={1.08} anchorX="center">
+            {identifyDone
+              ? 'Zaliczono: wskazano wszystkie siły układu.'
+              : element == null
+                ? 'Wybierz bryłę i wskaż działające na nią siły.'
+                : `Bryła ${element}: wskaż kolejne siły.`}
+          </Text>
+          {element != null &&
+            paletteForBody(element).map((force, index) => {
+              const col = index % 3
+              const row = Math.floor(index / 3)
+              return (
+                <Tile
+                  key={`${element}-${force}`}
+                  position={[-0.36 + col * 0.36, 0.16 - row * 0.1, 0]}
+                  w={0.33}
+                  h={0.085}
+                  label={force}
+                  onClick={() => {
+                    const outcome = identifyForce(element, force)
+                    if (outcome === 'ok') {
+                      touch(`f-${element}-${force}`)
+                      if (allForcesIdentified(useDynamics.getState().identifiedForces)) touch('forces-identified')
+                    }
+                  }}
+                />
+              )
+            })}
+          {identifyHint && (
+            <Text position={[0, -0.56, 0.01]} font={FONT} fontSize={0.022} color={identifyDone ? '#86efac' : '#fde68a'} maxWidth={1.08} anchorX="center">
+              {identifyHint}
+            </Text>
+          )}
+        </>
+      )}
+      {!early && open && (
         <>
           <Text position={[0, 0.34, 0.01]} font={FONT} fontSize={0.028} color="#e2e8f0" maxWidth={1.08} anchorX="center" anchorY="middle">
             {open.prompt}
@@ -144,27 +261,27 @@ export function DynamicsXrBuilder({ focus, stage }: { focus?: number; stage?: nu
           {draft.failed && <Tile position={[0.22, -0.66, 0]} w={0.4} h={0.07} label="Pokaż wzór" onClick={revealFormula} />}
         </>
       )}
-      {draft.hint && open && (
+      {!early && draft.hint && open && (
         <Text position={[0, -0.56, 0.01]} font={FONT} fontSize={0.024} color="#fde68a" maxWidth={1.08} anchorX="center">
           {open.hint}
         </Text>
       )}
-      {draft.reveal && open && (
+      {!early && draft.reveal && open && (
         <Text position={[0, -0.48, 0.01]} font={FONT} fontSize={0.024} color="#e2e8f0" maxWidth={1.08} anchorX="center">
           {canonicalFormula(open)}
         </Text>
       )}
-      {draft.feedback && (
+      {!early && draft.feedback && (
         <Text position={[0, 0.42, 0.01]} font={FONT} fontSize={0.024} color={draft.feedback.ok ? '#86efac' : '#fda4af'} maxWidth={1.08} anchorX="center">
           {draft.feedback.message}
         </Text>
       )}
-      {element != null && !open && (
+      {!early && element != null && !open && (
         <Text position={[0, 0.2, 0.01]} font={FONT} fontSize={0.03} color="#86efac" maxWidth={1.08} anchorX="center">
           {`Bryła ${element}: ${(EQUATIONS_BY_BODY[element] ?? []).length} równań ułożonych.`}
         </Text>
       )}
-      <Tile position={[0, -0.72, 0]} w={0.7} h={0.06} label="Wyzeruj postęp" onClick={resetBuilder} />
+      {!early && <Tile position={[0, -0.72, 0]} w={0.7} h={0.06} label="Wyzeruj postęp" onClick={resetBuilder} />}
     </group>
   )
 }
