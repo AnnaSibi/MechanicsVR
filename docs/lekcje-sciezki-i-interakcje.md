@@ -7865,15 +7865,15 @@ Autor: dr inż. Anna Sibilska. Prawa majątkowe: Politechnika Warszawska. Konsul
 | `6.1.03` | 6.1 Lokalizacja sił | Wskaż siły układu | goal | `touch` | dotknij wskazany obiekt (id: forces-identified) | tak | tak |
 | `6.2.01` | 6.2 Lokalizacja przyspieszeń | Przyspieszenia brył | goal | `touch-all` | dotknij wszystkie wskazane obiekty (accel-1, accel-2, accel-3, accel-4, accel-5, accel-6, accel-7, accel-8, accel-9) | tak | tak |
 | `6.3.01` | 6.3 Zliczenie równań sił | Ile równań dynamiki | goal | `quiz` | wybierz odpowiedź: ○ 18; ✓ 21; ○ 27; ○ 31 | tak | tak |
-| `6.4.01` | 6.4 Równania brył | Klocek 1 | goal | `touch` | dotknij wskazany obiekt (id: body-1) | tak | tak |
-| `6.4.02` | 6.4 Równania brył | Walec 2 | goal | `touch` | dotknij wskazany obiekt (id: body-2) | tak | tak |
-| `6.4.03` | 6.4 Równania brył | Koła i zwisy | goal | `touch` | dotknij wskazany obiekt (id: body-7) | tak | tak |
-| `6.5.01` | 6.5 Równania tarcia | Tarcie klocka i walca | goal | `touch` | dotknij wskazany obiekt (id: body-1) | tak | tak |
+| `6.4.01` | 6.4 Równania brył | Równanie 1 / 21 | goal | `touch-all` | dotknij wszystkie wskazane obiekty (eq-1.1, eq-1.2) | tak | tak |
+| `6.4.02` | 6.4 Równania brył | Równania walca 2 | goal | `touch-all` | dotknij wszystkie wskazane obiekty (eq-2.1, eq-2.2, eq-2.3) | tak | tak |
+| `6.4.03` | 6.4 Równania brył | Pozostałe równania brył | goal | `touch` | dotknij wskazany obiekt (id: newton-equations-done) | tak | tak |
+| `6.5.01` | 6.5 Równania tarcia | Tarcie klocka i walca | goal | `touch` | dotknij wskazany obiekt (id: friction-equation-done) | tak | tak |
 | `6.6.01` | 6.6 Zliczenie równań więzów | Pary brył | goal | `quiz` | wybierz odpowiedź: ○ 6; ○ 8; ✓ 9; ○ 11 | tak | tak |
 | `6.6.02` | 6.6 Zliczenie równań więzów | Nić S3 | goal | `continue` | przeczytaj i idź dalej | tak | tak |
 | `6.6.03` | 6.6 Zliczenie równań więzów | Nić S6 | goal | `continue` | przeczytaj i idź dalej | tak | tak |
 | `6.6.04` | 6.6 Zliczenie równań więzów | Jojo i sufit | goal | `continue` | przeczytaj i idź dalej | tak | tak |
-| `6.7.01` | 6.7 Równania więzów | Układanie więzów | goal | `touch` | dotknij wskazany obiekt (id: body-2) | tak | tak |
+| `6.7.01` | 6.7 Równania więzów | Układanie więzów | goal | `touch` | dotknij wskazany obiekt (id: constraint-equations-done) | tak | tak |
 | `6.8.01` | 6.8 Podsumowanie | Bilans równań | goal | `continue` | przeczytaj i idź dalej | tak | tak |
 | `6.9.01` | Ćwiczenia | Brakujący wektor | goal | `touch` | dotknij wskazany obiekt (id: T2) | tak | tak |
 | `6.9.02` | Ćwiczenia | Więź nici S6 | goal | `quiz` | wybierz odpowiedź: ✓ ε6 r6 = −ε7 R7; ○ ε6 R6 = ε7 r7; ○ a1 = ε6 r6; ○ ε6 r6 = 2 ε7 R7 | tak | tak |
@@ -8036,15 +8036,15 @@ _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 6.4.01 — Klocek 1
+### 6.4.01 — Równanie 1 / 21
 
 | | |
 |---|---|
 | Lp. | 6 / 18 |
 | Sekcja | 6.4 Równania brył |
 | Tryb | goal |
-| Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: body-1) |
+| Cel (silnik) | `touch-all` |
+| Interakcja | dotknij wszystkie wskazane obiekty (eq-1.1, eq-1.2) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -8053,29 +8053,29 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Ułóż równania sił klocka 1. Dotknij klocek 1.
+> Ułóż równania sił klocka 1. Panel prowadzi po kolejnych równaniach.
 
 **B — student (TTS v4.0)**
 
-> Z kafelków lewej i prawej strony ułóż dwa równania sił klocka 1. Tarcie ślizgowe zostaw na następny etap. Dotknij klocek 1.
+> GUI iteruje po równaniach: Równanie 1 / 21, potem następne. Z kafelków lewej i prawej strony ułóż dwa równania sił klocka 1. Tarcie ślizgowe zostaw na następny etap.
 
 **C — student+ (tom)**
 
-> Rozdziel rzut wzdłuż równi i rzut prostopadły. Kafelki L i P są w osobnych grupach. Dotknij klocek 1.
+> Rozdziel rzut wzdłuż równi i rzut prostopadły. Wybór równania podświetla bryłę i pokazuje jej planszę FBD. Kafelki L i P są w osobnych grupach.
 
 _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 6.4.02 — Walec 2
+### 6.4.02 — Równania walca 2
 
 | | |
 |---|---|
 | Lp. | 7 / 18 |
 | Sekcja | 6.4 Równania brył |
 | Tryb | goal |
-| Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: body-2) |
+| Cel (silnik) | `touch-all` |
+| Interakcja | dotknij wszystkie wskazane obiekty (eq-2.1, eq-2.2, eq-2.3) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -8084,21 +8084,21 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Walec ma siły i moment. Dotknij walec 2.
+> Walec ma siły i moment. Przejdź do kolejnych równań walca 2.
 
 **B — student (TTS v4.0)**
 
-> Ułóż trzy równania walca 2: dwa rzuty sił i moment z oporem toczenia. Więź toczenia zostaw na etap więzów. Dotknij walec 2.
+> Ułóż trzy równania walca 2: dwa rzuty sił i moment z oporem toczenia. W momencie jest człon f N2 z przesunięcia N2 o ramię f. Więź toczenia zostaw na etap więzów.
 
 **C — student+ (tom)**
 
-> W momencie walca jest człon oporu toczenia z ramieniem f. Ułóż równania z kafelków. Dotknij walec 2.
+> N2 przesunięte w stronę toczenia daje moment przeciwny do ε2. Ułóż równania z kafelków, w tym f N2 po lewej stronie momentu.
 
 _Korekta (A / B / C / interakcja):_
 
 ---
 
-### 6.4.03 — Koła i zwisy
+### 6.4.03 — Pozostałe równania brył
 
 | | |
 |---|---|
@@ -8106,7 +8106,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | 6.4 Równania brył |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: body-7) |
+| Interakcja | dotknij wskazany obiekt (id: newton-equations-done) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -8115,15 +8115,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Koła i ciężarki mają swoje równania sił. Dotknij koło 7.
+> Koła i ciężarki mają swoje równania sił. Przejdź kolejne równania aż do 21 / 21.
 
 **B — student (TTS v4.0)**
 
-> Ułóż równania sił i momentów kół 3, 4, 6 i 7 oraz klocków 5 i 8 i jojo 9. Więzy nici zostaw na później. Dotknij koło 7.
+> Iteruj równania 1 / 21 … 21 / 21. Ułóż równania sił i momentów kół 3, 4, 6 i 7 oraz klocków 5 i 8 i jojo 9. Więzy nici zostaw na później.
 
 **C — student+ (tom)**
 
-> Koło 7 jest stałe: S6 działa na prawym brzegu dużego stopnia, S7 i S8 na małym. Ułóż równania z kafelków. Dotknij koło 7.
+> Koło 7 jest stałe: S6 działa na prawym brzegu dużego stopnia, S7 i S8 na małym. Wybór równania podświetla właściwą bryłę i jej FBD.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8137,7 +8137,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | 6.5 Równania tarcia |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: body-1) |
+| Interakcja | dotknij wskazany obiekt (id: friction-equation-done) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -8146,15 +8146,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Klocek ślizga się, a walec się toczy. Dotknij klocek 1.
+> Klocek ślizga się, a walec się toczy. Ułóż równanie tarcia klocka.
 
 **B — student (TTS v4.0)**
 
-> Na klocku 1 tarcie jest ślizgowe i T1 zależy od μ oraz N1. Na walcu 2 tarcie T2 jest przyczepnością z więzu toczenia, a opór toczenia to osobny moment z ramieniem f. Ułóż równanie tarcia klocka. Dotknij klocek 1.
+> Na klocku 1 tarcie jest ślizgowe i T1 zależy od μ oraz N1. Na walcu 2 tarcie T2 jest przyczepnością z więzu toczenia, a opór toczenia to osobny moment z ramieniem f. Ułóż równanie tarcia klocka z kafelków.
 
 **C — student+ (tom)**
 
-> Rozróżnij T1 od T2. T1 wynika z prawa tarcia ślizgowego. T2 wynika z warunku toczenia, a |T2| nie może przekroczyć μs N2. Moment f N2 jest oporem toczenia. Dotknij klocek 1.
+> Rozróżnij T1 od T2. T1 wynika z prawa tarcia ślizgowego. T2 wynika z warunku toczenia, a |T2| nie może przekroczyć μs N2. Moment f N2 jest oporem toczenia.
 
 _Korekta (A / B / C / interakcja):_
 
@@ -8292,7 +8292,7 @@ _Korekta (A / B / C / interakcja):_
 | Sekcja | 6.7 Równania więzów |
 | Tryb | goal |
 | Cel (silnik) | `touch` |
-| Interakcja | dotknij wskazany obiekt (id: body-2) |
+| Interakcja | dotknij wskazany obiekt (id: constraint-equations-done) |
 | A ≠ B | tak |
 | B ≠ C | tak |
 | Hint | — |
@@ -8301,15 +8301,15 @@ _Korekta (A / B / C / interakcja):_
 
 **A — młodzież**
 
-> Ułóż więzy z kafelków. Dotknij walec 2.
+> Ułóż więzy z kafelków. Panel prowadzi po więzach 1 / 9 … 9 / 9.
 
 **B — student (TTS v4.0)**
 
-> Ułóż dziewięć równań więzów. Przy każdym równaniu scena podświetla parę brył. Zacznij od toczenia walca 2. Dotknij walec 2.
+> Iteruj równania więzów: Więz 1 / 9, potem następne. Przy każdym równaniu scena podświetla parę brył i nić. Zacznij od toczenia walca 2.
 
 **C — student+ (tom)**
 
-> Więzy mają lewą i prawą stronę tak jak równania sił. Dotknij walec 2.
+> Więzy mają lewą i prawą stronę tak jak równania sił. Wybór więzu podświetla powiązaną parę oraz nić łączącą.
 
 _Korekta (A / B / C / interakcja):_
 

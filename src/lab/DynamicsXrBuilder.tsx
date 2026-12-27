@@ -13,12 +13,13 @@ import {
   paletteForBody,
 } from './dynamicsForces'
 import {
-  EQUATIONS_BY_BODY,
   TERMS,
   canonicalFormula,
+  equationById,
+  equationCursorLabel,
   formatSide,
   isBodyComplete,
-  nextOpenEquation,
+  paletteGroups,
   shufflePalette,
   solvedCount,
   termHighlight,
@@ -88,6 +89,8 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
   const identifyHint = useDynamics((s) => s.identifyHint)
   const setSelected = useDynamics((s) => s.setSelected)
   const showAll = useDynamics((s) => s.showAll)
+  const activeEquationId = useDynamics((s) => s.activeEquationId)
+  const stepEquation = useDynamics((s) => s.stepEquation)
   const setForceCount = useDynamics((s) => s.setForceCount)
   const submitForceCounts = useDynamics((s) => s.submitForceCounts)
   const identifyForce = useDynamics((s) => s.identifyForce)
@@ -105,13 +108,15 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
   const stage = spec.stage
   const element = isolatedElement(selected, selectionPinned, focus)
   const kind = equationKindForStage(stage)
-  const open = element == null ? null : nextOpenEquation(progress, element, kind)
-  const palette = open ? shufflePalette(open.palette, open.body * 17 + open.indexOnBody) : []
+  const open = equationById(activeEquationId)
+  const groups = open ? paletteGroups(open) : { left: [], right: [] }
+  const palette = open ? shufflePalette([...groups.left, ...groups.right], open.body * 17 + open.indexOnBody) : []
   const done = solvedCount(progress, kind)
   const showingAll = element == null
   const identifyCount = identifiedForceCount(identifiedForces)
   const identifyDone = allForcesIdentified(identifiedForces)
   const early = (stage ?? 0) <= 3
+  const equationStage = stage === 4 || stage === 5 || stage === 7
 
   return (
     <group position={[-1.62, 1.18, -1.28]} rotation={[0, 0.42, 0]}>
@@ -136,20 +141,32 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
         active={showingAll}
         onClick={() => showAll()}
       />
-      {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => (
-        <Tile
-          key={id}
-          position={id <= 4 ? [-0.16 + (id - 1) * 0.2, 0.58, 0] : [-0.44 + (id - 5) * 0.22, 0.48, 0]}
-          w={0.18}
-          h={0.08}
-          label={isBodyComplete(progress, id) ? `${id} ✓` : String(id)}
-          active={element === id}
-          onClick={() => {
-            setSelected(id)
-            touch(`body-${id}`)
-          }}
-        />
-      ))}
+      {equationStage ? (
+        <>
+          <Tile position={[-0.08, 0.58, 0]} w={0.28} h={0.08} label="← równ." onClick={() => kind && stepEquation(kind, -1)} />
+          <Tile position={[0.24, 0.58, 0]} w={0.28} h={0.08} label="równ. →" onClick={() => kind && stepEquation(kind, 1)} />
+          {open && (
+            <Text position={[0, 0.46, 0.01]} font={FONT} fontSize={0.026} color="#fde68a" anchorX="center">
+              {`${equationCursorLabel(open)}${progress.solved[open.id] ? ' ✓' : ''}`}
+            </Text>
+          )}
+        </>
+      ) : (
+        Array.from({ length: 9 }, (_, i) => i + 1).map((id) => (
+          <Tile
+            key={id}
+            position={id <= 4 ? [-0.16 + (id - 1) * 0.2, 0.58, 0] : [-0.44 + (id - 5) * 0.22, 0.48, 0]}
+            w={0.18}
+            h={0.08}
+            label={isBodyComplete(progress, id) ? `${id} ✓` : String(id)}
+            active={element === id}
+            onClick={() => {
+              setSelected(id)
+              touch(`body-${id}`)
+            }}
+          />
+        ))
+      )}
       {spec.task === 'count' && (
         <>
           {FORCE_COUNT_FIELDS.map((field, index) => {
@@ -241,7 +258,7 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           <Tile position={[-0.42, 0.1, 0]} w={0.16} h={0.08} label="+" active={draft.sign > 0} onClick={() => setDraftSign(1)} />
           <Tile position={[-0.22, 0.1, 0]} w={0.16} h={0.08} label="−" active={draft.sign < 0} onClick={() => setDraftSign(-1)} />
           <Tile position={[0.02, 0.1, 0]} w={0.24} h={0.08} label="Wyczyść" onClick={clearDraft} />
-          <Tile position={[0.34, 0.1, 0]} w={0.28} h={0.08} label="Sprawdź" onClick={() => checkDraft()} />
+          <Tile position={[0.34, 0.1, 0]} w={0.28} h={0.08} label="Sprawdź" onClick={() => checkDraft(kind)} />
           {palette.map((id, index) => {
             const col = index % 3
             const row = Math.floor(index / 3)
@@ -276,9 +293,9 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           {draft.feedback.message}
         </Text>
       )}
-      {!early && element != null && !open && (
+      {!early && open && progress.solved[open.id] && (
         <Text position={[0, 0.2, 0.01]} font={FONT} fontSize={0.03} color="#86efac" maxWidth={1.08} anchorX="center">
-          {`Bryła ${element}: ${(EQUATIONS_BY_BODY[element] ?? []).length} równań ułożonych.`}
+          {`${equationCursorLabel(open)} jest ułożone.`}
         </Text>
       )}
       {!early && <Tile position={[0, -0.72, 0]} w={0.7} h={0.06} label="Wyzeruj postęp" onClick={resetBuilder} />}

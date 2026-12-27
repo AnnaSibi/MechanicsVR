@@ -138,7 +138,7 @@ export function fbdBoardVisible(opts: {
 }): boolean {
   if (opts.isolate == null) return false
   if (opts.missingVector) return true
-  if (opts.stage === 6) return false
+  if (opts.stage === 6 || opts.stage === 7) return false
   if (opts.stage >= 4) return true
   if (opts.mode === 'summary' || opts.mode === 'lab') return true
   return false

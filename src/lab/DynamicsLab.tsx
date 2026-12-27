@@ -7,6 +7,7 @@ import { DoubleSide, Group, Quaternion, Vector3 } from 'three'
 import type { SceneSpec } from '../curriculum/types'
 import { useSession } from '../store/session'
 import { BODY_ACCELERATIONS, BODY_FORCES } from './dynamicsCatalog'
+import { disk2NormalApplication, disk2NormalDirection } from './dynamicsFbd'
 import { fbdBoardVisible, identifiedOnBody } from './dynamicsForces'
 import { markerOnThread, threadMarkerMotion } from './dynamicsKinematics'
 import {
@@ -21,6 +22,7 @@ import {
   type Vec3,
 } from './dynamicsLayout'
 import { DynamicsXrBuilder } from './DynamicsXrBuilder'
+import { equationById } from './dynamicsEquationBuilder'
 import { isolatedElement, useDynamics } from './dynamicsStore'
 import { useXrImmersed } from './xr'
 import { PHONE_EYE, PHONE_TARGET } from './phoneWindowMath'
@@ -181,30 +183,47 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
   const identifiedForces = useDynamics((s) => s.identifiedForces)
   const setSelected = useDynamics((s) => s.setSelected)
   const resetSelection = useDynamics((s) => s.resetSelection)
+  const beginEquationStage = useDynamics((s) => s.beginEquationStage)
   const setHighlight = useDynamics((s) => s.setHighlight)
   const travel = useDynamics((s) => s.s)
   const tickMotion = useDynamics((s) => s.tickMotion)
   const immersed = useXrImmersed()
   const touch = useSession((s) => s.touch)
   const isolate = isolatedElement(selected, selectionPinned, spec.focus)
-  const pair = spec.pair ? ([spec.pair[0], spec.ceiling ? 'ceiling' : spec.pair[1]] as [number, number | 'ceiling']) : null
+  const activeEquationId = useDynamics((s) => s.activeEquationId)
+  const activeEquation = equationById(activeEquationId)
+  const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : 4)
+  const equationPair =
+    stage === 7
+      ? isolate != null && activeEquation?.pair
+        ? activeEquation.pair
+        : null
+      : spec.pair
+        ? ([spec.pair[0], spec.ceiling ? 'ceiling' : spec.pair[1]] as [number, number | 'ceiling'])
+        : null
+  const pair = equationPair
+  const activeThread = stage === 7 && isolate != null ? activeEquation?.thread : undefined
   const dimBody = (id: number) => {
     if (pair) return !pairRelated(pair, [id])
     return isolate != null && isolate !== id
   }
   const restLayout = useMemo(() => computeDynamicsLayout(params), [params])
-  const stage = spec.stage ?? (spec.mode === 'fbd' ? 1 : spec.mode === 'accel' ? 2 : spec.mode === 'summary' ? 8 : 4)
   const showFbd = fbdBoardVisible({ stage, mode: spec.mode, missingVector: spec.missingVector, isolate })
   const showAccel = stage === 2 || spec.mode === 'accel'
   const showIdentifyMarks = spec.task === 'identify'
 
   useEffect(() => {
     resetSelection()
+    if (stage === 4 || stage === 5 || stage === 7) {
+      const nextKind = stage === 4 ? 'newton' : stage === 5 ? 'friction' : 'constraint'
+      beginEquationStage(nextKind)
+      return
+    }
     if (spec.focus != null) {
       setSelected(spec.focus)
       touch(`body-${spec.focus}`)
     }
-  }, [spec.mode, spec.focus, spec.stage, spec.task, resetSelection, setSelected, touch])
+  }, [spec.mode, spec.focus, spec.stage, spec.task, stage, resetSelection, setSelected, beginEquationStage, touch])
 
   useFrame((_, dt) => {
     tickMotion(dt)
@@ -298,9 +317,10 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
 
       {layout.threads.map((thread) => {
         const related = pair
-          ? thread.bodies.some((id) => pairRelated(pair, [id])) || (spec.ceiling && thread.id === 9)
+          ? thread.bodies.some((id) => pairRelated(pair, [id])) || (spec.ceiling && thread.id === 9) || thread.id === activeThread
           : relatedTo(isolate, thread.bodies)
         const rest = restLayout.threads.find((item) => item.id === thread.id)
+        const litThread = activeThread != null ? thread.id === activeThread : (isolate != null && related) || (pair != null && related)
         return (
           <Thread
             key={thread.id}
@@ -310,7 +330,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
             restTo={rest?.to}
             motion={threadMarkerMotion(thread.id, layout.pose, layout.incline.down)}
             dimmed={!related}
-            lit={(isolate != null && related) || (pair != null && related) || highlight === `S${thread.id}`}
+            lit={litThread || highlight === `S${thread.id}`}
             label={`S${thread.id}`}
           />
         )
@@ -328,7 +348,7 @@ export function DynamicsLab({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab
           layout={layout}
           highlight={highlight}
           missing={spec.missingVector}
-          showAccel={false}
+          showAccel={stage === 4 || stage === 5}
           approved={Boolean(fbdOk[isolate])}
           onPick={(id) => {
             setHighlight(id)
@@ -435,7 +455,7 @@ function FbdBoard({
           </group>
         )
       ))}
-      {element === 2 && !showAccel && (
+      {element === 2 && (
         <WorldLabel position={[-0.28, -0.18, 0.08]} fontSize={0.06} color="#67e8f9">f</WorldLabel>
       )}
       </group>
@@ -463,7 +483,9 @@ function AccelMarks({ body, layout }: { body: number; layout: DynamicsLayout }) 
                   { id: 'a9', dir: [0, -0.36, 0] },
                   { id: 'ε9', dir: [-0.2, 0.16, 0] },
                 ]
-              : [{ id: `ε${body}`, dir: [0.22, -0.18, 0] }]
+              : body === 6
+                ? [{ id: 'ε6', dir: [-0.22, 0.18, 0] }]
+                : [{ id: `ε${body}`, dir: [0.22, -0.18, 0] }]
   return (
     <group position={origin}>
       {marks.map((mark) => (
@@ -510,9 +532,9 @@ function fbdDots(element: number, layout: DynamicsLayout): { id: string; at: Vec
 }
 
 function fbdVectors(element: number, layout: DynamicsLayout, showAccel: boolean) {
-  const n = layout.incline.normal
   const down = layout.incline.down
   const up = layout.incline.up
+  const n = layout.incline.normal
   const yellow = '#fde68a'
   const rose = '#fb7185'
   const cyan = '#67e8f9'
@@ -529,11 +551,11 @@ function fbdVectors(element: number, layout: DynamicsLayout, showAccel: boolean)
       { id: 'S1', from: [0, 0, 0.03], dir: [down[0] * 0.32, down[1] * 0.32, 0], color: yellow },
       { id: 'S2', from: [0.1 * n[0], 0.1 * n[1], 0.03], dir: [up[0] * 0.34, up[1] * 0.34, 0], color: yellow },
       { id: 'T2', from: [-0.2 * n[0], -0.2 * n[1], 0.03], dir: [up[0] * 0.28, up[1] * 0.28, 0], color: rose },
-      { id: 'N2', from: [-0.2 * n[0] + 0.08 * down[0], -0.2 * n[1] + 0.08 * down[1], 0.03], dir: [n[0] * 0.34, n[1] * 0.34, 0], color: cyan },
+      { id: 'N2', from: disk2NormalApplication(layout), dir: [disk2NormalDirection(layout)[0] * 0.34, disk2NormalDirection(layout)[1] * 0.34, 0], color: cyan },
       { id: 'G2', from: [0, 0, 0.03], dir: [0, -0.3, 0], color: white },
     ],
     3: [
-      { id: 'S2', from: [0.18, 0.16, 0.03], dir: [0.22, 0.22, 0], color: yellow },
+      { id: 'S2', from: [0.18, 0.16, 0.03], dir: [down[0] * 0.34, down[1] * 0.34, 0], color: yellow },
       { id: 'S3', from: [0.22, 0, 0.03], dir: [0, -0.34, 0], color: yellow },
       { id: 'R3x', from: [0, 0, 0.03], dir: [0.32, 0, 0], color: cyan },
       { id: 'R3y', from: [0, 0, 0.03], dir: [0, 0.34, 0], color: cyan },
@@ -595,5 +617,5 @@ function fbdVectors(element: number, layout: DynamicsLayout, showAccel: boolean)
   }
   void BODY_FORCES
   void BODY_ACCELERATIONS
-  return showAccel ? [...(acc[element] ?? [])] : [...(forces[element] ?? [])]
+  return showAccel ? [...(forces[element] ?? []), ...(acc[element] ?? [])] : [...(forces[element] ?? [])]
 }

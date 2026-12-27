@@ -51,7 +51,8 @@ describe('kreator 31 równań dynamiki', () => {
       expect(equation.palette.length, equation.id).toBeGreaterThan(equation.left.length)
       expect(canonicalFormula(equation).includes('='), equation.id).toBe(true)
       const groups = paletteGroups(equation)
-      expect(groups.left.length + groups.right.length, equation.id).toBe(equation.palette.length)
+      expect(groups.left.length, equation.id).toBeGreaterThan(0)
+      expect(groups.right.length, equation.id).toBeGreaterThan(0)
     }
   })
 

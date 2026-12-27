@@ -64,7 +64,7 @@ describe('lokalizacja sił lekcji 6', () => {
     expect(fbdBoardVisible({ stage: 6, mode: 'constraints', isolate: 2 })).toBe(false)
     expect(fbdBoardVisible({ stage: 4, mode: 'fbd', isolate: 1 })).toBe(true)
     expect(fbdBoardVisible({ stage: 5, mode: 'fbd', isolate: 1 })).toBe(true)
-    expect(fbdBoardVisible({ stage: 7, mode: 'constraints', isolate: 2 })).toBe(true)
+    expect(fbdBoardVisible({ stage: 7, mode: 'constraints', isolate: 2 })).toBe(false)
     expect(fbdBoardVisible({ stage: 8, mode: 'summary', isolate: 7 })).toBe(true)
     expect(fbdBoardVisible({ stage: 4, mode: 'fbd', isolate: null })).toBe(false)
     expect(fbdBoardVisible({ stage: 1, mode: 'fbd', missingVector: 'T2', isolate: 2 })).toBe(true)

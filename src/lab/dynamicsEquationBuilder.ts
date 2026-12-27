@@ -26,16 +26,25 @@ export type SignedTerm = {
 
 export type EquationSide = SignedTerm[]
 
+export type EquationDistractors = {
+  left: TermId[]
+  right: TermId[]
+}
+
 export type DynamicsEquation = {
   id: string
   body: number
   indexOnBody: number
+  indexInKind: number
   kind: EquationKind
   pair?: [number, number | 'ceiling']
+  thread?: number
   prompt: string
   hint: string
   left: EquationSide
   right: EquationSide
+  leftDistractors: TermId[]
+  rightDistractors: TermId[]
   palette: TermId[]
 }
 
@@ -146,6 +155,27 @@ export const TERMS: Record<TermId, TermDef> = {
   S9r9: { id: 'S9r9', label: 'S9 r9', highlight: 'S9', group: 'left' },
   S8r9: { id: 'S8r9', label: 'S8 r9', highlight: 'S8', group: 'left' },
   I9e9: { id: 'I9e9', label: '½ m9 r9² ε9', highlight: 'e9', group: 'right' },
+  m3a1: { id: 'm3a1', label: 'm3 a1', highlight: 'a1', group: 'right' },
+  m4a1: { id: 'm4a1', label: 'm4 a1', highlight: 'a1', group: 'right' },
+  m6a1: { id: 'm6a1', label: 'm6 a1', highlight: 'a1', group: 'right' },
+  m7a1: { id: 'm7a1', label: 'm7 a1', highlight: 'a1', group: 'right' },
+  m8a5: { id: 'm8a5', label: 'm8 a5', highlight: 'a5', group: 'right' },
+  m5a8: { id: 'm5a8', label: 'm5 a8', highlight: 'a8', group: 'right' },
+  m9a8: { id: 'm9a8', label: 'm9 a8', highlight: 'a8', group: 'right' },
+  muN2: { id: 'muN2', label: 'μ N2', highlight: 'N2', group: 'right' },
+  musN2: { id: 'musN2', label: 'μs N2', highlight: 'N2', group: 'right' },
+  muN1cos: { id: 'muN1cos', label: 'μ N1 cos α', highlight: 'N1', group: 'right' },
+  r2N2: { id: 'r2N2', label: 'r2 N2', highlight: 'N2', group: 'left' },
+  S2r3: { id: 'S2r3', label: 'S2 r3', highlight: 'S2', group: 'left' },
+  S3R3: { id: 'S3R3', label: 'S3 R3', highlight: 'S3', group: 'left' },
+  S5r4: { id: 'S5r4', label: 'S5 r4', highlight: 'S5', group: 'left' },
+  S3r4: { id: 'S3r4', label: 'S3 r4', highlight: 'S3', group: 'left' },
+  S4R4: { id: 'S4R4', label: 'S4 R4', highlight: 'S4', group: 'left' },
+  S6R6: { id: 'S6R6', label: 'S6 R6', highlight: 'S6', group: 'left' },
+  S5r6: { id: 'S5r6', label: 'S5 r6', highlight: 'S5', group: 'left' },
+  S6r7: { id: 'S6r7', label: 'S6 r7', highlight: 'S6', group: 'left' },
+  S7R7: { id: 'S7R7', label: 'S7 R7', highlight: 'S7', group: 'left' },
+  S8R7: { id: 'S8R7', label: 'S8 R7', highlight: 'S8', group: 'left' },
 }
 
 function eq(
@@ -156,21 +186,29 @@ function eq(
   hint: string,
   left: EquationSide,
   right: EquationSide,
-  distractors: TermId[],
+  distractors: EquationDistractors,
   pair?: [number, number | 'ceiling'],
+  thread?: number,
 ): DynamicsEquation {
-  const used = [...left, ...right].map((item) => item.id).filter((id) => id !== '0')
-  const palette = unique([...used, ...distractors, '0'])
+  const leftRequired = left.map((item) => item.id).filter((id) => id !== '0')
+  const rightRequired = right.map((item) => item.id)
+  const leftDistractors = unique(distractors.left.filter((id) => !leftRequired.includes(id) && !rightRequired.includes(id)))
+  const rightDistractors = unique(distractors.right.filter((id) => !leftRequired.includes(id) && !rightRequired.includes(id)))
+  const palette = unique([...leftRequired, ...rightRequired, ...leftDistractors, ...rightDistractors, '0'])
   return {
     id: `${body}.${indexOnBody}`,
     body,
     indexOnBody,
+    indexInKind: 0,
     kind,
     pair,
+    thread,
     prompt,
     hint,
     left,
     right,
+    leftDistractors,
+    rightDistractors,
     palette,
   }
 }
@@ -187,46 +225,52 @@ function unique(ids: TermId[]): TermId[] {
 }
 
 export const DYNAMICS_EQUATIONS: DynamicsEquation[] = [
-  eq(1, 1, 'newton', 'Zbierz siły klocka 1 wzdłuż równi. Dodatnie a1 jest w dół deski.', 'Patrz na G1, T1, S1 i zieloną strzałkę a1. Ciężar wzdłuż równi zależy od sin α.', [t('m1gsin'), t('T1', -1), t('S1', -1)], [t('m1a1')], ['m1gcos', 'N1', 'T2', 'S2', 'm2a1']),
-  eq(1, 2, 'newton', 'Zbierz siły klocka 1 prostopadle do równi. Klocek nie odrywa się od deski.', 'N1 równoważy składową ciężaru prostopadłą do równi, czyli m1 g cos α.', [t('N1')], [t('m1gcos')], ['m1gsin', 'T1', 'S1', 'N2', 'm1a1']),
-  eq(1, 3, 'friction', 'Jak tarcie ślizgowe klocka 1 wiąże się z dociskiem do równi?', 'Klocek ślizga się po równi, więc T1 = μ N1. Siła T1 jest przeciwna do poślizgu klocka.', [t('T1')], [t('muN1')], ['T2', 'N2', 'S1', 'm1gsin', 'N1']),
+  eq(1, 1, 'newton', 'Zbierz siły klocka 1 wzdłuż równi. Dodatnie a1 jest w dół deski.', 'Patrz na G1, T1, S1 i zieloną strzałkę a1. Ciężar wzdłuż równi zależy od sin α.', [t('m1gsin'), t('T1', -1), t('S1', -1)], [t('m1a1')], { left: ['m1gcos', 'N1', 'T2', 'S2'], right: ['m1gcos', 'm2a1', '0', 'I2e2'] }),
+  eq(1, 2, 'newton', 'Zbierz siły klocka 1 prostopadle do równi. Klocek nie odrywa się od deski.', 'N1 równoważy składową ciężaru prostopadłą do równi, czyli m1 g cos α.', [t('N1')], [t('m1gcos')], { left: ['m1gsin', 'T1', 'S1', 'N2'], right: ['m1gsin', 'm1a1', '0', 'm2gcos'] }),
+  eq(1, 3, 'friction', 'Jak tarcie ślizgowe klocka 1 wiąże się z dociskiem do równi?', 'Klocek ślizga się po równi, więc T1 = μ N1. Siła T1 jest przeciwna do poślizgu klocka.', [t('T1')], [t('muN1')], { left: ['T2', 'N1', 'S1', 'N2f'], right: ['muN2', 'N2f', 'muN1cos', 'm1gsin'] }),
 
-  eq(2, 1, 'newton', 'Zbierz siły walca 2 wzdłuż równi. Obie nici i tarcie są na schemacie.', 'S1 ciągnie walec w górę równi, S2 i T2 w dół. Składowa ciężaru to m2 g sin α.', [t('S1'), t('S2', -1), t('m2gsin'), t('T2', -1)], [t('m2a1')], ['S3', 'T1', 'N2', 'm1a1', 'm2gcos']),
-  eq(2, 2, 'newton', 'Zbierz siły walca 2 prostopadle do równi.', 'N2 równoważy m2 g cos α. Walec zostaje na desce.', [t('N2')], [t('m2gcos')], ['N1', 'T2', 'm2gsin', 'S1', 'm2a1']),
-  eq(2, 3, 'newton', 'Zbierz momenty walca 2 względem środka. Uwzględnij opór toczenia z ramieniem f.', 'N2 jest przesunięte o f w stronę toczenia i daje moment −f N2 przeciwny do ε2. S2 r2 i T2 r2 też kręcą walcem. T2 to tarcie przyczepności z więzu, nie μs N2.', [t('N2f', -1), t('S2r2', -1), t('T2r2')], [t('I2e2')], ['S1', 'T1', 'N2', 'e2r2', 'm2a1']),
-  eq(2, 4, 'constraint', 'Jaki więź toczenia łączy a1 z obrotem walca 2?', 'Bez poślizgu przyspieszenie środka i ε2 r2 opisują ten sam ruch. T2 wynika z tego więzu. Warunek |T2| ≤ μs N2 sprawdza przyczepność, a opór toczenia to osobny moment f N2.', [t('a1')], [t('e2r2')], ['2e2r2', 'e3R3', 'a5', 'S2', 'T2'], [1, 2]),
+  eq(2, 1, 'newton', 'Zbierz siły walca 2 wzdłuż równi. Obie nici i tarcie są na schemacie.', 'S1 ciągnie walec w dół równi, S2 i T2 w górę. Składowa ciężaru to m2 g sin α.', [t('S1'), t('S2', -1), t('m2gsin'), t('T2', -1)], [t('m2a1')], { left: ['S3', 'T1', 'N2', 'm2gcos'], right: ['m1a1', 'm2gcos', '0', 'I2e2'] }),
+  eq(2, 2, 'newton', 'Zbierz siły walca 2 prostopadle do równi.', 'N2 równoważy m2 g cos α. Walec zostaje na desce.', [t('N2')], [t('m2gcos')], { left: ['N1', 'T2', 'm2gsin', 'S1'], right: ['m2gsin', 'm2a1', '0', 'm1gcos'] }),
+  eq(2, 3, 'newton', 'Zbierz momenty walca 2 względem środka. Uwzględnij opór toczenia z ramieniem f.', 'N2 jest przesunięte o f w stronę toczenia i daje moment −f N2 przeciwny do ε2. S2 r2 i T2 r2 też kręcą walcem. T2 to tarcie przyczepności z więzu, nie μs N2.', [t('N2f', -1), t('S2r2', -1), t('T2r2')], [t('I2e2')], { left: ['r2N2', 'muN2', 'T2', 'N2'], right: ['0', 'm2a1', 'e2r2', 'I3e3'] }),
+  eq(2, 4, 'constraint', 'Który więz toczenia łączy a1 z obrotem walca 2?', 'Bez poślizgu przyspieszenie środka i ε2 r2 opisują ten sam ruch. T2 wynika z tego więzu. Warunek |T2| ≤ μs N2 sprawdza przyczepność, a opór toczenia to osobny moment f N2.', [t('a1')], [t('e2r2')], { left: ['a5', '2e2r2', 'S2'], right: ['2e2r2', 'e3R3', 'a5'] }, [1, 2], 1),
 
-  eq(3, 1, 'newton', 'Zbierz siły koła 3 w poziomie. Nić S2 schodzi z równi pod kątem α.', 'W poziomie zostaje składowa S2 cos α oraz reakcja R3x.', [t('S2cos'), t('R3x')], [t('0')], ['S2sin', 'S3', 'R3y', 'S2', 'R4x']),
-  eq(3, 2, 'newton', 'Zbierz siły koła 3 w pionie. Uwzględnij ciężar obu stopni.', 'S2 sin α, S3, R3y i ciężar (m3+M3) g muszą się złożyć do zera.', [t('S2sin', -1), t('S3', -1), t('R3y'), t('m3M3g', -1)], [t('0')], ['S2cos', 'R3x', 'S4', 'm4M4g', 'N2']),
-  eq(3, 3, 'newton', 'Zbierz momenty koła 3. Obie nici mają różne ramiona.', 'S2 działa na ramieniu R3, S3 na ramieniu r3. Po drugiej stronie jest I3 ε3.', [t('S2R3'), t('S3r3')], [t('I3e3')], ['S2', 'S3', 'I4e4', 'e3R3', 'R3y']),
-  eq(3, 4, 'constraint', 'Porównaj prędkość nici S2 z obrotem koła 3.', 'Punkt zejścia nici z toczącego się walca 2 biegnie szybciej niż środek walca.', [t('2e2r2')], [t('e3R3')], ['e2r2', 'e3r3', 'e4R4', 'a1', 'S2'], [2, 3]),
+  eq(3, 1, 'newton', 'Zbierz siły koła 3 w poziomie. Nić S2 schodzi z równi pod kątem α.', 'S2 ciągnie koło 3 w dół równi, więc w poziomie zostaje składowa S2 cos α oraz reakcja R3x.', [t('S2cos'), t('R3x')], [t('0')], { left: ['S2sin', 'S3', 'R3y', 'S2'], right: ['m3a1', 'I3e3', 'R4x', 'S2cos'] }),
+  eq(3, 2, 'newton', 'Zbierz siły koła 3 w pionie. Uwzględnij ciężar obu stopni.', 'S2 ciągnie koło 3 w dół, więc składowa S2 sin α wchodzi ze znakiem minus. S3, R3y i ciężar (m3+M3) g zamykają bilans.', [t('S2sin', -1), t('S3', -1), t('R3y'), t('m3M3g', -1)], [t('0')], { left: ['S2cos', 'R3x', 'S4', 'm4M4g'], right: ['m3a1', 'I3e3', 'N2', 'S2sin'] }),
+  eq(3, 3, 'newton', 'Zbierz momenty koła 3. Obie nici mają różne ramiona.', 'S2 działa na ramieniu R3, S3 na ramieniu r3. Po drugiej stronie jest I3 ε3.', [t('S2R3'), t('S3r3')], [t('I3e3')], { left: ['S2r3', 'S3R3', 'S2', 'S3'], right: ['0', 'm3a1', 'I4e4', 'e3R3'] }),
+  eq(3, 4, 'constraint', 'Porównaj prędkość nici S2 z obrotem koła 3.', 'Punkt zejścia nici z toczącego się walca 2 biegnie szybciej niż środek walca.', [t('2e2r2')], [t('e3R3')], { left: ['e2r2', 'e3r3', 'a1'], right: ['e3r3', 'e4R4', 'e2r2'] }, [2, 3], 2),
 
-  eq(4, 1, 'newton', 'Czy oś koła 4 przenosi siłę poziomą?', 'Na schemacie koła 4 nie ma poziomej nici. Zostaje reakcja R4x.', [t('R4x')], [t('0')], ['R4y', 'R3x', 'S3', 'S5', 'S4']),
-  eq(4, 2, 'newton', 'Zbierz siły koła 4 w pionie.', 'S3, S4, S5, R4y i ciężar (m4+M4) g. Sprawdź zwroty nici na rysunku.', [t('S3'), t('S4', -1), t('S5'), t('R4y'), t('m4M4g', -1)], [t('0')], ['S2', 'S6', 'R3y', 'm3M3g', 'R4x']),
-  eq(4, 3, 'newton', 'Zbierz momenty koła 4 względem osi.', 'S3 i S5 mają ramię R4, S4 ma ramię r4. Znak prawej strony wynika z dodatniego ε4.', [t('S3R4'), t('S4r4'), t('S5R4', -1)], [t('I4e4', -1)], ['S3', 'S4', 'I3e3', 'I6e6', 'R4y']),
-  eq(4, 4, 'constraint', 'Jak nić S3 wiąże obroty kół 3 i 4?', 'Ta sama nić schodzi z małego stopnia 3 i wchodzi na duży stopień 4.', [t('e3r3')], [t('e4R4')], ['e3R3', 'e4r4', 'e6R6', '2e2r2', 'S3'], [3, 4]),
+  eq(4, 1, 'newton', 'Czy oś koła 4 przenosi siłę poziomą?', 'Na schemacie koła 4 nie ma poziomej nici. Zostaje reakcja R4x.', [t('R4x')], [t('0')], { left: ['R4y', 'R3x', 'S3', 'S5'], right: ['m4a1', 'I4e4', 'R3x', 'S4'] }),
+  eq(4, 2, 'newton', 'Zbierz siły koła 4 w pionie.', 'S3, S4, S5, R4y i ciężar (m4+M4) g. Sprawdź zwroty nici na rysunku.', [t('S3'), t('S4', -1), t('S5'), t('R4y'), t('m4M4g', -1)], [t('0')], { left: ['S2', 'S6', 'R3y', 'm3M3g'], right: ['m4a1', 'I4e4', 'R4x', 'S4'] }),
+  eq(4, 3, 'newton', 'Zbierz momenty koła 4 względem osi.', 'S3 i S5 mają ramię R4, S4 ma ramię r4. Znak prawej strony wynika z dodatniego ε4.', [t('S3R4'), t('S4r4'), t('S5R4', -1)], [t('I4e4', -1)], { left: ['S3r4', 'S4R4', 'S5r4', 'S3'], right: ['0', 'm4a1', 'I3e3', 'I6e6'] }),
+  eq(4, 4, 'constraint', 'Jak nić S3 wiąże obroty kół 3 i 4?', 'Ta sama nić schodzi z małego stopnia 3 i wchodzi na duży stopień 4.', [t('e3r3')], [t('e4R4')], { left: ['e3R3', 'e4r4', '2e2r2'], right: ['e4r4', 'e6R6', 'e3R3'] }, [3, 4], 3),
 
-  eq(5, 1, 'newton', 'Zbierz siły klocka 5. Dodatnie a5 jest w górę.', 'W górę ciągnie S4, w dół działa m5 g.', [t('S4'), t('m5g', -1)], [t('m5a5')], ['S3', 'S5', 'm8g', 'a8', 'm5g']),
-  eq(5, 2, 'constraint', 'Jak ruch klocka 5 wiąże się z obrotem koła 4?', 'Nić S4 nawija się na mały stopień r4.', [t('a5')], [t('e4r4')], ['e4R4', 'a8', 'e7r7', 'S4', 'a1'], [4, 5]),
+  eq(5, 1, 'newton', 'Zbierz siły klocka 5. Dodatnie a5 jest w górę.', 'W górę ciągnie S4, w dół działa m5 g.', [t('S4'), t('m5g', -1)], [t('m5a5')], { left: ['S3', 'S5', 'm8g', 'S4'], right: ['m8a8', '0', 'I4e4', 'm8a5'] }),
+  eq(5, 2, 'constraint', 'Jak ruch klocka 5 wiąże się z obrotem koła 4?', 'Nić S4 nawija się na mały stopień r4.', [t('a5')], [t('e4r4')], { left: ['a8', 'a1', 'e4R4'], right: ['e4R4', 'e7r7', 'a8'] }, [4, 5], 4),
 
-  eq(6, 1, 'newton', 'Czy oś koła 6 przenosi siłę poziomą?', 'Nici S5 i S6 są pionowe. Zostaje R6x.', [t('R6x')], [t('0')], ['R6y', 'R4x', 'S5', 'S6', 'R7x']),
-  eq(6, 2, 'newton', 'Zbierz siły koła 6 w pionie.', 'Obie nici ciągną w dół. R6y i ciężar (m6+M6) g zamykają bilans.', [t('S5', -1), t('S6', -1), t('R6y'), t('m6M6g', -1)], [t('0')], ['S4', 'S7', 'R4y', 'm4M4g', 'R6x']),
-  eq(6, 3, 'newton', 'Zbierz momenty koła 6. Zwróć uwagę na nawinięcie S5 i S6.', 'S5 ma ramię R6, S6 ma ramię r6. Dodatnie ε6 jest zgodne z ruchem wskazówek.', [t('S5R6'), t('S6r6', -1)], [t('I6e6')], ['S5', 'S6', 'I4e4', 'I7e7', 'R6y']),
-  eq(6, 4, 'constraint', 'Jak nić S5 wiąże obroty kół 4 i 6?', 'Przy zgodnych rysunkach obrotu znaki ε4 i ε6 są przeciwne.', [t('e4R4')], [t('e6R6', -1)], ['e4r4', 'e6r6', 'e3r3', 'S5', 'e7R7'], [4, 6]),
+  eq(6, 1, 'newton', 'Czy oś koła 6 przenosi siłę poziomą?', 'Nici S5 i S6 są pionowe. Zostaje R6x.', [t('R6x')], [t('0')], { left: ['R6y', 'R4x', 'S5', 'S6'], right: ['m6a1', 'I6e6', 'R7x', 'R6y'] }),
+  eq(6, 2, 'newton', 'Zbierz siły koła 6 w pionie.', 'Obie nici ciągną w dół. R6y i ciężar (m6+M6) g zamykają bilans.', [t('S5', -1), t('S6', -1), t('R6y'), t('m6M6g', -1)], [t('0')], { left: ['S4', 'S7', 'R4y', 'm4M4g'], right: ['m6a1', 'I6e6', 'R6x', 'S7'] }),
+  eq(6, 3, 'newton', 'Zbierz momenty koła 6. Zwróć uwagę na nawinięcie S5 i S6.', 'S5 ma ramię R6, S6 ma ramię r6. Dodatnie ε6 jest zgodne z ruchem wskazówek.', [t('S5R6'), t('S6r6', -1)], [t('I6e6')], { left: ['S5r6', 'S6R6', 'S5', 'S6'], right: ['0', 'm6a1', 'I4e4', 'I7e7'] }),
+  eq(6, 4, 'constraint', 'Jak nić S5 wiąże obroty kół 4 i 6?', 'Przy zgodnych rysunkach obrotu znaki ε4 i ε6 są przeciwne.', [t('e4R4')], [t('e6R6', -1)], { left: ['e4r4', 'e6r6', 'e3r3'], right: ['e6r6', 'e7R7', 'e4r4'] }, [4, 6], 5),
 
-  eq(7, 1, 'newton', 'Czy oś koła 7 przenosi siłę poziomą?', 'Nici S6, S7 i S8 są pionowe. Zostaje R7x.', [t('R7x')], [t('0')], ['R7y', 'R6x', 'S6', 'S7', 'S8']),
-  eq(7, 2, 'newton', 'Zbierz siły koła 7 w pionie.', 'S6 przychodzi z góry, S7 i S8 odchodzą w dół. R7y i ciężar (m7+M7) g zamykają bilans.', [t('S6'), t('S7', -1), t('S8', -1), t('R7y'), t('m7M7g', -1)], [t('0')], ['S5', 'S9', 'R6y', 'm6M6g', 'R7x']),
-  eq(7, 3, 'newton', 'Zbierz momenty koła 7. Duży i mały stopień mają różne ramiona.', 'S6 na prawym brzegu R7 i S7 na lewym brzegu r7 dają moment przeciwny do dodatniego ε7, a S8 na prawym brzegu r7 moment zgodny z ε7.', [t('S6R7', -1), t('S7r7', -1), t('S8r7')], [t('I7e7')], ['S6', 'S7', 'I6e6', 'I9e9', 'R7y']),
-  eq(7, 4, 'constraint', 'Jak nić S6 wiąże obroty kół 6 i 7?', 'S6 schodzi z lewego brzegu r6 i wchodzi na prawy brzeg R7.', [t('e6r6')], [t('e7R7', -1)], ['e6R6', 'e7r7', 'e4R4', 'S6', '2e9r9'], [6, 7]),
+  eq(7, 1, 'newton', 'Czy oś koła 7 przenosi siłę poziomą?', 'Nici S6, S7 i S8 są pionowe. Zostaje R7x.', [t('R7x')], [t('0')], { left: ['R7y', 'R6x', 'S6', 'S7'], right: ['m7a1', 'I7e7', 'S8', 'R7y'] }),
+  eq(7, 2, 'newton', 'Zbierz siły koła 7 w pionie.', 'S6 przychodzi z góry, S7 i S8 odchodzą w dół. R7y i ciężar (m7+M7) g zamykają bilans.', [t('S6'), t('S7', -1), t('S8', -1), t('R7y'), t('m7M7g', -1)], [t('0')], { left: ['S5', 'S9', 'R6y', 'm6M6g'], right: ['m7a1', 'I7e7', 'R7x', 'S9'] }),
+  eq(7, 3, 'newton', 'Zbierz momenty koła 7. Duży i mały stopień mają różne ramiona.', 'S6 na prawym brzegu R7 i S7 na lewym brzegu r7 dają moment przeciwny do dodatniego ε7, a S8 na prawym brzegu r7 moment zgodny z ε7.', [t('S6R7', -1), t('S7r7', -1), t('S8r7')], [t('I7e7')], { left: ['S6r7', 'S7R7', 'S8R7', 'S6'], right: ['0', 'm7a1', 'I6e6', 'I9e9'] }),
+  eq(7, 4, 'constraint', 'Jak nić S6 wiąże obroty kół 6 i 7?', 'S6 schodzi z lewego brzegu r6 i wchodzi na prawy brzeg R7.', [t('e6r6')], [t('e7R7', -1)], { left: ['e6R6', 'e7r7', 'e4R4'], right: ['e7r7', 'e6R6', '2e9r9'] }, [6, 7], 6),
 
-  eq(8, 1, 'newton', 'Zbierz siły klocka 8. Dodatnie a8 jest w górę.', 'W górę ciągnie S7, w dół działa m8 g.', [t('S7'), t('m8g', -1)], [t('m8a8')], ['S6', 'S8', 'm5g', 'a5', 'm9g']),
-  eq(8, 2, 'constraint', 'Jak ruch klocka 8 wiąże się z obrotem koła 7?', 'Nić S7 nawija się na lewy brzeg małego stopnia r7.', [t('a8')], [t('e7r7')], ['e7R7', 'a5', 'e4r4', 'S7', 'a9'], [7, 8]),
+  eq(8, 1, 'newton', 'Zbierz siły klocka 8. Dodatnie a8 jest w górę.', 'W górę ciągnie S7, w dół działa m8 g.', [t('S7'), t('m8g', -1)], [t('m8a8')], { left: ['S6', 'S8', 'm5g', 'm9g'], right: ['m5a5', '0', 'I7e7', 'm5a8'] }),
+  eq(8, 2, 'constraint', 'Jak ruch klocka 8 wiąże się z obrotem koła 7?', 'Nić S7 nawija się na lewy brzeg małego stopnia r7.', [t('a8')], [t('e7r7')], { left: ['a5', 'a9', 'e7R7'], right: ['e7R7', 'e4r4', 'a9'] }, [7, 8], 7),
 
-  eq(9, 1, 'newton', 'Zbierz siły jojo 9. Dodatnie a9 jest w dół.', 'S8 i S9 ciągną w górę, ciężar m9 g w dół.', [t('S8'), t('S9'), t('m9g', -1)], [t('m9a9', -1)], ['S7', 'm8g', 'a8', 'S6', 'm9a9']),
-  eq(9, 2, 'newton', 'Zbierz momenty jojo 9 względem środka.', 'S9 i S8 mają to samo ramię r9, ale przeciwne zwroty momentu.', [t('S9r9'), t('S8r9', -1)], [t('I9e9')], ['S8', 'S9', 'I7e7', 'e9r9', 'm9g']),
-  eq(9, 3, 'constraint', 'Jak zjazd jojo 9 wiąże się z jego obrotem?', 'Środek jojo i odwijanie nici S9 opisują ten sam ruch.', [t('a9')], [t('e9r9')], ['2e9r9', 'e7r7', 'a8', 'S9', 'a1'], [9, 'ceiling']),
-  eq(9, 4, 'constraint', 'Porównaj prędkość nici S8 z obrotem koła 7.', 'Jojo wisi na nici nieruchomej S9, więc swobodna nić S8 biegnie szybciej niż środek.', [t('2e9r9')], [t('e7r7')], ['e9r9', 'e7R7', '2e2r2', 'a9', 'S8'], [7, 9]),
+  eq(9, 1, 'newton', 'Zbierz siły jojo 9. Dodatnie a9 jest w dół.', 'S8 i S9 ciągną w górę, ciężar m9 g w dół.', [t('S8'), t('S9'), t('m9g', -1)], [t('m9a9', -1)], { left: ['S7', 'm8g', 'S6', 'S8'], right: ['m8a8', '0', 'I9e9', 'm9a8'] }),
+  eq(9, 2, 'newton', 'Zbierz momenty jojo 9 względem środka.', 'S9 i S8 mają to samo ramię r9, ale przeciwne zwroty momentu.', [t('S9r9'), t('S8r9', -1)], [t('I9e9')], { left: ['S8', 'S9', 'm9g', 'S7r7'], right: ['0', 'm9a9', 'I7e7', 'e9r9'] }),
+  eq(9, 3, 'constraint', 'Jak zjazd jojo 9 wiąże się z jego obrotem?', 'Środek jojo i odwijanie nici S9 opisują ten sam ruch.', [t('a9')], [t('e9r9')], { left: ['a8', 'a1', '2e9r9'], right: ['2e9r9', 'e7r7', 'a8'] }, [9, 'ceiling'], 9),
+  eq(9, 4, 'constraint', 'Porównaj prędkość nici S8 z obrotem koła 7.', 'Jojo wisi na nici nieruchomej S9, więc swobodna nić S8 biegnie szybciej niż środek.', [t('2e9r9')], [t('e7r7')], { left: ['e9r9', 'e7R7', 'a9'], right: ['e9r9', 'e7R7', '2e2r2'] }, [7, 9], 8),
 ]
+
+for (const kind of ['newton', 'friction', 'constraint'] as const) {
+  equationsOfKind(kind).forEach((equation, index) => {
+    equation.indexInKind = index + 1
+  })
+}
 
 export const EQUATIONS_BY_BODY: Record<number, DynamicsEquation[]> = DYNAMICS_EQUATIONS.reduce(
   (acc, equation) => {
@@ -264,6 +308,56 @@ export function nextOpenEquation(progress: BuilderProgress, body: number, kind?:
   return (EQUATIONS_BY_BODY[body] ?? []).find((equation) => (kind ? equation.kind === kind : true) && !progress.solved[equation.id]) ?? null
 }
 
+export function equationById(id: string | null | undefined): DynamicsEquation | null {
+  if (!id) return null
+  return DYNAMICS_EQUATIONS.find((equation) => equation.id === id) ?? null
+}
+
+export function equationTouchId(id: string): string {
+  return `eq-${id}`
+}
+
+export function kindCount(kind: EquationKind): number {
+  return equationsOfKind(kind).length
+}
+
+export function equationCursorLabel(equation: DynamicsEquation): string {
+  if (equation.kind === 'constraint') return `Więz ${equation.indexInKind} / ${CONSTRAINT_EQUATION_COUNT}`
+  if (equation.kind === 'friction') return `Równanie tarcia ${equation.indexInKind} / ${FRICTION_EQUATION_COUNT}`
+  return `Równanie ${equation.indexInKind} / ${NEWTON_EQUATION_COUNT}`
+}
+
+export function firstUnsolvedOfKind(progress: BuilderProgress, kind: EquationKind): DynamicsEquation | null {
+  return equationsOfKind(kind).find((equation) => !progress.solved[equation.id]) ?? equationsOfKind(kind)[0] ?? null
+}
+
+export function nextUnsolvedOfKind(
+  progress: BuilderProgress,
+  kind: EquationKind,
+  afterId?: string | null,
+): DynamicsEquation | null {
+  const list = equationsOfKind(kind)
+  if (!list.length) return null
+  const start = afterId ? Math.max(0, list.findIndex((equation) => equation.id === afterId) + 1) : 0
+  for (let offset = 0; offset < list.length; offset += 1) {
+    const equation = list[(start + offset) % list.length]
+    if (!progress.solved[equation.id]) return equation
+  }
+  return list[Math.min(start, list.length - 1)] ?? list[0]
+}
+
+export function neighborEquation(kind: EquationKind, currentId: string | null, dir: -1 | 1): DynamicsEquation | null {
+  const list = equationsOfKind(kind)
+  if (!list.length) return null
+  const index = currentId ? list.findIndex((equation) => equation.id === currentId) : 0
+  const next = Math.min(list.length - 1, Math.max(0, (index < 0 ? 0 : index) + dir))
+  return list[next] ?? null
+}
+
+export function distractorIds(equation: DynamicsEquation): { left: TermId[]; right: TermId[] } {
+  return { left: [...equation.leftDistractors], right: [...equation.rightDistractors] }
+}
+
 export function formatSide(side: EquationSide): string {
   const visible = side.filter((item) => item.id !== '0' || side.length === 1)
   if (!visible.length) return '…'
@@ -289,17 +383,12 @@ export function termHighlight(id: TermId): string | null {
 }
 
 export function paletteGroups(equation: DynamicsEquation): { left: TermId[]; right: TermId[] } {
-  const leftIds = new Set(equation.left.map((item) => item.id))
-  const rightIds = new Set(equation.right.map((item) => item.id))
-  const left: TermId[] = []
-  const right: TermId[] = []
-  for (const id of equation.palette) {
-    if (rightIds.has(id) && !leftIds.has(id)) right.push(id)
-    else if (leftIds.has(id) && !rightIds.has(id)) left.push(id)
-    else if ((TERMS[id]?.group ?? 'left') === 'right') right.push(id)
-    else left.push(id)
+  const leftRequired = equation.left.map((item) => item.id).filter((id) => id !== '0')
+  const rightRequired = equation.right.map((item) => item.id)
+  return {
+    left: unique([...leftRequired, ...equation.leftDistractors]),
+    right: unique([...rightRequired, ...equation.rightDistractors]),
   }
-  return { left, right }
 }
 
 function addCoeff(map: Map<TermId, number>, id: TermId, value: number) {
