@@ -159,13 +159,13 @@ kroki:
 
   - id: 6.4.01
     section: "6.4 Równania brył"
-    title: "Klocek 1"
+    title: "Równanie 1 / 21"
     mode: goal
-    goalLabel: "dotknij klocek 1"
+    goalLabel: "ułóż równania sił klocka 1"
     narration:
-      A: "Ułóż równania sił klocka 1. Dotknij klocek 1."
-      B: "Z kafelków lewej i prawej strony ułóż dwa równania sił klocka 1. Tarcie ślizgowe zostaw na następny etap. Dotknij klocek 1."
-      C: "Rozdziel rzut wzdłuż równi i rzut prostopadły. Kafelki L i P są w osobnych grupach. Dotknij klocek 1."
+      A: "Ułóż równania sił klocka 1. Panel prowadzi po kolejnych równaniach."
+      B: "GUI iteruje po równaniach: Równanie 1 / 21, potem następne. Z kafelków lewej i prawej strony ułóż dwa równania sił klocka 1. Tarcie ślizgowe zostaw na następny etap."
+      C: "Rozdziel rzut wzdłuż równi i rzut prostopadły. Wybór równania podświetla bryłę i pokazuje jej planszę FBD. Kafelki L i P są w osobnych grupach."
     scene:
       dim: 3
       axisRange: 4
@@ -182,20 +182,19 @@ kroki:
       dynamicsLab:
         mode: fbd
         stage: 4
-        focus: 1
     goal:
-      type: touch
-      id: "body-1"
+      type: touch-all
+      ids: ["eq-1.1", "eq-1.2"]
 
   - id: 6.4.02
     section: "6.4 Równania brył"
-    title: "Walec 2"
+    title: "Równania walca 2"
     mode: goal
-    goalLabel: "dotknij walec 2"
+    goalLabel: "ułóż równania sił i momentu walca 2"
     narration:
-      A: "Walec ma siły i moment. Dotknij walec 2."
-      B: "Ułóż trzy równania walca 2: dwa rzuty sił i moment z oporem toczenia. Więź toczenia zostaw na etap więzów. Dotknij walec 2."
-      C: "W momencie walca jest człon oporu toczenia z ramieniem f. Ułóż równania z kafelków. Dotknij walec 2."
+      A: "Walec ma siły i moment. Przejdź do kolejnych równań walca 2."
+      B: "Ułóż trzy równania walca 2: dwa rzuty sił i moment z oporem toczenia. W momencie jest człon f N2 z przesunięcia N2 o ramię f. Więź toczenia zostaw na etap więzów."
+      C: "N2 przesunięte w stronę toczenia daje moment przeciwny do ε2. Ułóż równania z kafelków, w tym f N2 po lewej stronie momentu."
     scene:
       dim: 3
       axisRange: 4
@@ -212,20 +211,19 @@ kroki:
       dynamicsLab:
         mode: fbd
         stage: 4
-        focus: 2
     goal:
-      type: touch
-      id: "body-2"
+      type: touch-all
+      ids: ["eq-2.1", "eq-2.2", "eq-2.3"]
 
   - id: 6.4.03
     section: "6.4 Równania brył"
-    title: "Koła i zwisy"
+    title: "Pozostałe równania brył"
     mode: goal
-    goalLabel: "dotknij koło 7"
+    goalLabel: "ułóż wszystkie 21 równań sił i momentów"
     narration:
-      A: "Koła i ciężarki mają swoje równania sił. Dotknij koło 7."
-      B: "Ułóż równania sił i momentów kół 3, 4, 6 i 7 oraz klocków 5 i 8 i jojo 9. Więzy nici zostaw na później. Dotknij koło 7."
-      C: "Koło 7 jest stałe: S6 działa na prawym brzegu dużego stopnia, S7 i S8 na małym. Ułóż równania z kafelków. Dotknij koło 7."
+      A: "Koła i ciężarki mają swoje równania sił. Przejdź kolejne równania aż do 21 / 21."
+      B: "Iteruj równania 1 / 21 … 21 / 21. Ułóż równania sił i momentów kół 3, 4, 6 i 7 oraz klocków 5 i 8 i jojo 9. Więzy nici zostaw na później."
+      C: "Koło 7 jest stałe: S6 działa na prawym brzegu dużego stopnia, S7 i S8 na małym. Wybór równania podświetla właściwą bryłę i jej FBD."
     scene:
       dim: 3
       axisRange: 4
@@ -242,20 +240,19 @@ kroki:
       dynamicsLab:
         mode: fbd
         stage: 4
-        focus: 7
     goal:
       type: touch
-      id: "body-7"
+      id: "newton-equations-done"
 
   - id: 6.5.01
     section: "6.5 Równania tarcia"
     title: "Tarcie klocka i walca"
     mode: goal
-    goalLabel: "dotknij klocek 1"
+    goalLabel: "ułóż równanie tarcia klocka 1"
     narration:
-      A: "Klocek ślizga się, a walec się toczy. Dotknij klocek 1."
-      B: "Na klocku 1 tarcie jest ślizgowe i T1 zależy od μ oraz N1. Na walcu 2 tarcie T2 jest przyczepnością z więzu toczenia, a opór toczenia to osobny moment z ramieniem f. Ułóż równanie tarcia klocka. Dotknij klocek 1."
-      C: "Rozróżnij T1 od T2. T1 wynika z prawa tarcia ślizgowego. T2 wynika z warunku toczenia, a |T2| nie może przekroczyć μs N2. Moment f N2 jest oporem toczenia. Dotknij klocek 1."
+      A: "Klocek ślizga się, a walec się toczy. Ułóż równanie tarcia klocka."
+      B: "Na klocku 1 tarcie jest ślizgowe i T1 zależy od μ oraz N1. Na walcu 2 tarcie T2 jest przyczepnością z więzu toczenia, a opór toczenia to osobny moment z ramieniem f. Ułóż równanie tarcia klocka z kafelków."
+      C: "Rozróżnij T1 od T2. T1 wynika z prawa tarcia ślizgowego. T2 wynika z warunku toczenia, a |T2| nie może przekroczyć μs N2. Moment f N2 jest oporem toczenia."
     scene:
       dim: 3
       axisRange: 4
@@ -272,10 +269,9 @@ kroki:
       dynamicsLab:
         mode: fbd
         stage: 5
-        focus: 1
     goal:
       type: touch
-      id: "body-1"
+      id: "friction-equation-done"
 
   - id: 6.6.01
     section: "6.6 Zliczenie równań więzów"
@@ -400,11 +396,11 @@ kroki:
     section: "6.7 Równania więzów"
     title: "Układanie więzów"
     mode: goal
-    goalLabel: "dotknij walec 2"
+    goalLabel: "ułóż dziewięć równań więzów"
     narration:
-      A: "Ułóż więzy z kafelków. Dotknij walec 2."
-      B: "Ułóż dziewięć równań więzów. Przy każdym równaniu scena podświetla parę brył. Zacznij od toczenia walca 2. Dotknij walec 2."
-      C: "Więzy mają lewą i prawą stronę tak jak równania sił. Dotknij walec 2."
+      A: "Ułóż więzy z kafelków. Panel prowadzi po więzach 1 / 9 … 9 / 9."
+      B: "Iteruj równania więzów: Więz 1 / 9, potem następne. Przy każdym równaniu scena podświetla parę brył i nić. Zacznij od toczenia walca 2."
+      C: "Więzy mają lewą i prawą stronę tak jak równania sił. Wybór więzu podświetla powiązaną parę oraz nić łączącą."
     scene:
       dim: 3
       axisRange: 4
@@ -421,11 +417,9 @@ kroki:
       dynamicsLab:
         mode: constraints
         stage: 7
-        focus: 2
-        pair: [1, 2]
     goal:
       type: touch
-      id: "body-2"
+      id: "constraint-equations-done"
 
   - id: 6.8.01
     section: "6.8 Podsumowanie"

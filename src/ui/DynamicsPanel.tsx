@@ -16,16 +16,18 @@ import {
 } from '../lab/dynamicsForces'
 import {
   CONSTRAINT_EQUATION_COUNT,
-  EQUATIONS_BY_BODY,
+  DYNAMICS_EQUATIONS,
   FRICTION_EQUATION_COUNT,
   NEWTON_EQUATION_COUNT,
   TERMS,
-  bodySolvedCount,
   canonicalFormula,
+  equationById,
+  equationCursorLabel,
+  equationTouchId,
+  equationsOfKind,
   formatEquation,
   formatSide,
   isBodyComplete,
-  nextOpenEquation,
   paletteGroups,
   shufflePalette,
   solvedCount,
@@ -80,6 +82,10 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const setParam = useDynamics((s) => s.setParam)
   const setSelected = useDynamics((s) => s.setSelected)
   const showAll = useDynamics((s) => s.showAll)
+  const activeEquationId = useDynamics((s) => s.activeEquationId)
+  const setActiveEquation = useDynamics((s) => s.setActiveEquation)
+  const stepEquation = useDynamics((s) => s.stepEquation)
+  const beginEquationStage = useDynamics((s) => s.beginEquationStage)
   const setForceCount = useDynamics((s) => s.setForceCount)
   const submitForceCounts = useDynamics((s) => s.submitForceCounts)
   const identifyForce = useDynamics((s) => s.identifyForce)
@@ -106,27 +112,42 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const kind = equationKindForStage(stage)
   const identifyDone = allForcesIdentified(identifiedForces)
   const identifyCount = identifiedForceCount(identifiedForces)
+  const showBuilder = stage === 4 || stage === 5 || stage === 7
   useEffect(() => {
+    if (showBuilder && kind) {
+      beginEquationStage(kind)
+      return
+    }
     if (element != null && selected !== element) setSelected(element)
-  }, [element, selected, setSelected])
+  }, [showBuilder, kind, element, selected, setSelected, beginEquationStage])
   useEffect(() => {
     syncDraft(kind)
-  }, [kind, element, progress, syncDraft])
+  }, [kind, element, progress, activeEquationId, syncDraft])
   useEffect(() => {
     if (spec.task === 'count' && forceCountsOk) touch('force-counts-ok')
     if (spec.task === 'identify' && identifyDone) touch('forces-identified')
   }, [spec.task, forceCountsOk, identifyDone, touch])
+  useEffect(() => {
+    for (const equation of DYNAMICS_EQUATIONS) {
+      if (progress.solved[equation.id]) touch(equationTouchId(equation.id))
+    }
+    if (solvedCount(progress, 'newton') === NEWTON_EQUATION_COUNT) touch('newton-equations-done')
+    if (solvedCount(progress, 'friction') === FRICTION_EQUATION_COUNT) touch('friction-equation-done')
+    if (solvedCount(progress, 'constraint') === CONSTRAINT_EQUATION_COUNT) touch('constraint-equations-done')
+  }, [progress, touch])
   const q = result.solution
   const done = solvedCount(progress, kind)
   const total = kind === 'newton' ? NEWTON_EQUATION_COUNT : kind === 'friction' ? FRICTION_EQUATION_COUNT : kind === 'constraint' ? CONSTRAINT_EQUATION_COUNT : 31
-  const open = element == null ? null : nextOpenEquation(progress, element, kind)
-  const built = element == null ? [] : (EQUATIONS_BY_BODY[element] ?? []).filter((equation) => (kind ? equation.kind === kind : true) && progress.solved[equation.id])
-  const groups = open ? paletteGroups(open) : { left: [], right: [] }
-  const leftPalette = open ? shufflePalette(groups.left, open.body * 17 + open.indexOnBody) : []
-  const rightPalette = open ? shufflePalette(groups.right, open.body * 31 + open.indexOnBody + 3) : []
+  const open = equationById(activeEquationId)
+  const kindEquations = kind ? equationsOfKind(kind) : []
+  const solvedActive = Boolean(open && progress.solved[open.id])
+  const groups = open && !solvedActive ? paletteGroups(open) : { left: [], right: [] }
+  const leftPalette = open && !solvedActive ? shufflePalette(groups.left, open.body * 17 + open.indexOnBody) : []
+  const rightPalette = open && !solvedActive ? shufflePalette(groups.right, open.body * 31 + open.indexOnBody + 3) : []
   const canPlay = result.status === 'moving'
-  const showBuilder = stage === 4 || stage === 5 || stage === 7
   const showingAll = element == null
+  const atFirst = !open || open.indexInKind <= 1
+  const atLast = !open || open.indexInKind >= total
 
   return (
     <div className="mt-2 space-y-2 text-sm text-slate-100">
@@ -156,51 +177,114 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
           />
         </label>
       </div>
-      <div className="flex flex-wrap gap-1">
-        <button
-          type="button"
-          title="Pokaż wszystkie elementy układu"
-          aria-pressed={showingAll}
-          aria-label="Wszystkie — pokaż wszystkie elementy układu"
-          onClick={() => showAll()}
-          className={`min-h-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
-            showingAll
-              ? 'border-cyan-300 bg-cyan-300 text-slate-950 shadow-[0_0_14px_rgba(103,232,249,0.7)]'
-              : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
-          }`}
-        >
-          Wszystkie
-        </button>
-        {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => {
-          const complete =
-            spec.task === 'identify'
-              ? bodyForcesComplete(identifiedForces, id)
-              : stage === 2
-                ? Boolean(accelOk[id])
-                : isBodyComplete(progress, id, kind)
-          return (
+      {showBuilder ? (
+        <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2">
+          <div className="flex flex-wrap items-center gap-1">
             <button
-              key={id}
               type="button"
-              aria-pressed={element === id}
-              onClick={() => {
-                setSelected(id)
-                touch(`body-${id}`)
-              }}
-              className={`relative min-w-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
-                element === id
-                  ? 'border-amber-300 bg-amber-300 text-slate-950 shadow-[0_0_14px_rgba(252,211,77,0.85)]'
+              title="Pokaż wszystkie elementy układu"
+              aria-pressed={showingAll}
+              aria-label="Wszystkie — pokaż wszystkie elementy układu"
+              onClick={() => showAll()}
+              className={`min-h-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
+                showingAll
+                  ? 'border-cyan-300 bg-cyan-300 text-slate-950 shadow-[0_0_14px_rgba(103,232,249,0.7)]'
                   : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
               }`}
             >
-              {id}
-              {complete && (
-                <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400" aria-label={`bryła ${id} oznaczona`} />
-              )}
+              Wszystkie
             </button>
-          )
-        })}
-      </div>
+            <button
+              type="button"
+              disabled={atFirst || !kind}
+              onClick={() => kind && stepEquation(kind, -1)}
+              className="min-h-8 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs font-semibold text-slate-100 disabled:opacity-40"
+            >
+              ← Poprzednie równanie
+            </button>
+            <button
+              type="button"
+              disabled={atLast || !kind}
+              onClick={() => kind && stepEquation(kind, 1)}
+              className="min-h-8 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs font-semibold text-slate-100 disabled:opacity-40"
+            >
+              Następne równanie →
+            </button>
+          </div>
+          {open && <p className="text-xs font-semibold text-cyan-50">{equationCursorLabel(open)}</p>}
+          <div className="flex flex-wrap gap-1">
+            {kindEquations.map((equation) => {
+              const solved = Boolean(progress.solved[equation.id])
+              const active = open?.id === equation.id
+              return (
+                <button
+                  key={equation.id}
+                  type="button"
+                  aria-pressed={active}
+                  aria-label={`${equationCursorLabel(equation)}${solved ? ', zaliczone' : ''}`}
+                  onClick={() => setActiveEquation(equation.id)}
+                  className={`min-w-7 rounded-md border px-1.5 py-1 text-[11px] font-semibold transition ${
+                    active
+                      ? 'border-amber-300 bg-amber-300 text-slate-950 shadow-[0_0_14px_rgba(252,211,77,0.85)]'
+                      : solved
+                        ? 'border-emerald-300/50 bg-emerald-300/15 text-emerald-50'
+                        : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
+                  }`}
+                >
+                  {equation.indexInKind}
+                  {solved ? ' ✓' : ''}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-1">
+          <button
+            type="button"
+            title="Pokaż wszystkie elementy układu"
+            aria-pressed={showingAll}
+            aria-label="Wszystkie — pokaż wszystkie elementy układu"
+            onClick={() => showAll()}
+            className={`min-h-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
+              showingAll
+                ? 'border-cyan-300 bg-cyan-300 text-slate-950 shadow-[0_0_14px_rgba(103,232,249,0.7)]'
+                : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
+            }`}
+          >
+            Wszystkie
+          </button>
+          {Array.from({ length: 9 }, (_, i) => i + 1).map((id) => {
+            const complete =
+              spec.task === 'identify'
+                ? bodyForcesComplete(identifiedForces, id)
+                : stage === 2
+                  ? Boolean(accelOk[id])
+                  : isBodyComplete(progress, id, kind)
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={element === id}
+                onClick={() => {
+                  setSelected(id)
+                  touch(`body-${id}`)
+                }}
+                className={`relative min-w-8 rounded-md border px-2 py-1 text-xs font-semibold transition ${
+                  element === id
+                    ? 'border-amber-300 bg-amber-300 text-slate-950 shadow-[0_0_14px_rgba(252,211,77,0.85)]'
+                    : 'border-white/15 bg-white/5 text-slate-100 hover:border-white/35'
+                }`}
+              >
+                {id}
+                {complete && (
+                  <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400" aria-label={`bryła ${id} oznaczona`} />
+                )}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       {stage === 1 && spec.task === 'count' && (
         <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-200">
@@ -349,30 +433,25 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
         <>
           <p className="text-xs text-slate-300">
             Ułożone równania: {done} / {total}
-            {element != null ? ` · bryła ${element}: ${bodySolvedCount(progress, element, kind)}` : ''}
+            {open ? ` · ${equationCursorLabel(open)}` : ''}
           </p>
-          {element == null && (
+          {showingAll && (
             <p className="rounded-lg border border-white/10 bg-white/5 p-2 text-xs text-slate-300">
-              Wybierz bryłę 1–9. Kafelki lewej strony dodają składnik do L, kafelki prawej strony do P.
+              Podgląd całego mechanizmu. Wybór równania ponownie podświetli właściwą bryłę albo parę więzu.
             </p>
           )}
-          {built.length > 0 && (
+          {open && solvedActive && progress.solved[open.id] && (
             <div className="space-y-1 rounded-lg border border-emerald-200/30 bg-emerald-300/5 p-2">
-              <p className="text-[11px] uppercase tracking-wide text-emerald-200">Ułożone równania tej bryły</p>
-              {built.map((equation) => {
-                const saved = progress.solved[equation.id]
-                return (
-                  <div key={equation.id} className="flex items-start justify-between gap-2 font-mono text-[12px] leading-relaxed">
-                    <span>{formatEquation(saved.left, saved.right)}</span>
-                    <button type="button" className="shrink-0 text-[11px] text-slate-400 underline" onClick={() => resetEquationProgress(equation.id)}>
-                      ćwicz od nowa
-                    </button>
-                  </div>
-                )
-              })}
+              <p className="text-[11px] uppercase tracking-wide text-emerald-200">Ułożone równanie</p>
+              <div className="flex items-start justify-between gap-2 font-mono text-[12px] leading-relaxed">
+                <span>{formatEquation(progress.solved[open.id].left, progress.solved[open.id].right)}</span>
+                <button type="button" className="shrink-0 text-[11px] text-slate-400 underline" onClick={() => resetEquationProgress(open.id)}>
+                  ćwicz od nowa
+                </button>
+              </div>
             </div>
           )}
-          {open && (
+          {open && !solvedActive && (
             <div className="space-y-2 rounded-lg border border-cyan-200/30 bg-cyan-300/5 p-2">
               <p className="text-xs leading-relaxed text-cyan-50">{open.prompt}</p>
               <div className="grid grid-cols-2 gap-2">
@@ -444,7 +523,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
               {draft.feedback && <p className={`text-xs leading-relaxed ${draft.feedback.ok ? 'text-emerald-200' : 'text-rose-200'}`}>{draft.feedback.message}</p>}
             </div>
           )}
-          {element != null && !open && <p className="text-xs text-emerald-200">Równania tej części dla bryły {element} są ułożone.</p>}
+          {done === total && total > 0 && <p className="text-xs text-emerald-200">Wszystkie równania tego etapu są ułożone.</p>}
           <button type="button" onClick={resetBuilder} className="text-[11px] text-slate-500 underline">Wyzeruj postęp równań</button>
         </>
       )}

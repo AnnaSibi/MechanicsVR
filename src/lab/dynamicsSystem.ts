@@ -78,6 +78,8 @@ export const DEFAULT_DYNAMICS_PARAMS: DynamicsParams = {
   r9: 0.12,
 }
 
+export const DEFAULT_PARAMS = DEFAULT_DYNAMICS_PARAMS
+
 export const G = 9.81
 
 const INDEX = Object.fromEntries(UNKNOWN_NAMES.map((name, i) => [name, i])) as Record<UnknownName, number>
@@ -264,6 +266,10 @@ function classify(p: DynamicsParams, q: DynamicsSolution): { status: DynamicsSta
   if (Math.abs(q.T2) > p.mus * q.N2 + 1e-6) return { status: 'slip', slackThreads }
   if (maxAbsAcceleration(q) < 1e-3) return { status: 'locked', slackThreads }
   return { status: 'moving', slackThreads }
+}
+
+export function solveDynamicsSystem(params: DynamicsParams = DEFAULT_PARAMS): DynamicsResult {
+  return solveDynamics(params)
 }
 
 export function solveDynamics(params: DynamicsParams = DEFAULT_DYNAMICS_PARAMS): DynamicsResult {

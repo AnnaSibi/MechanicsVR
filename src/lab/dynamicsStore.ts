@@ -5,8 +5,12 @@ import { create } from 'zustand'
 import {
   checkEquation,
   emptyProgress,
+  equationById,
+  firstUnsolvedOfKind,
   markSolved,
+  neighborEquation,
   nextOpenEquation,
+  nextUnsolvedOfKind,
   resetEquation,
   termHighlight,
   type BuilderProgress,
@@ -55,6 +59,7 @@ type DynamicsUi = {
   highlight: string | null
   cutMode: boolean
   progress: BuilderProgress
+  activeEquationId: string | null
   draft: Draft
   s: number
   playing: boolean
@@ -92,6 +97,9 @@ type DynamicsUi = {
   submitForceCounts: () => ForceCountCheck
   identifyForce: (body: number, force: string) => 'ok' | 'wrong' | 'repeat'
   syncDraft: (kind?: EquationKind) => void
+  setActiveEquation: (id: string | null) => void
+  stepEquation: (kind: EquationKind, dir: -1 | 1) => void
+  beginEquationStage: (kind: EquationKind) => void
   reset: () => void
 }
 
@@ -122,6 +130,21 @@ function draftFor(progress: BuilderProgress, body: number | null, kind?: Equatio
   return blankDraft(nextOpenEquation(progress, body, kind))
 }
 
+function draftForEquation(equation: DynamicsEquation | null): Draft {
+  return blankDraft(equation)
+}
+
+function applyEquation(equation: DynamicsEquation | null) {
+  return {
+    activeEquationId: equation?.id ?? null,
+    selected: equation?.body ?? null,
+    selectionPinned: true,
+    cutMode: equation != null,
+    highlight: null,
+    draft: draftForEquation(equation),
+  }
+}
+
 export function equationKindForStage(stage?: number): EquationKind | undefined {
   if (stage === 4) return 'newton'
   if (stage === 5) return 'friction'
@@ -137,6 +160,7 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   highlight: null,
   cutMode: false,
   progress: emptyProgress(),
+  activeEquationId: null,
   draft: blankDraft(null),
   s: 0,
   playing: false,
@@ -207,6 +231,7 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       selectionPinned: false,
       cutMode: false,
       highlight: null,
+      activeEquationId: null,
       draft: blankDraft(null),
     }),
   showAll: () =>
@@ -216,7 +241,6 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       cutMode: false,
       highlight: null,
       identifyHint: null,
-      draft: blankDraft(null),
     }),
   setHighlight: (highlight) => set({ highlight }),
   setCutMode: (cutMode) => set({ cutMode, selected: cutMode ? get().selected : null }),
@@ -241,20 +265,25 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     set({ draft: { ...draft, [side]: list, feedback: null } })
   },
   clearDraft: () => {
-    const current = get().selected != null ? nextOpenEquation(get().progress, get().selected!) : null
+    const current = equationById(get().activeEquationId) ?? (get().selected != null ? nextOpenEquation(get().progress, get().selected!) : null)
     set({ draft: blankDraft(current), highlight: null })
   },
   checkDraft: (kind) => {
-    const { draft, progress, selected } = get()
-    if (!draft.equationId || selected == null) return null
-    const equation = nextOpenEquation(progress, selected, kind)
+    const { draft, progress, selected, activeEquationId } = get()
+    if (!draft.equationId) return null
+    const equation =
+      equationById(activeEquationId) ??
+      (selected == null ? null : nextOpenEquation(progress, selected, kind))
     if (!equation || equation.id !== draft.equationId) return null
+    if (kind && equation.kind !== kind) return null
     const result = checkEquation(equation, draft.left, draft.right)
     if (result.ok) {
       const nextProgress = markSolved(progress, equation, draft.left, draft.right)
+      const next = kind ? nextUnsolvedOfKind(nextProgress, kind, equation.id) : nextOpenEquation(nextProgress, equation.body, kind)
       set({
         progress: nextProgress,
-        draft: { ...draftFor(nextProgress, selected, kind), feedback: result },
+        ...applyEquation(next && next.id !== equation.id ? next : equation),
+        draft: { ...draftForEquation(next && next.id !== equation.id ? next : equation), feedback: result },
       })
     } else {
       set({ draft: { ...draft, failed: true, feedback: result } })
@@ -268,9 +297,21 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
   },
   resetEquationProgress: (equationId) => {
     const progress = resetEquation(get().progress, equationId)
-    set({ progress, draft: draftFor(progress, get().selected) })
+    const equation = equationById(equationId)
+    set({
+      progress,
+      ...(equation ? applyEquation(equation) : { draft: draftFor(progress, get().selected) }),
+    })
   },
-  resetBuilder: () => set({ progress: emptyProgress(), draft: draftFor(emptyProgress(), get().selected), highlight: null }),
+  resetBuilder: () => {
+    const kind = equationById(get().activeEquationId)?.kind
+    const progress = emptyProgress()
+    if (kind) {
+      set({ progress, ...applyEquation(firstUnsolvedOfKind(progress, kind)) })
+      return
+    }
+    set({ progress, draft: draftFor(progress, get().selected), highlight: null })
+  },
   approveFbd: (body) => set({ fbdOk: { ...get().fbdOk, [body]: true } }),
   approveAccel: (body) => set({ accelOk: { ...get().accelOk, [body]: true } }),
   setForceCount: (key, value) =>
@@ -303,9 +344,37 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     return 'ok'
   },
   syncDraft: (kind) => {
-    const { progress, selected, draft } = get()
+    const { progress, selected, draft, activeEquationId } = get()
+    if (kind) {
+      const active = equationById(activeEquationId)
+      if (active && active.kind === kind) {
+        if (draft.equationId !== active.id) set({ draft: blankDraft(active) })
+        return
+      }
+      const open = firstUnsolvedOfKind(progress, kind)
+      set(applyEquation(open))
+      return
+    }
     const open = selected == null ? null : nextOpenEquation(progress, selected, kind)
     if ((open?.id ?? null) !== draft.equationId) set({ draft: blankDraft(open) })
+  },
+  setActiveEquation: (id) => {
+    const equation = equationById(id)
+    if (!equation) return
+    set(applyEquation(equation))
+  },
+  stepEquation: (kind, dir) => {
+    const next = neighborEquation(kind, get().activeEquationId, dir)
+    if (next) set(applyEquation(next))
+  },
+  beginEquationStage: (kind) => {
+    const { progress, activeEquationId } = get()
+    const active = equationById(activeEquationId)
+    if (active && active.kind === kind) {
+      set(applyEquation(active))
+      return
+    }
+    set(applyEquation(firstUnsolvedOfKind(progress, kind)))
   },
   reset: () =>
     set({
@@ -316,6 +385,7 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
       highlight: null,
       cutMode: false,
       progress: emptyProgress(),
+      activeEquationId: null,
       draft: blankDraft(null),
       s: 0,
       playing: false,
