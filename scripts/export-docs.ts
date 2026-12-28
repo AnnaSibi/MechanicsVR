@@ -562,6 +562,7 @@ ${ANNOTATION}
 | [korekta-narracji.csv](korekta-narracji.csv) | arkusze (Excel / Sheets) | te same kolumny + puste pole *korekta* |
 | [korekta-narracji.docx](korekta-narracji.docx) | korekta w Wordzie | te same kroki teorii: A / B / C i puste pole *Korekta* |
 | [lekcje/00-egzamin-cwiczenia.yaml](lekcje/00-egzamin-cwiczenia.yaml) | redakcja egzaminu | szablon 10 pytań; sala liczy go w kodzie |
+| [elektrostatyka.md](elektrostatyka.md) | dydaktyka | dodatkowy moduł: siła Coulomba i pole elektryczne |
 | [cwiczenia.md](cwiczenia.md) | dydaktyka | jedna realizacja (ziarno 7) + skrót gestów |
 | [egzamin.md](egzamin.md) | dydaktyka | 10 pytań × ścieżki A/B/C + przykład ziarna 7 |
 | [docx/](docx/README.md) | dydaktyka / wydruk | **Word, tabela 4 kolumn** — wszystkie lekcje, ćwiczenia i egzamin |

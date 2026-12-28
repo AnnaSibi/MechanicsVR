@@ -49,6 +49,7 @@ The idea of visualising the moment of inertia comes from the PW teaching grant A
 - **IV. Dynamika** — zasady Newtona, pęd i popęd, praca i energia, moment pędu, zderzenia.
 - **Ćwiczenia** — lekcje 1–5 losują bank 1.1–5.6. Matematyka, fizyka i statyka mają też kroki ćwiczeń w YAML. Kinematyka i dynamika są w sali jako teoria, bez przycisku Ćwiczenia.
 - **Egzamin** — 10 pytań z preliminariów wektorowych (punkt, kombinacje, iloczyny). Trudność zależy od ścieżki (A łagodny, B standard, C wymagający). Wynik i raport błędów na końcu.
+- **Elektrostatyka** — dodatkowy moduł 3D/WebXR: siła Coulomba, linie pola elektrycznego, siatka E i ładunek próbny. Wejście z karty na ekranie startowym. Opis: [docs/elektrostatyka.md](docs/elektrostatyka.md).
 
 Na pulpicie kliknięcie zastępuje dotknięcie VR, przeciąganie zastępuje chwyt kontrolera. Na goglach (Quest i inne z WebXR) użyj przycisku **Wejdź do VR**. W VR lekcja jest panelem 3D (A/B/C, Dalej, quizy) — nie nakładką HTML. OrbitControls są wyłączone; prawy drążek krąży wokół początku układu (lewo/prawo, bliżej/dalej), lewy unosi i opuszcza widok, tak żeby osie zostawały na środku.
 

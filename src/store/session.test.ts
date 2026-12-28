@@ -171,6 +171,14 @@ describe('sesja: zakończ, sala, skok, werdykt', () => {
     expect(useSession.getState().verdict).toBe('ok')
   })
 
+  it('moduł elektrostatyki otwiera osobny ekran i wraca do sali', () => {
+    useSession.getState().enterElectro()
+    expect(useSession.getState().screen).toBe('electro')
+    useSession.getState().exitLab()
+    vi.advanceTimersByTime(100)
+    expect(useSession.getState().screen).toBe('home')
+  })
+
   it('pokrętło głośności trzyma się zakresu, a zero wycisza', () => {
     useSession.getState().setVolume(0.66)
     expect(useSession.getState().volume).toBe(0.65)

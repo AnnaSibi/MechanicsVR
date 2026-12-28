@@ -23,6 +23,7 @@ export function Home() {
   const enterLab = useSession((s) => s.enterLab)
   const enterPractice = useSession((s) => s.enterPractice)
   const enterExam = useSession((s) => s.enterExam)
+  const enterElectro = useSession((s) => s.enterElectro)
   const muted = useSession((s) => s.muted)
   const setMuted = useSession((s) => s.setMuted)
   const vrEnv = useSession((s) => s.vrEnv)
@@ -193,6 +194,22 @@ export function Home() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="mt-8 max-w-3xl">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-slate-400">Moduł dodatkowy</h2>
+          <article className="mt-3 rounded-2xl border border-rose-300/25 bg-rose-300/8 p-5">
+            <div className="text-xs text-rose-200">Elektrostatyka · laboratorium 3D / WebXR</div>
+            <h3 className="mt-1 font-serif text-2xl text-white">Siła Coulomba i pole elektryczne</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Przesuwaj ładunki punktowe, odczytuj F = k |q₁ q₂| / r², oglądaj linie pola, siatkę natężenia E
+              i ładunek próbny q₀. Działa na pulpicie i w goglach VR.
+            </p>
+            <p className="mt-2 text-sm text-slate-400">Autor: {AUTHOR}</p>
+            <Button className="mt-4" onClick={() => enterElectro()}>
+              Otwórz laboratorium
+            </Button>
+          </article>
         </section>
 
         <aside className="mt-8 max-w-xl rounded-2xl border border-cyan-300/25 bg-cyan-300/8 px-4 py-3 text-sm leading-relaxed text-slate-200">
