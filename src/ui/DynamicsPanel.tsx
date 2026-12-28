@@ -46,8 +46,8 @@ import {
 } from '../lab/dynamicsEquationBuilder'
 import { quizOptionsFor } from '../lab/dynamicsEquationQuiz'
 import { equationKindForStage, isolatedElement, useDynamics } from '../lab/dynamicsStore'
+import { lesson6NumericalSummary } from '../lab/dynamicsLessonSummary'
 import {
-  CONSTRAINT_EQUATION_TOTAL,
   FORCE_EQUATION_COUNTS,
   FORCE_EQUATION_TOTAL,
   UNKNOWN_TOTAL,
@@ -165,7 +165,6 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   useEffect(() => {
     if (stage === 6 && constraintsReady(discoveredConstraints, constraintCountOk)) touch('constraints-discovered')
   }, [stage, discoveredConstraints, constraintCountOk, touch])
-  const q = result.solution
   const done = solvedCount(progress, kind)
   const total = kind === 'newton' ? NEWTON_EQUATION_COUNT : kind === 'friction' ? FRICTION_EQUATION_COUNT : kind === 'constraint' ? CONSTRAINT_EQUATION_COUNT : 31
   const open = equationById(activeEquationId)
@@ -715,16 +714,48 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
         </>
       )}
 
-      {stage === 8 && (
-        <div className="space-y-1 rounded-lg border border-emerald-200/30 bg-emerald-300/10 p-2 text-xs text-emerald-50">
-          <p>{FORCE_EQUATION_TOTAL} równań sił i momentów + {FRICTION_EQUATION_COUNT} równanie tarcia + {CONSTRAINT_EQUATION_TOTAL} równań więzów = {UNKNOWN_TOTAL} równań.</p>
-          <p>Niewiadome: 9 naciągów, 8 reakcji osi, N1, N2, T1, T2, a1, a5, a8, a9 oraz ε2, ε3, ε4, ε6, ε7, ε9. Razem {UNKNOWN_TOTAL}.</p>
-          <p className="font-mono text-[11px] leading-snug text-cyan-100">
-            {(['a1', 'a5', 'a8', 'a9', 'S1', 'S6', 'S9'] as UnknownName[]).map((name) => `${name}=${q[name].toFixed(2)}`).join('  ')}
-          </p>
-          <p>Bilans mocy |ΣP − dEk/dt| = {Math.abs(result.powerGap).toExponential(2)}.</p>
-        </div>
-      )}
+      {stage === 8 && (() => {
+        const summary = lesson6NumericalSummary(params)
+        const qSummary = summary.solution
+        return (
+          <div className="space-y-2 rounded-lg border border-emerald-200/30 bg-emerald-300/10 p-2 text-xs text-emerald-50">
+            <p className="font-semibold text-emerald-100">Analiza i podsumowanie liczbowe</p>
+            <div>
+              <p className="mb-1 text-[11px] uppercase tracking-wide text-emerald-200">Dane wejściowe</p>
+              <div className="max-h-36 space-y-0.5 overflow-y-auto pr-1 font-mono text-[11px] text-cyan-50">
+                {summary.inputs.map((row) => (
+                  <p key={row.label}>
+                    {row.label}: {row.value}
+                  </p>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-1 text-[11px] uppercase tracking-wide text-emerald-200">Analiza układu</p>
+              <p>{summary.analysis}</p>
+              <p>Niewiadome: 9 naciągów, 8 reakcji osi, N1, N2, T1, T2, a1, a5, a8, a9 oraz ε2, ε3, ε4, ε6, ε7, ε9. Razem {UNKNOWN_TOTAL}.</p>
+              <p>Największe residuum 31 równań: {summary.maxResidual.toExponential(2)}.</p>
+            </div>
+            <div className="rounded-lg border border-amber-200/50 bg-amber-300/15 p-2 text-amber-50">
+              <p className="text-[11px] uppercase tracking-wide text-amber-100">Główny wynik zadania</p>
+              <p className="mt-1 text-sm font-semibold">
+                Przyspieszenie kątowe bloczka 3 (S3): ε₃ = {summary.epsilon3Text}
+              </p>
+              <p>Kierunek: {summary.epsilon3Direction}.</p>
+            </div>
+            <details className="rounded-md border border-white/10 bg-white/5 p-2">
+              <summary className="cursor-pointer text-[11px] font-semibold text-cyan-100">Pozostałe przyspieszenia i naciągi</summary>
+              <div className="mt-1 max-h-40 space-y-0.5 overflow-y-auto font-mono text-[11px] text-cyan-50">
+                <p>a1={qSummary.a1.toFixed(3)} · a5={qSummary.a5.toFixed(3)} · a8={qSummary.a8.toFixed(3)} · a9={qSummary.a9.toFixed(3)} m/s²</p>
+                <p>ε2={qSummary.e2.toFixed(3)} · ε3={qSummary.e3.toFixed(3)} · ε4={qSummary.e4.toFixed(3)} rad/s²</p>
+                <p>ε6={qSummary.e6.toFixed(3)} · ε7={qSummary.e7.toFixed(3)} · ε9={qSummary.e9.toFixed(3)} rad/s²</p>
+                <p>{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `S${k}=${qSummary[`S${k}` as UnknownName].toFixed(2)}`).join(' · ')} N</p>
+              </div>
+            </details>
+            <p>Bilans mocy |ΣP − dEk/dt| = {Math.abs(result.powerGap).toExponential(2)}.</p>
+          </div>
+        )
+      })()}
 
       <p className="text-xs text-slate-300">
         Stan: {result.status === 'moving' ? 'ruch' : result.status === 'slack' ? 'luz nici' : result.status === 'slip' ? 'poślizg walca' : 'zatrzymanie'}

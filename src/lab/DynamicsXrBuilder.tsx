@@ -32,6 +32,7 @@ import {
   discoveredCount,
 } from './dynamicsConstraints'
 import { equationKindForStage, isolatedElement, useDynamics } from './dynamicsStore'
+import { lesson6NumericalSummary } from './dynamicsLessonSummary'
 import { FONT } from './font'
 
 function Tile({
@@ -86,6 +87,7 @@ function Tile({
 }
 
 export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynamicsLab']> }) {
+  const params = useDynamics((s) => s.params)
   const selected = useDynamics((s) => s.selected)
   const selectionPinned = useDynamics((s) => s.selectionPinned)
   const progress = useDynamics((s) => s.progress)
@@ -136,6 +138,8 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
   const early = (stage ?? 0) <= 3
   const equationStage = stage === 4 || stage === 5 || stage === 7
   const discoveryStage = stage === 6
+  const summaryStage = stage === 8
+  const summary = summaryStage ? lesson6NumericalSummary(params) : null
   const discoveredN = discoveredCount(discoveredConstraints)
 
   return (
@@ -153,7 +157,9 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
               : spec.task === 'count'
                 ? 'Policz siły i reakcje'
                 : 'Układ dziewięciu brył'
-            : `Ułożone równania: ${done} / 31`}
+            : summaryStage
+              ? 'Podsumowanie liczbowe'
+              : `Ułożone równania: ${done} / 31`}
       </Text>
       {!discoveryStage && (
         <Tile
@@ -319,7 +325,26 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           onClick={() => startPairPreview()}
         />
       )}
-      {!early && !discoveryStage && open && !progress.solved[open.id] && quizMode && (
+      {summaryStage && summary && (
+        <>
+          <Text position={[0, 0.42, 0.01]} font={FONT} fontSize={0.022} color="#e2e8f0" maxWidth={1.08} anchorX="center">
+            {`m1=${params.m1.toFixed(1)} kg · α=${((params.alpha * 180) / Math.PI).toFixed(0)}° · μ=${params.mu.toFixed(2)} · f=${params.f.toFixed(3)} m`}
+          </Text>
+          <Text position={[0, 0.28, 0.01]} font={FONT} fontSize={0.022} color="#e2e8f0" maxWidth={1.08} anchorX="center">
+            31 równań, 31 niewiadomych. Naciągi i naciski dodatnie.
+          </Text>
+          <Text position={[0, 0.1, 0.01]} font={FONT} fontSize={0.028} color="#fde68a" maxWidth={1.08} anchorX="center">
+            {`Bloczek 3 (S3): ε3 = ${summary.epsilon3Text}`}
+          </Text>
+          <Text position={[0, -0.04, 0.01]} font={FONT} fontSize={0.022} color="#fde68a" maxWidth={1.08} anchorX="center">
+            {summary.epsilon3Direction}
+          </Text>
+          <Text position={[0, -0.22, 0.01]} font={FONT} fontSize={0.02} color="#a5f3fc" maxWidth={1.08} anchorX="center">
+            {`a1=${summary.solution.a1.toFixed(2)}  S1=${summary.solution.S1.toFixed(2)}  S3=${summary.solution.S3.toFixed(2)}  S9=${summary.solution.S9.toFixed(2)}`}
+          </Text>
+        </>
+      )}
+      {!summaryStage && !early && !discoveryStage && open && !progress.solved[open.id] && quizMode && (
         <>
           <Text position={[0, 0.38, 0.01]} font={FONT} fontSize={0.022} color="#fde68a" maxWidth={1.08} anchorX="center">
             Quiz · analogiczne równanie
@@ -340,7 +365,7 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           <Tile position={[0, -0.36, 0]} w={0.4} h={0.07} label="Podpowiedź" onClick={showHint} />
         </>
       )}
-      {!early && !discoveryStage && open && !progress.solved[open.id] && !quizMode && (
+      {!summaryStage && !early && !discoveryStage && open && !progress.solved[open.id] && !quizMode && (
         <>
           <Text position={[0, 0.34, 0.01]} font={FONT} fontSize={0.028} color="#e2e8f0" maxWidth={1.08} anchorX="center" anchorY="middle">
             {open.prompt}
@@ -370,27 +395,27 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           {draft.failed && <Tile position={[0.22, -0.66, 0]} w={0.4} h={0.07} label="Pokaż wzór" onClick={revealFormula} />}
         </>
       )}
-      {!early && !discoveryStage && draft.hint && open && (
+      {!summaryStage && !early && !discoveryStage && draft.hint && open && (
         <Text position={[0, -0.56, 0.01]} font={FONT} fontSize={0.024} color="#fde68a" maxWidth={1.08} anchorX="center">
           {open.hint}
         </Text>
       )}
-      {!early && !discoveryStage && draft.reveal && open && (
+      {!summaryStage && !early && !discoveryStage && draft.reveal && open && (
         <Text position={[0, -0.48, 0.01]} font={FONT} fontSize={0.024} color="#e2e8f0" maxWidth={1.08} anchorX="center">
           {canonicalFormula(open)}
         </Text>
       )}
-      {!early && !discoveryStage && draft.feedback && (
+      {!summaryStage && !early && !discoveryStage && draft.feedback && (
         <Text position={[0, 0.42, 0.01]} font={FONT} fontSize={0.024} color={draft.feedback.ok ? '#86efac' : '#fda4af'} maxWidth={1.08} anchorX="center">
           {draft.feedback.message}
         </Text>
       )}
-      {!early && !discoveryStage && open && progress.solved[open.id] && (
+      {!summaryStage && !early && !discoveryStage && open && progress.solved[open.id] && (
         <Text position={[0, 0.2, 0.01]} font={FONT} fontSize={0.03} color="#86efac" maxWidth={1.08} anchorX="center">
           {`${equationCursorLabel(open)} jest ułożone.`}
         </Text>
       )}
-      {!early && !discoveryStage && <Tile position={[0, -0.72, 0]} w={0.7} h={0.06} label="Wyzeruj postęp" onClick={resetBuilder} />}
+      {!summaryStage && !early && !discoveryStage && <Tile position={[0, -0.72, 0]} w={0.7} h={0.06} label="Wyzeruj postęp" onClick={resetBuilder} />}
     </group>
   )
 }

@@ -426,8 +426,8 @@ kroki:
     goalLabel: "przesuń suwak i naciśnij Dalej"
     narration:
       A: "Policzone równania zamykają ruch mechanizmu. Naciśnij Dalej."
-      B: "Jest 21 równań sił i momentów, 1 równanie tarcia klocka i 9 równań więzów. Razem 31 równań na 31 niewiadomych. Suwaki pokazują rozwiązanie i bilans mocy. Naciśnij Dalej."
-      C: "Macierz 31×31 daje naciągi, reakcje i przyspieszenia. Bilans mocy porównuje pracę sił zewnętrznych z przyrostem energii kinetycznej. Naciśnij Dalej."
+      B: "Jest 21 równań sił i momentów, 1 równanie tarcia klocka i 9 równań więzów. Razem 31 równań na 31 niewiadomych. W podsumowaniu są konkretne masy, promienie i wynik ε3 dla bloczka 3 przy nici S3. Naciśnij Dalej."
+      C: "Macierz 31×31 daje naciągi, reakcje i przyspieszenia. Główny wynik liczbowy to przyspieszenie kątowe bloczka 3. Bilans mocy porównuje pracę sił z przyrostem energii kinetycznej. Naciśnij Dalej."
     scene:
       dim: 3
       axisRange: 4
