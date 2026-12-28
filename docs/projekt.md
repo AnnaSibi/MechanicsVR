@@ -23,12 +23,12 @@ Nota prawna i spis plików pomocniczych: [README.md](README.md). Mapa katalogów
 
 Node.js 22 albo nowszy. `npm run dev` podnosi serwer deweloperski. `GET /__dev-hosts` podaje adresy LAN, które strona startowa pokazuje do Questu.
 
-Ekran startowy importuje samą salę HTML. Płótno 3D i WebXR wchodzą przez `React.lazy` w `src/App.tsx` dopiero po `enterLab`, `enterPractice` albo `enterExam`. Dzięki temu Quest nie otwiera sesji XR na liście lekcji.
+Ekran startowy importuje samą salę HTML. Płótno 3D i WebXR wchodzą przez `React.lazy` w `src/App.tsx` dopiero po `enterLab`, `enterPractice`, `enterExam` albo `enterElectro`. Dzięki temu Quest nie otwiera sesji XR na liście lekcji.
 
 ### Ekrany i sesja
 
 ```
-screen: 'home' | 'lab' | 'report'
+screen: 'home' | 'lab' | 'report' | 'electro'
 track:  'lesson' | 'practice' | 'exam'
 path:   'A' | 'B' | 'C'
 ```
@@ -38,6 +38,7 @@ path:   'A' | 'B' | 'C'
 | `home` | `src/ui/Home.tsx` | działy, karty lekcji, ścieżka, egzamin |
 | `lab` | `src/ui/LabApp.tsx` | płótno i karta HTML; w immersji kartę zastępuje panel 3D |
 | `report` | `src/ui/ExamReport.tsx` | wynik egzaminu |
+| `electro` | `src/ui/ElectroApp.tsx` | dodatkowy moduł elektrostatyki (Coulomb i pole E) |
 
 Domyślna ścieżka to **B**. Ścieżka zmienia słowa (`narration.A/B/C`) i, gdy krok ma `goalByPath`, także gest. Wzory na tablicy są na B i C.
 

@@ -19,6 +19,7 @@ import { isAssistantActive } from '../assistant/assistantGate'
 import { setSpeechVolume, speakNarration, stopSpeech } from '../lib/speech'
 import { readViewChoice, writeViewChoice, type ViewChoice } from '../lab/phoneWindowMath'
 import { DEFAULT_HUD_POS, type VrEnv } from '../lab/vrEnv'
+import { useElectro } from '../electro/electroStore'
 
 function requestExitVR() {
   void import('../lab/xr').then((m) => m.exitVR()).catch(() => {})
@@ -28,7 +29,7 @@ export const SUCCEED_MS = 720
 export const FINISH_MS = 900
 
 export type Pose = { from: Vec3; to: Vec3 }
-export type ScreenId = 'home' | 'lab' | 'report'
+export type ScreenId = 'home' | 'lab' | 'report' | 'electro'
 export type TrackId = 'lesson' | 'practice' | 'exam'
 
 type SessionState = {
@@ -77,6 +78,7 @@ type SessionState = {
   enterLab: (moduleId: ModuleId) => void
   enterPractice: (moduleId: ModuleId) => void
   enterExam: () => void
+  enterElectro: () => void
   skipExamQuestion: () => void
   chooseMenu: (action: 'retry' | 'next' | 'sala') => void
   gotoStep: (index: number) => void
@@ -532,6 +534,20 @@ export const useSession = create<SessionState>((set, get) => ({
       ...runtimeFrom(first, 0),
     })
     queueMicrotask(() => get().speakCurrent())
+  },
+
+  enterElectro: () => {
+    cancelPending()
+    stopSpeech()
+    useElectro.getState().resetAll()
+    set({
+      screen: 'electro',
+      dragging: false,
+      grabHover: false,
+      celebrate: false,
+      feedback: null,
+      verdict: null,
+    })
   },
 
   skipExamQuestion: () => {

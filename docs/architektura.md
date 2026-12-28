@@ -21,7 +21,7 @@ Home **nie importuje** WebXR. Sala (`LabApp`) ładuje się `React.lazy`, żeby Q
 ## 2. Ekrany
 
 ```
-screen: 'home' | 'lab' | 'report'
+screen: 'home' | 'lab' | 'report' | 'electro'
 track:  'lesson' | 'practice' | 'exam'
 path:   'A' | 'B' | 'C'
 ```
@@ -31,8 +31,9 @@ path:   'A' | 'B' | 'C'
 | `home` | `src/ui/Home.tsx` | ścieżka A/B/C, start lekcji / ćwiczeń / egzaminu |
 | `lab` | `src/ui/LabApp.tsx` | płótno 3D + HUD HTML (ukryty w immersji) |
 | `report` | `src/ui/ExamReport.tsx` | wynik egzaminu i lista błędów |
+| `electro` | `src/ui/ElectroApp.tsx` | dodatkowy moduł: siła Coulomba i pole elektryczne |
 
-Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`. Ćwiczenia i egzamin dostają ziarno RNG (`practiceSeed`).
+Wejścia: `enterLab(moduleId)`, `enterPractice(moduleId)`, `enterExam()`, `enterElectro()`. Ćwiczenia i egzamin dostają ziarno RNG (`practiceSeed`).
 
 ## 3. Dane kursu
 
@@ -155,7 +156,8 @@ src/
   exam/                   10 pytań (losowe; szablon w docs/lekcje/00-egzamin-cwiczenia.yaml)
   lab/                    WebGL + WebXR
   store/session.ts        jedyny store
-  ui/                     Home, HUD, JumpList, raport
+  ui/                     Home, HUD, JumpList, raport, ElectroHUD
+  electro/                prawo Coulomba, linie pola, stan laboratorium
   lib/vec.ts              algebra
 docs/lekcje/              teoria i ćwiczenia; nazwa: RR-rozdział-LL-lekcja-teoria|cwiczenia
 docs/kurs/                przekierowanie do docs/lekcje (rozdział 01)
