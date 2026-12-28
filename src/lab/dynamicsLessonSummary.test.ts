@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { DYNAMICS_EQUATIONS, equationResidual } from './dynamicsEquationBuilder'
 import {
   LESSON6_SUMMARY_PARAMS,
+  epsilon3FromFormula,
   formatEpsilon3,
   lesson6NumericalSummary,
   solveLesson6System,
@@ -54,5 +55,22 @@ describe('podsumowanie liczbowe lekcji 6', () => {
     expect(summary.epsilon3Direction).toMatch(/wskazówek zegara/)
     expect(summary.analysis).toMatch(/31 równań/)
     expect(summary.inputs.some((row) => row.label === 'g')).toBe(true)
+  })
+
+  it('wzór analityczny ε3 zgadza się z solverem 31×31 z dokładnością < 1e-12', () => {
+    const cases = [
+      LESSON6_SUMMARY_PARAMS,
+      { ...LESSON6_SUMMARY_PARAMS, m1: 2.4, m9: 7.5, alpha: (28 * Math.PI) / 180, mu: 0.22, f: 0.006 },
+      { ...LESSON6_SUMMARY_PARAMS, m5: 2.2, m8: 1.4, M4: 1.8, r4: 0.12, R4: 0.28, r2: 0.18 },
+      { ...LESSON6_SUMMARY_PARAMS, r3: 0.08, R3: 0.3, r6: 0.09, R6: 0.26, r7: 0.11, R7: 0.27, r9: 0.16 },
+      { ...LESSON6_SUMMARY_PARAMS, m5: 8, m9: 1.2, m1: 0.6, alpha: (20 * Math.PI) / 180 },
+      { ...LESSON6_SUMMARY_PARAMS, m2: 1.6, M3: 2.1, m6: 0.9, mu: 0.5, f: 0.012, alpha: (48 * Math.PI) / 180 },
+    ]
+    for (const params of cases) {
+      const formula = epsilon3FromFormula(params)
+      const solver = solveLesson6System(params)
+      expect(Math.abs(formula.epsilon3 - solver.solution.e3)).toBeLessThan(1e-12)
+      expect(lesson6NumericalSummary(params).epsilon3).toBe(solver.solution.e3)
+    }
   })
 })

@@ -330,10 +330,13 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           <Text position={[0, 0.42, 0.01]} font={FONT} fontSize={0.022} color="#e2e8f0" maxWidth={1.08} anchorX="center">
             {`m1=${params.m1.toFixed(1)} kg · α=${((params.alpha * 180) / Math.PI).toFixed(0)}° · μ=${params.mu.toFixed(2)} · f=${params.f.toFixed(3)} m`}
           </Text>
-          <Text position={[0, 0.28, 0.01]} font={FONT} fontSize={0.022} color="#e2e8f0" maxWidth={1.08} anchorX="center">
-            31 równań, 31 niewiadomych. Naciągi i naciski dodatnie.
+          <Text position={[0, 0.28, 0.01]} font={FONT} fontSize={0.02} color="#e2e8f0" maxWidth={1.08} anchorX="center">
+            {summary.analysis}
           </Text>
-          <Text position={[0, 0.1, 0.01]} font={FONT} fontSize={0.028} color="#fde68a" maxWidth={1.08} anchorX="center">
+          <Text position={[0, 0.12, 0.01]} font={FONT} fontSize={0.022} color="#a5f3fc" maxWidth={1.08} anchorX="center">
+            {`ε3 = L/M, L=${summary.analytical.load.toFixed(3)}, M=${summary.analytical.inertia.toFixed(3)}`}
+          </Text>
+          <Text position={[0, 0.0, 0.01]} font={FONT} fontSize={0.028} color="#fde68a" maxWidth={1.08} anchorX="center">
             {`Bloczek 3 (S3): ε3 = ${summary.epsilon3Text}`}
           </Text>
           <Text position={[0, -0.04, 0.01]} font={FONT} fontSize={0.022} color="#fde68a" maxWidth={1.08} anchorX="center">

@@ -96,6 +96,7 @@ type DynamicsUi = {
   previewT: number
   previewBase: number
   setParam: (key: keyof DynamicsParams, value: number) => void
+  restoreDefaultParams: () => void
   setTravel: (s: number) => void
   togglePlay: () => void
   tickMotion: (dt: number) => void
@@ -221,6 +222,12 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     const s = clampToRange(range, get().s)
     const playing = result.status === 'moving' ? get().playing : false
     set({ params, result, s, playing, range })
+  },
+  restoreDefaultParams: () => {
+    const params = { ...DEFAULT_DYNAMICS_PARAMS }
+    const result = solve(params)
+    const range = travelRange(params)
+    set({ params, result, s: 0, playing: false, range })
   },
   setTravel: (value) => {
     const s = clampToRange(get().range, value)

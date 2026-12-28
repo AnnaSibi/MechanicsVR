@@ -8336,11 +8336,11 @@ _Korekta (A / B / C / interakcja):_
 
 **B — student (TTS v4.0)**
 
-> Jest 21 równań sił i momentów, 1 równanie tarcia klocka i 9 równań więzów. Razem 31 równań na 31 niewiadomych. W podsumowaniu są konkretne masy, promienie i wynik ε3 dla bloczka 3 przy nici S3. Naciśnij Dalej.
+> Jest 21 równań sił i momentów, 1 równanie tarcia klocka i 9 równań więzów. Razem 31 równań na 31 niewiadomych. W podsumowaniu zmieniasz masy, promienie, α, μ i f, a wynik ε3 dla bloczka 3 liczy się od nowa. Naciśnij Dalej.
 
 **C — student+ (tom)**
 
-> Macierz 31×31 daje naciągi, reakcje i przyspieszenia. Główny wynik liczbowy to przyspieszenie kątowe bloczka 3. Bilans mocy porównuje pracę sił z przyrostem energii kinetycznej. Naciśnij Dalej.
+> Macierz 31×31 i wzór ε3 = L/M dają to samo przyspieszenie kątowe bloczka 3. L zbiera siły z przełożeniami k, a M zbiera masy i momenty bezwładności. Naciśnij Dalej.
 
 _Korekta (A / B / C / interakcja):_
 
