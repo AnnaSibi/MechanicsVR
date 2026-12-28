@@ -37,15 +37,17 @@ import {
   equationsOfKind,
   formatEquation,
   formatSide,
+  isAnalogQuizMode,
   isBodyComplete,
   paletteGroups,
   shufflePalette,
   solvedCount,
   termHighlight,
 } from '../lab/dynamicsEquationBuilder'
+import { quizOptionsFor } from '../lab/dynamicsEquationQuiz'
 import { equationKindForStage, isolatedElement, useDynamics } from '../lab/dynamicsStore'
+import { lesson6NumericalSummary } from '../lab/dynamicsLessonSummary'
 import {
-  CONSTRAINT_EQUATION_TOTAL,
   FORCE_EQUATION_COUNTS,
   FORCE_EQUATION_TOTAL,
   UNKNOWN_TOTAL,
@@ -90,6 +92,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const identifiedForces = useDynamics((s) => s.identifiedForces)
   const identifyHint = useDynamics((s) => s.identifyHint)
   const setParam = useDynamics((s) => s.setParam)
+  const restoreDefaultParams = useDynamics((s) => s.restoreDefaultParams)
   const setSelected = useDynamics((s) => s.setSelected)
   const showAll = useDynamics((s) => s.showAll)
   const activeEquationId = useDynamics((s) => s.activeEquationId)
@@ -105,6 +108,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const removeDraftTerm = useDynamics((s) => s.removeDraftTerm)
   const clearDraft = useDynamics((s) => s.clearDraft)
   const checkDraft = useDynamics((s) => s.checkDraft)
+  const answerQuiz = useDynamics((s) => s.answerQuiz)
   const showHint = useDynamics((s) => s.showHint)
   const revealFormula = useDynamics((s) => s.revealFormula)
   const resetEquationProgress = useDynamics((s) => s.resetEquationProgress)
@@ -162,13 +166,14 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   useEffect(() => {
     if (stage === 6 && constraintsReady(discoveredConstraints, constraintCountOk)) touch('constraints-discovered')
   }, [stage, discoveredConstraints, constraintCountOk, touch])
-  const q = result.solution
   const done = solvedCount(progress, kind)
   const total = kind === 'newton' ? NEWTON_EQUATION_COUNT : kind === 'friction' ? FRICTION_EQUATION_COUNT : kind === 'constraint' ? CONSTRAINT_EQUATION_COUNT : 31
   const open = equationById(activeEquationId)
   const kindEquations = kind ? equationsOfKind(kind) : []
   const solvedActive = Boolean(open && progress.solved[open.id])
-  const groups = open && !solvedActive ? paletteGroups(open) : { left: [], right: [] }
+  const quizMode = Boolean(open && isAnalogQuizMode(open, progress))
+  const quizOptions = open && quizMode ? quizOptionsFor(open) : []
+  const groups = open && !solvedActive && !quizMode ? paletteGroups(open) : { left: [], right: [] }
   const leftPalette = open && !solvedActive ? shufflePalette(groups.left, open.body * 17 + open.indexOnBody) : []
   const rightPalette = open && !solvedActive ? shufflePalette(groups.right, open.body * 31 + open.indexOnBody + 3) : []
   const canPlay = result.status === 'moving'
@@ -492,7 +497,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
         <div className="space-y-1 rounded-lg border border-amber-200/30 bg-amber-300/10 p-2 text-xs text-amber-50">
           <p>Klocek 1 ślizga się: T1 = μ N1, a T1 jest przeciwne do poślizgu.</p>
           <p>Walec 2 toczy się bez poślizgu. T2 jest tarciem przyczepności i wynika z więzu a1 = ε2 r2. Toczenie utrzyma się, gdy |T2| ≤ μs N2.</p>
-          <p>Opór toczenia to osobne zjawisko: odkształcenie przesuwa N2 o ramię f w stronę ruchu i daje moment Mf = f N2 przeciwny do ε2. W bilansie mocy ten moment zabiera moc f N2 ω2.</p>
+          <p>Opór toczenia to osobne zjawisko: odkształcenie przesuwa N2 o ramię f w stronę ruchu i daje moment Mf = f N2 przeciwny do ε2.</p>
         </div>
       )}
 
@@ -610,7 +615,30 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
               </div>
             </div>
           )}
-          {open && !solvedActive && (
+          {open && !solvedActive && quizMode && (
+            <div className="space-y-2 rounded-lg border border-cyan-200/30 bg-cyan-300/5 p-2">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-100">Quiz · analogiczne równanie</p>
+              <p className="text-xs leading-relaxed text-cyan-50">{open.prompt}</p>
+              <p className="text-xs text-slate-300">To równanie jest analogiczne do już ułożonego. Wybierz poprawny wzór z czterech możliwości.</p>
+              <div className="space-y-1.5">
+                {quizOptions.map((option, index) => (
+                  <button
+                    key={`${open.id}-quiz-${option.formula}`}
+                    type="button"
+                    onClick={() => answerQuiz(index, kind)}
+                    className="flex min-h-10 w-full items-start gap-2 rounded-lg border border-white/20 bg-white/10 px-2.5 py-2 text-left font-mono text-xs text-slate-50 hover:border-cyan-200/50"
+                  >
+                    <span className="shrink-0 font-semibold text-cyan-100">{String.fromCharCode(65 + index)}</span>
+                    <span>{option.formula}</span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" onClick={showHint} className="text-xs text-slate-400 underline">Podpowiedź</button>
+              {draft.hint && <p className="text-xs leading-relaxed text-amber-100">{open.hint}</p>}
+              {draft.feedback && <p className={`text-xs leading-relaxed ${draft.feedback.ok ? 'text-emerald-200' : 'text-rose-200'}`}>{draft.feedback.message}</p>}
+            </div>
+          )}
+          {open && !solvedActive && !quizMode && (
             <div className="space-y-2 rounded-lg border border-cyan-200/30 bg-cyan-300/5 p-2">
               <p className="text-xs leading-relaxed text-cyan-50">{open.prompt}</p>
               <div className="grid grid-cols-2 gap-2">
@@ -687,23 +715,118 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
         </>
       )}
 
-      {stage === 8 && (
-        <div className="space-y-1 rounded-lg border border-emerald-200/30 bg-emerald-300/10 p-2 text-xs text-emerald-50">
-          <p>{FORCE_EQUATION_TOTAL} równań sił i momentów + {FRICTION_EQUATION_COUNT} równanie tarcia + {CONSTRAINT_EQUATION_TOTAL} równań więzów = {UNKNOWN_TOTAL} równań.</p>
-          <p>Niewiadome: 9 naciągów, 8 reakcji osi, N1, N2, T1, T2, a1, a5, a8, a9 oraz ε2, ε3, ε4, ε6, ε7, ε9. Razem {UNKNOWN_TOTAL}.</p>
-          <p className="font-mono text-[11px] leading-snug text-cyan-100">
-            {(['a1', 'a5', 'a8', 'a9', 'S1', 'S6', 'S9'] as UnknownName[]).map((name) => `${name}=${q[name].toFixed(2)}`).join('  ')}
-          </p>
-          <p>Bilans mocy |ΣP − dEk/dt| = {Math.abs(result.powerGap).toExponential(2)}.</p>
-        </div>
-      )}
+      {stage === 8 && (() => {
+        const summary = lesson6NumericalSummary(params)
+        const qSummary = summary.solution
+        const fields: { key: keyof typeof params; label: string; min: number; max: number; step: number; deg?: boolean }[] = [
+          { key: 'alpha', label: 'α [°]', min: 15, max: 55, step: 1, deg: true },
+          { key: 'mu', label: 'μ', min: 0.05, max: 0.9, step: 0.01 },
+          { key: 'f', label: 'f [m]', min: 0, max: 0.02, step: 0.001 },
+          { key: 'm1', label: 'm1', min: 0.2, max: 8, step: 0.1 },
+          { key: 'm2', label: 'm2', min: 0.2, max: 8, step: 0.1 },
+          { key: 'm3', label: 'm3', min: 0.2, max: 8, step: 0.1 },
+          { key: 'M3', label: 'M3', min: 0.2, max: 8, step: 0.1 },
+          { key: 'm4', label: 'm4', min: 0.2, max: 8, step: 0.1 },
+          { key: 'M4', label: 'M4', min: 0.2, max: 8, step: 0.1 },
+          { key: 'm5', label: 'm5', min: 0.2, max: 10, step: 0.1 },
+          { key: 'm6', label: 'm6', min: 0.2, max: 8, step: 0.1 },
+          { key: 'M6', label: 'M6', min: 0.2, max: 8, step: 0.1 },
+          { key: 'm7', label: 'm7', min: 0.2, max: 8, step: 0.1 },
+          { key: 'M7', label: 'M7', min: 0.2, max: 8, step: 0.1 },
+          { key: 'm8', label: 'm8', min: 0.2, max: 8, step: 0.1 },
+          { key: 'm9', label: 'm9', min: 0.4, max: 16, step: 0.1 },
+          { key: 'r2', label: 'r2', min: 0.06, max: 0.3, step: 0.01 },
+          { key: 'r3', label: 'r3', min: 0.04, max: 0.2, step: 0.01 },
+          { key: 'R3', label: 'R3', min: 0.12, max: 0.4, step: 0.01 },
+          { key: 'r4', label: 'r4', min: 0.04, max: 0.2, step: 0.01 },
+          { key: 'R4', label: 'R4', min: 0.12, max: 0.4, step: 0.01 },
+          { key: 'r6', label: 'r6', min: 0.04, max: 0.2, step: 0.01 },
+          { key: 'R6', label: 'R6', min: 0.12, max: 0.4, step: 0.01 },
+          { key: 'r7', label: 'r7', min: 0.04, max: 0.2, step: 0.01 },
+          { key: 'R7', label: 'R7', min: 0.12, max: 0.4, step: 0.01 },
+          { key: 'r9', label: 'r9', min: 0.05, max: 0.25, step: 0.01 },
+        ]
+        return (
+          <div className="space-y-2 rounded-lg border border-emerald-200/30 bg-emerald-300/10 p-2 text-xs text-emerald-50">
+            <p className="font-semibold text-emerald-100">Analiza i podsumowanie liczbowe</p>
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <p className="text-[11px] uppercase tracking-wide text-emerald-200">Parametry układu</p>
+                <button type="button" className="rounded-md border border-white/20 px-2 py-0.5 text-[11px] text-cyan-50" onClick={() => restoreDefaultParams()}>
+                  Przywróć domyślne
+                </button>
+              </div>
+              <div className="grid max-h-44 grid-cols-3 gap-1 overflow-y-auto pr-1">
+                {fields.map((field) => {
+                  const raw = params[field.key]
+                  const shown = field.deg ? (raw * 180) / Math.PI : raw
+                  return (
+                    <label key={field.key} className="block text-[11px] text-slate-200">
+                      {field.label}
+                      <input
+                        type="number"
+                        min={field.min}
+                        max={field.max}
+                        step={field.step}
+                        value={Number(shown.toFixed(field.deg ? 0 : 3))}
+                        onChange={(e) => {
+                          const value = Number(e.target.value)
+                          if (!Number.isFinite(value)) return
+                          const clamped = Math.min(field.max, Math.max(field.min, value))
+                          setParam(field.key, field.deg ? (clamped * Math.PI) / 180 : clamped)
+                        }}
+                        className="mt-0.5 w-full rounded border border-white/15 bg-slate-950/60 px-1 py-0.5 font-mono text-[11px] text-white"
+                        aria-label={field.label}
+                      />
+                    </label>
+                  )
+                })}
+              </div>
+              <p className="mt-1 font-mono text-[11px] text-cyan-100">g = 9.81 m/s² · masy w kg · promienie w m</p>
+            </div>
+            <div>
+              <p className="mb-1 text-[11px] uppercase tracking-wide text-emerald-200">Wzór analityczny</p>
+              <div className="space-y-0.5 font-mono text-[11px] leading-snug text-cyan-50">
+                {summary.analytical.formulaLines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p>
+                  L = {summary.analytical.load.toFixed(4)} N·m · M = {summary.analytical.inertia.toFixed(4)} kg·m²
+                </p>
+              </div>
+            </div>
+            <div>
+              <p className="mb-1 text-[11px] uppercase tracking-wide text-emerald-200">Analiza układu</p>
+              <p>{summary.analysis}</p>
+              <p>Niewiadome: 9 naciągów, 8 reakcji osi, N1, N2, T1, T2, a1, a5, a8, a9 oraz ε2, ε3, ε4, ε6, ε7, ε9. Razem {UNKNOWN_TOTAL}.</p>
+              <p>Największe residuum 31 równań: {summary.maxResidual.toExponential(2)}.</p>
+            </div>
+            <div className="rounded-lg border border-amber-200/50 bg-amber-300/15 p-2 text-amber-50">
+              <p className="text-[11px] uppercase tracking-wide text-amber-100">Główny wynik zadania</p>
+              <p className="mt-1 text-sm font-semibold">
+                Przyspieszenie kątowe bloczka 3 (S3): ε₃ = {summary.epsilon3Text}
+              </p>
+              <p>Kierunek: {summary.epsilon3Direction}.</p>
+            </div>
+            <details className="rounded-md border border-white/10 bg-white/5 p-2" open>
+              <summary className="cursor-pointer text-[11px] font-semibold text-cyan-100">Pozostałe przyspieszenia i naciągi</summary>
+              <div className="mt-1 max-h-40 space-y-0.5 overflow-y-auto font-mono text-[11px] text-cyan-50">
+                <p>a1={qSummary.a1.toFixed(3)} · a5={qSummary.a5.toFixed(3)} · a8={qSummary.a8.toFixed(3)} · a9={qSummary.a9.toFixed(3)} m/s²</p>
+                <p>ε2={qSummary.e2.toFixed(3)} · ε3={qSummary.e3.toFixed(3)} · ε4={qSummary.e4.toFixed(3)} rad/s²</p>
+                <p>ε6={qSummary.e6.toFixed(3)} · ε7={qSummary.e7.toFixed(3)} · ε9={qSummary.e9.toFixed(3)} rad/s²</p>
+                <p>{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `S${k}=${qSummary[`S${k}` as UnknownName].toFixed(2)}`).join(' · ')} N</p>
+              </div>
+            </details>
+          </div>
+        )
+      })()}
 
       <p className="text-xs text-slate-300">
         Stan: {result.status === 'moving' ? 'ruch' : result.status === 'slack' ? 'luz nici' : result.status === 'slip' ? 'poślizg walca' : 'zatrzymanie'}
         {result.slackThreads.length ? ` · luz: ${result.slackThreads.map((k) => `S${k}`).join(', ')}` : ''}
       </p>
 
-      {spec.sliders && (
+      {spec.sliders && stage !== 8 && (
         <div className="space-y-1">
           {SLIDERS.map((slider) => {
             const raw = params[slider.key]

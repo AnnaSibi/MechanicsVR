@@ -20,7 +20,9 @@ import {
   type EquationSide,
   type SignedTerm,
   type TermId,
+  isAnalogQuizMode,
 } from './dynamicsEquationBuilder'
+import { QUIZ_OK_MESSAGE, QUIZ_WRONG_MESSAGE, quizOptionsFor } from './dynamicsEquationQuiz'
 import { travelRange, type TravelRange } from './dynamicsLayout'
 import {
   EMPTY_FORCE_COUNTS,
@@ -94,6 +96,7 @@ type DynamicsUi = {
   previewT: number
   previewBase: number
   setParam: (key: keyof DynamicsParams, value: number) => void
+  restoreDefaultParams: () => void
   setTravel: (s: number) => void
   togglePlay: () => void
   tickMotion: (dt: number) => void
@@ -108,6 +111,7 @@ type DynamicsUi = {
   removeDraftTerm: (side: 'left' | 'right', index: number) => void
   clearDraft: () => void
   checkDraft: (kind?: EquationKind) => CheckResult | null
+  answerQuiz: (optionIndex: number, kind?: EquationKind) => CheckResult | null
   showHint: () => void
   revealFormula: () => void
   resetEquationProgress: (equationId: string) => void
@@ -218,6 +222,12 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     const s = clampToRange(range, get().s)
     const playing = result.status === 'moving' ? get().playing : false
     set({ params, result, s, playing, range })
+  },
+  restoreDefaultParams: () => {
+    const params = { ...DEFAULT_DYNAMICS_PARAMS }
+    const result = solve(params)
+    const range = travelRange(params)
+    set({ params, result, s: 0, playing: false, range })
   },
   setTravel: (value) => {
     const s = clampToRange(get().range, value)
@@ -339,6 +349,32 @@ export const useDynamics = create<DynamicsUi>((set, get) => ({
     } else {
       set({ draft: { ...draft, failed: true, feedback: result } })
     }
+    return result
+  },
+  answerQuiz: (optionIndex, kind) => {
+    const { progress, selected, activeEquationId, draft } = get()
+    const equation =
+      equationById(activeEquationId) ??
+      (selected == null ? null : nextOpenEquation(progress, selected, kind))
+    if (!equation) return null
+    if (kind && equation.kind !== kind) return null
+    if (!isAnalogQuizMode(equation, progress)) return null
+    const options = quizOptionsFor(equation)
+    const option = options[optionIndex]
+    if (!option) return null
+    if (option.correct) {
+      const result: CheckResult = { ok: true, kind: 'ok', message: QUIZ_OK_MESSAGE }
+      const nextProgress = markSolved(progress, equation, equation.left, equation.right)
+      const next = kind ? nextUnsolvedOfKind(nextProgress, kind, equation.id) : nextOpenEquation(nextProgress, equation.body, kind)
+      set({
+        progress: nextProgress,
+        ...applyEquation(next && next.id !== equation.id ? next : equation),
+        draft: { ...draftForEquation(next && next.id !== equation.id ? next : equation), feedback: result },
+      })
+      return result
+    }
+    const result: CheckResult = { ok: false, kind: 'mismatch', message: QUIZ_WRONG_MESSAGE }
+    set({ draft: { ...draft, equationId: equation.id, failed: true, feedback: result } })
     return result
   },
   showHint: () => set({ draft: { ...get().draft, hint: true } }),
