@@ -18,12 +18,14 @@ import {
   equationById,
   equationCursorLabel,
   formatSide,
+  isAnalogQuizMode,
   isBodyComplete,
   paletteGroups,
   shufflePalette,
   solvedCount,
   termHighlight,
 } from './dynamicsEquationBuilder'
+import { quizOptionsFor } from './dynamicsEquationQuiz'
 import {
   CONSTRAINT_DISCOVERY_COUNT,
   CONSTRAINT_KIND_OPTIONS,
@@ -104,6 +106,7 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
   const setDraftSign = useDynamics((s) => s.setDraftSign)
   const addDraftTerm = useDynamics((s) => s.addDraftTerm)
   const checkDraft = useDynamics((s) => s.checkDraft)
+  const answerQuiz = useDynamics((s) => s.answerQuiz)
   const showHint = useDynamics((s) => s.showHint)
   const revealFormula = useDynamics((s) => s.revealFormula)
   const clearDraft = useDynamics((s) => s.clearDraft)
@@ -122,8 +125,10 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
   const element = isolatedElement(selected, selectionPinned, focus)
   const kind = equationKindForStage(stage)
   const open = equationById(activeEquationId)
-  const groups = open ? paletteGroups(open) : { left: [], right: [] }
-  const palette = open ? shufflePalette([...groups.left, ...groups.right], open.body * 17 + open.indexOnBody) : []
+  const quizMode = Boolean(open && isAnalogQuizMode(open, progress))
+  const quizOptions = open && quizMode ? quizOptionsFor(open) : []
+  const groups = open && !quizMode ? paletteGroups(open) : { left: [], right: [] }
+  const palette = open && !quizMode ? shufflePalette([...groups.left, ...groups.right], open.body * 17 + open.indexOnBody) : []
   const done = solvedCount(progress, kind)
   const showingAll = element == null
   const identifyCount = identifiedForceCount(identifiedForces)
@@ -314,7 +319,28 @@ export function DynamicsXrBuilder({ spec }: { spec: NonNullable<SceneSpec['dynam
           onClick={() => startPairPreview()}
         />
       )}
-      {!early && !discoveryStage && open && (
+      {!early && !discoveryStage && open && !progress.solved[open.id] && quizMode && (
+        <>
+          <Text position={[0, 0.38, 0.01]} font={FONT} fontSize={0.022} color="#fde68a" maxWidth={1.08} anchorX="center">
+            Quiz · analogiczne równanie
+          </Text>
+          <Text position={[0, 0.3, 0.01]} font={FONT} fontSize={0.024} color="#e2e8f0" maxWidth={1.08} anchorX="center" anchorY="middle">
+            {open.prompt}
+          </Text>
+          {quizOptions.map((option, index) => (
+            <Tile
+              key={`${open.id}-quiz-${index}`}
+              position={[0, 0.16 - index * 0.12, 0]}
+              w={1.08}
+              h={0.1}
+              label={`${String.fromCharCode(65 + index)}  ${option.formula}`}
+              onClick={() => answerQuiz(index, kind)}
+            />
+          ))}
+          <Tile position={[0, -0.36, 0]} w={0.4} h={0.07} label="Podpowiedź" onClick={showHint} />
+        </>
+      )}
+      {!early && !discoveryStage && open && !progress.solved[open.id] && !quizMode && (
         <>
           <Text position={[0, 0.34, 0.01]} font={FONT} fontSize={0.028} color="#e2e8f0" maxWidth={1.08} anchorX="center" anchorY="middle">
             {open.prompt}

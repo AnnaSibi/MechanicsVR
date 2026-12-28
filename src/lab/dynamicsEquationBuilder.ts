@@ -17,6 +17,22 @@ export const CONSTRAINT_EQUATION_COUNT = 9
 
 export type EquationKind = 'newton' | 'friction' | 'constraint'
 
+/** Fizycznie analogiczne schematy równań. Quiz 1 z 4 odblokowuje się dopiero po zaliczeniu innego równania tego samego typu. */
+export type EquationType =
+  | 'incline-translation'
+  | 'incline-normal'
+  | 'vertical-translation'
+  | 'pulley-fx'
+  | 'pulley-fy'
+  | 'moment-rolling-resistance'
+  | 'moment-rotation'
+  | 'sliding-friction'
+  | 'rolling-no-slip'
+  | 'thread-speed-doubled'
+  | 'pulley-thread'
+  | 'mass-thread'
+  | 'yoyo-fixed-thread'
+
 export type TermId = string
 
 export type SignedTerm = {
@@ -37,6 +53,7 @@ export type DynamicsEquation = {
   indexOnBody: number
   indexInKind: number
   kind: EquationKind
+  equationType: EquationType
   pair?: [number, number | 'ceiling']
   thread?: number
   prompt: string
@@ -201,6 +218,7 @@ function eq(
     indexOnBody,
     indexInKind: 0,
     kind,
+    equationType: 'incline-translation',
     pair,
     thread,
     prompt,
@@ -266,6 +284,52 @@ export const DYNAMICS_EQUATIONS: DynamicsEquation[] = [
   eq(9, 4, 'constraint', 'Porównaj prędkość nici S8 z obrotem koła 7.', 'Jojo wisi na nici nieruchomej S9, więc swobodna nić S8 biegnie szybciej niż środek.', [t('2e9r9')], [t('e7r7')], { left: ['e9r9', 'e7R7', 'a9'], right: ['e9r9', 'e7R7', '2e2r2'] }, [7, 9], 8),
 ]
 
+/**
+ * Typy dobrane dydaktycznie:
+ * - moment walca 2 zostaje osobno, bo zawiera opór toczenia −f N2;
+ * - tarcie ślizgowe T1 = μ N1 nie dzieli typu z oporem toczenia;
+ * - więzy toczenia, jojo na nieruchomej nici i podwojona prędkość nici są osobne od zwykłych więzów nici.
+ */
+export const EQUATION_TYPE_BY_ID: Record<string, EquationType> = {
+  '1.1': 'incline-translation',
+  '1.2': 'incline-normal',
+  '1.3': 'sliding-friction',
+  '2.1': 'incline-translation',
+  '2.2': 'incline-normal',
+  '2.3': 'moment-rolling-resistance',
+  '2.4': 'rolling-no-slip',
+  '3.1': 'pulley-fx',
+  '3.2': 'pulley-fy',
+  '3.3': 'moment-rotation',
+  '3.4': 'thread-speed-doubled',
+  '4.1': 'pulley-fx',
+  '4.2': 'pulley-fy',
+  '4.3': 'moment-rotation',
+  '4.4': 'pulley-thread',
+  '5.1': 'vertical-translation',
+  '5.2': 'mass-thread',
+  '6.1': 'pulley-fx',
+  '6.2': 'pulley-fy',
+  '6.3': 'moment-rotation',
+  '6.4': 'pulley-thread',
+  '7.1': 'pulley-fx',
+  '7.2': 'pulley-fy',
+  '7.3': 'moment-rotation',
+  '7.4': 'pulley-thread',
+  '8.1': 'vertical-translation',
+  '8.2': 'mass-thread',
+  '9.1': 'vertical-translation',
+  '9.2': 'moment-rotation',
+  '9.3': 'yoyo-fixed-thread',
+  '9.4': 'thread-speed-doubled',
+}
+
+for (const equation of DYNAMICS_EQUATIONS) {
+  const equationType = EQUATION_TYPE_BY_ID[equation.id]
+  if (!equationType) throw new Error(`Brak typu równania: ${equation.id}`)
+  equation.equationType = equationType
+}
+
 for (const kind of ['newton', 'friction', 'constraint'] as const) {
   equationsOfKind(kind).forEach((equation, index) => {
     equation.indexInKind = index + 1
@@ -282,6 +346,16 @@ export const EQUATIONS_BY_BODY: Record<number, DynamicsEquation[]> = DYNAMICS_EQ
 
 export function equationsOfKind(kind: EquationKind): DynamicsEquation[] {
   return DYNAMICS_EQUATIONS.filter((equation) => equation.kind === kind)
+}
+
+export function equationsOfType(equationType: EquationType): DynamicsEquation[] {
+  return DYNAMICS_EQUATIONS.filter((equation) => equation.equationType === equationType)
+}
+
+/** Quiz tylko wtedy, gdy inne równanie tego samego typu jest już zaliczone. Sam skok do dalszego równania nie wystarcza. */
+export function isAnalogQuizMode(equation: DynamicsEquation, progress: BuilderProgress): boolean {
+  if (progress.solved[equation.id]) return false
+  return equationsOfType(equation.equationType).some((other) => other.id !== equation.id && Boolean(progress.solved[other.id]))
 }
 
 export function emptyProgress(): BuilderProgress {

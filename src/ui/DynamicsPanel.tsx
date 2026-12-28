@@ -37,12 +37,14 @@ import {
   equationsOfKind,
   formatEquation,
   formatSide,
+  isAnalogQuizMode,
   isBodyComplete,
   paletteGroups,
   shufflePalette,
   solvedCount,
   termHighlight,
 } from '../lab/dynamicsEquationBuilder'
+import { quizOptionsFor } from '../lab/dynamicsEquationQuiz'
 import { equationKindForStage, isolatedElement, useDynamics } from '../lab/dynamicsStore'
 import {
   CONSTRAINT_EQUATION_TOTAL,
@@ -105,6 +107,7 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const removeDraftTerm = useDynamics((s) => s.removeDraftTerm)
   const clearDraft = useDynamics((s) => s.clearDraft)
   const checkDraft = useDynamics((s) => s.checkDraft)
+  const answerQuiz = useDynamics((s) => s.answerQuiz)
   const showHint = useDynamics((s) => s.showHint)
   const revealFormula = useDynamics((s) => s.revealFormula)
   const resetEquationProgress = useDynamics((s) => s.resetEquationProgress)
@@ -168,7 +171,9 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
   const open = equationById(activeEquationId)
   const kindEquations = kind ? equationsOfKind(kind) : []
   const solvedActive = Boolean(open && progress.solved[open.id])
-  const groups = open && !solvedActive ? paletteGroups(open) : { left: [], right: [] }
+  const quizMode = Boolean(open && isAnalogQuizMode(open, progress))
+  const quizOptions = open && quizMode ? quizOptionsFor(open) : []
+  const groups = open && !solvedActive && !quizMode ? paletteGroups(open) : { left: [], right: [] }
   const leftPalette = open && !solvedActive ? shufflePalette(groups.left, open.body * 17 + open.indexOnBody) : []
   const rightPalette = open && !solvedActive ? shufflePalette(groups.right, open.body * 31 + open.indexOnBody + 3) : []
   const canPlay = result.status === 'moving'
@@ -610,7 +615,30 @@ export function DynamicsPanel({ spec }: { spec: NonNullable<SceneSpec['dynamicsL
               </div>
             </div>
           )}
-          {open && !solvedActive && (
+          {open && !solvedActive && quizMode && (
+            <div className="space-y-2 rounded-lg border border-cyan-200/30 bg-cyan-300/5 p-2">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-100">Quiz · analogiczne równanie</p>
+              <p className="text-xs leading-relaxed text-cyan-50">{open.prompt}</p>
+              <p className="text-xs text-slate-300">To równanie jest analogiczne do już ułożonego. Wybierz poprawny wzór z czterech możliwości.</p>
+              <div className="space-y-1.5">
+                {quizOptions.map((option, index) => (
+                  <button
+                    key={`${open.id}-quiz-${option.formula}`}
+                    type="button"
+                    onClick={() => answerQuiz(index, kind)}
+                    className="flex min-h-10 w-full items-start gap-2 rounded-lg border border-white/20 bg-white/10 px-2.5 py-2 text-left font-mono text-xs text-slate-50 hover:border-cyan-200/50"
+                  >
+                    <span className="shrink-0 font-semibold text-cyan-100">{String.fromCharCode(65 + index)}</span>
+                    <span>{option.formula}</span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" onClick={showHint} className="text-xs text-slate-400 underline">Podpowiedź</button>
+              {draft.hint && <p className="text-xs leading-relaxed text-amber-100">{open.hint}</p>}
+              {draft.feedback && <p className={`text-xs leading-relaxed ${draft.feedback.ok ? 'text-emerald-200' : 'text-rose-200'}`}>{draft.feedback.message}</p>}
+            </div>
+          )}
+          {open && !solvedActive && !quizMode && (
             <div className="space-y-2 rounded-lg border border-cyan-200/30 bg-cyan-300/5 p-2">
               <p className="text-xs leading-relaxed text-cyan-50">{open.prompt}</p>
               <div className="grid grid-cols-2 gap-2">
